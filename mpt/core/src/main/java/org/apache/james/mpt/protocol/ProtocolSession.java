@@ -36,12 +36,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.base.Stopwatch;
 
-/**
- * A protocol session which can be run against a reader and writer, which checks
- * the server response against the expected values. TODO make ProtocolSession
- * itself be a permissible ProtocolElement, so that we can nest and reuse
- * sessions.
- */
 public class ProtocolSession implements ProtocolInteractor {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ProtocolSession.class);
@@ -79,22 +73,10 @@ public class ProtocolSession implements ProtocolInteractor {
         this.continueAfterFailure = continueAfterFailure;
     }
 
-    /**
-     * Returns the number of sessions required to run this ProtocolSession. If
-     * the number of readers and writers provided is less than this number, an
-     * exception will occur when running the tests.
-     */
     public int getSessionCount() {
         return maxSessionNumber + 1;
     }
 
-    /**
-     * Executes the ProtocolSession in real time against the readers and writers
-     * supplied, writing client requests and reading server responses in the
-     * order that they appear in the test elements. The index of a reader/writer
-     * in the array corresponds to the number of the session. If an exception
-     * occurs, no more test elements are executed.
-     */
     public void runSessions(Session[] sessions) throws Exception {
         this.sessions = sessions;
         elementsIterator = testElements.iterator();
@@ -133,71 +115,45 @@ public class ProtocolSession implements ProtocolInteractor {
         }
     }
 
-    /**
-     * adds a new Client request line to the test elements
-     */
     @Override
     public void cl(String clientLine) {
         testElements.add(new ClientRequest(clientLine));
     }
 
-    /**
-     * adds a new Server Response line to the test elements, with the specified
-     * location.
-     */
     @Override
     public void sl(String serverLine, String location) {
         testElements.add(new ServerResponse(serverLine, location));
     }
 
-    /**
-     * adds a new Server Unordered Block to the test elements.
-     */
     @Override
     public void sub(List<String> serverLines, String location) {
         testElements.add(new ServerUnorderedBlockResponse(serverLines, location));
     }
 
-    /**
-     * adds a new Client request line to the test elements
-     */
     @Override
     public void cl(int sessionNumber, String clientLine) {
         this.maxSessionNumber = Math.max(this.maxSessionNumber, sessionNumber);
         testElements.add(new ClientRequest(sessionNumber, clientLine));
     }
 
-    /**
-     * Adds a continuation. To allow one thread to be used for testing.
-     */
     @Override
     public void cont(int sessionNumber) throws Exception {
         this.maxSessionNumber = Math.max(this.maxSessionNumber, sessionNumber);
         testElements.add(new ContinuationElement(sessionNumber));
     }
 
-    /**
-     * adds a new Server Response line to the test elements, with the specified
-     * location.
-     */
     @Override
     public void sl(int sessionNumber, String serverLine, String location, String lastClientMessage) {
         this.maxSessionNumber = Math.max(this.maxSessionNumber, sessionNumber);
         testElements.add(new ServerResponse(sessionNumber, serverLine, location, lastClientMessage));
     }
 
-    /**
-     * adds a new Server Unordered Block to the test elements.
-     */
     @Override
     public void sub(int sessionNumber, List<String> serverLines, String location, String lastClientMessage) {
         this.maxSessionNumber = Math.max(this.maxSessionNumber, sessionNumber);
         testElements.add(new ServerUnorderedBlockResponse(sessionNumber, serverLines, location, lastClientMessage));
     }
 
-    /**
-     * adds a Wait condition
-     */
     public void wait(int sessionNumber, long timeToWaitInMs) {
         this.maxSessionNumber = Math.max(this.maxSessionNumber, sessionNumber);
         testElements.add(new WaitElement(timeToWaitInMs));
@@ -222,17 +178,11 @@ public class ProtocolSession implements ProtocolInteractor {
         testElements.add(new TimerElement(timerCommand, timerName));
     }
 
-    /**
-     * A client request, which write the specified message to a Writer.
-     */
     private static class ClientRequest implements ProtocolElement {
         private final int sessionNumber;
 
         private final String message;
 
-        /**
-         * Initialises the ClientRequest with the supplied message.
-         */
         public ClientRequest(String message) {
             this(-1, message);
         }
@@ -278,11 +228,6 @@ public class ProtocolSession implements ProtocolInteractor {
         }
     }
 
-    /**
-     * Represents a single-line server response, which reads a line from a
-     * reader, and compares it with the defined regular expression definition of
-     * this line.
-     */
     private class ServerResponse implements ProtocolElement {
         private final String lastClientMessage;
 
@@ -390,10 +335,6 @@ public class ProtocolSession implements ProtocolInteractor {
         }
     }
 
-    /**
-     * Represents a set of lines which must be received from the server, in a
-     * non-specified order.
-     */
     private class ServerUnorderedBlockResponse extends ServerResponse {
         private List<String> expectedLines = new ArrayList<>();
 
@@ -600,9 +541,6 @@ public class ProtocolSession implements ProtocolInteractor {
         }
     }
 
-    /**
-     * Allow you to wait a given time at a given point of the test script
-     */
     private static class WaitElement implements ProtocolElement {
 
         private final long timeToWaitInMs;
@@ -640,9 +578,6 @@ public class ProtocolSession implements ProtocolInteractor {
         }
     }
 
-    /**
-     * Allow you to wait a given time at a given point of the test script
-     */
     private static class LogElement implements ProtocolElement {
 
         private final LolLevel level;
@@ -677,12 +612,6 @@ public class ProtocolSession implements ProtocolInteractor {
         }
     }
 
-    /**
-     * Represents a generic protocol element, which may write requests to the
-     * server, read responses from the server, or both. Implementations should
-     * test the server response against an expected response, and throw an
-     * exception on mismatch.
-     */
     private interface ProtocolElement {
         /**
          * Executes the ProtocolElement against the supplied session.
@@ -696,10 +625,6 @@ public class ProtocolSession implements ProtocolInteractor {
         boolean isClient();
     }
 
-    /**
-     * An exception which is thrown when the actual response from a server is
-     * different from that expected.
-     */
     public static class InvalidServerResponseException extends Exception {
         public InvalidServerResponseException(String message) {
             super(message);

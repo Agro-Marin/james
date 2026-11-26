@@ -23,23 +23,6 @@ import java.io.File;
 import java.io.FilenameFilter;
 import java.util.Arrays;
 
-/**
- * This filters files based on the extension (what the filename ends with). This
- * is used in retrieving all the files of a particular type.
- * 
- * <p>
- * Eg., to retrieve and print all <code>*.java</code> files in the current
- * directory:
- * </p>
- * 
- * <pre>
- * File dir = new File(&quot;.&quot;);
- * String[] files = dir.list(new ExtensionFileFilter(new String[] { &quot;java&quot; }));
- * for (int i = 0; i &lt; files.length; i++) {
- *     System.out.println(files[i]);
- * }
- * </pre>
- */
 public class ExtensionFileFilter implements FilenameFilter {
     private final String[] extensions;
 

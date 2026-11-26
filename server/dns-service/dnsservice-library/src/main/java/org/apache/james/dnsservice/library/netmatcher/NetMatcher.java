@@ -35,25 +35,13 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.base.Splitter;
 
-/**
- * NetMatcher Class is used to check if an ipAddress match a network.
- * 
- * NetMatcher provides a means for checking whether a particular IPv4 or IPv6
- * address or domain name is within a set of subnets.
- */
 public class NetMatcher {
     private static final Logger LOGGER = LoggerFactory.getLogger(NetMatcher.class);
 
     public static final String NETS_SEPARATOR = ",";
 
-    /**
-     * The DNS Service used to build InetNetworks.
-     */
     private final DNSService dnsServer;
 
-    /**
-     * The Set of InetNetwork to match against.
-     */
     private SortedSet<InetNetwork> networks;
 
     /**

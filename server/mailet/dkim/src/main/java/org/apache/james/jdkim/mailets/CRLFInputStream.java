@@ -25,14 +25,6 @@ import java.io.InputStream;
 
 import it.unimi.dsi.fastutil.ints.IntArrayFIFOQueue;
 
-/**
- * A Filter for use with SMTP or other protocols in which lines must end with
- * CRLF. Converts every "isolated" occurrence of \r or \n with \r\n
- * <p>
- * RFC 2821 #2.3.7 mandates that line termination is CRLF, and that CR and LF
- * must not be transmitted except in that pairing. If we get a naked LF, convert
- * to CRLF.
- */
 public class CRLFInputStream extends FilterInputStream {
     private static final int LAST_WAS_OTHER = 0;
     private static final int LAST_WAS_CR = 1;
@@ -43,9 +35,6 @@ public class CRLFInputStream extends FilterInputStream {
       */
     private static final int DEFAULT_BUFFER_SIZE = 16384;
 
-    /**
-     * Counter for number of last (0A or 0D).
-     */
     private int statusLast;
     private boolean underlyingStreamHasNext = true;
     private final IntArrayFIFOQueue queue = new IntArrayFIFOQueue(DEFAULT_BUFFER_SIZE);
@@ -59,7 +48,6 @@ public class CRLFInputStream extends FilterInputStream {
         if (underlyingStreamHasNext) {
             int b = super.read();
 
-            // not at the enf
             doEnqueue(b);
         }
         if (queue.isEmpty()) {

@@ -64,10 +64,6 @@ class SPFHandlerTest {
         this.relaying = relaying;
     }
 
-    /**
-     * Setup the mocked dnsserver
-     * 
-     */
     private void setupMockedDnsService() {
         mockedDnsService = new DNSService() {
 
@@ -78,7 +74,6 @@ class SPFHandlerTest {
 
             @Override
             public void setTimeOut(int arg0) {
-                // do nothing
             }
 
             @Override
@@ -108,23 +103,18 @@ class SPFHandlerTest {
                         List<String> l = new ArrayList<>();
                         switch (req.getHostname()) {
                             case "spf1.james.apache.org":
-                                // pass
                                 l.add("v=spf1 +all");
                                 return l;
                             case "spf2.james.apache.org":
-                                // fail
                                 l.add("v=spf1 -all");
                                 return l;
                             case "spf3.james.apache.org":
-                                // softfail
                                 l.add("v=spf1 ~all");
                                 return l;
                             case "spf4.james.apache.org":
-                                // permerror
                                 l.add("v=spf1 badcontent!");
                                 return l;
                             case "spf5.james.apache.org":
-                                // temperror
                                 throw new TimeoutException("TIMEOUT");
                             default:
                                 return null;
@@ -136,9 +126,6 @@ class SPFHandlerTest {
         };
     }
 
-    /**
-     * Setup mocked smtpsession
-     */
     private void setupMockedSMTPSession(String ip, final String helo) {
         mockedSMTPSession = new BaseFakeSMTPSession() {
 

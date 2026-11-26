@@ -113,17 +113,11 @@ public class PostgresTable {
             this.additionalAlterQueries = ImmutableList.builder();
         }
 
-        /**
-         * Raw SQL ALTER queries in case not supported by jOOQ DSL.
-         */
         public FinalStage addAdditionalAlterQueries(String... additionalAlterQueries) {
             this.additionalAlterQueries.addAll(Arrays.stream(additionalAlterQueries).map(AllCasesAdditionalAlterQuery::new).toList());
             return this;
         }
 
-        /**
-         * Raw SQL ALTER queries in case not supported by jOOQ DSL.
-         */
         public FinalStage addAdditionalAlterQueries(AdditionalAlterQuery... additionalAlterQueries) {
             this.additionalAlterQueries.add(additionalAlterQueries);
             return this;

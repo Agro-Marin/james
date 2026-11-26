@@ -28,10 +28,6 @@ import jakarta.mail.MessagingException;
 
 import org.apache.mailet.Experimental;
 
-/**
- * Initializes RegexMatcher with regular expressions from a file.
- *
- */
 @Experimental
 public class FileRegexMatcher extends GenericRegexMatcher {
     
@@ -58,7 +54,5 @@ public class FileRegexMatcher extends GenericRegexMatcher {
         } catch (PatternSyntaxException mp) {
             throw new MessagingException("Could not initialize regex patterns", mp);
         }
-        // close the file
-        // just ignore on close
     }
 }

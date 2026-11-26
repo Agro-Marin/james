@@ -78,7 +78,6 @@
             <artifactId>blob-s3</artifactId>
             <type>test-jar</type>
             <scope>test</scope>
-            <!-- JCloud switch relies on incompatible guice 3.3.0 for multibindings -->
             <exclusions>
                 <exclusion>
                     <groupId>com.google.inject.extensions</groupId>
@@ -91,7 +90,6 @@
             <artifactId>blob-s3-guice</artifactId>
             <type>test-jar</type>
             <scope>test</scope>
-            <!-- JCloud switch relies on incompatible guice 3.3.0 for multibindings -->
             <exclusions>
                 <exclusion>
                     <groupId>com.google.inject.extensions</groupId>
@@ -177,9 +175,7 @@
                         -javaagent:"${settings.localRepository}"/org/jacoco/org.jacoco.agent/${jacoco-maven-plugin.version}/org.jacoco.agent-${jacoco-maven-plugin.version}-runtime.jar=destfile=${basedir}/target/jacoco.exec
                         -Xms512m -Xmx2048m</argLine>
                     <reuseForks>true</reuseForks>
-                    <!-- Fail tests longer than 30 minutes, prevent form random locking tests -->
                     <forkedProcessTimeoutInSeconds>1800</forkedProcessTimeoutInSeconds>
-                    <!-- Junit 5 move from Category to Tag, and it need tag's name as parameter -->
                     <groups combine.self="override">BasicFeature</groups>
                     <excludedGroups>unstable</excludedGroups>
                     <properties>

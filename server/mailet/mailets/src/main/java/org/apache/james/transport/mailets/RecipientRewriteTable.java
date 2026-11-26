@@ -96,14 +96,6 @@ public class RecipientRewriteTable extends GenericMailet {
         return forwardAutoSubmittedEmails;
     }
 
-    /**
-     * The service rewrite the recipient list of mail. The method should:
-     * - Set Return-Path and remove all other Return-Path headers from the mail's message. This only works because there is a placeholder inserted by MimeMessageWrapper
-     * - If there were errors, we redirect the email to the ERROR processor. In order for this server to meet the requirements of the SMTP
-     * specification, mails on the ERROR processor must be returned to the sender. Note that this email doesn't include any details
-     * regarding the details of the failure(s). In the future we may wish to address this.
-     * - Set the mail's state to <code>Mail.GHOST</code> if the recipients be empty after rewriting.
-     */
     @Override
     public void service(Mail mail) throws MessagingException {
         Preconditions.checkNotNull(mail);

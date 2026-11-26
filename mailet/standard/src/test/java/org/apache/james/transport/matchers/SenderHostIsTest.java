@@ -52,7 +52,6 @@ public class SenderHostIsTest {
 
     @Test
     void shouldMatchWhenSenderHostIsKnown() throws MessagingException {
-        //Given
         FakeMatcherConfig mci = FakeMatcherConfig.builder()
                 .matcherName("SenderHostIs")
                 .mailetContext(mailContext)
@@ -66,15 +65,12 @@ public class SenderHostIsTest {
                 .sender(ANY_AT_JAMES2)
                 .recipient(ANY_AT_JAMES2)
                 .build();
-        //When
         Collection<MailAddress> actual = matcher.match(mail);
-        //Then
         assertThat(actual).containsExactly(ANY_AT_JAMES2);
     }
 
     @Test
     void shouldNotMatchWhenSenderHostIsUnknown() throws MessagingException {
-        //Given
         matcher.init(FakeMatcherConfig.builder()
                 .matcherName("SenderHostIs")
                 .mailetContext(mailContext)
@@ -86,16 +82,13 @@ public class SenderHostIsTest {
                 .sender(ANY_AT_JAMES2)
                 .recipient(ANY_AT_JAMES2)
                 .build();
-        //When
         Collection<MailAddress> actual = matcher.match(mail);
-        //Then
         assertThat(actual).isNull();
 
     }
 
     @Test
     void shouldNotMatchWhenEmptyList() throws MessagingException {
-        //Given
         matcher.init(FakeMatcherConfig.builder()
                 .matcherName("SenderHostIs")
                 .mailetContext(mailContext)
@@ -107,15 +100,12 @@ public class SenderHostIsTest {
                 .sender(ANY_AT_JAMES2)
                 .recipient(ANY_AT_JAMES2)
                 .build();
-        //When
         Collection<MailAddress> actual = matcher.match(mail);
-        //Then
         assertThat(actual).isNull();
     }
 
     @Test
     void shouldNotMatchWhenNullSender() throws MessagingException {
-        //Given
         matcher.init(FakeMatcherConfig.builder()
                 .matcherName("SenderHostIs")
                 .mailetContext(mailContext)
@@ -127,15 +117,12 @@ public class SenderHostIsTest {
                 .sender(ANY_AT_JAMES2)
                 .recipient(ANY_AT_JAMES2)
                 .build();
-        //When
         Collection<MailAddress> actual = matcher.match(mail);
-        //Then
         assertThat(actual).isNull();
     }
 
     @Test
     void shouldNotMatchWhenNoSender() throws MessagingException {
-        //Given
         matcher.init(FakeMatcherConfig.builder()
                 .matcherName("SenderHostIs")
                 .mailetContext(mailContext)
@@ -146,9 +133,7 @@ public class SenderHostIsTest {
                 .name("mail")
                 .recipient(ANY_AT_JAMES2)
                 .build();
-        //When
         Collection<MailAddress> actual = matcher.match(mail);
-        //Then
         assertThat(actual).isNull();
     }
 
@@ -165,17 +150,13 @@ public class SenderHostIsTest {
 
     @Test
     void parseDomainsListShouldParseWhenOnlyOneDomain() {
-        //When
         Collection<Domain> senderHosts = matcher.parseDomainsList("james.apache.org");
-        //Then
         assertThat(senderHosts).containsOnly(Domain.of("james.apache.org"));
     }
 
     @Test
     void parseDomainsListShouldParseWhenCommaSpacePattern() {
-        //When
         Collection<Domain> senderHosts = matcher.parseDomainsList("james.apache.org, james2.apache.org, james3.apache.org, james4.apache.org, james5.apache.org");
-        //Then
         assertThat(senderHosts).containsOnly(
             Domain.of("james.apache.org"),
             Domain.of("james2.apache.org"),
@@ -186,9 +167,7 @@ public class SenderHostIsTest {
 
     @Test
     void parseDomainsListShouldParseWhenCommaPattern() {
-        //When
         Collection<Domain> senderHosts = matcher.parseDomainsList("james.apache.org,james2.apache.org,james3.apache.org,james4.apache.org,james5.apache.org");
-        //Then
         assertThat(senderHosts).containsOnly(
             Domain.of("james.apache.org"),
             Domain.of("james2.apache.org"),
@@ -199,9 +178,7 @@ public class SenderHostIsTest {
 
     @Test
     void parseDomainsListShouldParseWhenSpacePattern() {
-        //When
         Collection<Domain> senderHosts = matcher.parseDomainsList("james.apache.org james2.apache.org james3.apache.org james4.apache.org james5.apache.org");
-        //Then
         assertThat(senderHosts).containsOnly(
             Domain.of("james.apache.org"),
             Domain.of("james2.apache.org"),
@@ -212,9 +189,7 @@ public class SenderHostIsTest {
 
     @Test
     void parseDomainsListShouldParseWhenMixedPatterns() {
-        //When
         Collection<Domain> senderHosts = matcher.parseDomainsList("james.apache.org james2.apache.org,james3.apache.org, james4.apache.org james5.apache.org");
-        //Then
         assertThat(senderHosts).containsOnly(
             Domain.of("james.apache.org"),
             Domain.of("james2.apache.org"),
@@ -225,9 +200,7 @@ public class SenderHostIsTest {
 
     @Test
     void parseDomainsListShouldIgnoreEmptyDomains() {
-        //When
         Collection<Domain> senderHosts = matcher.parseDomainsList("james.apache.org   james2.apache.org james3.apache.org , james4.apache.org,,,james5.apache.org");
-        //Then
         assertThat(senderHosts).containsOnly(
             Domain.of("james.apache.org"),
             Domain.of("james2.apache.org"),

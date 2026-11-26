@@ -37,9 +37,6 @@ import org.apache.james.mailbox.MailboxSession;
 import com.google.common.base.Splitter;
 import com.google.common.base.Strings;
 
-/**
- * Parse CREATE commands
- */
 public class CreateCommandParser extends AbstractImapCommandParser {
 
     @Inject
@@ -53,13 +50,8 @@ public class CreateCommandParser extends AbstractImapCommandParser {
 
         MailboxSession mailboxSession = session.getMailboxSession();
 
-        // Check if we have an mailboxsession. This is a workaround for
-        // IMAP-240:
-        // https://issues.apache.org/jira/browse/IMAP-240
         if (mailboxSession != null) {
             // RFC3501@6.3.3p2
-            // When mailbox name is suffixed with hierarchy separator
-            // name created must remove tailing delimiter
             if (mailboxName.endsWith(Character.toString(mailboxSession.getPathDelimiter()))) { 
                 mailboxName = mailboxName.substring(0, mailboxName.length() - 1);
             }

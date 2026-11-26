@@ -13,8 +13,6 @@
     <packaging>pom</packaging>
 
     <dependencies>
-        <!--        Parent dependencies are in pom package type, can not directly declare as jar-->
-        <!--        1. apache-james-mailbox-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>apache-james-mailbox-api</artifactId>
@@ -114,7 +112,6 @@
             <version>${project.version}</version>
         </dependency>
 
-        <!--        2. apache-james-mpt-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>apache-james-mpt-all</artifactId>
@@ -130,7 +127,6 @@
             <artifactId>apache-james-mpt-core</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <!--        apache-james-mpt-imapmailbox module-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>apache-james-mpt-imapmailbox-cassandra</artifactId>
@@ -176,8 +172,6 @@
             <artifactId>apache-james-mpt-imapmailbox-rabbitmq</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <!--        end of apache-james-mpt-imapmailbox module-->
-        <!--        apache-james-mpt-managesieve module-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>apache-james-mpt-managesieve-cassandra</artifactId>
@@ -193,8 +187,6 @@
             <artifactId>apache-james-mpt-managesieve-file</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <!--        end of apache-james-mpt-managesieve module-->
-        <!--        apache-james-mpt-smtp module-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>apache-james-mpt-smtp-cassandra</artifactId>
@@ -215,14 +207,12 @@
             <artifactId>apache-james-mpt-smtp-core</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <!--        end of apache-james-mpt-smtp module-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>mpt-maven-plugin</artifactId>
             <version>${project.version}</version>
         </dependency>
 
-        <!--        3. apache-mailet-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>apache-mailet-ai</artifactId>
@@ -269,7 +259,6 @@
             <version>${project.version}</version>
         </dependency>
 
-        <!--        4. event-bus-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>event-bus-api</artifactId>
@@ -291,7 +280,6 @@
             <version>${project.version}</version>
         </dependency>
 
-        <!--        5. event-sourcing-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>event-sourcing-core</artifactId>
@@ -318,7 +306,6 @@
             <version>${project.version}</version>
         </dependency>
 
-        <!--        6. james-backends-common-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>apache-james-backends-cassandra</artifactId>
@@ -350,28 +337,24 @@
             <version>${project.version}</version>
         </dependency>
 
-        <!--        7. james-core-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>james-core</artifactId>
             <version>${project.version}</version>
         </dependency>
 
-        <!--        8. james-json-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>james-json</artifactId>
             <version>${project.version}</version>
         </dependency>
 
-        <!--        9. james-mdn-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>james-mdn</artifactId>
             <version>${project.version}</version>
         </dependency>
 
-        <!--        10. james-server-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>james-server-cli</artifactId>
@@ -422,7 +405,6 @@
             <artifactId>webadmin-cli</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <!--        james-server-blob module-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>blob-aes</artifactId>
@@ -468,7 +450,6 @@
             <artifactId>blob-storage-strategy</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <!--        end of james-server-blob module-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>james-server-core</artifactId>
@@ -484,7 +465,6 @@
             <artifactId>james-server-filesystem-api</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <!--        james-server-guice module-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>blob-api-guice</artifactId>
@@ -711,7 +691,6 @@
             <artifactId>james-server-guice-utils</artifactId>
             <version>${project.version}</version>
         </dependency>
-<!--        end of james-server-guice module-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>james-server-lifecycle-api</artifactId>
@@ -882,7 +861,6 @@
             <artifactId>james-server-jmap-rfc-8621</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <!--        jmap-rfc-8621-integration-tests module-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>distributed-jmap-rfc-8621-integration-tests</artifactId>
@@ -898,7 +876,6 @@
             <artifactId>memory-jmap-rfc-8621-integration-tests</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <!--        end of jmap-rfc-8621-integration-tests module-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>james-server-jwt</artifactId>
@@ -939,7 +916,6 @@
             <artifactId>james-server-protocols-smtp</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <!--        james-server-webadmin module-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>james-server-webadmin-cassandra</artifactId>
@@ -1010,8 +986,6 @@
             <artifactId>james-server-webadmin-rabbitmq</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <!--        end of james-server-webadmin module-->
-        <!--        webadmin-integration-test module-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>rabbitmq-webadmin-integration-test</artifactId>
@@ -1027,7 +1001,6 @@
             <artifactId>james-server-webadmin-integration-test-common</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <!--        end of webadmin-integration-test module-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>james-server-queue-activemq</artifactId>
@@ -1084,14 +1057,12 @@
             <version>${project.version}</version>
         </dependency>
 
-        <!--        11. javax-mail-extension-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>javax-mail-extension</artifactId>
             <version>${project.version}</version>
         </dependency>
 
-        <!--        12. metrics-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>metrics-api</artifactId>
@@ -1113,7 +1084,6 @@
             <version>${project.version}</version>
         </dependency>
 
-        <!--        13. protocols-->
         <dependency>
             <groupId>org.apache.james.protocols</groupId>
             <artifactId>protocols-api</artifactId>
@@ -1155,14 +1125,12 @@
             <version>${project.version}</version>
         </dependency>
 
-        <!--        14. testing-base-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>testing-base</artifactId>
             <version>${project.version}</version>
         </dependency>
 
-        <!--        15. third-party-->
         <dependency>
             <groupId>${james.groupId}</groupId>
             <artifactId>apache-james-clamav</artifactId>

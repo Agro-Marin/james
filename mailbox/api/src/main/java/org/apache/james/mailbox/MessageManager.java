@@ -83,14 +83,8 @@ public interface MessageManager {
         REPLACE
     }
 
-    /**
-     * Return the count of messages in the mailbox
-     */
     long getMessageCount(MailboxSession mailboxSession) throws MailboxException;
 
-    /**
-     * Return the count of unseen messages in the mailbox
-     */
     MailboxCounters getMailboxCounters(MailboxSession mailboxSession) throws MailboxException;
 
     Publisher<MailboxCounters> getMailboxCountersReactive(MailboxSession mailboxSession);
@@ -138,9 +132,6 @@ public interface MessageManager {
             false)));
     }
 
-    /**
-     * Deletes a list of messages given their uids in the mailbox.
-     */
     void delete(List<MessageUid> uids, MailboxSession mailboxSession) throws MailboxException;
 
     default Mono<Void> deleteReactive(List<MessageUid> uids, MailboxSession mailboxSession) {
@@ -448,14 +439,8 @@ public interface MessageManager {
     Mailbox getMailboxEntity() throws MailboxException;
 
 
-    /**
-     * Gets the id of the referenced mailbox
-     */
     MailboxId getId();
     
-    /**
-     * Gets the path of the referenced mailbox
-     */
     MailboxPath getMailboxPath();
 
     Flags getApplicableFlags(MailboxSession session) throws MailboxException;
@@ -488,9 +473,6 @@ public interface MessageManager {
         return Mono.fromCallable(() -> getMetaData(recentMode, mailboxSession, items));
     }
 
-    /**
-     * Meta data about the current state of the mailbox.
-     */
     class MailboxMetaData {
 
         public enum RecentMode {
@@ -515,24 +497,12 @@ public interface MessageManager {
          */
         public enum FetchGroup {
 
-            /**
-             * Only include the message and recent count
-             */
             NO_UNSEEN(EnumSet.of(Item.MailboxCounters, Item.NextUid, Item.HighestModSeq)),
 
-            /**
-             * Only include the unseen message and recent count
-             */
             UNSEEN_COUNT(EnumSet.of(Item.MailboxCounters, Item.NextUid, Item.HighestModSeq)),
 
-            /**
-             * Only include the first unseen and the recent count
-             */
             FIRST_UNSEEN(EnumSet.of(Item.MailboxCounters, Item.NextUid, Item.HighestModSeq, Item.FirstUnseen)),
 
-            /**
-             * Only return the "always set" metadata as documented above
-             */
             NO_COUNT(EnumSet.of(Item.NextUid, Item.HighestModSeq));
 
             private final EnumSet<Item> items;
@@ -720,10 +690,5 @@ public interface MessageManager {
      */
     Flags getPermanentFlags(MailboxSession session);
 
-    /**
-     * Get resolved ACL on this Mailbox for the given Session
-     *
-     * The result will be the same as calling {MessageManager#getMetaDtata().getAcl()} but will load fewer data
-     */
     MailboxACL getResolvedAcl(MailboxSession mailboxSession) throws UnsupportedRightException;
 }

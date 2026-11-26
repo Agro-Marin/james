@@ -35,7 +35,6 @@ import com.google.common.collect.ImmutableSet;
 
 import spark.Request;
 
-// This class skips logging of the body for user creation requests as it contains the user password
 public class UserCreationRequestLogger implements RequestLogger {
     @Override
     public boolean applies(Request request) {

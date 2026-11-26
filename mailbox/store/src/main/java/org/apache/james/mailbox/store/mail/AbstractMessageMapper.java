@@ -98,7 +98,6 @@ public abstract class AbstractMessageMapper extends TransactionalMapper implemen
             member.setFlags(flagsUpdateCalculator.buildNewFlags(originalFlags));
             Flags newFlags = member.createFlags();
             if (UpdatedFlags.flagsChanged(originalFlags, newFlags)) {
-                // increase the mod-seq as we changed the flags
                 member.setModSeq(modSeq);
                 save(mailbox, member);
             }
@@ -122,7 +121,6 @@ public abstract class AbstractMessageMapper extends TransactionalMapper implemen
     public MessageMetaData add(Mailbox mailbox, MailboxMessage message) throws MailboxException {
         message.setUid(uidProvider.nextUid(mailbox));
         
-        // if a mailbox does not support mod-sequences the provider may be null
         if (modSeqProvider != null) {
             message.setModSeq(modSeqProvider.nextModSeq(mailbox));
         }
@@ -149,9 +147,6 @@ public abstract class AbstractMessageMapper extends TransactionalMapper implemen
 
     protected abstract long countUnseenMessagesInMailbox(Mailbox mailbox) throws MailboxException;
     
-    /**
-     * Copy the MailboxMessage to the Mailbox, using the given uid and modSeq for the new MailboxMessage
-     */
     protected abstract MessageMetaData copy(Mailbox mailbox, MessageUid uid, ModSeq modSeq, MailboxMessage original) throws MailboxException;
 
     @Override

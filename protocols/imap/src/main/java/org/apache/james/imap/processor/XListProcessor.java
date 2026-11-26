@@ -43,9 +43,6 @@ import org.apache.james.metrics.api.MetricFactory;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * Processes XLIST command
- */
 public class XListProcessor extends ListProcessor<XListRequest> implements CapabilityImplementingProcessor {
 
     private static final List<Capability> XLIST_CAPS = ImmutableList.of(SUPPORTS_XLIST);
@@ -63,7 +60,6 @@ public class XListProcessor extends ListProcessor<XListRequest> implements Capab
 
     @Override
     public List<Capability> getImplementedCapabilities(ImapSession session) {
-        // if there's no mailboxTyper, do not annnoyce XLIST capability
         if (mailboxTyper == null) {
             return Collections.emptyList();
         }

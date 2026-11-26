@@ -72,11 +72,8 @@ class ReadOnlyUsersLDAPRepositoryEmptyListTest {
 
         @Test
         void countUsersShouldReturnZeroWhenEmptyRepository() throws UsersRepositoryException {
-            //Given
             int expected = 0;
-            //When
             int actual = ldapRepository.countUsers();
-            //Then
             assertThat(actual).isEqualTo(expected);
         }
     }
@@ -99,11 +96,8 @@ class ReadOnlyUsersLDAPRepositoryEmptyListTest {
 
         @Test
         void countUsersShouldReturnZeroWhenEmptyRepository() throws UsersRepositoryException {
-            //Given
             int expected = 0;
-            //When
             int actual = ldapRepository.countUsers();
-            //Then
             assertThat(actual).isEqualTo(expected);
         }
     }

@@ -21,7 +21,6 @@ services:
       - "8000:8000"
       - "5005:5005"
     environment:
-      #- JDK_JAVA_OPTIONS=-Dlogback.configurationFile=/root/conf/logback.xml -agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=0.0.0.0:5005 -Dworking.directory=/root/
       - JDK_JAVA_OPTIONS=-Dlogback.configurationFile=/root/conf/logback.xml -Dworking.directory=/root/ --add-opens java.base/sun.net=ALL-UNNAMED
       - OBJECTSTORAGE_S3_ENDPOINT=http://s3.docker.test:8000/
       - OBJECTSTORAGE_S3_REGION=us-east-1
@@ -37,14 +36,6 @@ services:
       - PULSAR_ADMIN_URI=http://pulsar:8080/
       - PULSAR_NAMESPACE=public/default
     volumes:
-      #- $PWD/mariadb-java-client-2.7.2.jar:/root/libs/mariadb-java-client-2.7.2.jar
-      #- $PWD/sample-configuration/james-database.properties:/root/conf/james-database.properties
-      #- $PWD/sample-configuration/pulsar.properties:/root/conf/pulsar.properties
-      #- $PWD/sample-configuration/blob.properties:/root/conf/blob.properties
-      #- $PWD/sample-configuration/mailetcontainer.xml:/root/conf/mailetcontainer.xml
-      #- $PWD/sample-configuration/mailrepositorystore.xml:/root/conf/mailrepositorystore.xml
-      #- $PWD/sample-configuration/jvm.properties:/root/conf/jvm.properties
-      #- $PWD/keystore:/root/conf/keystore
       - ./sample-configuration:/root/conf
 
   s3:

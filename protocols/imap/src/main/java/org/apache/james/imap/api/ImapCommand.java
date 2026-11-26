@@ -23,10 +23,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.EnumSet;
 import java.util.Objects;
 
-/**
- * Represents a processor for a particular Imap command. Implementations of this
- * interface should encpasulate all command specific processing.
- */
 public class ImapCommand {
     enum Validity {
         NonAuthenticated(EnumSet.of(ImapSessionState.NON_AUTHENTICATED)),

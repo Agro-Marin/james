@@ -46,15 +46,8 @@ public interface ProtocolTransport {
     InetSocketAddress getLocalAddress();
 
     
-    /**
-     * Return the unique id. The id MUST NOT be 100 % unique for ever. It just should just not have the same
-     * id when having concurrent connections
-     */
     String getId();
 
-    /**
-     * Return <code>true</code> if <code>TLS</code> encryption is active
-     */
     boolean isTLSStarted();
 
     /**
@@ -94,9 +87,6 @@ public interface ProtocolTransport {
      */
     void setReadable(boolean readable);
 
-    /**
-     * Return <code>true</code> if the channel is readable
-     */
     boolean isReadable();
 
     default void schedule(Runnable runnable, Duration waitDelay) {

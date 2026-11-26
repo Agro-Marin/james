@@ -25,11 +25,6 @@
 
     <bean id="memory-mailboxIdFactory" class="org.apache.james.mailbox.inmemory.InMemoryId.Factory" />
 
-    <!-- 
-      Mailbox Memory
-     -->
-    <!-- WARNING: Memory does not persist the mailbox. -->
-    <!--          Information will be lost after jvm restart. -->
 
     <bean id="memory-mailboxManager" class="org.apache.james.mailbox.inmemory.InMemoryMailboxManager">
         <constructor-arg index="0" ref="memory-sessionMapperFactory"/>

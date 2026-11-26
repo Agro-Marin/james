@@ -42,10 +42,6 @@ import org.apache.james.modules.MailboxProbeImpl
 import org.apache.james.utils.DataProbeImpl
 import org.junit.jupiter.api.{AfterEach, Test}
 
-/**
- * `EmailSubmission/set` behaviour when third party validations are declared through
- * `send.extra.validations`.
- */
 object EmailSubmissionSetExtraValidationContract {
   val currentServer: AtomicReference[GuiceJamesServer] = new AtomicReference[GuiceJamesServer]()
 }

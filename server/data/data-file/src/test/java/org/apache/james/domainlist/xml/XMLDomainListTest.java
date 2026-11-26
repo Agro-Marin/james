@@ -58,7 +58,6 @@ class XMLDomainListTest {
         };
     }
 
-    // See https://issues.apache.org/jira/browse/JAMES-998
     @Test
     void testNoConfiguredDomains() throws Exception {
         XMLDomainList dom = new XMLDomainList(setUpDNSServer("localhost"));

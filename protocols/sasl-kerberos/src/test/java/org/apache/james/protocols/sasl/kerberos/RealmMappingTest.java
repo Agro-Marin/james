@@ -56,7 +56,6 @@ class RealmMappingTest {
 
     @Test
     void realmAsDomainShouldRejectRealmsCollapsingOntoAnotherPrincipal() {
-        // Domain.of strips the brackets, so this realm would silently collapse onto the EXAMPLE.COM one.
         assertThat(Username.of("alice@[EXAMPLE.COM]")).isEqualTo(Username.of("alice@EXAMPLE.COM"));
 
         assertThatThrownBy(() -> RealmMapping.REALM_AS_DOMAIN.resolve(new CanonicalKerberosPrincipal("alice", "[EXAMPLE.COM]")))

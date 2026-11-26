@@ -56,14 +56,7 @@ import org.apache.james.mailbox.MessageUid;
 
 import com.google.common.base.CharMatcher;
 
-/**
- * Wraps the client input reader with a bunch of convenience methods, allowing
- * lookahead=1 on the underlying character stream. TODO need to look at encoding
- */
 public abstract class ImapRequestLineReader {
-    /**
-     * Provides the ability to ensure characters are part of a permitted set.
-     */
     public interface CharacterValidator {
         /**
          * Validates the supplied character.
@@ -75,9 +68,6 @@ public abstract class ImapRequestLineReader {
         boolean isValid(char chr);
     }
 
-    /**
-     * Verifies subsequent characters match a specified string
-     */
     public static class StringMatcherCharacterValidator implements CharacterValidator {
         public static StringMatcherCharacterValidator ignoreCase(String expectedString) {
             return new StringMatcherCharacterValidator(expectedString);
@@ -94,11 +84,6 @@ public abstract class ImapRequestLineReader {
             this.expectedString = expectedString;
         }
 
-        /**
-         * Verifies whether the next character is valid or not.
-         *
-         * This call will mutate StringValidator internal state, making it progress to following character validation.
-         */
         @Override
         public boolean isValid(char chr) {
             if (position >= expectedString.length()) {
@@ -169,18 +154,11 @@ public abstract class ImapRequestLineReader {
         }
     }
 
-    /**
-     * Decodes contents of a quoted string. Charset aware. One shot, not thread
-     * safe.
-     */
     private static class QuotedStringDecoder {
-        /** Decoder suitable for charset */
         private final CharsetDecoder decoder;
 
-        /** byte buffer will be filled then flushed to character buffer */
         private final ByteBuffer buffer;
 
-        /** character buffer may be dynamically resized */
         CharBuffer charBuffer;
 
         public QuotedStringDecoder(Charset charset) {
@@ -194,7 +172,6 @@ public abstract class ImapRequestLineReader {
                 decoder.reset();
                 char next = request.nextChar();
                 while (next != '"') {
-                    // fill up byte buffer before decoding
                     if (!buffer.hasRemaining()) {
                         decodeByteBufferToCharacterBuffer(false);
                     }
@@ -205,8 +182,6 @@ public abstract class ImapRequestLineReader {
                             throw new DecodingException(HumanReadableText.ILLEGAL_ARGUMENTS, "Invalid escaped character in quote: '" + next + "'");
                         }
                     }
-                    // TODO: nextChar does not report accurate chars so safe to
-                    // cast to byte
                     buffer.put((byte) next);
                     request.consume();
                     next = request.nextChar();
@@ -260,9 +235,6 @@ public abstract class ImapRequestLineReader {
             return coderResult;
         }
 
-        /**
-         * Increases the size of the character buffer.
-         */
         private void upsizeCharBuffer() {
             final int oldCapacity = charBuffer.capacity();
             CharBuffer oldBuffer = charBuffer;
@@ -290,7 +262,7 @@ public abstract class ImapRequestLineReader {
         return (chr == '"' || chr == '\\');
     }
 
-    protected char nextChar; // unknown
+    protected char nextChar;
     protected boolean nextSeen = false;
     private final StringBuilder stringBuilder = new StringBuilder();
 
@@ -321,10 +293,6 @@ public abstract class ImapRequestLineReader {
      */
     public abstract Literal read(int size, boolean extraCRLF) throws IOException;
 
-    /**
-     * Sends a server command continuation request '+' back to the client,
-     * requesting more data to be sent.
-     */
     protected abstract void commandContinuationRequest() throws DecodingException;
 
     /**
@@ -376,19 +344,16 @@ public abstract class ImapRequestLineReader {
     public void eol() throws DecodingException {
         char next = nextChar();
 
-        // Ignore trailing spaces.
         while (next == ' ') {
             consume();
             next = nextChar();
         }
 
-        // handle DOS and unix end-of-lines
         if (next == '\r') {
             consume();
             next = nextChar();
         }
 
-        // Check if we found extra characters.
         if (next != '\n') {
             throw new DecodingException(HumanReadableText.ILLEGAL_ARGUMENTS, "Expected end-of-line, found '" + (char) next + "'.");
         }
@@ -412,9 +377,6 @@ public abstract class ImapRequestLineReader {
         return current;
     }
 
-    /**
-     * Consume the rest of the line
-     */
     public void consumeLine() throws DecodingException {
         char next = nextChar();
         while (next != '\n') {
@@ -424,30 +386,18 @@ public abstract class ImapRequestLineReader {
         consume();
     }
 
-    /**
-     * Reads an argument of type "atom" from the request.
-     */
     public String atom() throws DecodingException {
         return consumeWord(AtomCharValidator.INSTANCE, true);
     }
 
-    /**
-     * Reads a command "tag" from the request.
-     */
     public Tag tag() throws DecodingException {
         return new Tag(consumeWord(TagCharValidator.INSTANCE));
     }
 
-    /**
-     * Reads an argument of type "astring" from the request.
-     */
     public String astring() throws DecodingException {
         return astring(null);
     }
 
-    /**
-     * Reads an argument of type "astring" from the request.
-     */
     public String astring(Charset charset) throws DecodingException {
         char next = nextWordChar();
         switch (next) {
@@ -460,9 +410,6 @@ public abstract class ImapRequestLineReader {
         }
     }
 
-    /**
-     * Reads an argument of type "nstring" from the request.
-     */
     public String nstring() throws DecodingException {
         char next = nextWordChar();
         switch (next) {
@@ -498,17 +445,6 @@ public abstract class ImapRequestLineReader {
         }
     }
 
-    /**
-     * Reads a "mailbox" argument from the request. Not implemented *exactly* as
-     * per spec, since a quoted or literal "inbox" still yeilds "INBOX" (ie
-     * still case-insensitive if quoted or literal). I think this makes sense.
-     * 
-     * mailbox ::= "INBOX" / astring ;; INBOX is case-insensitive. All case
-     * variants of ;; INBOX (e.g. "iNbOx") MUST be interpreted as INBOX ;; not
-     * as an astring.
-     * 
-     * Be aware that mailbox names are encoded via a modified UTF7. For more information RFC3501
-     */
     public String mailboxUTF7() throws DecodingException {
         String mailbox = astring();
         if (mailbox.equalsIgnoreCase(ImapConstants.INBOX_NAME)) {
@@ -555,9 +491,6 @@ public abstract class ImapRequestLineReader {
         }
     }
 
-    /**
-     * Reads a "date-time" argument from the request.
-     */
     public LocalDateTime dateTime() throws DecodingException {
         char next = nextWordChar();
         String dateString;
@@ -570,11 +503,6 @@ public abstract class ImapRequestLineReader {
         return DecoderUtils.decodeDateTime(dateString);
     }
 
-    /**
-     * Reads the next "word from the request, comprising all characters up to
-     * the next SPACE. Characters are tested by the supplied CharacterValidator,
-     * and an exception is thrown if invalid characters are encountered.
-     */
     public String consumeWord(CharacterValidator validator) throws DecodingException {
         return consumeWord(validator, false);
     }
@@ -638,7 +566,6 @@ public abstract class ImapRequestLineReader {
                         try {
                             ((Closeable) literal.right).close();
                         } catch (IOException e) {
-                            // silent
                         }
                     }
                 }
@@ -654,7 +581,6 @@ public abstract class ImapRequestLineReader {
      * @return the literal data and its expected size
      */
     public ImmutablePair<Integer, Literal> consumeLiteral(boolean extraCRLF) throws IOException {
-        // The 1st character must be '{'
         consumeChar('{');
 
         stringBuilder.setLength(0);
@@ -665,18 +591,12 @@ public abstract class ImapRequestLineReader {
             next = nextChar();
         }
 
-        // If the number is *not* suffixed with a '+', we *are* using a
-        // synchronized literal, and we need to send command continuation
-        // request before reading data.
         boolean synchronizedLiteral = true;
-        // '+' indicates a non-synchronized literal (no command continuation
-        // request)
         if (next == '+') {
             synchronizedLiteral = false;
             consumeChar('+');
         }
 
-        // Consume the '}' and the newline
         consumeChar('}');
         consumeCRLF();
 
@@ -704,10 +624,6 @@ public abstract class ImapRequestLineReader {
         }
     }
 
-    /**
-     * Consumes a CRLF from the request. TODO: This is too liberal, the spec
-     * insists on \r\n for new lines.
-     */
     private void consumeCRLF() throws DecodingException {
         char next = nextChar();
         if (next != '\n') {
@@ -716,10 +632,6 @@ public abstract class ImapRequestLineReader {
         consumeChar('\n');
     }
 
-    /**
-     * Consumes the next character in the request, checking that it matches the
-     * expected one. This method should be used when the
-     */
     public void consumeChar(char expected) throws DecodingException {
         char consumed = consume();
         if (consumed != expected) {
@@ -727,21 +639,14 @@ public abstract class ImapRequestLineReader {
         }
     }
 
-    /**
-     * Reads a quoted string value from the request.
-     */
     public String consumeQuoted() throws DecodingException {
         return consumeQuoted(null);
     }
 
-    /**
-     * Reads a quoted string value from the request.
-     */
     protected String consumeQuoted(Charset charset) throws DecodingException {
         if (charset == null) {
             return consumeQuoted(US_ASCII);
         } else {
-            // The 1st character must be '"'
             consumeChar('"');
             final QuotedStringDecoder decoder = new QuotedStringDecoder(charset);
             final String result = decoder.decode(this);
@@ -750,9 +655,6 @@ public abstract class ImapRequestLineReader {
         }
     }
 
-    /**
-     * Reads a "flags-list" argument from the request.
-     */
     public Flags flagList() throws DecodingException {
         Flags flags = new Flags();
         nextWordChar();
@@ -760,7 +662,6 @@ public abstract class ImapRequestLineReader {
         while (nextChar() != ')') {
             String nextWord = consumeWord(NoopCharValidator.INSTANCE, true);
             if (nextWord.isEmpty()) {
-                // Throw to avoid an infinite loop...
                 throw new DecodingException(HumanReadableText.FAILED, "Empty word encountered");
             }
             DecoderUtils.setFlag(nextWord, flags);
@@ -771,9 +672,6 @@ public abstract class ImapRequestLineReader {
         return flags;
     }
 
-    /**
-     * Reads a "flag" argument from the request.
-     */
     public Flags flag() throws DecodingException {
         Flags flags = new Flags();
         nextWordChar();
@@ -851,12 +749,6 @@ public abstract class ImapRequestLineReader {
         }
     }
 
-    /**
-     * Reads an argument of type "nznumber" (a non-zero number) (NOTE this isn't
-     * strictly as per the spec, since the spec disallows numbers such as "0123"
-     * as nzNumbers (although it's ok as a "number". I think the spec is a bit
-     * shonky.)
-     */
     public long nzNumber() throws DecodingException {
         long number = number();
         if (number == 0) {
@@ -865,28 +757,19 @@ public abstract class ImapRequestLineReader {
         return number;
     }
 
-    /**
-     * Reads a "message set" argument, and parses into an IdSet.
-     */
     public IdRange[] parseIdRange() throws DecodingException {
         return parseIdRange(null);
     }
 
-    /**
-     * Reads a "message set" argument, and parses into an IdSet. This also support the use of $ as sequence-set as stated in SEARCHRES RFC5182 
-     */
     public IdRange[] parseIdRange(ImapSession session) throws DecodingException {
         if (session != null) {
             char c = nextWordChar();
-            // Special handling for SEARCHRES extension. See RFC5182
             if (c == '$') {
                 consume();
                 return SearchResUtil.getSavedSequenceSet(session);
             }
         }
 
-        // Don't fail to parse id ranges which are enclosed by "(..)"
-        // See IMAP-283
         String nextWord = consumeWord(MessageSetCharValidator.INSTANCE, true);
 
         int commaPos = nextWord.indexOf(',');
@@ -907,18 +790,11 @@ public abstract class ImapRequestLineReader {
         String range = nextWord.substring(pos);
         rangeList.add(parseRange(range));
 
-        // merge the ranges to minimize the needed queries.
-        // See IMAP-211
         List<IdRange> merged = IdRange.mergeRanges(rangeList);
         return merged.toArray(IdRange[]::new);
     }
 
-    /**
-     * Reads a "message set" argument, and parses into an IdSet. This also support the use of $ as sequence-set as stated in SEARCHRES RFC5182 
-     */
     public UidRange[] parseUidRange() throws DecodingException {
-        // Don't fail to parse id ranges which are enclosed by "(..)"
-        // See IMAP-283
         String nextWord = consumeWord(MessageSetCharValidator.INSTANCE, true);
 
         int commaPos = nextWord.indexOf(',');
@@ -939,8 +815,6 @@ public abstract class ImapRequestLineReader {
         String range = nextWord.substring(pos);
         rangeList.add(parseUidRange(range));
 
-        // merge the ranges to minimize the needed queries.
-        // See IMAP-211
         List<UidRange> merged = UidRange.mergeRanges(rangeList);
         return merged.toArray(UidRange[]::new);
     }
@@ -986,8 +860,6 @@ public abstract class ImapRequestLineReader {
         try {
             if (pos == -1) {
 
-                // Check if its a single "*" and so should return last message
-                // in mailbox. See IMAP-289
                 if (range.length() == 1 && range.charAt(0) == '*') {
                     return new IdRange(Long.MAX_VALUE, Long.MAX_VALUE);
                 } else {
@@ -995,19 +867,14 @@ public abstract class ImapRequestLineReader {
                     return new IdRange(value);
                 }
             } else {
-                // Make sure we detect the low and high value
-                // See https://issues.apache.org/jira/browse/IMAP-212
                 long val1 = parseUnsignedInteger(range.substring(0, pos));
                 long val2 = parseUnsignedInteger(range.substring(pos + 1));
 
-                // handle "*:*" ranges. See IMAP-289
                 if (val1 == Long.MAX_VALUE && val2 == Long.MAX_VALUE) {
                     return new IdRange(Long.MAX_VALUE, Long.MAX_VALUE);
                 } else if (val1 <= val2) {
                     return new IdRange(val1, val2);
                 } else if (val1 == Long.MAX_VALUE) {
-                    // *:<num> message range must be converted to <num>:*
-                    // See IMAP-290
                     return new IdRange(val2, Long.MAX_VALUE);
                 } else {
                     return new IdRange(val2, val1);
@@ -1018,16 +885,11 @@ public abstract class ImapRequestLineReader {
         }
     }
 
-    /**
-     * Parse a range which use a ":" as delimiter
-     */
     private UidRange parseUidRange(String range) throws DecodingException {
         int pos = range.indexOf(':');
         try {
             if (pos == -1) {
 
-                // Check if its a single "*" and so should return last message
-                // in mailbox. See IMAP-289
                 if (range.length() == 1 && range.charAt(0) == '*') {
                     return new UidRange(MessageUid.MAX_VALUE);
                 } else {
@@ -1035,19 +897,14 @@ public abstract class ImapRequestLineReader {
                     return new UidRange(MessageUid.of(value));
                 }
             } else {
-                // Make sure we detect the low and high value
-                // See https://issues.apache.org/jira/browse/IMAP-212
                 long val1 = parseUnsignedInteger(range.substring(0, pos));
                 long val2 = parseUnsignedInteger(range.substring(pos + 1));
 
-                // handle "*:*" ranges. See IMAP-289
                 if (val1 == Long.MAX_VALUE && val2 == Long.MAX_VALUE) {
                     return new UidRange(MessageUid.MAX_VALUE);
                 } else if (val1 <= val2) {
                     return new UidRange(MessageUid.of(val1), MessageUid.of(val2));
                 } else if (val1 == Long.MAX_VALUE) {
-                    // *:<num> message range must be converted to <num>:*
-                    // See IMAP-290
                     return new UidRange(MessageUid.of(val2), MessageUid.MAX_VALUE);
                 } else {
                     return new UidRange(MessageUid.of(val2), MessageUid.of(val1));

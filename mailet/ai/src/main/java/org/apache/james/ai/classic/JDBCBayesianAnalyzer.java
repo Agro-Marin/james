@@ -46,24 +46,16 @@ import org.w3c.dom.Document;
 public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
     private static final Logger LOGGER = LoggerFactory.getLogger(JDBCBayesianAnalyzer.class);
 
-    /** Public object representing a lock on database activity. */
     public static final String DATABASE_LOCK = "database lock";
     
-    /**
-     * The JDBCUtil helper class
-     */
     private final JDBCUtil theJDBCUtil = new JDBCUtil();
     
-    /** Contains all of the sql strings for this component. */
     private final SqlResources sqlQueries = new SqlResources();
 
-    /** Holds value of property sqlFileName. */
     private String sqlFileName;
 
-    /** Holds value of property sqlParameters. */
     private Map<String, String> sqlParameters = new HashMap<>();
 
-    /** Holds value of property lastDatabaseUpdateTime. */
     private static long lastDatabaseUpdateTime;
 
     /**
@@ -76,9 +68,6 @@ public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
         return lastDatabaseUpdateTime;
     }
 
-    /**
-     * Sets static lastDatabaseUpdateTime to System.currentTimeMillis().
-     */
     public static void touchLastDatabaseUpdateTime() {
 
         lastDatabaseUpdateTime = System.currentTimeMillis();
@@ -151,18 +140,15 @@ public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
             while (rs.next()) {
                 String token = rs.getString(1);
                 int count = rs.getInt(2);
-                // to reduce memory, use the token only if the count is > 1
                 if (count > 1) {
                     ham.put(token, count);
                 }
             }
-            // Verbose.
             LOGGER.debug("Ham tokens count: {}", ham.size());
 
             rs.close();
             pstmt.close();
 
-            // Get the spam tokens/counts.
             pstmt = conn.prepareStatement(sqlQueries.getSqlString("selectSpamTokens", true));
             rs = pstmt.executeQuery();
 
@@ -170,19 +156,16 @@ public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
             while (rs.next()) {
                 String token = rs.getString(1);
                 int count = rs.getInt(2);
-                // to reduce memory, use the token only if the count is > 1
                 if (count > 1) {
                     spam.put(token, count);
                 }
             }
 
-            // Verbose.
             LOGGER.debug("Spam tokens count: {}", spam.size());
 
             rs.close();
             pstmt.close();
 
-            // Get the ham/spam message counts.
             pstmt = conn.prepareStatement(sqlQueries.getSqlString("selectMessageCounts", true));
             rs = pstmt.executeQuery();
             if (rs.next()) {
@@ -263,7 +246,6 @@ public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
         PreparedStatement update = null;
 
         try {
-            // set the ham/spam message counts.
             init = conn.prepareStatement(sqlQueries.getSqlString("initializeMessageCounts", true));
             update = conn.prepareStatement(sqlStatement);
 
@@ -297,19 +279,14 @@ public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
         PreparedStatement update = null;
 
         try {
-            // Used to insert new token entries.
             insert = conn.prepareStatement(insertSqlStatement);
 
-            // Used to update existing token entries.
             update = conn.prepareStatement(updateSqlStatement);
 
             for (Map.Entry<String, Integer> entry : tokens.entrySet()) {
                 update.setInt(1, entry.getValue());
                 update.setString(2, entry.getKey());
 
-                // If the update affected 0 (zero) rows, then the token hasn't
-                // been
-                // encountered before, and we need to add it to the corpus.
                 if (update.executeUpdate() == 0) {
                     insert.setString(1, entry.getKey());
                     insert.setInt(2, entry.getValue());
@@ -366,10 +343,6 @@ public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
     }
 
     private void checkTables(Connection conn) throws SQLException {
-        // DatabaseMetaData dbMetaData = conn.getMetaData();
-        // Need to ask in the case that identifiers are stored, ask the
-        // DatabaseMetaInfo.
-        // Try UPPER, lower, and MixedCase, to see if the table is there.
 
         boolean dbUpdated = false;
 
@@ -379,7 +352,6 @@ public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
 
         dbUpdated = createTable(conn, "messageCountsTableName", "createMessageCountsTable");
 
-        // Commit our changes if necessary.
         if (conn != null && dbUpdated && !conn.getAutoCommit()) {
             conn.commit();
             dbUpdated = false;
@@ -392,7 +364,6 @@ public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
 
         DatabaseMetaData dbMetaData = conn.getMetaData();
 
-        // Try UPPER, lower, and MixedCase, to see if the table is there.
         if (theJDBCUtil.tableExists(dbMetaData, tableName)) {
             return false;
         }
@@ -416,7 +387,6 @@ public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
         PreparedStatement delete = null;
 
         try {
-            // Used to delete ham tokens
             delete = conn.prepareStatement(deleteSqlStatement);
             delete.executeUpdate();
         } finally {

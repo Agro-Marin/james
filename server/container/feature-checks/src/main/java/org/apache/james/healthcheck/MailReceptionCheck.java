@@ -192,7 +192,6 @@ public class MailReceptionCheck implements HealthCheck {
                 .flatMap(uid -> Flux.from(mailbox.getMessagesReactive(MessageRange.one(uid), FetchGroup.FULL_CONTENT, session)))
                 .filter(Throwing.predicate(messageResult -> IOUtils.toString(messageResult.getBody().getInputStream(), StandardCharsets.US_ASCII)
                     .contains(content.asString())))
-                // Cleanup our testing mail
                 .concatMap(messageResult -> Mono.from(mailbox.deleteReactive(ImmutableList.of(messageResult.getUid()), session))
                     .onErrorResume(e -> {
                         LOGGER.warn("Failed to delete Health check testing email", e);

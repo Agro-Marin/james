@@ -74,9 +74,6 @@ import io.netty.channel.group.DefaultChannelGroup;
 import io.netty.util.concurrent.GlobalEventExecutor;
 
 
-/**
- * NIO SMTPServer which use Netty
- */
 public class SMTPServer extends AbstractProtocolAsyncServer implements SMTPServerMBean, Disconnector, ConnectionDescriptionSupplier {
     private static final int MIN_LINE_LENGTH = 1000;
     private static final int MAX_LINE_LENGTH = 1024 * 1024;
@@ -143,42 +140,19 @@ public class SMTPServer extends AbstractProtocolAsyncServer implements SMTPServe
 
     }
 
-    /**
-     * Whether authentication is required to use this SMTP server.
-     */
     private AuthAnnouncementConfiguration authAnnouncementConfiguration;
     
-    /**
-     * Whether the server needs helo to be send first
-     */
     private boolean heloEhloEnforcement = false;
 
-    /**
-     * SMTPGreeting to use
-     */
     private String smtpGreeting = null;
 
-    /**
-     * This is a Network Matcher that should be configured to contain authorized
-     * networks that bypass SMTP AUTH requirements.
-     */
     private NetMatcher authorizedNetworks = null;
 
-    /**
-     * The maximum message size allowed by this SMTP server. The default value,
-     * 0, means no limit.
-     */
     private long maxMessageSize = 0;
 
-    /**
-     * The administrator supplied texts of the SMTP error responses.
-     */
     private SMTPErrorMessages errorMessages = SMTPErrorMessages.DEFAULT;
     private int maxLineLength = AbstractChannelPipelineFactory.MAX_LINE_LENGTH;
 
-    /**
-     * The configuration data to be passed to the handler
-     */
     private final SMTPConfiguration theConfigData = new SMTPHandlerConfigurationDataImpl();
     private final SmtpMetrics smtpMetrics;
     private final DefaultChannelGroup smtpChannelGroup;
@@ -243,8 +217,6 @@ public class SMTPServer extends AbstractProtocolAsyncServer implements SMTPServe
 
             authorizedAddresses = configuration.getString("authorizedAddresses", null);
 
-            // get the message size limit from the conf file and multiply
-            // by 1024, to put it in bytes
             maxMessageSize = Size.parse(configuration.getString("maxmessagesize", "0"), Size.Unit.K)
                 .asBytes();
             if (maxMessageSize > 0) {
@@ -262,7 +234,6 @@ public class SMTPServer extends AbstractProtocolAsyncServer implements SMTPServe
 
             heloEhloEnforcement = configuration.getBoolean("heloEhloEnforcement", true);
 
-            // get the smtpGreeting
             smtpGreeting = configuration.getString("smtpGreeting", null);
 
             addressBracketsEnforcement = configuration.getBoolean("addressBracketsEnforcement", true);
@@ -275,10 +246,6 @@ public class SMTPServer extends AbstractProtocolAsyncServer implements SMTPServe
         }
     }
 
-    /**
-     * Return the default port which will get used for this server if non is
-     * specify in the configuration
-     */
     @Override
     protected int getDefaultPort() {
         return 25;
@@ -289,9 +256,6 @@ public class SMTPServer extends AbstractProtocolAsyncServer implements SMTPServe
         return "SMTP Service";
     }
 
-    /**
-     * A class to provide SMTP handler configuration to the handlers
-     */
     public class SMTPHandlerConfigurationDataImpl implements SMTPConfiguration {
 
         @Override

@@ -141,7 +141,6 @@ public class ActionApplier {
                 LoopPrevention.RecordedRecipients recordedRecipients = LoopPrevention.RecordedRecipients.fromMail(mail);
 
                 if (recordedRecipients.getRecipients().contains(mailAddress)) {
-                    // Forward is already processed. Do not do it again.
                     return;
                 }
 

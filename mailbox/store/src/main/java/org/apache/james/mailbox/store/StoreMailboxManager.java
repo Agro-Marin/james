@@ -398,9 +398,6 @@ public class StoreMailboxManager implements MailboxManager {
     }
 
     private Flux<MailboxId> createMailboxesForPath(MailboxSession mailboxSession, CreateOption createOption, MailboxPath sanitizedMailboxPath) {
-        // Create parents first
-        // If any creation fails then the mailbox will not be created
-        // TODO: transaction
         List<MailboxPath> intermediatePaths = sanitizedMailboxPath.getHierarchyLevels(mailboxSession.getPathDelimiter());
         boolean isRootPath = intermediatePaths.size() == 1;
 
@@ -436,7 +433,6 @@ public class StoreMailboxManager implements MailboxManager {
         return Mono.from(locker.executeReactiveWithLockReactive(mailboxPath,
                 mapper.executeReactive(Mono.from(mapper.create(mailboxPath, UidValidity.generate()))), MailboxPathLocker.LockType.Write))
             .flatMap(mailbox ->
-                // notify listeners
                 eventBus.dispatch(EventFactory.mailboxAdded()
                             .randomEventId()
                             .mailboxSession(mailboxSession)
@@ -599,8 +595,6 @@ public class StoreMailboxManager implements MailboxManager {
                         new MailboxIdRegistrationKey(mailbox.getMailboxId())));
             })
             .retryWhen(RETRY_BACKOFF_SPEC)
-            // We need to create a copy of the mailbox as maybe we can not refer to the real
-            // mailbox once we remove it
             .thenReturn(new Mailbox(mailbox)));
     }
 
@@ -746,8 +740,6 @@ public class StoreMailboxManager implements MailboxManager {
 
     private Mono<List<MailboxRenamedResult>> renameSubMailboxes(MailboxPath newMailboxPath, MailboxMapper mapper,
                                                MailboxPath from, List<Mailbox> mailboxes) {
-        // Renaming INBOX renames the INBOX mailbox itself but leaves its sub-mailboxes in place.
-        // The list is sorted shallowest-first, so the first entry is the renamed root.
         List<Mailbox> mailboxesToRename = DefaultMailboxes.INBOX.equalsIgnoreCase(from.getName()) ? mailboxes.subList(0, 1) : mailboxes;
         return Mono.from(locker.executeReactiveWithLockReactive(from, Flux.fromIterable(mailboxesToRename)
             .concatMap(sub -> {
@@ -1016,20 +1008,13 @@ public class StoreMailboxManager implements MailboxManager {
         return mapper.pathExists(mailboxPath);
     }
 
-    /**
-     * End processing of Request for session
-     */
     @Override
     public void endProcessingRequest(MailboxSession session) {
         mailboxSessionMapperFactory.endProcessingRequest(session);
     }
 
-    /**
-     * Do nothing. Sub classes should override this if needed
-     */
     @Override
     public void startProcessingRequest(MailboxSession session) {
-        // do nothing
     }
 
     @Override

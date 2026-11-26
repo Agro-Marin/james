@@ -595,8 +595,6 @@ public class CassandraMessageIdDAO {
     private Optional<CassandraMessageMetadata> fromRowToComposedMessageIdWithFlags(Row row) {
         UUID rowAsUuid = row.get(MESSAGE_ID, TypeCodecs.TIMEUUID);
         if (rowAsUuid == null) {
-            // Out of order updates with concurrent deletes can result in the row being partially deleted
-            // We filter out such records, and cleanup them.
             delete(CassandraId.of(row.get(MAILBOX_ID, TypeCodecs.TIMEUUID)),
                 MessageUid.of(row.getLong(IMAP_UID)))
                 .subscribeOn(Schedulers.parallel())

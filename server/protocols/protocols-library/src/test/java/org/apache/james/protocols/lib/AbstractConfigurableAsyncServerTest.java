@@ -110,7 +110,6 @@ class AbstractConfigurableAsyncServerTest {
         }
 
 
-        // test accessors
 
         public int getConnPerIp() {
             return connPerIP;
@@ -157,7 +156,6 @@ class AbstractConfigurableAsyncServerTest {
         initTestServer("testServerDefaults.xml");
         assertThat(testServer.isEnabled()).isTrue();
 
-        // NOTE: bind address/port etc. not exposed, cannot test without bind()
 
         assertThat(testServer.getJmxName()).isEqualTo(testServer.getDefaultJMXName());
 
@@ -166,11 +164,11 @@ class AbstractConfigurableAsyncServerTest {
         assertThat(testServer.getTimeout()).isEqualTo(AbstractConfigurableAsyncServer.DEFAULT_TIMEOUT);
         assertThat(testServer.getBacklog()).isEqualTo(AbstractConfigurableAsyncServer.DEFAULT_BACKLOG);
 
-        assertThat(testServer.getMaximumConcurrentConnections()).isZero(); // no default limit
-        assertThat(testServer.getConnPerIp()).isZero(); // no default limit
+        assertThat(testServer.getMaximumConcurrentConnections()).isZero();
+        assertThat(testServer.getConnPerIp()).isZero();
 
         testServer.buildSSLContext();
-        assertThat(testServer.getEncryption()).isNull(); // no TLS by default
+        assertThat(testServer.getEncryption()).isNull();
     }
 
     @Test
@@ -178,7 +176,6 @@ class AbstractConfigurableAsyncServerTest {
         initTestServer("testServerPlain.xml");
         assertThat(testServer.isEnabled()).isTrue();
 
-        // NOTE: bind address/port etc. not exposed, cannot test without bind()
 
         assertThat(testServer.getJmxName()).isEqualTo("testserver-custom");
 
@@ -191,7 +188,7 @@ class AbstractConfigurableAsyncServerTest {
         assertThat(testServer.getConnPerIp()).isEqualTo(5);
 
         testServer.buildSSLContext();
-        assertThat(testServer.getEncryption()).isNull(); // no TLS by default
+        assertThat(testServer.getEncryption()).isNull();
     }
 
     @Test
@@ -203,7 +200,7 @@ class AbstractConfigurableAsyncServerTest {
 
         assertThat(testServer.getEncryption()).isNotNull();
         assertThat(testServer.getEncryption().isStartTLS()).isFalse();
-        assertThat(testServer.getEncryption().getEnabledCipherSuites()).isEmpty(); // no default constraints
+        assertThat(testServer.getEncryption().getEnabledCipherSuites()).isEmpty();
         assertThat(testServer.getEncryption().getClientAuth()).isEqualTo(ClientAuth.NONE);
         assertThat(testServer.getEncryption().supportsEncryption()).isTrue();
     }
@@ -217,7 +214,7 @@ class AbstractConfigurableAsyncServerTest {
 
         assertThat(testServer.getEncryption()).isNotNull();
         assertThat(testServer.getEncryption().isStartTLS()).isTrue();
-        assertThat(testServer.getEncryption().getEnabledCipherSuites()).isEmpty(); // no default constraints
+        assertThat(testServer.getEncryption().getEnabledCipherSuites()).isEmpty();
         assertThat(testServer.getEncryption().getClientAuth()).isEqualTo(ClientAuth.NONE);
         assertThat(testServer.getEncryption().supportsEncryption()).isTrue();
     }
@@ -238,7 +235,6 @@ class AbstractConfigurableAsyncServerTest {
     @Test
     void testServerTLSDefaultClientAuth() throws Exception {
         memoryFileSystem.put("file://conf/keystore", "keystore");
-        // memoryFileSystem.put("file://conf/truststore", "keystore");
 
         initTestServer("testServerTLSDefaultAuth.xml");
         testServer.buildSSLContext();

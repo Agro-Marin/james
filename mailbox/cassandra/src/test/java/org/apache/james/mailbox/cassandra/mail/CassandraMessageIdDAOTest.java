@@ -574,8 +574,6 @@ class CassandraMessageIdDAOTest {
             .build())
             .block();
 
-        // \* is IMAP PERMANENTFLAGS syntax, a mailbox capability rather than a flag of a message: no
-        // protocol lets a client set it on one, so it is not stored.
         ComposedMessageIdWithMetaData expectedComposedMessageId = ComposedMessageIdWithMetaData.builder()
                 .composedMessageId(composedMessageId)
                 .flags(new Flags())

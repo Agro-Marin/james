@@ -43,10 +43,6 @@ public class JPAMailRepositoryFactory implements MailRepositoryFactory {
 
     @Override
     public MailRepository create(MailRepositoryUrl url) {
-        // Injecting the url here is redundant since the class is also a
-        // Configurable and the mail repository store will call #configure()
-        // with the same effect. However, this paves the way to drop the
-        // Configurable aspect in the future.
         return Throwing.supplier(() -> new JPAMailRepository(entityManagerFactory, url)).sneakyThrow().get();
     }
 }

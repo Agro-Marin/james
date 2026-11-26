@@ -38,22 +38,6 @@ import org.apache.mailet.base.GenericMailet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Receives a Mail from the Queue and takes care to deliver the message
- * to a defined folder of the sender.
- * 
- * You have to define the folder name of the sender.
- * The flag 'consume' will tell is the mail will be further
- * processed by the upcoming processor mailets, or not.
- * 
- * <pre>
- * &lt;mailet match="SenderIsLocal" class="ToSenderFolder"&gt;
- *    &lt;folder&gt; <i>Sent Items</i> &lt;/folder&gt;
- *    &lt;consume&gt; <i>false</i> &lt;/consume&gt;
- * &lt;/mailet&gt;
- * </pre>
- * 
- */
 @Experimental
 public class ToSenderFolder extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(ToSenderFolder.class);
@@ -71,9 +55,6 @@ public class ToSenderFolder extends GenericMailet {
         this.mailboxManager = mailboxManager;
     }
 
-    /**
-     * Delivers a mail to a local mailbox in a given folder.
-     */
     @Override
     public void service(Mail mail) throws MessagingException {
         if (!mail.getState().equals(Mail.GHOST)) {

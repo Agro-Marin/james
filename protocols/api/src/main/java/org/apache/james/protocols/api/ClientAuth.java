@@ -19,12 +19,8 @@
 
 package org.apache.james.protocols.api;
 
-/** Options for certificate based client authentication of a TLS connection. */
 public enum ClientAuth {
-    /** Require a mandatory client certificate, and reject the connection if none provided. */
     NEED,
-    /** Request an optional client certificate, but continue if none provided. */
     WANT,
-    /** Do not request any client certificate. */
     NONE
 }

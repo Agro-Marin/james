@@ -34,9 +34,6 @@ import com.google.common.base.Joiner;
 import com.google.common.base.Splitter;
 import com.google.common.base.Strings;
 
-/**
- * Parses the user input and calls the underlying command processor
- */
 public class ArgumentParser {
     
     private final CoreCommands core;
@@ -211,10 +208,6 @@ public class ArgumentParser {
         return core.startTLS(session);
     }
 
-    /**
-     * Splits the arguments of a command line, then hands them over to the command implementation. Command lines
-     * violating the string syntax of RFC 5804 are rejected before reaching it.
-     */
     private String withArguments(String args, Function<List<String>, String> command) {
         try {
             return command.apply(ParserUtils.splitArguments(args));

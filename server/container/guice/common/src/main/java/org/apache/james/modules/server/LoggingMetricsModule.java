@@ -39,10 +39,6 @@ import com.google.inject.AbstractModule;
 import com.google.inject.Scopes;
 import com.google.inject.multibindings.ProvidesIntoSet;
 
-/**
- * This module is intended for logging metrics in stress-test context, it's not meant to be a general purpose
- * metrics module
- */
 public class LoggingMetricsModule extends AbstractModule {
 
     public static final Logger LOGGER = LoggerFactory.getLogger("org.apache.james.metrics");

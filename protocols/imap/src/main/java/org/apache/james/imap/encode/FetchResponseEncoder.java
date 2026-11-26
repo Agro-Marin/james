@@ -55,7 +55,6 @@ public class FetchResponseEncoder implements ImapResponseEncoder<FetchResponse> 
     private static final byte[] RFC_822_SIZE = "RFC822.SIZE".getBytes(StandardCharsets.US_ASCII);
     private static final byte[] INTERNALDATE = "INTERNALDATE".getBytes(StandardCharsets.US_ASCII);
 
-    /** Disables all optional BODYSTRUCTURE extensions */
     private final boolean neverAddBodyStructureExtensions;
 
     @Inject
@@ -100,7 +99,6 @@ public class FetchResponseEncoder implements ImapResponseEncoder<FetchResponse> 
         composer.closeParen().end();
     }
 
-    // Handle the MODSEQ 
     private void encodeModSeq(ImapResponseComposer composer, FetchResponse response) throws IOException {
         ModSeq modSeq = response.getModSeq();
         if (modSeq != null) {
@@ -143,10 +141,6 @@ public class FetchResponseEncoder implements ImapResponseEncoder<FetchResponse> 
     }
 
     private void encodeStructure(ImapResponseComposer composer, Structure structure, boolean includeExtensions, String mediaType, String subType, boolean isInnerPart) throws IOException {
-        //
-        // Workaround for broken clients
-        // See IMAP-91
-        //
         final boolean includeOptionalExtensions = includeExtensions && !neverAddBodyStructureExtensions;
         if (isInnerPart) {
             composer.skipNextSpace();
@@ -286,7 +280,6 @@ public class FetchResponseEncoder implements ImapResponseEncoder<FetchResponse> 
     private void encodeSize(ImapResponseComposer composer, FetchResponse fetchResponse) throws IOException {
         final Long size = fetchResponse.getSize();
         if (size != null) {
-            // TODO: add method to composer
             composer.message(RFC_822_SIZE);
             composer.message(size.intValue());
         }
@@ -295,7 +288,6 @@ public class FetchResponseEncoder implements ImapResponseEncoder<FetchResponse> 
     private void encodeInternalDate(ImapResponseComposer composer, FetchResponse fetchResponse) throws IOException {
         final Date internalDate = fetchResponse.getInternalDate();
         if (internalDate != null) {
-            // TODO: add method to composer
             composer.message(INTERNALDATE);
             composer.quote(EncoderUtils.encodeDateTime(internalDate));
         }

@@ -82,8 +82,6 @@ case class PushSubscriptionKeys(p256dh: String, auth: String) {
       case e => new IllegalArgumentException(e)
     }
 
-  // Follows https://datatracker.ietf.org/doc/html/rfc8291
-  // Message Encryption for Web Push
   def encrypt(payload: Array[Byte]): Array[Byte] = asHybridEncrypt()
     .encrypt(payload, null)
 
@@ -92,8 +90,6 @@ case class PushSubscriptionKeys(p256dh: String, auth: String) {
     .withRecipientPublicKey(asECPublicKey())
     .build()
 
-  // RFC 8291 section 3.1: the key is an uncompressed point (65 bytes), which is what browsers hand out.
-  // Its X.509 encoding, the only form that used to be read, is still accepted.
   private def asECPublicKey(): ECPublicKey = {
     val key: Array[Byte] = Base64.getUrlDecoder.decode(p256dh)
     if (key.length == PushSubscriptionKeys.UNCOMPRESSED_POINT_LENGTH && key(0) == PushSubscriptionKeys.UNCOMPRESSED_POINT_TAG) {

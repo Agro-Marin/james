@@ -33,17 +33,10 @@ public class VanishedResponse implements ImapResponseMessage {
         this.uids = vanishedIdRanges;
     }
     
-    /**
-     * Return the uids which where expunged
-     */
     public final UidRange[] getUids() {
         return uids;
     }
     
-    /**
-     * Return true if the <code>VANISHED</code> response was caused
-     * because of an earlier SELECT/EXAMINE (QRESYNC) or UID FETCH (VANISHED)
-     */
     public final boolean isEarlier() {
         return earlier;
     }

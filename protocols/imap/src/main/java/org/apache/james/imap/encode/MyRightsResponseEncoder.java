@@ -27,9 +27,6 @@ import org.apache.james.imap.message.response.MyRightsResponse;
 
 import com.github.fge.lambdas.Throwing;
 
-/**
- * MYRIGHTS Response Encoder.
- */
 public class MyRightsResponseEncoder implements ImapResponseEncoder<MyRightsResponse> {
     @Override
     public Class<MyRightsResponse> acceptableMessages() {

@@ -70,12 +70,8 @@ public class SMTPChannelInboundHandler extends BasicChannelInboundHandler {
         smtpMetrics.getConnectionMetric().decrement();
     }
 
-    /**
-     * Cleanup temporary files
-     */
     @Override
     protected void cleanup(ChannelHandlerContext ctx) {
-        // Make sure we dispose everything on exit on session close
         ExtendedSMTPSession smtpSession = (ExtendedSMTPSession) ctx.channel().attr(SMTPConstants.SMTP_SESSION_ATTRIBUTE_KEY).get();
 
         if (smtpSession != null) {

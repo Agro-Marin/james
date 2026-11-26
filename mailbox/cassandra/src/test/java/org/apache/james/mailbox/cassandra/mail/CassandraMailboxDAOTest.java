@@ -96,7 +96,6 @@ class CassandraMailboxDAOTest {
     void retrieveMailboxShouldSanitizeInvalidUidValidityUponRead(CassandraCluster cassandra) {
         testee.save(mailbox1).block();
 
-        // Hack to insert a faulty value
         cassandra.getConf().execute(update("mailbox")
             .setColumn("uidvalidity", literal(-12))
             .where(column("id").isEqualTo(literal(CASSANDRA_ID_1.asUuid())))
@@ -112,7 +111,6 @@ class CassandraMailboxDAOTest {
     void retrieveAllShouldSanitizeInvalidUidValidityUponRead(CassandraCluster cassandra) {
         testee.save(mailbox1).block();
 
-        // Hack to insert a faulty value
         cassandra.getConf().execute(update("mailbox")
             .setColumn("uidvalidity", literal(-12))
             .where(column("id").isEqualTo(literal(CASSANDRA_ID_1.asUuid())))
@@ -130,7 +128,6 @@ class CassandraMailboxDAOTest {
     void retrieveMailboxShouldNotBeSubjectToDataRaceUponUidValiditySanitizing(CassandraCluster cassandra) throws Exception {
         testee.save(mailbox1).block();
 
-        // Hack to insert a faulty value
         cassandra.getConf().execute(update("mailbox")
             .setColumn("uidvalidity", literal(-12))
             .where(column("id").isEqualTo(literal(CASSANDRA_ID_1.asUuid())))

@@ -29,10 +29,8 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 
 public class SpamAssassinResult {
-    /** The mail attribute under which the status get stored */
     public static final AttributeName STATUS_MAIL = AttributeName.of("org.apache.james.spamassassin.status");
 
-    /** The mail attribute under which the flag get stored */
     public static final AttributeName FLAG_MAIL = AttributeName.of("org.apache.james.spamassassin.flag");
 
     public static final String NO_RESULT = "?";

@@ -37,9 +37,6 @@ import org.apache.james.user.api.UsersRepositoryException;
 import org.apache.james.user.api.model.User;
 import org.reactivestreams.Publisher;
 
-/**
- * Spring support: do not attempt to mutualize the LDAP connection pool.
- */
 public class LegacyReadOnlyUsersLDAPRepository implements Configurable, UsersRepository {
     private final DomainList domainList;
     private final GaugeRegistry gaugeRegistry;

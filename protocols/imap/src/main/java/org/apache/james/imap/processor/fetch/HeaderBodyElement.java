@@ -17,9 +17,6 @@
  * under the License.                                           *
  ****************************************************************/
 
-/**
- * 
- */
 package org.apache.james.imap.processor.fetch;
 
 import java.util.List;
@@ -36,10 +33,6 @@ public class HeaderBodyElement extends MimeBodyElement {
         super(name, headers);
     }
     
-    /**
-     * Indicate that there is no text body in the message. In this case we don't need to write a single CRLF in anycase if
-     * this Element does not contain a header.
-     */
     public void noBody() {
         if (headers.isEmpty()) {
             size = 0;

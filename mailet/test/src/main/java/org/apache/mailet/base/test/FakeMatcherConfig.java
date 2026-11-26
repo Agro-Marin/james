@@ -26,9 +26,6 @@ import org.apache.mailet.MatcherConfig;
 
 import com.google.common.base.Preconditions;
 
-/**
- * MatcherConfig
- */
 public class FakeMatcherConfig implements MatcherConfig {
 
     public static Builder builder() {

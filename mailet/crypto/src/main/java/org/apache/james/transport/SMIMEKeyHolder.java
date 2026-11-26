@@ -75,19 +75,10 @@ public class SMIMEKeyHolder implements KeyHolder {
         return KeyStore.getDefaultType();
     }
     
-    /**
-     * Holds value of property privateKey.
-     */
     private final PrivateKey privateKey;
     
-    /**
-     * Holds value of property certificate.
-     */
     private final X509Certificate certificate;
     
-    /**
-     * Holds value of property certStore.
-     */
     private final CertStore certStore;
     
     /**
@@ -168,8 +159,6 @@ public class SMIMEKeyHolder implements KeyHolder {
             Collections.addAll(certList, certificateChain);
         }
         
-        // create a CertStore containing the certificates we want carried
-        // in the signature
         this.certStore = CertStore.getInstance("Collection",
         new CollectionCertStoreParameters(certList), "BC");
 
@@ -209,17 +198,13 @@ public class SMIMEKeyHolder implements KeyHolder {
     public SMIMESignedGenerator createGenerator() throws CertStoreException, SMIMEException, OperatorCreationException,
         CertificateEncodingException {
         
-        // create the generator for creating an smime/signed message
         SMIMESignedGenerator generator = new SMIMESignedGenerator();
         
-        // add a signer to the generator - this specifies we are using SHA1
-        // the encryption algorithm used is taken from the key
         SignerInfoGenerator signerInfoGenerator = new JcaSimpleSignerInfoGeneratorBuilder()
             .setProvider("BC")
             .build("SHA1withRSA", privateKey, certificate);
         generator.addSignerInfoGenerator(signerInfoGenerator);
         
-        // add our pool of certs and cerls (if any) to go with the signature
         generator.addCertificates(jcaCertStore);
         
         return generator;
@@ -235,10 +220,8 @@ public class SMIMEKeyHolder implements KeyHolder {
     public MimeMultipart generate(MimeMessage message) throws CertStoreException, NoSuchAlgorithmException, NoSuchProviderException,
         SMIMEException, OperatorCreationException, CertificateEncodingException {
         
-        // create the generator for creating an smime/signed MimeMultipart
         SMIMESignedGenerator generator = createGenerator();
         
-        // do it
         return generator.generate(message);
         
     }
@@ -252,10 +235,8 @@ public class SMIMEKeyHolder implements KeyHolder {
     public MimeMultipart generate(MimeBodyPart content) throws CertStoreException, NoSuchAlgorithmException, NoSuchProviderException,
         SMIMEException, OperatorCreationException, CertificateEncodingException {
         
-        // create the generator for creating an smime/signed MimeMultipart
         SMIMESignedGenerator generator = createGenerator();
         
-        // do it
         return generator.generate(content);
         
     }

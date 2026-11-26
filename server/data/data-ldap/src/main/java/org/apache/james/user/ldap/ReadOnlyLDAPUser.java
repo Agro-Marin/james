@@ -57,15 +57,8 @@ public class ReadOnlyLDAPUser implements User {
      */
     private final Username userName;
 
-    /**
-     * The distinguished name of the user-record in the LDAP directory.
-     */
     private final DN userDN;
 
-    /**
-     * The context for the LDAP server from which to retrieve the
-     * user's details.
-     */
     private final LDAPConnectionPool connectionPool;
 
     /**

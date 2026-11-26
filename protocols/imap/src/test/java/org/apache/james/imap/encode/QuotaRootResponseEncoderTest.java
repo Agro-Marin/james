@@ -26,9 +26,6 @@ import org.apache.james.imap.encode.base.ImapResponseComposerImpl;
 import org.apache.james.imap.message.response.QuotaRootResponse;
 import org.junit.jupiter.api.Test;
 
-/**
- * QUOTAROOT response encoder
- */
 class QuotaRootResponseEncoderTest {
     @Test
     void test() throws Exception {

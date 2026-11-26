@@ -33,9 +33,6 @@ import org.reactivestreams.Publisher;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Interface for a Repository to store Mails.
- */
 public interface MailRepository {
     interface Condition extends Predicate<Mail> {
         Condition ALL = any -> true;
@@ -197,9 +194,6 @@ public interface MailRepository {
      */
     void remove(MailKey key) throws MessagingException;
 
-    /**
-     * Removes some messages identified by keys.
-     */
     default void remove(Collection<MailKey> keys) throws MessagingException {
         for (MailKey key: keys) {
             remove(key);
@@ -213,16 +207,6 @@ public interface MailRepository {
      */
     void removeAll() throws MessagingException;
 
-    /**
-     * Removes all mails from this repository, notifying the caller of the mails being removed.
-     *
-     * Implementations deleting mails one by one should override this in order to report their progress: this
-     * allows long running deletions to be monitored without counting the remaining mails over and over, which
-     * is a costly operation on large repositories.
-     *
-     * Implementations relying on a bulk deletion can keep the default: the caller then only learns about the
-     * progress once the deletion completed.
-     */
     default void removeAll(Consumer<MailKey> progressCallback) throws MessagingException {
         removeAll();
     }

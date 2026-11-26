@@ -18,24 +18,12 @@
  ****************************************************************/
 package org.apache.james.protocols.lib.jmx;
 
-/**
- * JMX MBean for Handler statistics
- */
 public interface HandlerStatsMBean {
 
-    /**
-     * Return the count of all processed transactions by the handler
-     */
     long getAll();
 
-    /**
-     * Return the name of the handler
-     */
     String getName();
 
-    /**
-     * Return how often the Handler issued a disconnect
-     */
     long getDisconnect();
 
 }

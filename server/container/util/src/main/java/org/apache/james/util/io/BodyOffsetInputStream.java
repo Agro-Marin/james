@@ -37,7 +37,6 @@ public class BodyOffsetInputStream extends InputStream {
     private long readBytes = 0;
 
     public BodyOffsetInputStream(InputStream in) {
-        // we need to pushback at max 3 bytes
         this.in = new PushbackInputStream(in, 3);
     }
 
@@ -81,11 +80,6 @@ public class BodyOffsetInputStream extends InputStream {
         }
     }
 
-    /**
-     * Copied from InputStream class, modified to stop at header limit
-     * This enables using buffering for the body reads straight away,
-     * without filling a buffer bytes per bytes with body content.
-     * */
     public int readOneByOneUntilHeaders(byte[] b, int off, int len) throws IOException {
         Objects.checkFromIndexSize(off, len, b.length);
         if (len == 0) {
@@ -98,7 +92,6 @@ public class BodyOffsetInputStream extends InputStream {
                 b[off] = (byte) c;
                 int i = 1;
 
-                // Stops reading one by one when we found the body delimiter
                 while (i < len && bodyStartOctet == -1) {
                     c = this.read();
                     if (c == -1) {

@@ -86,9 +86,6 @@ public final class CountingInputStream extends InputStream {
         return octetCount;
     }
     
-    /**
-     * Reads - and discards - the rest of the stream
-     */
     public void readAll() throws IOException {
         InputStreamConsummer.consume(this);
     }

@@ -62,12 +62,6 @@
             <version>${clever-cloud.pulsar4s.version}</version>
             <exclusions>
                 <exclusion>
-                    <!--
-                    Using pulsar-client-all ensures that shaded dependencies are
-                    pulled only once reducing the overall bundle size
-                    This requires excluding the non-all dependencies from the
-                    scala wrapper
-                    -->
                     <groupId>org.apache.pulsar</groupId>
                     <artifactId>pulsar-client</artifactId>
                 </exclusion>
@@ -79,12 +73,6 @@
             <version>${clever-cloud.pulsar4s.version}</version>
             <exclusions>
                 <exclusion>
-                    <!--
-                    Using pulsar-client-all ensures that shaded dependencies are
-                    pulled only once reducing the overall bundle size
-                    This requires excluding the non-all dependencies from the
-                    scala wrapper
-                    -->
                     <groupId>org.apache.pulsar</groupId>
                     <artifactId>pulsar-client</artifactId>
                 </exclusion>

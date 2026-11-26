@@ -41,10 +41,6 @@ import org.apache.james.imap.message.Literal;
 import org.apache.james.imap.message.SequencedLiteral;
 import org.apache.james.imap.utils.FastByteArrayOutputStream;
 
-/**
- * Class providing methods to send response messages from the server to the
- * client.
- */
 public class ImapResponseComposerImpl implements ImapConstants, ImapResponseComposer {
 
     public static final byte[] FLAGS = "FLAGS".getBytes(US_ASCII);
@@ -68,7 +64,6 @@ public class ImapResponseComposerImpl implements ImapConstants, ImapResponseComp
 
     private boolean skipNextSpace;
 
-    // Text chunks and literals gathered to be emitted as a single SequencedLiteral (one flush, no copy). Null until a literal is buffered.
     private List<Literal> pendingLiteralParts;
 
     public ImapResponseComposerImpl(ImapResponseWriter writer, int bufferSize) {
@@ -125,9 +120,6 @@ public class ImapResponseComposerImpl implements ImapConstants, ImapResponseComp
     @Override
     public ImapResponseComposer message(String message) throws IOException {
         if (message != null) {
-            // TODO: consider message normalisation
-            // TODO: CR/NFs in message must be replaced
-            // TODO: probably best done in the writer
             space();
             writeASCII(message);
 
@@ -156,7 +148,6 @@ public class ImapResponseComposerImpl implements ImapConstants, ImapResponseComp
         if (pendingLiteralParts != null) {
             snapshotBufferAsPart();
             List<Literal> parts = pendingLiteralParts;
-            // Reset before writing: the writer flush callback may re-enter flush(), which must then be a no-op.
             pendingLiteralParts = null;
             writer.write(new SequencedLiteral(parts));
         } else if (buffer.size() > 0) {
@@ -167,7 +158,6 @@ public class ImapResponseComposerImpl implements ImapConstants, ImapResponseComp
 
     @Override
     public void flushIfNeeded() throws IOException {
-        // A deferred literal may wrap short-lived content (e.g. a DB blob stream): flush it while its source is live.
         if (pendingLiteralParts != null) {
             flush();
         }
@@ -280,7 +270,6 @@ public class ImapResponseComposerImpl implements ImapConstants, ImapResponseComp
             if (character == ImapConstants.BACK_SLASH || character == DQUOTE) {
                 buffer.write(BYTE_BACK_SLASH);
             }
-            // 7-bit ASCII only
             if (character >= 128) {
                 buffer.write(BYTE_QUESTION);
             } else {
@@ -338,7 +327,6 @@ public class ImapResponseComposerImpl implements ImapConstants, ImapResponseComp
         buffer.write(BYTE_CLOSE_BRACE);
         end();
         if (size > 0) {
-            // Defer: snapshot accumulated text then the literal, coalesced into one SequencedLiteral at flush().
             if (pendingLiteralParts == null) {
                 pendingLiteralParts = new ArrayList<>();
             }

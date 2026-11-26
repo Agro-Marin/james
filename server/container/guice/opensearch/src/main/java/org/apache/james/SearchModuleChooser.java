@@ -73,7 +73,6 @@ public class SearchModuleChooser {
         }
     }
 
-    // Required for CLI
     private static class FakeMessageSearchIndex extends ListeningMessageSearchIndex {
 
         public FakeMessageSearchIndex() {

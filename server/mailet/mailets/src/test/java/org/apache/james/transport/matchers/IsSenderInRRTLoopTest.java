@@ -120,7 +120,6 @@ class IsSenderInRRTLoopTest {
     void matchShouldReturnRecipientsWhenLoop() throws Exception {
         recipientRewriteTable.addAddressMapping(MappingSource.fromUser(SENDER.getLocalPart(), SENDER.getDomain()),"recipient1@domain.tld");
         recipientRewriteTable.addAddressMapping(MappingSource.fromUser(RECIPIENT1.getLocalPart(), RECIPIENT1.getDomain()), SENDER.asString());
-        // required overwise the loop is detected upon insertion
         recipientRewriteTable.addDomainMapping(MappingSource.fromDomain(Domain.of("domain.tld")), Domain.LOCALHOST);
 
         Collection<MailAddress> result = testee.match(FakeMail.builder()
@@ -136,7 +135,6 @@ class IsSenderInRRTLoopTest {
     void matchShouldReturnEmptyWhenLoopButNoRecipient() throws Exception {
         recipientRewriteTable.addAddressMapping(MappingSource.fromUser(SENDER.getLocalPart(), SENDER.getDomain()),"recipient1@domain.tld");
         recipientRewriteTable.addAddressMapping(MappingSource.fromUser(RECIPIENT1.getLocalPart(), RECIPIENT1.getDomain()), SENDER.asString());
-        // required overwise the loop is detected upon insertion
         recipientRewriteTable.addDomainMapping(MappingSource.fromDomain(DOMAIN), Domain.LOCALHOST);
 
         Collection<MailAddress> result = testee.match(FakeMail.builder()

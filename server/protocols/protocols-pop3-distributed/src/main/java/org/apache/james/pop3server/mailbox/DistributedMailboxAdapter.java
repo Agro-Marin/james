@@ -147,7 +147,6 @@ public class DistributedMailboxAdapter implements Mailbox {
 
         Mono.from(messageIdManager.deleteReactive(messageIds, ImmutableList.of(mailbox.getId()), session))
             .flatMapIterable(DeleteResult::getDestroyed)
-            // Clear synchronously metadataStore to avoid race condition
             .concatMap(messageId -> Mono.from(metadataStore.remove(mailbox.getId(), messageId)))
             .blockLast();
     }

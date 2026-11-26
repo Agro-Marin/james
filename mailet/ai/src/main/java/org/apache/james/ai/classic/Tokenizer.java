@@ -23,9 +23,6 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.stream.IntStream;
 
-/**
- * Tokenizes streaming mail input.
- */
 public abstract class Tokenizer {
 
     private String header = "";
@@ -124,10 +121,8 @@ public abstract class Tokenizer {
                     reader.reset();
                     break;
                 }
-            } else if (ch == '\r') { //NOPMD
-                // cr found, ignore
+            } else if (ch == '\r') {
             } else if (ch == '\n') {
-                // eol found
                 tokenCharFound = true;
                 previousWasDigit = false;
                 token.append(ch);
@@ -138,7 +133,6 @@ public abstract class Tokenizer {
         }
 
         if (tokenCharFound) {
-            // System.out.println("Token read: " + token);
             return token.toString();
         } else {
             return null;

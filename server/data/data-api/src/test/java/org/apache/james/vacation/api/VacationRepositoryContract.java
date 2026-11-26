@@ -172,37 +172,31 @@ public interface VacationRepositoryContract {
 
     @Test
     default void emptyUpdatesShouldNotChangeExistingVacations() {
-        // Given
         vacationRepository().modifyVacation(accountId(),
             VacationPatch.builderFrom(VACATION)
                 .build())
             .block();
 
-        // When
         vacationRepository().modifyVacation(accountId(), VacationPatch.builder()
             .build())
             .block();
 
-        // Then
         assertThat(vacationRepository().retrieveVacation(accountId()).block())
             .isEqualTo(VACATION);
     }
 
     @Test
     default void nullUpdateShouldResetSubject() {
-        // Given
         vacationRepository().modifyVacation(accountId(),
             VacationPatch.builderFrom(VACATION)
                 .build())
             .block();
 
-        // When
         vacationRepository().modifyVacation(accountId(), VacationPatch.builder()
             .subject(ValuePatch.remove())
             .build())
             .block();
 
-        // Then
         Vacation vacation = vacationRepository().retrieveVacation(accountId()).block();
         assertThat(vacation.getSubject()).isEmpty();
         assertThat(vacation)
@@ -217,19 +211,16 @@ public interface VacationRepositoryContract {
 
     @Test
     default void nullUpdateShouldResetText() {
-        // Given
         vacationRepository().modifyVacation(accountId(),
             VacationPatch.builderFrom(VACATION)
                 .build())
             .block();
 
-        // When
         vacationRepository().modifyVacation(accountId(), VacationPatch.builder()
             .textBody(ValuePatch.remove())
             .build())
             .block();
 
-        // Then
         Vacation vacation = vacationRepository().retrieveVacation(accountId()).block();
         assertThat(vacation.getTextBody()).isEmpty();
         assertThat(vacation)
@@ -244,19 +235,16 @@ public interface VacationRepositoryContract {
 
     @Test
     default void nullUpdateShouldResetHtml() {
-        // Given
         vacationRepository().modifyVacation(accountId(),
             VacationPatch.builderFrom(VACATION)
                 .build())
             .block();
 
-        // When
         vacationRepository().modifyVacation(accountId(), VacationPatch.builder()
             .htmlBody(ValuePatch.remove())
             .build())
             .block();
 
-        // Then
         Vacation vacation = vacationRepository().retrieveVacation(accountId()).block();
         assertThat(vacation.getHtmlBody()).isEmpty();
         assertThat(vacation)
@@ -271,19 +259,16 @@ public interface VacationRepositoryContract {
 
     @Test
     default void nullUpdateShouldResetToDate() {
-        // Given
         vacationRepository().modifyVacation(accountId(),
             VacationPatch.builderFrom(VACATION)
                 .build())
             .block();
 
-        // When
         vacationRepository().modifyVacation(accountId(), VacationPatch.builder()
             .toDate(ValuePatch.remove())
             .build())
             .block();
 
-        // Then
         Vacation vacation = vacationRepository().retrieveVacation(accountId()).block();
         assertThat(vacation.getToDate()).isEmpty();
         assertThat(vacation)
@@ -298,19 +283,16 @@ public interface VacationRepositoryContract {
 
     @Test
     default void nullUpdateShouldResetFromDate() {
-        // Given
         vacationRepository().modifyVacation(accountId(),
             VacationPatch.builderFrom(VACATION)
                 .build())
             .block();
 
-        // When
         vacationRepository().modifyVacation(accountId(), VacationPatch.builder()
             .fromDate(ValuePatch.remove())
             .build())
             .block();
 
-        // Then
         Vacation vacation = vacationRepository().retrieveVacation(accountId()).block();
         assertThat(vacation.getFromDate()).isEmpty();
         assertThat(vacation)

@@ -74,9 +74,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * Utility methods to help perform search operations.
- */
 public class MessageSearches implements Iterable<SimpleMessageSearchIndex.SearchResult> {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MessageSearches.class);
@@ -394,7 +391,6 @@ public class MessageSearches implements Iterable<SimpleMessageSearchIndex.Search
                     return true;
                 }
 
-                // Also try to match against raw header now
                 return value.toUpperCase(Locale.US).contains(text.toUpperCase(Locale.US));
             }
         }
@@ -504,7 +500,6 @@ public class MessageSearches implements Iterable<SimpleMessageSearchIndex.Search
         DateTime dateTime = new DateTimeParser(new StringReader(value)).parseAll();
         LocalDateTime wallClock = LocalDateTime.of(dateTime.getYear(), dateTime.getMonth(), dateTime.getDay(),
             dateTime.getHour(), dateTime.getMinute(), dateTime.getSecond());
-        // RFC 3501 SENTBEFORE/SENTON/SENTSINCE: a day is the header's own date, disregarding time and timezone
         ZoneOffset offset = switch (dateResolution) {
             case Year, Month, Day -> ZoneOffset.UTC;
             case Hour, Minute, Second -> ZoneOffset.ofHoursMinutes(dateTime.getTimeZone() / 100, dateTime.getTimeZone() % 100);

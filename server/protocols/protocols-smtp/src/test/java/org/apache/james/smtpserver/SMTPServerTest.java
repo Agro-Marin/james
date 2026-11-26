@@ -298,7 +298,6 @@ public class SMTPServerTest {
         InetSocketAddress bindedAddress = testSystem.getBindedAddress();
         smtpProtocol.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -331,7 +330,6 @@ public class SMTPServerTest {
         smtpProtocol.quit();
         smtpProtocol.disconnect();
 
-        // mail was propagated by SMTPServer
         assertThat(testSystem.queue.getLastMail())
             .as("mail received by mail server")
             .isNotNull();
@@ -339,19 +337,16 @@ public class SMTPServerTest {
 
     @Test
     public void messageExceedingMessageSizeShouldBeDiscarded() throws Exception {
-        // Given
         init(smtpConfiguration);
         int maxSize = 1024;
         testSystem.smtpServer.setMaximalMessageSize(maxSize);
 
-        // When
         SMTPClient smtpProtocol = new SMTPClient();
         InetSocketAddress bindedAddress = testSystem.getBindedAddress();
         smtpProtocol.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
         smtpProtocol.sendCommand("EHLO " + InetAddress.getLocalHost());
         smtpProtocol.setSender("mail@localhost");
         smtpProtocol.addRecipient("mail@localhost");
-        // Create a 1K+ message
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append("Subject: test\r\n\r\n");
         String repeatedString = "This is the repeated body...\r\n";
@@ -360,31 +355,26 @@ public class SMTPServerTest {
         stringBuilder.append("\r\n\r\n.\r\n");
         smtpProtocol.sendShortMessageData(stringBuilder.toString());
 
-        // Then
         assertThat(testSystem.queue.getLastMail())
             .as("mail received by mail server")
             .isNull();
 
-        // finally
         smtpProtocol.quit();
         smtpProtocol.disconnect();
     }
 
     @Test
     public void messageExceedingMessageSizeShouldBeRespondedAsOverQuota() throws Exception {
-        // Given
         init(smtpConfiguration);
         int maxSize = 1024;
         testSystem.smtpServer.setMaximalMessageSize(maxSize);
 
-        //When
         SMTPClient smtpProtocol = new SMTPClient();
         InetSocketAddress bindedAddress = testSystem.getBindedAddress();
         smtpProtocol.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
         smtpProtocol.sendCommand("EHLO localhost");
         smtpProtocol.setSender("mail@localhost");
         smtpProtocol.addRecipient("mail@localhost");
-        // Create a 1K+ message
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append("Subject: test\r\n\r\n");
         String repeatedString = "This is the repeated body...\r\n";
@@ -393,30 +383,25 @@ public class SMTPServerTest {
         stringBuilder.append("\r\n\r\n.\r\n");
         smtpProtocol.sendShortMessageData(stringBuilder.toString());
 
-        // Then
         assertThat(smtpProtocol.getReplyString()).isEqualTo("552 5.3.4 Message size exceeds fixed maximum message size\r\n");
 
-        // Finally
         smtpProtocol.quit();
         smtpProtocol.disconnect();
     }
 
     @Test
     public void messageExceedingMessageSizeShouldBeRespondedWithConfiguredMessage() throws Exception {
-        // Given
         smtpConfiguration.setOversizedMailMessage("Votre message est trop volumineux");
         init(smtpConfiguration);
         int maxSize = 1024;
         testSystem.smtpServer.setMaximalMessageSize(maxSize);
 
-        //When
         SMTPClient smtpProtocol = new SMTPClient();
         InetSocketAddress bindedAddress = testSystem.getBindedAddress();
         smtpProtocol.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
         smtpProtocol.sendCommand("EHLO localhost");
         smtpProtocol.setSender("mail@localhost");
         smtpProtocol.addRecipient("mail@localhost");
-        // Create a 1K+ message
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append("Subject: test\r\n\r\n");
         String repeatedString = "This is the repeated body...\r\n";
@@ -425,10 +410,8 @@ public class SMTPServerTest {
         stringBuilder.append("\r\n\r\n.\r\n");
         smtpProtocol.sendShortMessageData(stringBuilder.toString());
 
-        // Then
         assertThat(smtpProtocol.getReplyString()).isEqualTo("552 5.3.4 Votre message est trop volumineux\r\n");
 
-        // Finally
         smtpProtocol.quit();
         smtpProtocol.disconnect();
     }
@@ -442,7 +425,6 @@ public class SMTPServerTest {
         InetSocketAddress bindedAddress = testSystem.getBindedAddress();
         smtpProtocol.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -476,7 +458,6 @@ public class SMTPServerTest {
         InetSocketAddress bindedAddress = testSystem.getBindedAddress();
         smtpProtocol.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -497,7 +478,6 @@ public class SMTPServerTest {
         InetSocketAddress bindedAddress = testSystem.getBindedAddress();
         smtpProtocol.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -536,7 +516,6 @@ public class SMTPServerTest {
 
         SMTPClient smtp = newSMTPClient();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -570,7 +549,6 @@ public class SMTPServerTest {
         assertThat(testSystem.queue.getLastMail().getMessage().getHeader("Received")[0])
             .contains("(HELO myclient.example.com)");
 
-        // Send a second mail within the same connection without re-sending HELO
         smtp.setSender("mail@localhost");
         smtp.addRecipient("mail@localhost");
         boolean secondSent = smtp.sendShortMessageData("Subject: mail 2\r\n\r\nBody 2\r\n");
@@ -595,7 +573,6 @@ public class SMTPServerTest {
 
         SMTPClient smtp = newSMTPClient();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -614,7 +591,6 @@ public class SMTPServerTest {
 
         SMTPClient smtp = newSMTPClient();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -636,7 +612,6 @@ public class SMTPServerTest {
 
         SMTPClient smtp = newSMTPClient();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -654,7 +629,6 @@ public class SMTPServerTest {
 
         SMTPClient smtp = newSMTPClient();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -665,7 +639,6 @@ public class SMTPServerTest {
             .startsWith("501 5.5.2 Invalid domain name or ip supplied as HELO argument");
     }
 
-    // FIXME
     @Disabled
     @Test
     public void testEmptyMessageReceivedHeader() throws Exception {
@@ -673,7 +646,6 @@ public class SMTPServerTest {
 
         SMTPClient smtp = newSMTPClient();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -689,7 +661,6 @@ public class SMTPServerTest {
         assertThat(testSystem.queue.getLastMail().getMessage().getHeader("Received"))
             .as("spooled mail has Received header")
             .isNotNull();
-        // TODO: test body size
     }
 
     @Test
@@ -700,7 +671,6 @@ public class SMTPServerTest {
         InetSocketAddress bindedAddress = testSystem.getBindedAddress();
         smtpProtocol.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -716,7 +686,6 @@ public class SMTPServerTest {
         smtpProtocol.quit();
         smtpProtocol.disconnect();
 
-        // mail was propagated by SMTPServer
         assertThat(testSystem.queue.getLastMail())
             .as("mail received by mail server")
             .isNotNull();
@@ -739,7 +708,6 @@ public class SMTPServerTest {
             .as("second connection taken")
             .isTrue();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -782,7 +750,6 @@ public class SMTPServerTest {
             .as("first connection taken")
             .isTrue();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -827,7 +794,6 @@ public class SMTPServerTest {
             .as("first connection taken")
             .isTrue();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -840,7 +806,6 @@ public class SMTPServerTest {
         smtpProtocol.sendCommand(heloCommand, fictionalDomain);
         smtpProtocol.setSender(mail);
 
-        // this should give a 501 code cause the helo/ehlo could not resolved
         assertThat(smtpProtocol.getReplyCode())
             .as("expected error: " + heloCommand + " could not resolved")
             .isEqualTo(501);
@@ -852,7 +817,6 @@ public class SMTPServerTest {
         if (smtpProtocol.getReplyCode() == 501) {
             fail(existingDomain + " domain currently cannot be resolved (check your DNS/internet connection/proxy settings to make test pass)");
         }
-        // helo/ehlo is resolvable. so this should give a 250 code
         assertThat(smtpProtocol.getReplyCode())
             .as(heloCommand + " accepted")
             .isEqualTo(250);
@@ -869,7 +833,6 @@ public class SMTPServerTest {
         smtpProtocol1.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
 
         smtpProtocol1.helo("abgsfe3rsf.de");
-        // helo should not be checked. so this should give a 250 code
         assertThat(smtpProtocol1.getReplyCode())
             .as("Helo accepted")
             .isEqualTo(250);
@@ -881,7 +844,6 @@ public class SMTPServerTest {
     public void testReverseEqualsHelo() throws Exception {
         smtpConfiguration.setReverseEqualsHelo();
         smtpConfiguration.setAuthorizedAddresses("192.168.0.1");
-        // temporary alter the loopback resolution
         try {
             testSystem.dnsServer.setLocalhostByName(InetAddress.getByName("james.apache.org"));
         } catch (UnknownHostException e) {
@@ -898,7 +860,6 @@ public class SMTPServerTest {
                 .as("first connection taken")
                 .isTrue();
 
-            // no message there, yet
             assertThat(testSystem.queue.getLastMail())
                 .as("no mail received by mail server")
                 .isNull();
@@ -911,8 +872,6 @@ public class SMTPServerTest {
             smtpProtocol1.sendCommand("helo", helo1);
             smtpProtocol1.setSender(mail);
 
-            // this should give a 501 code cause the helo not equal reverse of
-            // ip
             assertThat(smtpProtocol1.getReplyCode())
                 .as("expected error: helo not equals reverse of ip")
                 .isEqualTo(501);
@@ -921,7 +880,6 @@ public class SMTPServerTest {
             smtpProtocol1.setSender(mail);
             smtpProtocol1.addRecipient(rcpt);
 
-            // helo is resolvable. so this should give a 250 code
             assertThat(smtpProtocol1.getReplyCode())
                 .as("Helo accepted")
                 .isEqualTo(250);
@@ -946,7 +904,6 @@ public class SMTPServerTest {
             .as("first connection taken")
             .isTrue();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -998,7 +955,6 @@ public class SMTPServerTest {
             .as("first connection taken")
             .isTrue();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -1007,7 +963,6 @@ public class SMTPServerTest {
 
         String sender1 = "mail_sender1@xfwrqqfgfe.de";
 
-        // Both mail shold
         smtpProtocol1.setSender(sender1);
 
         smtpProtocol1.quit();
@@ -1028,7 +983,6 @@ public class SMTPServerTest {
             .as("first connection taken")
             .isTrue();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -1062,7 +1016,6 @@ public class SMTPServerTest {
             .as("first connection taken")
             .isTrue();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -1083,8 +1036,6 @@ public class SMTPServerTest {
 
         smtpProtocol1.sendShortMessageData("Subject: test\r\n\r\nTest body testMaxRcpt1\r\n");
 
-        // After the data is send the rcpt count is set back to 0.. So a new
-        // mail with rcpt should be accepted
 
         smtpProtocol1.setSender(sender1);
 
@@ -1136,7 +1087,6 @@ public class SMTPServerTest {
         smtpProtocol1.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
 
         smtpProtocol1.sendCommand("ehlo", "abgsfe3rsf.de");
-        // ehlo should not be checked. so this should give a 250 code
         assertThat(smtpProtocol1.getReplyCode())
             .as("ehlo accepted")
             .isEqualTo(250);
@@ -1157,7 +1107,6 @@ public class SMTPServerTest {
     public void testReverseEqualsEhlo() throws Exception {
         smtpConfiguration.setReverseEqualsEhlo();
         smtpConfiguration.setAuthorizedAddresses("192.168.0.1");
-        // temporary alter the loopback resolution
         InetAddress jamesDomain = null;
         try {
             jamesDomain = testSystem.dnsServer.getByName("james.apache.org");
@@ -1175,7 +1124,6 @@ public class SMTPServerTest {
             assertThat(smtpProtocol1.isConnected())
                 .as("first connection taken")
                 .isTrue();
-            // no message there, yet
             assertThat(testSystem.queue.getLastMail())
                 .as("no mail received by mail server")
                 .isNull();
@@ -1188,8 +1136,6 @@ public class SMTPServerTest {
             smtpProtocol1.sendCommand("ehlo", ehlo1);
             smtpProtocol1.setSender(mail);
 
-            // this should give a 501 code cause the ehlo not equals reverse of
-            // ip
             assertThat(smtpProtocol1.getReplyCode())
                 .as("expected error: ehlo not equals reverse of ip")
                 .isEqualTo(501);
@@ -1198,7 +1144,6 @@ public class SMTPServerTest {
             smtpProtocol1.setSender(mail);
             smtpProtocol1.addRecipient(rcpt);
 
-            // ehlo is resolvable. so this should give a 250 code
             assertThat(smtpProtocol1.getReplyCode())
                 .as("ehlo accepted")
                 .isEqualTo(250);
@@ -1221,7 +1166,6 @@ public class SMTPServerTest {
             .as("first connection taken")
             .isTrue();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -1252,7 +1196,6 @@ public class SMTPServerTest {
             .as("first connection taken")
             .isTrue();
 
-        // no message there, yet
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -1292,7 +1235,6 @@ public class SMTPServerTest {
 
     }
 
-    // Test for JAMES-939
     @Test
     public void testAuth() throws Exception {
         smtpConfiguration.setAuthorizedAddresses("128.0.0.1/8");
@@ -1335,7 +1277,6 @@ public class SMTPServerTest {
 
         smtpProtocol.sendCommand("AUTH PLAIN");
         smtpProtocol.sendCommand(Base64.getEncoder().encodeToString(("\0" + noexistUserName + "\0pwd\0").getBytes(UTF_8)));
-        // smtpProtocol.sendCommand(noexistUserName+"pwd".toCharArray());
         assertThat(smtpProtocol.getReplyCode())
             .as("expected error")
             .isEqualTo(535);
@@ -1366,7 +1307,6 @@ public class SMTPServerTest {
 
         smtpProtocol.quit();
 
-        // mail was propagated by SMTPServer
         assertThat(testSystem.queue.getLastMail())
             .as("mail received by mail server")
             .isNotNull();
@@ -1407,7 +1347,6 @@ public class SMTPServerTest {
 
         smtpProtocol.quit();
 
-        // mail was propagated by SMTPServer
         assertThat(testSystem.queue.getLastMail())
             .as("mail received by mail server")
             .isNotNull();
@@ -1452,8 +1391,6 @@ public class SMTPServerTest {
 
         smtpProtocol.sendCommand("AUTH PLAIN");
         smtpProtocol.sendCommand("canNotDecode");
-        // RFC 4954 distinguishes malformed AUTH exchange data from invalid credentials:
-        // this payload has no valid PLAIN separators, so 501 is more accurate than 535.
         assertThat(smtpProtocol.getReplyString())
             .contains("501 Could not decode parameters for AUTH PLAIN");
     }
@@ -1494,14 +1431,12 @@ public class SMTPServerTest {
 
         smtpProtocol.quit();
 
-        // mail was propagated by SMTPServer
         assertThat(testSystem.queue.getLastMail())
             .as("mail received by mail server")
             .isNotNull();
     }
 
 
-    // CF JAMES-4040
     @Test
     public void shouldBeCompatibleWithEMClient() throws Exception {
         smtpConfiguration.setAuthorizedAddresses("128.0.0.1/8");
@@ -1566,7 +1501,6 @@ public class SMTPServerTest {
 
         smtpProtocol.quit();
 
-        // mail was propagated by SMTPServer
         assertThat(testSystem.queue.getLastMail())
             .as("mail received by mail server")
             .isNotNull();
@@ -1612,7 +1546,6 @@ public class SMTPServerTest {
 
         smtpProtocol.quit();
 
-        // mail was not propagated by SMTPServer
         assertThat(testSystem.queue.getLastMail())
             .as("mail received by mail server")
             .isNull();
@@ -1670,7 +1603,6 @@ public class SMTPServerTest {
 
         smtpProtocol.quit();
 
-        // mail was propagated by SMTPServer
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -1694,7 +1626,6 @@ public class SMTPServerTest {
 
         smtpProtocol.quit();
 
-        // mail was propagated by SMTPServer
         assertThat(testSystem.queue.getLastMail())
             .as("no mail received by mail server")
             .isNull();
@@ -1721,7 +1652,7 @@ public class SMTPServerTest {
 
     @Test
     public void testHandleAnnouncedMessageSizeLimitExceeded() throws Exception {
-        smtpConfiguration.setMaxMessageSize(1); // set message limit to 1kb
+        smtpConfiguration.setMaxMessageSize(1);
         init(smtpConfiguration);
 
         SMTPClient smtpProtocol = new SMTPClient();
@@ -1743,7 +1674,7 @@ public class SMTPServerTest {
 
     @Test
     public void announcedMessageSizeLimitExceededShouldBeRespondedWithConfiguredMessage() throws Exception {
-        smtpConfiguration.setMaxMessageSize(1); // set message limit to 1kb
+        smtpConfiguration.setMaxMessageSize(1);
         smtpConfiguration.setOversizedMailMessage("Votre message est trop volumineux");
         init(smtpConfiguration);
 
@@ -1760,7 +1691,7 @@ public class SMTPServerTest {
 
     @Test
     public void testHandleMessageSizeLimitExceeded() throws Exception {
-        smtpConfiguration.setMaxMessageSize(1); // set message limit to 1kb
+        smtpConfiguration.setMaxMessageSize(1);
         init(smtpConfiguration);
 
         SMTPClient smtpProtocol = new SMTPClient();
@@ -1773,20 +1704,18 @@ public class SMTPServerTest {
         smtpProtocol.addRecipient("mail@localhost");
 
         Writer wr = smtpProtocol.sendMessageData();
-        // create Body with more than 1kb . 502
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
         wr.write(
                 "1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100\r\n");
-        // second line
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
-        wr.write("123456781012345678201\r\n"); // 521 + CRLF = 523 + 502 => 1025
+        wr.write("123456781012345678201\r\n");
         wr.close();
 
         assertThat(smtpProtocol.completePendingCommand())
@@ -1800,7 +1729,7 @@ public class SMTPServerTest {
 
     @Test
     public void testHandleMessageSizeLimitRespected() throws Exception {
-        smtpConfiguration.setMaxMessageSize(1); // set message limit to 1kb
+        smtpConfiguration.setMaxMessageSize(1);
         init(smtpConfiguration);
 
         SMTPClient smtpProtocol = new SMTPClient();
@@ -1813,7 +1742,6 @@ public class SMTPServerTest {
         smtpProtocol.addRecipient("mail@localhost");
 
         Writer wr = smtpProtocol.sendMessageData();
-        // create Body with less than 1kb
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
@@ -1824,7 +1752,7 @@ public class SMTPServerTest {
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
         wr.write("1234567810123456782012345678301234567840123456785012345678601234567870123456788012345678901234567100");
-        wr.write("1234567810123456782012\r\n"); // 1022 + CRLF = 1024
+        wr.write("1234567810123456782012\r\n");
         wr.close();
 
         assertThat(smtpProtocol.completePendingCommand())
@@ -1835,7 +1763,6 @@ public class SMTPServerTest {
             .isEqualTo(250);
 
     }
-    // Check if auth users get not rejected cause rbl. See JAMES-566
 
     @Test
     public void testDNSRBLNotRejectAuthUser() throws Exception {
@@ -1865,7 +1792,6 @@ public class SMTPServerTest {
         String userName = USER_LOCALHOST;
         String sender = USER_LOCALHOST;
 
-        //smtpProtocol.setSender(sender);
 
         testSystem.usersRepository.addUser(Username.of(userName), "pwd");
 
@@ -1889,7 +1815,6 @@ public class SMTPServerTest {
 
         smtpProtocol.quit();
 
-        // mail was propagated by SMTPServer
         assertThat(testSystem.queue.getLastMail())
             .as("mail received by mail server")
             .isNotNull();
@@ -1920,7 +1845,6 @@ public class SMTPServerTest {
 
         smtpProtocol.quit();
 
-        // mail was rejected by SMTPServer
         assertThat(testSystem.queue.getLastMail())
             .as("mail reject by mail server")
             .isNull();
@@ -1995,7 +1919,6 @@ public class SMTPServerTest {
         smtpProtocol.quit();
     }
 
-    // See http://www.ietf.org/rfc/rfc2920.txt 4: Examples
     @Test
     public void testPipelining() throws Exception {
         StringBuilder buf = new StringBuilder();
@@ -2052,7 +1975,6 @@ public class SMTPServerTest {
         client.close();
     }
 
-    // See http://www.ietf.org/rfc/rfc2920.txt 4: Examples
     @Test
     public void testRejectAllRCPTPipelining() throws Exception {
         StringBuilder buf = new StringBuilder();

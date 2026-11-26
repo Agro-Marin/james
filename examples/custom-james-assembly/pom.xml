@@ -66,9 +66,7 @@
             <mainClass>org.apache.james.examples.CustomJamesServerMain</mainClass>
             <ports>
               <port>25</port>
-              <!-- JMAP -->
               <port>143</port>
-              <!-- IMAP -->
             </ports>
             <appRoot>/root</appRoot>
             <jvmFlags>

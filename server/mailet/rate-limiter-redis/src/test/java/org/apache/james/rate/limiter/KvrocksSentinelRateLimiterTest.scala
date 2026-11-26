@@ -73,18 +73,13 @@ class KvrocksSentinelRateLimiterTest {
 
   @Test
   def rateLimitShouldWorkNormallyAfterFailoverComplete(kvrocksSentinel: KvrocksSentinel): Unit = {
-    // Before failover, the rate limit should be working normally
     assertThat(SMono(rateLimiter.rateLimit(TestKey("key" + UUID.randomUUID().toString), 5)).block())
       .isEqualTo(RateExceeded)
 
-    // Pause first sentinel node
     kvrocksSentinel.redisSentinelContainerList().pauseFirstNode()
-    // Give stop master node
     kvrocksSentinel.kvrocksMasterReplicaContainerList().pauseMasterNode()
-    // Sleep for a while to let sentinel detect the failover. Here is 5 seconds
     Thread.sleep(5000)
 
-    // After failover, the rate limit should be working normally
     Awaitility.await()
       .pollInterval(2, TimeUnit.SECONDS)
       .atMost(100, TimeUnit.SECONDS)

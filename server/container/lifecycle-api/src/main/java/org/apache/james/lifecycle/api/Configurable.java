@@ -23,9 +23,6 @@ import org.apache.commons.configuration2.HierarchicalConfiguration;
 import org.apache.commons.configuration2.ex.ConfigurationException;
 import org.apache.commons.configuration2.tree.ImmutableNode;
 
-/**
- * Classes which needs to access the configuration should implement this
- */
 public interface Configurable extends Startable {
 
     /**

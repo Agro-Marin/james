@@ -98,7 +98,6 @@ class DNSJavaServiceTest {
                 .when(mockedCache).lookupRecords(any(Name.class), anyInt(), anyInt());
         dnsServer.setCache(mockedCache);
 
-        // a.setSearchPath(new String[] { "searchdomain.com." });
         Collection<String> records = dnsServer.findMXRecords("nomx.dnstest.com.");
         assertThat(records.size()).isEqualTo(1);
         assertThat(records.iterator().next()).isEqualTo("nomx.dnstest.com.");
@@ -110,13 +109,9 @@ class DNSJavaServiceTest {
                 .when(mockedCache).lookupRecords(any(Name.class), anyInt(), anyInt());
         dnsServer.setCache(mockedCache);
 
-        // a.setSearchPath(new String[] { "searchdomain.com." });
         Collection<String> records = dnsServer.findMXRecords("badmx.dnstest.com.");
         assertThat(records.size()).isEqualTo(1);
         assertThat(records.iterator().next()).isEqualTo("badhost.dnstest.com.");
-        // Iterator<HostAddress> it =
-        // dnsServer.getSMTPHostAddresses("badmx.dnstest.com.");
-        // assertFalse(it.hasNext());
     }
 
     @Test
@@ -125,7 +120,6 @@ class DNSJavaServiceTest {
                 .when(mockedCache).lookupRecords(any(Name.class), anyInt(), anyInt());
         dnsServer.setCache(mockedCache);
 
-        // dnsServer.setLookupper(new ZoneLookupper(z));
         Collection<String> records = dnsServer.findMXRecords("www.pippo.com.");
         assertThat(records.size()).isEqualTo(1);
         assertThat(records.iterator().next()).isEqualTo("pippo.com.inbound.mxlogic.net.");
@@ -137,7 +131,6 @@ class DNSJavaServiceTest {
                 .when(mockedCache).lookupRecords(any(Name.class), anyInt(), anyInt());
         dnsServer.setCache(mockedCache);
 
-        // dnsServer.setLookupper(new ZoneLookupper(z));
         Collection<String> res = dnsServer.findMXRecords("test-zone.com.");
         try {
             res.add("");
@@ -149,16 +142,12 @@ class DNSJavaServiceTest {
         assertThat(res.iterator().next()).isEqualTo("mail.test-zone.com.");
     }
 
-    /**
-     * Test for JAMES-1251
-     */
     @Test
     void testTwoMXSamePrio() throws Exception {
         doAnswer(new ZoneCacheLookupRecordsAnswer(loadZone("two-mx.sameprio.")))
                 .when(mockedCache).lookupRecords(any(Name.class), anyInt(), anyInt());
         dnsServer.setCache(mockedCache);
 
-        // a.setSearchPath(new String[] { "searchdomain.com." });
         Collection<String> records = dnsServer.findMXRecords("two-mx.sameprio.");
         assertThat(records.size()).isEqualTo(2);
         assertThat(records.contains("mx1.two-mx.sameprio.")).isTrue();
@@ -171,7 +160,6 @@ class DNSJavaServiceTest {
                 .when(mockedCache).lookupRecords(any(Name.class), anyInt(), anyInt());
         dnsServer.setCache(mockedCache);
 
-        // a.setSearchPath(new String[] { "searchdomain.com." });
         ArrayList<String> records = new ArrayList<>(dnsServer.findMXRecords("three-mx.bar."));
         assertThat(records.size()).isEqualTo(3);
         assertThat(records.contains("mx1.three-mx.bar.")).isTrue();
@@ -180,15 +168,11 @@ class DNSJavaServiceTest {
 
     }
 
-    /**
-     * Test for JAMES-1251
-     */
     @Test
     void testTwoMXDifferentPrio() throws Exception {
         doAnswer(new ZoneCacheLookupRecordsAnswer(loadZone("two-mx.differentprio.")))
                 .when(mockedCache).lookupRecords(any(Name.class), anyInt(), anyInt());
         dnsServer.setCache(mockedCache);
-        // a.setSearchPath(new String[] { "searchdomain.com." });
         Collection<String> records = dnsServer.findMXRecords("two-mx.differentprio.");
         assertThat(records.size()).isEqualTo(2);
         assertThat(records.contains("mx1.two-mx.differentprio.")).isTrue();
@@ -196,16 +180,12 @@ class DNSJavaServiceTest {
 
     }
 
-    /**
-     * Test for JAMES-1251
-     */
     @Test
     void testOneMX() throws Exception {
         doAnswer(new ZoneCacheLookupRecordsAnswer(loadZone("one-mx.bar.")))
                 .when(mockedCache).lookupRecords(any(Name.class), anyInt(), anyInt());
         dnsServer.setCache(mockedCache);
 
-        // a.setSearchPath(new String[] { "searchdomain.com." });
         Collection<String> records = dnsServer.findMXRecords("one-mx.bar.");
         assertThat(records.size()).isEqualTo(1);
         assertThat(records.contains("mx1.one-mx.bar.")).isTrue();
@@ -252,14 +232,6 @@ class DNSJavaServiceTest {
                 .isInstanceOf(UnsupportedOperationException.class);
     }
 
-    /*
-     * public void testCNAMEasMXrecords() throws Exception { // Zone z =
-     * loadZone("brandilyncollins.com."); dnsServer.setResolver(null);
-     * dnsServer.setCache(new ZoneCache("brandilyncollins.com.")); //
-     * dnsServer.setLookupper(new ZoneLookupper(z)); //Iterator<HostAddress>
-     * records = dnsServer.getSMTPHostAddresses("brandilyncollins.com.");
-     * //assertEquals(true, records.hasNext()); }
-     */
 
     private static Zone loadZone(String zoneName) throws IOException {
         String zoneFilename = zoneName + "zone";

@@ -1,5 +1,4 @@
 routes:
-  #  OIDC authentication endpoints
   -
     id: jmap
     uri: /oidc/jmap
@@ -128,7 +127,6 @@ routes:
             Location: "/oidc/jmap/session"
             X-User-Secret: ${{X_USER_SECRET}}
 
-  #  Basic authentication endpoints
   - id: jmap_session_basic_auth
     uri: /jmap/session
     service_id: jmap_service_basic_auth
@@ -228,11 +226,11 @@ plugin_configs:
     plugins:
       limit-req:
         rate: 100
-        burst: 50 # number of requests above 100 and below 150 per seconds will be delayed. Above 150 will be rejected
+        burst: 50
         key: "server_addr"
       api-breaker:
         break_response_code: 503
-        max_breaker_sec: 300 # should be var: JMAP_CIRCUIT_BREAKER_TIMEOUT
+        max_breaker_sec: 300
         unhealthy:
           http_statuses:
             - 500
@@ -240,7 +238,7 @@ plugin_configs:
             - 502
             - 503
             - 504
-          failures: 3  # should be var: JMAP_CIRCUIT_BREAKER_MAXERRORS
+          failures: 3
         healthy:
           successes: 1
       ext-plugin-pre-req:
@@ -258,4 +256,3 @@ plugin_configs:
         conf:
           - name: RewriteXUserFilter
             value: 'post'
-#END

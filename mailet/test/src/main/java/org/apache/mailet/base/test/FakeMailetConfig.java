@@ -26,9 +26,6 @@ import java.util.Properties;
 import org.apache.mailet.MailetConfig;
 import org.apache.mailet.MailetContext;
 
-/**
- * MailetConfig over Properties
- */
 public class FakeMailetConfig implements MailetConfig {
 
     public static Builder builder() {

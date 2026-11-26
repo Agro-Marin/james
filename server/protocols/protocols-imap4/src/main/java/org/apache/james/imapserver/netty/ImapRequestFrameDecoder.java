@@ -149,21 +149,15 @@ public class ImapRequestFrameDecoder extends ByteToMessageDecoder implements Net
     private Optional<ImapMessage> parseImapMessage(ChannelHandlerContext ctx, ByteBuf in, Map<String, Object> attachment, ParseAttempt attempt, int readerIndex) throws DecodingException {
         ImapSession session = ctx.channel().attr(IMAP_SESSION_ATTRIBUTE_KEY).get();
 
-        // check if the session was removed before to prevent a harmless NPE. See JAMES-1312
-        // Also check if the session was logged out if so there is not need to try to decode it. See JAMES-1341
         if (session != null && session.getState() != ImapSessionState.LOGOUT) {
             try {
 
                 ImapMessage message = decoder.decode(attempt.reader(), session);
 
-                // if size is != -1 the case was a literal. if thats the case we
-                // should not consume the line
-                // See JAMES-1199
                 if (attempt.size() == -1) {
                     try {
                         attempt.reader().consumeLine();
                     } catch (DecodingException | NettyImapRequestLineReader.NotEnoughDataException e) {
-                        // Silent
                     }
                 }
 
@@ -176,12 +170,9 @@ public class ImapRequestFrameDecoder extends ByteToMessageDecoder implements Net
                 }
                 return Optional.of(message);
             } catch (NettyImapRequestLineReader.NotEnoughDataException e) {
-                // this exception was thrown because we don't have enough data yet
                 requestMoreData(ctx, in, attachment, e.getNeededSize(), readerIndex);
             }
         } else {
-            // The session was null so may be the case because the channel was already closed but there were still bytes in the buffer.
-            // We now try to disconnect the client if still connected
             if (ctx.channel().isActive()) {
                 ChannelImapResponseWriter.closeAfterWrites(ctx.channel());
             }
@@ -189,11 +180,6 @@ public class ImapRequestFrameDecoder extends ByteToMessageDecoder implements Net
         return Optional.empty();
     }
 
-    /**
-     * The command may not have used everything it was offered: the tail can already be the next
-     * pipelined command. Advance Netty's cumulation past what was actually consumed only, so the
-     * remainder is decoded as a command of its own instead of being dropped (see #3144).
-     */
     private void commitConsumedBytes(ByteBuf in, ParseAttempt attempt) {
         if (in != null && attempt.buffer() != null) {
             in.skipBytes(Math.max(0, attempt.buffer().readerIndex() - attempt.pendingSize()));
@@ -201,35 +187,25 @@ public class ImapRequestFrameDecoder extends ByteToMessageDecoder implements Net
     }
 
     private void requestMoreData(ChannelHandlerContext ctx, ByteBuf in, Map<String, Object> attachment, int neededData, int readerIndex) {
-        // Everything we could offer was not enough, so the rest has to come from the network:
-        // keep all of `in` and retry the whole parse once more bytes arrive.
         in.readerIndex(readerIndex);
         byte[] bytes = new byte[in.readableBytes()];
         in.readBytes(bytes);
         pending.add(bytes);
 
-        // NEEDED_DATA keeps its historical meaning: how many bytes must still arrive from the
-        // network, beyond everything now held in `pending`. The reader that threw counted from
-        // the start of `pending`, so rebase to that delta - uploadToAFile()'s completion check
-        // relies on it. UNKNOWN_SIZE is a sentinel, not a count: pass it through untouched.
         if (neededData == NettyImapRequestLineReader.NotEnoughDataException.UNKNOWN_SIZE) {
             attachment.put(NEEDED_DATA, neededData);
         } else {
             attachment.put(NEEDED_DATA, neededData - pending.stream().mapToInt(b -> b.length).sum());
         }
 
-        // SwitchableDelimiterBasedFrameDecoder added further to JAMES-1436.
         disableFraming(ctx);
     }
 
     private ParseAttempt obtainReader(ChannelHandlerContext ctx, ByteBuf in, Map<String, Object> attachment, int readerIndex) throws IOException {
-        // check if we failed before and if we already know how much data we
-        // need to sucess next run
         final Object rawSize = attachment.get(NEEDED_DATA);
         boolean retry = rawSize != null;
         int size = retry ? (Integer) rawSize : NettyImapRequestLineReader.NotEnoughDataException.UNKNOWN_SIZE;
 
-        // check if we have a inMemorySize limit and if so if the expected size will fit into it
         if (size != NettyImapRequestLineReader.NotEnoughDataException.UNKNOWN_SIZE
             && inMemorySizeLimit > 0 && inMemorySizeLimit < size) {
 
@@ -239,8 +215,6 @@ public class ImapRequestFrameDecoder extends ByteToMessageDecoder implements Net
                 throw new IOException("Attempt to write a too big chunk into a file. " + size + " and limit " + literalSizeLimit);
             }
 
-            // ok seems like it will not fit in the memory limit so we
-            // need to store it in a temporary file
             uploadToAFile(ctx, in, attachment, size, readerIndex);
             return null;
         }
@@ -269,8 +243,6 @@ public class ImapRequestFrameDecoder extends ByteToMessageDecoder implements Net
     private void uploadToAFile(ChannelHandlerContext ctx, ByteBuf in, Map<String, Object> attachment, int size, int readerIndex) throws IOException {
         Pair<Sinks.Many<byte[]>, AtomicInteger> sink;
 
-        // check if we have created a temporary file already or if
-        // we need to create a new one
         if (attachment.containsKey(SINK)) {
             sink = (Pair<Sinks.Many<byte[]>, AtomicInteger>) attachment.get(SINK);
         } else {
@@ -289,15 +261,10 @@ public class ImapRequestFrameDecoder extends ByteToMessageDecoder implements Net
                         fileChunkConsumer.finalizeDataTransfer();
                         ImapRequestLineReader reader = new NettyStreamImapRequestLineReader(ctx.channel(), fileChunkConsumer.getFile(), RETRY, maxFrameLength);
 
-                        // Remove ongoing subscription: now on lifecycle of the message will be managed by ImapChannelUpstreamHandler.
-                        // Not doing this causes IDLEd IMAP connections to clear IMAP append literal while they are processed.
                         Object removed = attachment.remove(SUBSCRIPTION);
                         try {
                             Optional<ImapMessage> message = parseImapMessage(ctx, null, attachment,
                                 new ParseAttempt(reader, size, null, 0), readerIndex);
-                            // The temp file is only handed over when the decoded command can release it
-                            // (APPEND, REPLACE). A BAD response, or a session that went away while the
-                            // literal was being buffered, leaves nobody to do it.
                             boolean isNotClosable = message.filter(Closeable.class::isInstance).isEmpty();
                             if (isNotClosable) {
                                 fileChunkConsumer.discard();
@@ -311,7 +278,6 @@ public class ImapRequestFrameDecoder extends ByteToMessageDecoder implements Net
                         }
                     });
             attachment.put(SUBSCRIPTION, (Disposable) () -> {
-                // Clear the file if the connection is reset while buffering the litteral.
                 subscribe.dispose();
                 fileChunkConsumer.discard();
             });
@@ -406,7 +372,6 @@ public class ImapRequestFrameDecoder extends ByteToMessageDecoder implements Net
                 try {
                     outputStream.close();
                 } catch (IOException ignored) {
-                    //ignore exception during close
                 }
                 throw new RuntimeException(e);
             }
@@ -418,7 +383,6 @@ public class ImapRequestFrameDecoder extends ByteToMessageDecoder implements Net
                 outputStream.flush();
                 outputStream.close();
             } catch (IOException ignored) {
-                //ignore exception during close
             }
         }
 

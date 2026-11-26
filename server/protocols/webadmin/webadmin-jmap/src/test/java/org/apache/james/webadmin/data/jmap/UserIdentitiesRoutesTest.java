@@ -98,7 +98,6 @@ class UserIdentitiesRoutesTest {
 
     @Test
     void listIdentitiesShouldReturnBothCustomAndServerSetIdentities() throws Exception {
-        // identity: server set
         Mockito.when(identityFactory.listIdentities(BOB))
             .thenReturn(Flux.just(IdentityRepositoryTest.IDENTITY1()));
 
@@ -113,7 +112,6 @@ class UserIdentitiesRoutesTest {
             Optional.of("textSignature 1"),
             Optional.of("htmlSignature 1"));
 
-        // identity: custom
         Mono.from(identityRepository.save(BOB, creationRequest)).block();
 
         String response = when()
@@ -184,7 +182,6 @@ class UserIdentitiesRoutesTest {
 
     @Test
     void listIdentitiesShouldSupportDefaultParam() throws Exception {
-        // identity: server set
         Mockito.when(identityFactory.listIdentities(BOB))
             .thenReturn(Flux.just(IdentityRepositoryTest.IDENTITY1()));
 
@@ -208,7 +205,6 @@ class UserIdentitiesRoutesTest {
             Optional.of("textSignature 2"),
             Optional.of("htmlSignature 2"));
 
-        // identity: custom
         Mono.from(identityRepository.save(BOB, creationRequest1)).block();
         Mono.from(identityRepository.save(BOB, creationRequest2)).block();
 
@@ -334,7 +330,6 @@ class UserIdentitiesRoutesTest {
         assertThat(Flux.from(identityRepository.list(BOB)).collectList().block())
             .hasSize(2);
 
-        // verify by api get user identities
         String response = when()
             .get(String.format(GET_IDENTITIES_USERS_PATH, BOB.asString()))
         .then()
@@ -389,7 +384,6 @@ class UserIdentitiesRoutesTest {
         assertThat(Flux.from(identityRepository.list(BOB)).collectList().block())
             .hasSize(2);
 
-        // verify by api get user identities
         String response = when()
             .get(String.format(GET_IDENTITIES_USERS_PATH, BOB.asString()))
         .then()
@@ -549,7 +543,6 @@ class UserIdentitiesRoutesTest {
         .then()
             .statusCode(HttpStatus.NO_CONTENT_204);
 
-        // verify by api get user identities
         String response = when()
             .get(String.format(GET_IDENTITIES_USERS_PATH, BOB.asString()))
         .then()
@@ -789,7 +782,6 @@ class UserIdentitiesRoutesTest {
             .then()
             .statusCode(HttpStatus.NO_CONTENT_204);
 
-        // verify by api get user identities
         String response = when()
             .get(String.format(GET_IDENTITIES_USERS_PATH, BOB.asString()))
         .then()

@@ -68,11 +68,9 @@ public class PostgresMailboxMapperTest extends MailboxMapperTest {
 
         Mailbox mailbox = mailboxMapper.create(benwaInboxPath, UidValidity.of(43)).block();
 
-        // increase modSeq
         ModSeq nextModSeq = new PostgresModSeqProvider.Factory(postgresExtension.getExecutorFactory()).create(MailboxSessionUtil.create(benwa))
             .nextModSeqReactive(mailbox.getMailboxId()).block();
 
-        // increase lastUid
         MessageUid nextUid = new PostgresUidProvider.Factory(postgresExtension.getExecutorFactory()).create(MailboxSessionUtil.create(benwa))
             .nextUidReactive(mailbox.getMailboxId()).block();
 

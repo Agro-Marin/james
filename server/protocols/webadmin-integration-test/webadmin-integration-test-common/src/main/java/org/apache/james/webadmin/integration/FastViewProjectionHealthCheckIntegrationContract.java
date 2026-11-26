@@ -116,7 +116,7 @@ public abstract class FastViewProjectionHealthCheckIntegrationContract {
 
         makeHealthCheckDegraded(guiceJamesServer);
 
-        IntStream.rangeClosed(1, 3) // Will miss at the first time as we cleared the preview
+        IntStream.rangeClosed(1, 3)
             .forEach(counter -> aliceReadLastMessage());
 
         webAdminApi.when()
@@ -210,7 +210,6 @@ public abstract class FastViewProjectionHealthCheckIntegrationContract {
     }
 
     private void aliceReadLastMessage() {
-        // read with fast view
         with()
             .auth().basic(aliceCredential.username().asString(), aliceCredential.password())
             .header(ACCEPT_JMAP_RFC_HEADER)

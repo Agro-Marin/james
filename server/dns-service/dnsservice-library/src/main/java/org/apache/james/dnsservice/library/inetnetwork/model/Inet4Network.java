@@ -27,14 +27,8 @@ import org.apache.james.dnsservice.library.inetnetwork.InetNetworkBuilder;
 
 public class Inet4Network implements InetNetwork {
 
-    /**
-     * The IP address on which a subnet mask is applied.
-     */
     private final InetAddress network;
 
-    /**
-     * The subnet mask to apply on the IP address.
-     */
     private final InetAddress netmask;
 
     /**

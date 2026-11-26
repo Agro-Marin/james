@@ -47,7 +47,6 @@ public interface DeduplicationBlobStoreContract {
     String SHORT_STRING = "toto";
     /** The SHA-256 of {@link #SHORT_STRING}, which every content addressed store spells its id from. */
     byte[] SHORT_STRING_HASH = BaseEncoding.base64Url().decode("MfemXjFVhqwZi9eYtmKc5JA9CJlHbVdBqfMuLlIbamY=");
-    /** That hash, truncated and spelled at the entropy the tests run with: "MfemXjFVhqwZi9eYtmKc5A" at the default 128 bits. */
     String SHORT_STRING_BLOB_ID = new BlobIdEncoding(BaseEncoding.base64Url()).encode(BlobIdEntropy.truncate(SHORT_STRING_HASH));
 
     BlobStore testee();
@@ -85,9 +84,6 @@ public interface DeduplicationBlobStoreContract {
         BucketName defaultBucketName = store.getDefaultBucketName();
 
         BlobId blobId = Mono.from(store.save(defaultBucketName, new ByteArrayInputStream(SHORT_BYTEARRAY), storagePolicy)).block();
-        // This fix is ok because it will only affect deduplication, after this change the same content might be assigned a different blobid
-        // and thus might be duplicated in the store. No data can be lost since no api allows for externally deterministic blob id construction
-        // before this change.
         assertThat(blobId).isEqualTo(blobIdFactory().of(SHORT_STRING_BLOB_ID));
     }
 }

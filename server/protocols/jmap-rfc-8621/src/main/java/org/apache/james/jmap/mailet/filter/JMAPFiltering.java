@@ -42,17 +42,6 @@ import com.google.common.collect.ImmutableList;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Mailet for applying JMAP filtering to incoming email.
- *
- * Users are able to set their personal filtering rules using JMAP setFilter/getFilter methods.
- *
- * Configuring this mailet in the 'transport' processor is mandatory when running a JMAP server.
- *
- * Example:
- *
- *  &lt;mailet match="RecipientIsLocal" class="org.apache.james.jmap.mailet.filter.JMAPFiltering"/&gt;
- */
 public class JMAPFiltering extends GenericMailet {
     static final ProcessingState RRT_ERROR = new ProcessingState("rrt-error");
     private final Logger logger = LoggerFactory.getLogger(JMAPFiltering.class);

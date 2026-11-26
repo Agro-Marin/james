@@ -45,10 +45,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * This class can be used to reject email with bogus MX which is send from a
- * authorized user or an authorized network.
- */
 public class ValidRcptMX implements RcptHook, ProtocolHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(ValidRcptMX.class);
 
@@ -75,7 +71,6 @@ public class ValidRcptMX implements RcptHook, ProtocolHandler {
 
         Domain domain = rcpt.getDomain();
 
-        // Email should be deliver local
         if (!domain.equals(Domain.LOCALHOST)) {
 
             Iterator<String> mx;
@@ -92,7 +87,6 @@ public class ValidRcptMX implements RcptHook, ProtocolHandler {
                     try {
                         String ip = dnsService.getByName(mxRec).getHostAddress();
 
-                        // Check for invalid MX
                         if (bNetwork.matchInetNetwork(ip)) {
                             return HookResult.builder()
                                 .hookReturnCode(HookReturnCode.deny())
@@ -102,7 +96,6 @@ public class ValidRcptMX implements RcptHook, ProtocolHandler {
                                 .build();
                         }
                     } catch (UnknownHostException e) {
-                        // Ignore this
                     }
                 }
             }

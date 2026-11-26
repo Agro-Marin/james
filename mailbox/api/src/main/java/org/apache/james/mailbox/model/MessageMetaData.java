@@ -52,19 +52,10 @@ public class MessageMetaData {
         return flags;
     }
 
-    /**
-     * Return the size in bytes
-     */
     public long getSize() {
         return size;
     }
 
-    /**
-     * <p>
-     * IMAP defines this as the time when the message has arrived to the server
-     * (by smtp). Clients are also allowed to set the internalDate on append.
-     * </p>
-     */
     public Date getInternalDate() {
         return internalDate;
     }
@@ -85,10 +76,6 @@ public class MessageMetaData {
         return threadId;
     }
 
-    /**
-     * Return the modify-sequence number of the message. This is kind of optional and the mailbox
-     * implementation may not support this. If so it will return -1
-     */
     public ModSeq getModSeq() {
         return modSeq;
     }

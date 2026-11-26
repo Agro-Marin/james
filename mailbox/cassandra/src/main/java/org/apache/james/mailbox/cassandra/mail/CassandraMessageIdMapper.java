@@ -260,7 +260,6 @@ public class CassandraMessageIdMapper implements MessageIdMapper {
     }
 
     private Mono<Void> retrieveAndDeleteIndices(CassandraMessageId messageId, Optional<CassandraId> mailboxId) {
-        // Retry reading the source of truth: a failure here would otherwise turn a move into a copy.
         return imapUidDAO.retrieve(messageId, mailboxId, chooseReadConsistencyUponWrites())
             .retryWhen(Retry.backoff(MAX_RETRY, MIN_RETRY_BACKOFF).maxBackoff(MAX_RETRY_BACKOFF))
             .map(CassandraMessageMetadata::getComposedMessageId)

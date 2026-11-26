@@ -72,7 +72,7 @@ public class DKIMHookIntegrationTest {
         server.write(ByteBuffer.wrap(("RCPT TO: <user@" + DOMAIN.asString() + ">\r\n").getBytes(StandardCharsets.UTF_8)));
         readBytes(server);
         server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-        readBytes(server); // needed to synchronize
+        readBytes(server);
         server.write(ByteBuffer.wrap(("header:value\r\n\r\nbody").getBytes(StandardCharsets.UTF_8)));
         server.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
         server.write(ByteBuffer.wrap((".").getBytes(StandardCharsets.UTF_8)));
@@ -97,7 +97,7 @@ public class DKIMHookIntegrationTest {
         server.write(ByteBuffer.wrap(("RCPT TO: <user@" + DOMAIN.asString() + ">\r\n").getBytes(StandardCharsets.UTF_8)));
         readBytes(server);
         server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-        readBytes(server); // needed to synchronize
+        readBytes(server);
         server.write(ByteBuffer.wrap(("header:value\r\n\r\nbody").getBytes(StandardCharsets.UTF_8)));
         server.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
         server.write(ByteBuffer.wrap((".").getBytes(StandardCharsets.UTF_8)));
@@ -122,7 +122,7 @@ public class DKIMHookIntegrationTest {
         server.write(ByteBuffer.wrap(("RCPT TO: <user@" + DOMAIN.asString() + ">\r\n").getBytes(StandardCharsets.UTF_8)));
         readBytes(server);
         server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-        readBytes(server); // needed to synchronize
+        readBytes(server);
 
         server.write(ByteBuffer.wrap(ClassLoaderUtils.getSystemResourceAsByteArray("eml/goodDkim.eml")));
 
@@ -149,7 +149,7 @@ public class DKIMHookIntegrationTest {
         server.write(ByteBuffer.wrap(("RCPT TO: <user@" + DOMAIN.asString() + ">\r\n").getBytes(StandardCharsets.UTF_8)));
         readBytes(server);
         server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-        readBytes(server); // needed to synchronize
+        readBytes(server);
 
         server.write(ByteBuffer.wrap(ClassLoaderUtils.getSystemResourceAsByteArray("eml/badDkim.eml")));
 
@@ -176,7 +176,7 @@ public class DKIMHookIntegrationTest {
         server.write(ByteBuffer.wrap(("RCPT TO: <user@" + DOMAIN.asString() + ">\r\n").getBytes(StandardCharsets.UTF_8)));
         readBytes(server);
         server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-        readBytes(server); // needed to synchronize
+        readBytes(server);
 
         server.write(ByteBuffer.wrap(ClassLoaderUtils.getSystemResourceAsByteArray("eml/otherDomainDkim.eml")));
 
@@ -203,7 +203,7 @@ public class DKIMHookIntegrationTest {
         server.write(ByteBuffer.wrap(("RCPT TO: <user@" + DOMAIN.asString() + ">\r\n").getBytes(StandardCharsets.UTF_8)));
         readBytes(server);
         server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-        readBytes(server); // needed to synchronize
+        readBytes(server);
         server.write(ByteBuffer.wrap(("from:<user@" + DOMAIN.asString() + ">\r\n\r\nbody").getBytes(StandardCharsets.UTF_8)));
         server.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
         server.write(ByteBuffer.wrap((".").getBytes(StandardCharsets.UTF_8)));
@@ -228,7 +228,7 @@ public class DKIMHookIntegrationTest {
         server.write(ByteBuffer.wrap(("RCPT TO: <user@" + DOMAIN.asString() + ">\r\n").getBytes(StandardCharsets.UTF_8)));
         readBytes(server);
         server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-        readBytes(server); // needed to synchronize
+        readBytes(server);
         server.write(ByteBuffer.wrap(("from:<user@whatever.com>\r\n\r\nbody").getBytes(StandardCharsets.UTF_8)));
         server.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
         server.write(ByteBuffer.wrap((".").getBytes(StandardCharsets.UTF_8)));
@@ -253,9 +253,8 @@ public class DKIMHookIntegrationTest {
         server.write(ByteBuffer.wrap(("RCPT TO: <user@" + DOMAIN.asString() + ">\r\n").getBytes(StandardCharsets.UTF_8)));
         readBytes(server);
         server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-        readBytes(server); // needed to synchronize
+        readBytes(server);
 
-        // goodDkim.eml has a from header with the local domain
         server.write(ByteBuffer.wrap(ClassLoaderUtils.getSystemResourceAsByteArray("eml/goodDkim.eml")));
 
         server.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
@@ -281,9 +280,8 @@ public class DKIMHookIntegrationTest {
         server.write(ByteBuffer.wrap(("RCPT TO: <user@" + DOMAIN.asString() + ">\r\n").getBytes(StandardCharsets.UTF_8)));
         readBytes(server);
         server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-        readBytes(server); // needed to synchronize
+        readBytes(server);
 
-        // badDkim.eml has a from header with the local domain
         server.write(ByteBuffer.wrap(ClassLoaderUtils.getSystemResourceAsByteArray("eml/badDkim.eml")));
 
         server.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
@@ -309,7 +307,7 @@ public class DKIMHookIntegrationTest {
         server.write(ByteBuffer.wrap(("RCPT TO: <user@" + DOMAIN.asString() + ">\r\n").getBytes(StandardCharsets.UTF_8)));
         readBytes(server);
         server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-        readBytes(server); // needed to synchronize
+        readBytes(server);
 
         server.write(ByteBuffer.wrap(ClassLoaderUtils.getSystemResourceAsByteArray("eml/otherDomainDkimLocalFrom.eml")));
 

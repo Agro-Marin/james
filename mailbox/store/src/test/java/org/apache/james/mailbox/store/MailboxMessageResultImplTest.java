@@ -34,9 +34,6 @@ class MailboxMessageResultImplTest {
     private MessageResultImpl msgResultB;
     private MessageResultImpl msgResultC;
 
-    /**
-     * Initialize name instances
-     */
     @BeforeEach
     void initNames() throws Exception {
         Date dateAB = new Date();

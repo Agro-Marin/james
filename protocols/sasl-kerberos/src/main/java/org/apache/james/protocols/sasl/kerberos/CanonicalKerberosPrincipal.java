@@ -34,7 +34,6 @@ record CanonicalKerberosPrincipal(String components, String realm) {
         String name = principal.getName();
         CanonicalKerberosPrincipal parsed = new CanonicalKerberosPrincipal(name.substring(0, name.length() - realm.length() - 1), realm);
 
-        // The principal is respelled by the parser: reject anything the parser did not read back verbatim.
         if (!authenticationId.equals(parsed.asString())) {
             throw new IllegalArgumentException("GSSAPI authentication identity is not canonical");
         }

@@ -122,9 +122,6 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
                     no(request, responder, HumanReadableText.SEARCH_FAILED);
 
                     if (request.getSearchOperation().getResultOptions().contains(SearchResultOption.SAVE)) {
-                        // Reset the saved sequence-set on a BAD response if the SAVE option was used.
-                        //
-                        // See RFC5182 2.1.Normative Description of the SEARCHRES Extension
                         SearchResUtil.resetSavedSequenceSet(session);
                     }
                     return ReactorUtils.logAsMono(() -> LOGGER.error("Search failed in mailbox {}", selectedMailboxId(session), e));
@@ -136,14 +133,10 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
     }
 
     private Mono<Optional<ModSeq>> computeHighestModSeqIfNeeded(ImapSession session, Responder responder, MessageManager mailbox, MailboxSession msession, Collection<MessageUid> uids) {
-        // Check if the search did contain the MODSEQ searchkey. If so we need to include the highest mod in the response.
-        //
-        // See RFC4551: 3.4. MODSEQ Search Criterion in SEARCH
         if (session.getAttribute(SEARCH_MODSEQ) != null) {
             try {
                 return mailbox.getMetaDataReactive(IGNORE, msession, EnumSet.of(MailboxMetaData.Item.HighestModSeq))
                     .flatMap(metaData -> {
-                        // Enable CONDSTORE as this is a CONDSTORE enabling command
                         condstoreEnablingCommand(session, responder,  metaData, true);
                         return findHighestModSeq(msession, mailbox, MessageRange.toRanges(uids), metaData.getHighestModSeq());
                     })
@@ -194,19 +187,15 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
                 max = ids.getLong(ids.size() - 1);
             }
 
-            // Save the sequence-set for later usage. This is part of SEARCHRES
             if (resultOptions.contains(SearchResultOption.SAVE)) {
                 if (resultOptions.contains(SearchResultOption.ALL) || resultOptions.contains(SearchResultOption.COUNT) || resultOptions.contains(SearchResultOption.PARTIAL)) {
-                    // if the options contain ALL or COUNT we need to save the complete sequence-set
                     SearchResUtil.saveSequenceSet(session, idRanges);
                 } else {
                     List<IdRange> savedRanges = new ArrayList<>();
                     if (resultOptions.contains(SearchResultOption.MIN) && min > 0) {
-                        // Store the MIN
                         savedRanges.add(new IdRange(min));
                     }
                     if (resultOptions.contains(SearchResultOption.MAX) && max > 0) {
-                        // Store the MAX
                         savedRanges.add(new IdRange(max));
                     }
                     SearchResUtil.saveSequenceSet(session, savedRanges.toArray(IdRange[]::new));
@@ -216,7 +205,6 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
                 allRange(resultOptions, idRanges),
                 partialRange(resultOptions, idRanges), highestModSeq, request.getTag(), request.isUseUids(), resultOptions, request.getSearchOperation().getPartialRange());
         } else {
-            // Just save the returned sequence-set as this is not SEARCHRES + ESEARCH
             SearchResUtil.saveSequenceSet(session, idRanges);
             return new SearchResponse(ids, highestModSeq);
         }
@@ -236,9 +224,6 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
         return null;
     }
 
-    /**
-     * Optimization of IdRange.mergeRanges(idsAsRanges) for list of long
-     */
     private IdRange[] asRanges(LongList ids) {
         ids.sort(LongComparators.NATURAL_COMPARATOR);
         List<IdRange> idsAsRanges = new ArrayList<>();
@@ -246,7 +231,6 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
         long highBound = -1;
         for (int i = 0; i < ids.size(); i++) {
             long id = ids.getLong(i);
-            // Initialize
             if (lowBound == -1) {
                 lowBound = id;
                 highBound = id;
@@ -269,7 +253,6 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
 
     private LongList asResults(ImapSession session, boolean useUids, Collection<MessageUid> uids) {
         LongList result = new LongArrayList(uids.size());
-        // Avoid using streams here as the overhead for large search responses is massive.
         if (useUids) {
             for (MessageUid uid: uids) {
                 result.add(uid.asLong());
@@ -292,7 +275,6 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
      * Find the highest mod-sequence number in the given {@link MessageRange}'s.
      */
     private Mono<Optional<ModSeq>> findHighestModSeq(MailboxSession session, MessageManager mailbox, List<MessageRange> ranges, ModSeq currentHighest) {
-        // Reverse loop over the ranges as its more likely that we find a match at the end
         ArrayList<MessageRange> rangesCopy = new ArrayList<>(ranges);
         Collections.reverse(rangesCopy);
         return Flux.fromIterable(rangesCopy)
@@ -348,7 +330,6 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
             return SearchQuery.address(AddressType.From, key.getValue());
         case TYPE_HEADER:
             String value = key.getValue();
-            // Check if header exists if the value is empty. See IMAP-311
             if (value == null || value.length() == 0) {
                 return SearchQuery.headerExists(key.getName());
             } else {
@@ -377,14 +358,12 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
         case TYPE_SENTON:
             return SearchQuery.headerDateOn(ImapConstants.RFC822_DATE, date.toDate(), DateResolution.Day);
         case TYPE_SENTSINCE:
-            // Include the date which is used as search param. See IMAP-293
             Criterion onCrit = SearchQuery.headerDateOn(ImapConstants.RFC822_DATE, date.toDate(), DateResolution.Day);
             Criterion afterCrit = SearchQuery.headerDateAfter(ImapConstants.RFC822_DATE, date.toDate(), DateResolution.Day);
             return SearchQuery.or(onCrit, afterCrit);
         case TYPE_SEQUENCE_SET:
             return sequence(key.getSequenceNumbers(), session);
         case TYPE_SINCE:
-            // Include the date which is used as search param. See IMAP-293
             return SearchQuery.or(SearchQuery.internalDateOn(date.toDate(), DateResolution.Day), SearchQuery.internalDateAfter(date.toDate(), DateResolution.Day));
         case TYPE_SMALLER:
             return SearchQuery.sizeLessThan(key.getSize());
@@ -451,16 +430,11 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
         
         final SelectedMailbox selected = session.getSelected();
 
-        // First of check if we have any messages in the mailbox
-        // if not we don't need to go through all of this
         final List<SearchQuery.UidRange> ranges = new ArrayList<>();
         if (selected.existsCount() > 0) {
             for (IdRange range : sequenceNumbers) {
                 long lowVal = range.getLowVal();
                 long highVal = range.getHighVal();
-                // Take care of "*" and "*:*" values by return the last
-                // message in
-                // the mailbox. See IMAP-289
                 if (lowVal == Long.MAX_VALUE && highVal == Long.MAX_VALUE) {
                     MessageUid highUid = selected.getLastUid().orElse(MessageUid.MIN_VALUE);
 
@@ -473,18 +447,11 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
                         lowUid = selected.getFirstUid();
                     }
 
-                    // The lowVal should never be
-                    // SelectedMailbox.NO_SUCH_MESSAGE but we check for it
-                    // just to be safe
                     if (lowUid.isPresent()) {
                         Optional<MessageUid> highUid = Optional.empty();
                         if (highVal != Long.MAX_VALUE) {
                             highUid = selected.uid((int) highVal);
                             if (!highUid.isPresent()) {
-                                // we requested a message with a MSN higher
-                                // then
-                                // the current msg count. So just use the
-                                // highest uid as max
                                 highUid = selected.getLastUid();
                             }
                         } else {
@@ -508,23 +475,14 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
         
         final SelectedMailbox selected = session.getSelected();
 
-        // First of check if we have any messages in the mailbox
-        // if not we don't need to go through all of this
         final List<SearchQuery.UidRange> ranges = new ArrayList<>();
         if (selected.existsCount() > 0) {
             for (UidRange range : uids) {
                 MessageUid lowVal = range.getLowVal();
                 MessageUid highVal = range.getHighVal();
-                // Take care of "*" and "*:*" values by return the last
-                // message in
-                // the mailbox. See IMAP-289
                 if (lowVal.equals(MessageUid.MAX_VALUE) && highVal.equals(MessageUid.MAX_VALUE)) {
                     ranges.add(new SearchQuery.UidRange(selected.getLastUid().orElse(MessageUid.MIN_VALUE)));
                 } else if (highVal.equals(MessageUid.MAX_VALUE) && selected.getLastUid().orElse(MessageUid.MIN_VALUE).compareTo(lowVal) < 0) {
-                    // Sequence uid ranges which use
-                    // *:<uid-higher-then-last-uid>
-                    // MUST return at least the highest uid in the mailbox
-                    // See IMAP-291
                     ranges.add(new SearchQuery.UidRange(selected.getLastUid().orElse(MessageUid.MIN_VALUE)));
                 } else {
                     ranges.add(new SearchQuery.UidRange(lowVal, highVal));

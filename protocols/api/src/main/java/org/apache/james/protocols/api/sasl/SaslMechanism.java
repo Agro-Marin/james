@@ -19,18 +19,9 @@
 
 package org.apache.james.protocols.api.sasl;
 
-/**
- * Protocol-neutral SASL mechanism.
- */
 public interface SaslMechanism {
-    /**
-     * Returns the SASL mechanism name advertised to clients.
-     */
     String name();
 
-    /**
-     * Starts a new SASL exchange for one client authentication attempt.
-     */
     SaslExchange start(SaslInitialRequest request, SaslAuthenticator authenticator);
 
     /**

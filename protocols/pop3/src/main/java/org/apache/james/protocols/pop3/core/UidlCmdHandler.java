@@ -41,9 +41,6 @@ import org.slf4j.LoggerFactory;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles UIDL command
- */
 public class UidlCmdHandler extends AbstractPOP3CommandHandler implements CapaCapability {
     private static final Logger LOGGER = LoggerFactory.getLogger(UidlCmdHandler.class);
     private static final Collection<String> COMMANDS = ImmutableSet.of("UIDL");
@@ -64,10 +61,6 @@ public class UidlCmdHandler extends AbstractPOP3CommandHandler implements CapaCa
         };
     }
 
-    /**
-     * Handler method called upon receipt of a UIDL command. Returns a listing
-     * of message ids to the client.
-     */
     @Override
     public Response onCommand(POP3Session session, Request request) {
         return metricFactory.decorateSupplierWithTimerMetric("pop3-uidl", () ->

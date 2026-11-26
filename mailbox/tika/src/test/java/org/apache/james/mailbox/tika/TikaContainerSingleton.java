@@ -26,5 +26,4 @@ public class TikaContainerSingleton {
         INSTANCE.start();
     }
 
-    // Cleanup will be performed by test container resource reaper
 }

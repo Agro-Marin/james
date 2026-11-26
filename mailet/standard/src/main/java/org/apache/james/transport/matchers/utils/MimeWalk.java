@@ -40,10 +40,8 @@ import org.slf4j.LoggerFactory;
 
 public class MimeWalk {
     private static final Logger LOGGER = LoggerFactory.getLogger(MimeWalk.class);
-    /** Unzip request parameter. */
     protected static final String UNZIP_REQUEST_PARAMETER = "-z";
 
-    /** Debug request parameter. */
     protected static final String DEBUG_REQUEST_PARAMETER = "-d";
 
     @FunctionalInterface
@@ -52,14 +50,11 @@ public class MimeWalk {
     }
 
     public static class Mask {
-        /** true if the mask starts with a wildcard asterisk */
         private boolean suffixMatch;
 
-        /** file name mask not including the wildcard asterisk */
         private String matchString;
 
         public boolean match(String fileName) {
-            //XXX: file names in mail may contain directory - theoretically
             if (this.suffixMatch) {
                 return fileName.endsWith(this.matchString);
             } else {
@@ -83,7 +78,6 @@ public class MimeWalk {
             while (st.hasMoreTokens()) {
                 String fileName = st.nextToken();
 
-                // check possible parameters at the beginning of the condition
                 if (theMasks.isEmpty() && fileName.equalsIgnoreCase(UNZIP_REQUEST_PARAMETER)) {
                     unzipIsRequested = true;
                     LOGGER.info("zip file analysis requested");
@@ -146,10 +140,6 @@ public class MimeWalk {
      */
     protected boolean matchFound(Part part) throws Exception {
 
-        /*
-         * if there is an attachment and no inline text,
-         * the content type can be anything
-         */
 
         if (part.getContentType() == null ||
             part.getContentType().startsWith("multipart/alternative")) {
@@ -161,7 +151,6 @@ public class MimeWalk {
         try {
             content = part.getContent();
         } catch (UnsupportedEncodingException uee) {
-            // in this case it is not an attachment, so ignore it
             return false;
         }
 
@@ -173,11 +162,11 @@ public class MimeWalk {
                 try {
                     Part bodyPart = multipart.getBodyPart(i);
                     if (matchFound(bodyPart)) {
-                        return true; // matching file found
+                        return true;
                     }
                 } catch (MessagingException e) {
                     anException = e;
-                } // remember any messaging exception and process next bodypart
+                }
             }
         } else {
             if (partMatch.partMatch(part)) {
@@ -185,7 +174,6 @@ public class MimeWalk {
             }
         }
 
-        // if no matching attachment was found and at least one exception was catched rethrow it up
         if (anException != null) {
             throw anException;
         }

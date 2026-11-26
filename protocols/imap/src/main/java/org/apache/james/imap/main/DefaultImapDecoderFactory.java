@@ -27,16 +27,6 @@ import org.apache.james.imap.decode.main.DefaultImapDecoder;
 import org.apache.james.imap.decode.parser.ImapParserFactory;
 import org.apache.james.imap.message.response.UnpooledStatusResponseFactory;
 
-/**
- * Factory class for creating `ImapDecoder` instances.
- * <p>
- * This class is a POJO that manually manages its dependencies.
- * Dependencies are injected through the constructor, which allows for
- * better decoupling and easier testing.
- * <p>
- * The creation of `ImapCommandParserFactory` is handled internally by
- * this factory, based on the provided `UnpooledStatusResponseFactory`.
- */
 public class DefaultImapDecoderFactory implements ImapDecoderFactory {
 
     private final StatusResponseFactory statusResponseFactory;

@@ -36,9 +36,6 @@ import org.apache.james.util.MDCBuilder;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles DELE command
- */
 public class DeleCmdHandler extends AbstractPOP3CommandHandler {
     private static final Collection<String> COMMANDS = ImmutableSet.of("DELE");
 
@@ -70,10 +67,6 @@ public class DeleCmdHandler extends AbstractPOP3CommandHandler {
         return DELETED;
     }
 
-    /**
-     * Handler method called upon receipt of a DELE command. This command
-     * deletes a particular mail message from the mailbox.
-     */
     @Override
     @SuppressWarnings("unchecked")
     public Response onCommand(POP3Session session, Request request) {

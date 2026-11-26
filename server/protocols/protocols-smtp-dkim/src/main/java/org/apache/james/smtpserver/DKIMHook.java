@@ -58,37 +58,6 @@ import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * <p>Hook for verifying DKIM signatures of incoming mails.</p>
- *
- * <p>This hook can be restricted to specific sender domains and authenticate those emails against
- * their DKIM signature. Given a signed outgoing traffic this hook can use operators to accept legitimate
- * emails emmited by their infrastructure but redirected without envelope changes to there own domains by
- * some intermediate third parties. See <a href="https://issues.apache.org/jira/browse/JAMES-4032">JAMES-4032</a> for schemas.</p>
- *
- * <ul>Supported configuration elements:
- *   <li><b>forceCRLF</b>: Should CRLF be forced when computing body hashes.</li>
- *   <li><b>onlyForSenderDomain</b>: If specified, the DKIM checks are applied just for the emails whose MAIL FROM specifies this domain. If unspecified, all emails are checked (default).</li>
- *   <li><b>signatureRequired</b>: If DKIM signature is checked, the absence of signature will generate failure. Defaults to false.</li>
- *   <li><b>expectedDToken</b>: If DKIM signature is checked, the body should contain at least one DKIM signature with this d token. If unspecified, all d tokens are considered valid (default).</li>
- * </ul>
- *
- * <p>Example handlerchain configuration for smtpserver.xml:</p>
- * <pre><code>    &lt;handlerchain&gt;
- *       &lt;handler class=&quot;org.apache.james.smtpserver.DKIMHook&quot;&gt;
- *           &lt;forceCLRF&gt;true&lt;/forceCLRF&gt;
- *           &lt;onlyForSenderDomain&gt;apache.org&lt;/onlyForSenderDomain&gt;
- *           &lt;signatureRequired&gt;true&lt;/signatureRequired&gt;
- *           &lt;expectedDToken&gt;apache.org&lt;/expectedDToken&gt;
- *       &lt;/handler&gt;
- *       &lt;handler class=&quot;org.apache.james.smtpserver.CoreCmdHandlerLoader&quot;/&gt;
- *     &lt;/handlerchain&gt;
- * </code></pre>
- *
- * Would allow emails using <code>apache.org</code> as a MAIL FROM domain if, and only if they contain a
- * valid DKIM signature for the <code>apache.org</code> domain.
- *
- */
 public class DKIMHook implements JamesMessageHook {
     private static final Logger LOGGER = LoggerFactory.getLogger(DKIMHook.class);
 
@@ -133,7 +102,6 @@ public class DKIMHook implements JamesMessageHook {
                 try {
                     return Stream.of(new MailAddress(internetAddress.getAddress()));
                 } catch (AddressException e) {
-                    // Can happen when InternetAddress.getAddress() returns a malformed value (e.g. "addr>")
                     throw new MessagingException("Failed parsing mail address", e);
                 }
             }

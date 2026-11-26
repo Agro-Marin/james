@@ -93,7 +93,6 @@ public class CassandraThreadIdGuessingAlgorithm implements ThreadIdGuessingAlgor
         }
 
         BiConsumer<Collection<MessageId>, SynchronousSink<Collection<MessageId>>> throwIfEmpty = (ids, sink) -> {
-            // Handle umpopulated lookup dao
             if (ids.isEmpty()) {
                 sink.error(new ThreadNotFoundException(threadId));
             } else {

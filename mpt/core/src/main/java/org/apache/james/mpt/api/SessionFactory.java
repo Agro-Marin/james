@@ -20,9 +20,6 @@
 package org.apache.james.mpt.api;
 
 
-/**
- * Builds sessions for protocol testing.
- */
 public interface SessionFactory {
 
     /**

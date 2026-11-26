@@ -31,7 +31,6 @@ import com.google.common.io.BaseEncoding;
 import nl.jqno.equalsverifier.EqualsVerifier;
 
 class PlainBlobIdTest {
-    // Mirrors how the factory spells ids at the default, truncated, entropy: base64url, unpadded.
     private static final BaseEncoding ENCODING = BaseEncoding.base64Url().omitPadding();
 
 

@@ -38,9 +38,6 @@ import org.apache.james.mailbox.mock.MockMail;
 import org.apache.james.mailbox.model.MailboxPath;
 import org.apache.james.mailbox.quota.MaxQuotaManager;
 
-/**
- * Provide an initialized Mailbox environment where we can run managers tests
- */
 public class ManagerTestProvisionner {
     public static final Username USER = Username.of("user@domain.org");
     public static final String USER_PASS = "pass";

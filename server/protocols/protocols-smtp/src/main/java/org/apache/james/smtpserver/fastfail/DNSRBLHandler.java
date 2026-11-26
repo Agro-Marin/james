@@ -59,7 +59,6 @@ public class DNSRBLHandler extends org.apache.james.protocols.smtp.core.fastfail
             validConfig = true;
         }
 
-        // Throw an ConfiigurationException on invalid config
         if (!validConfig) {
             throw new ConfigurationException("Please configure whitelist or blacklist");
         }

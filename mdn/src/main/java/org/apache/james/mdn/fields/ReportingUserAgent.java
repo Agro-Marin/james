@@ -26,11 +26,6 @@ import java.util.function.Predicate;
 import com.google.common.base.Joiner;
 import com.google.common.base.Preconditions;
 
-/**
- * Implements optional Reporting-UA header field
- *
- * https://tools.ietf.org/html/rfc8098#section-3.2.1
- */
 public class ReportingUserAgent implements Field {
     private static final String FIELD_NAME = "Reporting-UA";
     public static final Predicate<String> IS_EMPTY = String::isEmpty;

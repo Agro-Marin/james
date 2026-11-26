@@ -31,9 +31,6 @@ import com.rabbitmq.client.Connection;
 
 import reactor.core.publisher.Mono;
 
-/**
- * The group consumers of a RabbitMQ event bus, restarted with the event bus.
- */
 public class RabbitMQEventBusConsumers implements MonitoredRabbitMQConsumers {
     private final EventBus eventBus;
     private final NamingStrategy namingStrategy;

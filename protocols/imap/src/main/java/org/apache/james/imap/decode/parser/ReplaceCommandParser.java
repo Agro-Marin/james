@@ -40,11 +40,6 @@ import org.apache.james.imap.message.request.ReplaceRequest;
 
 import com.google.common.annotations.VisibleForTesting;
 
-/**
- * RFC-8508: IMAP Replace extension
- *
- * https://www.rfc-editor.org/rfc/rfc8508.html
- */
 public class ReplaceCommandParser extends AbstractUidCommandParser {
     private final Clock clock;
 
@@ -53,11 +48,6 @@ public class ReplaceCommandParser extends AbstractUidCommandParser {
             this.clock = clock;
     }
 
-    /**
-     * If the next character in the request is a '(', tries to read a
-     * "flag_list" argument from the request. If not, returns a Flags
-     * with no flags set.
-     */
     private Flags parseFlags(ImapRequestLineReader request) throws DecodingException {
         char next = request.nextWordChar();
         if (next == '(') {
@@ -66,10 +56,6 @@ public class ReplaceCommandParser extends AbstractUidCommandParser {
         return new Flags();
     }
 
-    /**
-     * If the next character in the request is a '"', tries to read a DateTime
-     * argument. If not, returns now.
-     */
     @VisibleForTesting
     LocalDateTime parseDateTime(ImapRequestLineReader request) throws DecodingException {
         char next = request.nextWordChar();

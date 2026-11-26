@@ -83,7 +83,6 @@ class GuiceJamesServerStartUpCheckTest {
 
         @Inject
         private TestBlobExportMechanismStartUpCheck(BlobExportImplChoice blobExportImplChoice) {
-            // do no thing, just verify that start up checks are able to be injected by guice
             this.blobExportImplChoice = blobExportImplChoice;
         }
 

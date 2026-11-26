@@ -191,7 +191,6 @@ public interface DeleteBlobStoreDAOContract {
                         throw new RuntimeException("Should not read partial blob when an other thread is deleting it. Size : " + string.length());
                     }
                 } catch (ObjectStoreException exception) {
-                    // normal behavior here
                 }
 
                 Mono.from(store.delete(TEST_BUCKET_NAME, TEST_BLOB_ID)).block();
@@ -216,7 +215,6 @@ public interface DeleteBlobStoreDAOContract {
                         throw new RuntimeException("Should not read partial blob when an other thread is deleting it. Size : " + string.length());
                     }
                 } catch (ObjectNotFoundException exception) {
-                    // normal behavior here
                 }
 
                 Mono.from(store.delete(TEST_BUCKET_NAME, TEST_BLOB_ID)).block();
@@ -244,7 +242,6 @@ public interface DeleteBlobStoreDAOContract {
     default Mono<Void> checkConcurrentMixedOperation() {
         return
             Mono.from(testee().readBytes(TEST_BUCKET_NAME, TEST_BLOB_ID))
-                //assertj is very cpu-intensive, let's compute the assertion only when arrays are different
                 .filter(bytes -> !Arrays.equals(bytes.payload(), TWELVE_MEGABYTES.payload()))
                 .doOnNext(bytes -> assertThat(bytes.payload()).isEqualTo(TWELVE_MEGABYTES.payload()))
                 .onErrorResume(ObjectNotFoundException.class, throwable -> Mono.empty())

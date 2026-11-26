@@ -65,11 +65,6 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * Manages the mail spool. This class is responsible for retrieving messages
- * from the spool, directing messages to the appropriate processor, and removing
- * them from the spool when processing is complete.
- */
 public class JamesMailSpooler implements Disposable, Configurable, MailSpoolerMBean {
 
 
@@ -148,7 +143,6 @@ public class JamesMailSpooler implements Disposable, Configurable, MailSpoolerMB
         private void handleError(MailQueueItem queueItem, Mail mail, ImmutableList<MailAddress> originalRecipients, Throwable processingException) {
             int failureCount = computeFailureCount(mail);
 
-            // Restore original recipients
             queueItem.getMail().setRecipients(originalRecipients);
 
             try {
@@ -266,10 +260,6 @@ public class JamesMailSpooler implements Disposable, Configurable, MailSpoolerMB
     public static final MailRepositoryPath ERROR_REPOSITORY_PATH = MailRepositoryPath.from("var/mail/error");
     public static final int MAXIMUM_FAILURE_COUNT = 5;
 
-    /**
-     * concurrency level to use for dequeuing mails from spool, allows to throttle resources dedicated to that async
-     * process.
-     */
     private final MetricFactory metricFactory;
     private final GaugeRegistry gaugeRegistry;
     private final MailProcessor mailProcessor;
@@ -304,9 +294,6 @@ public class JamesMailSpooler implements Disposable, Configurable, MailSpoolerMB
         this.configuration = configuration;
     }
 
-    /**
-     * Initializes the spool manager.
-     */
     @PostConstruct
     public void init() {
         if (configuration.isEnabled()) {
@@ -330,14 +317,6 @@ public class JamesMailSpooler implements Disposable, Configurable, MailSpoolerMB
     }
 
 
-    /**
-     * The dispose operation is called at the end of a components lifecycle.
-     * Instances of this class use this method to release and destroy any
-     * resources that they own.
-     * <p/>
-     * This implementation shuts down the LinearProcessors managed by this
-     * JamesSpoolManager
-     */
     @PreDestroy
     @Override
     public void dispose() {

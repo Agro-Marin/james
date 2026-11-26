@@ -20,7 +20,6 @@ from james import edit, free_port  # noqa: E402
 
 PG_BINDIR = Path(os.environ.get("PG_BINDIR", "/usr/lib/postgresql/18/bin"))
 SEVERITIES = ("LOW", "MEDIUM", "HIGH", "CRITICAL")
-# What a self-signed certificate on 127.0.0.1 cannot pass, and Let's Encrypt on mail.agromarin.mx settles.
 CERTIFICATE_FINDINGS = re.compile(r"^(cert_.*|chain_of_trust|cert_chain_of_trust|cert_trust|cert_commonName.*|"
                                   r"cert_subjectAltName|cert_caIssuers|cert_crlDistributionPoints|cert_ocspURL|"
                                   r"OCSP_stapling|cert_mustStapleExtension|cert_certificatePolicies_EV|DNS_CAArecord|"
@@ -28,7 +27,6 @@ CERTIFICATE_FINDINGS = re.compile(r"^(cert_.*|chain_of_trust|cert_chain_of_trust
                                   r"cert_revocation|cert_ocspRevoked|cert_crlRevoked|certificate_transparency|"
                                   r"cert_numbers|intermediate_cert.*)$")
 
-# Findings accepted, with why. JDK 21 offers no hybrid post-quantum key exchange (ML-KEM) in TLS 1.3.
 ACCEPTED = {"FS_KEMs": "no post-quantum key exchange before a JDK that offers it"}
 
 results = []
@@ -78,7 +76,6 @@ def start(run_dir, repo):
     site.mkdir()
     logs.mkdir()
     run("openssl", "genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:2048", "-out", site / "dkim-james1.pem")
-    # An EC P-256 key, as certbot issues by default.
     run("openssl", "req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1", "-nodes", "-keyout",
         site / "privkey.pem", "-out",
         site / "fullchain.pem", "-days", "2", "-subj", "/CN=mail.agromarin.test")
@@ -98,7 +95,6 @@ def start(run_dir, repo):
              "-Djdk.tls.ephemeralDHKeySize=2048", "-Dextra.props=conf/jvm.properties", "-jar",
              "james-server-postgres-app.jar"], cwd=home, stdout=out, stderr=subprocess.STDOUT, start_new_session=True,
             env={**os.environ, **environment})
-    # James's health check stays unhealthy here, with no Odoo behind it: wait for the ports instead.
     deadline = time.monotonic() + 180
     while not all(listening(ports[name]) for name in ("smtp", "submission", "imaps")):
         if process.poll() is not None or time.monotonic() > deadline:

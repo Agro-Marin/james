@@ -25,56 +25,8 @@ import org.apache.james.dnsservice.library.inetnetwork.model.Inet4Network;
 import org.apache.james.dnsservice.library.inetnetwork.model.Inet6Network;
 import org.apache.james.dnsservice.library.inetnetwork.model.InetNetwork;
 
-/**
- * <p>
- * Builds a InetNetwork (Inet4Network or Inet6Network) in function on the
- * provided string pattern that represents a subnet.
- * </p>
- * 
- * <p>
- * Inet4Network is constructed based on the IPv4 subnet expressed in one of
- * several formats:
- * 
- * <pre>
- *     IPv4 Format                     Example
- *     Explicit address                127.0.0.1
- *     Address with a wildcard         127.0.0.*
- *     Domain name                     myHost.com
- *     Domain name + prefix-length     myHost.com/24
- *     Domain name + mask              myHost.com/255.255.255.0
- *     IP address + prefix-length      127.0.0.0/8
- *     IP + mask                       127.0.0.0/255.0.0.0
- * </pre>
- * 
- * For more information on IP V4, see RFC 1518 and RFC 1519.
- * </p>
- * 
- * <p>
- * Inet6Network is constructed based on the IPv4 subnet expressed in one of
- * several formats:
- * 
- * <pre>
- *     IPv6 Format                     Example
- *     Explicit address                0000:0000:0000:0000:0000:0000:0000:0001
- *     IP address + subnet mask (/)   0000:0000:0000:0000:0000:0000:0000:0001/64
- *     IP address + subnet mask (%)   0000:0000:0000:0000:0000:0000:0000:0001%64
- *     The following V6 formats will be supported later:
- *     Domain name                     myHost.com
- *     Domain name + mask (/)          myHost.com/48
- *     Domain name + mask (%)          myHost.com%48
- *     Explicit shorted address        ::1
- * </pre>
- * 
- * For more information on IP V6, see RFC 2460. (See also <a
- * href="http://en.wikipedia.org/wiki/IPv6_address"
- * >http://en.wikipedia.org/wiki/IPv6_address</a>)
- * </p>
- */
 public class InetNetworkBuilder {
 
-    /**
-     * The DNS Server used to create InetAddress for hostnames and IP adresses.
-     */
     private final DNSService dnsService;
 
     /**
@@ -151,7 +103,6 @@ public class InetNetworkBuilder {
             throw new UnsupportedOperationException("Wildcard for IPv6 not supported");
         }
 
-        // Netmask can be separated with %
         netspec = netspec.replaceAll("%", "/");
 
         if (netspec.indexOf('/') == -1) {

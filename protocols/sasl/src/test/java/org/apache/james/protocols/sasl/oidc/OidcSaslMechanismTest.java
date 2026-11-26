@@ -44,67 +44,52 @@ class OidcSaslMechanismTest {
 
     @Test
     void oauthBearerShouldValidateTokenAndAuthorizeDecodedInitialResponse() {
-        // GIVEN a decoded OAUTHBEARER initial response
         SaslInitialRequest request = new SaslInitialRequest(SaslMechanismNames.OAUTHBEARER,
             Optional.of(bytes("n,a=" + USER.asString() + ",\u0001auth=Bearer " + TOKEN + "\u0001\u0001")));
 
-        // WHEN the mechanism consumes and validates the response
         SaslStep step = mechanism(SaslMechanismNames.OAUTHBEARER, verifyingToken()).start(request, authorizing()).firstStep();
 
-        // THEN it returns the authorized identity directly to the protocol driver
         assertThat(step).isEqualTo(new SaslStep.Success(new SaslIdentity(TOKEN_SUBJECT, USER), Optional.empty()));
     }
 
     @Test
     void xOauth2ShouldValidateTokenAndAuthorizeDecodedInitialResponse() {
-        // GIVEN a decoded XOAUTH2 initial response
         SaslInitialRequest request = new SaslInitialRequest(SaslMechanismNames.XOAUTH2,
             Optional.of(bytes("user=" + USER.asString() + "\u0001auth=Bearer " + TOKEN + "\u0001\u0001")));
 
-        // WHEN the mechanism consumes and validates the response
         SaslStep step = mechanism(SaslMechanismNames.XOAUTH2, verifyingToken()).start(request, authorizing()).firstStep();
 
-        // THEN it exposes the same authorized identity shape
         assertThat(step).isEqualTo(new SaslStep.Success(new SaslIdentity(TOKEN_SUBJECT, USER), Optional.empty()));
     }
 
     @Test
     void shouldChallengeWhenNoInitialResponse() {
-        // GIVEN an OIDC SASL exchange without SASL-IR
         SaslInitialRequest request = new SaslInitialRequest(SaslMechanismNames.OAUTHBEARER, Optional.empty());
 
-        // WHEN the mechanism starts
         SaslStep firstStep = mechanism(SaslMechanismNames.OAUTHBEARER, verifyingToken()).start(request, authorizing()).firstStep();
 
-        // THEN the server asks for one client response
         assertThat(firstStep).isEqualTo(new SaslStep.Challenge(Optional.empty()));
     }
 
     @Test
     void shouldFailMalformedResponse() {
-        // GIVEN a malformed OIDC SASL response
         SaslInitialRequest request = new SaslInitialRequest(SaslMechanismNames.OAUTHBEARER,
             Optional.of(bytes("invalid")));
 
-        // WHEN the mechanism consumes the response
         SaslStep step = mechanism(SaslMechanismNames.OAUTHBEARER, verifyingToken()).start(request, authorizing()).firstStep();
 
-        // THEN it fails before any token validation side effect
         assertThat(step).isEqualTo(new SaslStep.Failure(SaslFailure.malformed("Malformed authentication command.")));
     }
 
     @Test
     void shouldReturnInvalidTokenChallengeThenFailWhenTokenIsRejected() {
-        // GIVEN an OIDC SASL response with an invalid bearer token
         SaslInitialRequest request = new SaslInitialRequest(SaslMechanismNames.OAUTHBEARER,
             Optional.of(bytes("n,a=" + USER.asString() + ",\u0001auth=Bearer " + TOKEN + "\u0001\u0001")));
         SaslExchange exchange = mechanism(SaslMechanismNames.OAUTHBEARER, rejectingToken()).start(request, authorizing());
 
-        // WHEN token validation rejects the token
         SaslStep firstStep = exchange.firstStep();
         SaslStep secondStep = exchange.onResponse(new byte[0]);
 
-        // THEN the mechanism owns the OIDC error challenge before returning the typed authentication failure
         assertThat(firstStep).isInstanceOfSatisfying(SaslStep.Challenge.class,
             challenge -> assertThat(challenge.payload()).hasValueSatisfying(payload -> assertThat(payload).containsExactly(INVALID_TOKEN_RESPONSE)));
         assertThat(secondStep).isEqualTo(new SaslStep.Failure(SaslFailure.authenticationFailed(
@@ -113,15 +98,12 @@ class OidcSaslMechanismTest {
 
     @Test
     void shouldReturnAuthorizationFailure() {
-        // GIVEN a valid token but a James authorization rule rejecting the requested identity
         SaslInitialRequest request = new SaslInitialRequest(SaslMechanismNames.OAUTHBEARER,
             Optional.of(bytes("n,a=" + USER.asString() + ",\u0001auth=Bearer " + TOKEN + "\u0001\u0001")));
         SaslFailure failure = SaslFailure.delegationForbidden(TOKEN_SUBJECT, USER, "forbidden");
 
-        // WHEN authorization rejects the identity
         SaslStep step = mechanism(SaslMechanismNames.OAUTHBEARER, verifyingToken()).start(request, rejectingAuthorization(failure)).firstStep();
 
-        // THEN the failure is returned to the protocol driver
         assertThat(step).isEqualTo(new SaslStep.Failure(failure));
     }
 

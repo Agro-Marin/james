@@ -30,13 +30,11 @@ import jakarta.persistence.Table;
 public class JPAUserFlag {
 
 
-    /** The system unique key */
     @Id
     @GeneratedValue
     @Column(name = "USERFLAG_ID", nullable = true)
     private long id;
     
-    /** Local part of the name of this property */
     @Basic(optional = false)
     @Column(name = "USERFLAG_NAME", nullable = false, length = 500)
     private String name;

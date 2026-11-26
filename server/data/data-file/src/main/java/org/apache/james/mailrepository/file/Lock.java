@@ -21,13 +21,7 @@ package org.apache.james.mailrepository.file;
 
 import java.util.Hashtable;
 
-/**
- * Provides Lock functionality
- */
 public class Lock {
-    /**
-     * An internal hash table of keys to locks
-     */
     private final Hashtable<Object, Object> locks = new Hashtable<>();
 
     /**

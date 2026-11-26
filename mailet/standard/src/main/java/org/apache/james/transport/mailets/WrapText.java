@@ -29,9 +29,6 @@ import org.apache.mailet.MailetException;
 import org.apache.mailet.base.FlowedMessageUtils;
 import org.apache.mailet.base.GenericMailet;
 
-/**
- * Convert a message to format=flowed
- */
 @Experimental
 public class WrapText extends GenericMailet {
     private static final String PARAMETER_NAME_FLOWED_DELSP = "delsp";
@@ -53,7 +50,6 @@ public class WrapText extends GenericMailet {
 
     @Override
     public void service(Mail mail) throws MailetException {
-        // TODO We could even manage the flow when the message is quoted-printable
         try {
             FlowedMessageUtils.flowMessage(mail.getMessage(), optionFlowedDelsp, optionWidth);
         } catch (MessagingException | IOException e) {

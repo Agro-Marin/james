@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# imap_copy.py's test (test_copy.py), on the postgres-app the last build packaged.
-#
-#   marin/migrate/run.sh
 set -euo pipefail
 
 MARIN=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)

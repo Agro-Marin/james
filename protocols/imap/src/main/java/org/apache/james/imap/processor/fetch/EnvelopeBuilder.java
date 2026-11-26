@@ -17,9 +17,6 @@
  * under the License.                                           *
  ****************************************************************/
 
-/**
- * 
- */
 package org.apache.james.imap.processor.fetch;
 
 import java.io.ByteArrayOutputStream;
@@ -82,14 +79,6 @@ public final class EnvelopeBuilder {
         if (value == null || "".equals(value)) {
             return null;
         }
-        // ENVELOPE header values must be unfolded
-        // See IMAP-269
-        //
-        //
-        // IMAP-Servers are advised to also replace tabs with single spaces while doing the unfolding. This is what javamails
-        // unfold does. mime4j's unfold does strictly follow the rfc and so preserve them
-        //
-        // See IMAP-327 and https://mailman2.u.washington.edu/mailman/htdig/imap-protocol/2010-July/001271.html
         return MimeUtility.unfold(value);
     }
 
@@ -112,13 +101,6 @@ public final class EnvelopeBuilder {
         if (header == null) {
             return null;
         }
-        // We need to unfold the header line.
-        // See https://issues.apache.org/jira/browse/IMAP-154
-        //
-        // IMAP-Servers are advised to also replace tabs with single spaces while doing the unfolding. This is what javamails
-        // unfold does. mime4j's unfold does strictly follow the rfc and so preserve them
-        //
-        // See IMAP-327 and https://mailman2.u.washington.edu/mailman/htdig/imap-protocol/2010-July/001271.html
         String value = MimeUtility.unfold(header.getValue());
         if ("".equals(value.trim())) {
             return null;
@@ -159,8 +141,6 @@ public final class EnvelopeBuilder {
     }
 
     private String encodedMailboxName(Mailbox mailbox, ByteSequence raw, int start, int end) {
-        // Encode the mailbox name
-        // See IMAP-266
         return Optional.ofNullable(mailbox.getName())
             .or(() -> addrSpecComment(raw, start, end).map(comment -> DecoderUtil.decodeEncodedWords(comment, DecodeMonitor.SILENT)))
             .map(EncoderUtil::encodeAddressDisplayName)
@@ -168,7 +148,6 @@ public final class EnvelopeBuilder {
     }
 
     // An old-style "user@domain (Real Name)" names its mailbox in the comment, which mime4j skips: as in Dovecot,
-    // the last comment of a bare addr-spec is its name, and a name-addr's comments are not.
     private static Optional<String> addrSpecComment(ByteSequence raw, int start, int end) {
         Optional<String> comment = Optional.empty();
         boolean inAddrSpec = false;

@@ -43,9 +43,6 @@ import org.apache.mailet.Mail;
 
 import com.github.fge.lambdas.Throwing;
 
-/**
- * Handler which takes care of deliver the mail to the recipients INBOX
- */
 public class DataLineLMTPHandler extends DataLineJamesMessageHookHandler {
 
     private final List<DeliverToRecipientHook> handlers = new ArrayList<>();
@@ -56,7 +53,6 @@ public class DataLineLMTPHandler extends DataLineJamesMessageHookHandler {
         LMTPMultiResponse mResponse = null;
         executeJamesMessageHooks(session, mail);
 
-        // build a wrapper around the Mail
         final ReadOnlyMailEnvelope env = new ReadOnlyMailEnvelope(mail);
 
         for (MailAddress recipient : mail.getRecipients()) {
@@ -68,7 +64,6 @@ public class DataLineLMTPHandler extends DataLineJamesMessageHookHandler {
                 }
             }
             if (response == null) {
-                // Add some default response for not handled responses
                 response = new SMTPResponse(SMTPRetCode.LOCAL_ERROR, DSNStatus.getStatus(DSNStatus.TRANSIENT, DSNStatus.UNDEFINED_STATUS) + "Temporary error deliver message to " + recipient);
             }
             if (mResponse == null) {

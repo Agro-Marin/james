@@ -120,7 +120,6 @@ public class ProtocolSessionBuilder {
      */
     public void addTestFile(String fileName, ProtocolInteractor session)
             throws Exception {
-        // Need to find local resource.
         InputStream is = this.getClass().getResourceAsStream(fileName);
         if (is == null) {
             throw new Exception("Test Resource '" + fileName + "' not found.");
@@ -219,7 +218,6 @@ public class ProtocolSessionBuilder {
                         lastClientMsg);
             } else if (line.startsWith(COMMENT_TAG)
                     || line.trim().length() == 0) {
-                // ignore these lines.
             } else if (line.startsWith(SESSION_TAG)) {
                 String number = line.substring(SESSION_TAG.length()).trim();
                 if (number.length() == 0) {

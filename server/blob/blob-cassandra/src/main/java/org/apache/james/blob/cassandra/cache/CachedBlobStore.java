@@ -64,7 +64,6 @@ public class CachedBlobStore implements BlobStore, BlobStoreCacheCallback {
 
         static RequireStream eager() {
             return in -> length -> {
-                //+1 is to evaluate hasMore
                 var stream = new PushbackInputStream(in, length + 1);
                 var bytes = new byte[length];
                 int readByteCount = IOUtils.read(stream, bytes);

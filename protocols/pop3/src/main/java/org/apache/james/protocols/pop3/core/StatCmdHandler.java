@@ -38,9 +38,6 @@ import org.slf4j.LoggerFactory;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles STAT command
- */
 public class StatCmdHandler extends AbstractPOP3CommandHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(StatCmdHandler.class);
     private static final Collection<String> COMMANDS = ImmutableSet.of("STAT");
@@ -52,10 +49,6 @@ public class StatCmdHandler extends AbstractPOP3CommandHandler {
         this.metricFactory = metricFactory;
     }
 
-    /**
-     * Handler method called upon receipt of a STAT command. Returns the number
-     * of messages in the mailbox and its aggregate size.
-     */
     @Override
     public Response onCommand(POP3Session session, Request request) {
         return metricFactory.decorateSupplierWithTimerMetric("pop3-stat", () ->

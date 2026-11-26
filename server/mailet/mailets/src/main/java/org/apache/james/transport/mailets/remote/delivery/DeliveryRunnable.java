@@ -131,10 +131,6 @@ public class DeliveryRunnable implements Disposable {
                 sink.success();
             } catch (Exception e) {
                 try {
-                    // Prevent unexpected exceptions from causing looping by removing message from outgoing.
-                    // DO NOT CHANGE THIS to catch Error!
-                    // For example, if there were an OutOfMemory condition caused because
-                    // something else in the server was abusing memory, we would not want to start purging the retrying spool!
                     AuditTrail.entry()
                         .protocol("mailetcontainer")
                         .action("RemoteDelivery")
@@ -244,11 +240,9 @@ public class DeliveryRunnable implements Disposable {
         LOGGER.debug("Storing message {} into outgoing after {} retries", mail.getName(), retries);
         DeliveryRetriesHelper.incrementRetries(mail);
         mail.setLastUpdated(dateSupplier.get());
-        // Something happened that will delay delivery. Store it back in the retry repository.
         Duration delay = getNextDelay(DeliveryRetriesHelper.retrieveRetries(mail));
 
         if (configuration.isUsePriority()) {
-            // Use lowest priority for retries. See JAMES-1311
             mail.setAttribute(MailPrioritySupport.LOW_PRIORITY_ATTRIBUTE);
         }
         queue.enQueue(mail, delay);

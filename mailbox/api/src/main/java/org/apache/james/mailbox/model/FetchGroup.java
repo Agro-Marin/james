@@ -29,9 +29,6 @@ import java.util.stream.Stream;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Indicates the results fetched.
- */
 public class FetchGroup extends Profiles<FetchGroup> {
     public enum Profile {
         MIME_DESCRIPTOR,
@@ -43,10 +40,6 @@ public class FetchGroup extends Profiles<FetchGroup> {
         MIME_CONTENT;
     }
 
-    /**
-     * For example: could have best performance when doing store and then
-     * forget. UIDs are always returned
-     */
     public static final FetchGroup MINIMAL = new FetchGroup(EnumSet.noneOf(Profile.class));
     public static final FetchGroup HEADERS = new FetchGroup(EnumSet.of(Profile.HEADERS));
     public static final FetchGroup HEADERS_WITH_ATTACHMENTS_METADATA = new FetchGroup(EnumSet.of(Profile.HEADERS_WITH_ATTACHMENTS_METADATA));

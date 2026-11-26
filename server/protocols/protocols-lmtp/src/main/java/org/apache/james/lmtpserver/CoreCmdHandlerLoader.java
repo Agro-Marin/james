@@ -43,9 +43,6 @@ import org.apache.james.smtpserver.JamesMailCmdHandler;
 import org.apache.james.smtpserver.JamesRcptCmdHandler;
 import org.apache.james.smtpserver.fastfail.ValidRcptHandler;
 
-/**
- * This class represent the base command handlers which are shipped with james.
- */
 public class CoreCmdHandlerLoader implements HandlersPackage {
 
     private static final List<String> commands = List.of(

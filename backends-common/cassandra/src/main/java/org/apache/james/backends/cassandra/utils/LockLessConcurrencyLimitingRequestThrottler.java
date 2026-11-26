@@ -47,7 +47,6 @@ public class LockLessConcurrencyLimitingRequestThrottler implements RequestThrot
     private final String logPrefix;
     private final int maxConcurrentRequests;
     private final int maxQueueSize;
-    // In flight + executing
     private final AtomicInteger concurrentRequests = new AtomicInteger(0);
     private final Queue<Throttled> queue = new ConcurrentLinkedQueue<>();
     private boolean closed;
@@ -71,7 +70,6 @@ public class LockLessConcurrencyLimitingRequestThrottler implements RequestThrot
         if (closed) {
             fail(request, "The session is shutting down");
         } else if (requestNumber < maxConcurrentRequests) {
-            // We have capacity for one more concurrent request
             request.onThrottleReady(false);
         } else if (requestNumber < maxQueueSize + maxConcurrentRequests) {
             queue.add(request);
@@ -93,13 +91,13 @@ public class LockLessConcurrencyLimitingRequestThrottler implements RequestThrot
 
     @Override
     public void signalError(Throttled request, Throwable error) {
-        signalSuccess(request); // not treated differently
+        signalSuccess(request);
     }
 
     @Override
     public void signalTimeout(Throttled request) {
         if (!closed) {
-            if (queue.remove(request)) { // The request timed out before it was active
+            if (queue.remove(request)) {
                 concurrentRequests.decrementAndGet();
             } else {
                 onRequestDone();
@@ -113,7 +111,6 @@ public class LockLessConcurrencyLimitingRequestThrottler implements RequestThrot
             Throttled throttled = queue.poll();
             if (throttled != null) {
                 throttled.onThrottleReady(true);
-                // don't touch concurrentRequests since we finished one but started another
             }
         }
     }

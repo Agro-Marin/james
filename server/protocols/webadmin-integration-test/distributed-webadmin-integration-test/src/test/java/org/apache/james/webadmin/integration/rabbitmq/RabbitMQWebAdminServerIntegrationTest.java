@@ -236,7 +236,6 @@ class RabbitMQWebAdminServerIntegrationTest extends WebAdminServerIntegrationTes
 
     @Test
     void solveMailboxInconsistenciesTaskShouldBeExposed() {
-        // schema version 6 or higher required to run solve mailbox inconsistencies task
         String taskId = with().post(UPGRADE_TO_LATEST_VERSION)
             .jsonPath()
             .get("taskId");

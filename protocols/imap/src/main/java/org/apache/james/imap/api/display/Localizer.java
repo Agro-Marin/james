@@ -19,9 +19,6 @@
 
 package org.apache.james.imap.api.display;
 
-/**
- * Localizes text for display.
- */
 public interface Localizer {
 
     /**

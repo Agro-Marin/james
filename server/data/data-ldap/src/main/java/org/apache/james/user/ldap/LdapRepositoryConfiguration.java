@@ -48,7 +48,6 @@ public class LdapRepositoryConfiguration {
     private static final String NO_FILTER = null;
     private static final Optional<String> NO_ADMINISTRATOR_ID = Optional.empty();
     private static final int DEFAULT_POOL_SIZE = 4;
-    // Await a connection for the given amount of time before opening a new one
     private static final int DEFAULT_MAX_WAIT_TIME_MILLIS = 1000;
 
     public static class Builder {
@@ -194,21 +193,17 @@ public class LdapRepositoryConfiguration {
         Optional<String> resolveLocalPartAttribute = Optional.ofNullable(configuration.getString("[@resolveLocalPartAttribute]", null));
         Optional<String> usernameAttribute = Optional.ofNullable(configuration.getString("[@usernameAttribute]", null));
         String userObjectClass = configuration.getString("[@userObjectClass]");
-        // Default is to use connection pooling
         int connectionTimeout = configuration.getInt("[@connectionTimeout]", NO_CONNECTION_TIMEOUT);
         int readTimeout = configuration.getInt("[@readTimeout]", NO_READ_TIME_OUT);
         boolean supportsVirtualHostingFallback = configuration.getBoolean(SUPPORTS_VIRTUAL_HOSTING_FALLBACK, !ENABLE_VIRTUAL_HOSTING);
         boolean supportsVirtualHosting = configuration.getBoolean(SUPPORTS_VIRTUAL_HOSTING, supportsVirtualHostingFallback);
 
         HierarchicalConfiguration<ImmutableNode> restrictionConfig = null;
-        // Check if we have a restriction we can use
-        // See JAMES-1204
         if (configuration.containsKey("restriction[@memberAttribute]")) {
             restrictionConfig = configuration.configurationAt("restriction");
         }
         ReadOnlyLDAPGroupRestriction restriction = new ReadOnlyLDAPGroupRestriction(restrictionConfig);
 
-        //see if there is a filter argument
         String filter = configuration.getString("[@filter]");
         Boolean trustAllCerts = configuration.getBoolean("[@trustAllCerts]", false);
 
@@ -251,108 +246,35 @@ public class LdapRepositoryConfiguration {
             trustAllCerts, builder.build());
     }
 
-    /**
-     * The list of URLs of the LDAP servers against which users are to be authenticated.
-     * Note that users are actually authenticated by binding against the LDAP
-     * servers using the users &quot;dn&quot; and &quot;credentials&quot;.The
-     * value of this field is taken from the value of the configuration
-     * attribute &quot;ldapHosts&quot; and fallback to the legacy attribute &quot;ldapHost&quot;.
-     * URLs are split by the comma  &quot;,&quot; character.
-     */
     private final List<URI> ldapHosts;
 
-    /**
-     * The user with which to initially bind to the LDAP server. The value of
-     * this field is taken from the configuration attribute
-     * &quot;principal&quot;.
-     */
     private final String principal;
 
-    /**
-     * The password/credentials with which to initially bind to the LDAP server.
-     * The value of this field is taken from the configuration attribute
-     * &quot;credentials&quot;.
-     */
     private final String credentials;
 
-    /**
-     * This is the LDAP context/sub-context within which resides user
-     * entities. The value of this field is taken from the configuration
-     * attribute &quot;userBase&quot;.
-     */
     private final String userBase;
 
-    /**
-     * This is the LDAP context/sub-context within which to search for user
-     * entities. The value of this field is taken from the configuration
-     * attribute &quot;userListBase&quot;.<br>
-     * <br>
-     * A different values from &quot;userBase&quot; can be used for setting up virtual logins,
-     * for instance in conjunction with &quot;resolveLocalPartAttribute&quot;. This can also be used to manage
-     * disactivated users (in userListBased but not in userBase).<br>
-     * <br>
-     * Note that userListBase can not be specified on a per-domain-basis.
-     */
     private final String userListBase;
 
-    /**
-     * The value of this field is taken from the configuration attribute
-     * &quot;userIdAttribute&quot;. This is the LDAP attribute type which holds
-     * the userId value. This value is used to identify the LDAP entry used for authentication,
-     * and by default is used to retrieve the associated username.
-     */
     private final String userIdAttribute;
-    /**
-     * The value of this field is taken from the configuration attribute
-     * &quot;userIdAttribute&quot;. This is the LDAP attribute is used to, given a LDAP entry,
-     * retrieve the associated username. Defaults to 'userIdAttribute' value.
-     */
     private final Optional<String> usernameAttribute;
 
-    /**
-     * The value of this field is taken from the configuration attribute
-     * &quot;resolveLocalPartAttribute&quot;. This is the LDAP attribute type which enables
-     * user authentication using local part as login username while Virtual Hosting is on.
-     * Default to empty, which disables login with local part as username.
-     */
     private final Optional<String> resolveLocalPartAttribute;
 
-    /**
-     * The value of this field is taken from the configuration attribute
-     * &quot;userObjectClass&quot;. This is the LDAP object class to use in the
-     * search filter for user nodes under the userBase value.
-     */
     private final String userObjectClass;
 
-    // The connection timeout in milliseconds.
-    // A value of less than or equal to zero means to use the network protocol's
-    // (i.e., TCP's) timeout value.
     private final int connectionTimeout;
 
-    // The LDAP read timeout in milliseconds.
     private final int readTimeout;
 
     private final boolean supportsVirtualHosting;
     private final int poolSize;
     private final int maxWaitTime;
 
-    /**
-     * Encapsulates the information required to restrict users to LDAP groups or
-     * roles. This object is populated from the contents of the configuration
-     * element &lt;restriction&gt;.
-     */
     private final ReadOnlyLDAPGroupRestriction restriction;
 
-    /**
-     * The value of this field is taken from the configuration attribute &quot;filter&quot;.
-     * This is the search filter to use to find the desired user.
-     */
     private final String filter;
 
-    /**
-     * UserId of the administrator
-     * The administrator is allowed to log in as other users
-     */
     private final Optional<Username> administratorId;
 
     private final boolean trustAllCerts;

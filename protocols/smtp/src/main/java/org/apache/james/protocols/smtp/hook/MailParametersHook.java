@@ -20,10 +20,6 @@ package org.apache.james.protocols.smtp.hook;
 
 import org.apache.james.protocols.smtp.SMTPSession;
 
-/**
- * Implement this interfaces to hook in the MAIL Command parameters
- * 
- */
 public interface MailParametersHook extends Hook {
 
     /**

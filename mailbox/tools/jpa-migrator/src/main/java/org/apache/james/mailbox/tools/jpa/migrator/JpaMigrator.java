@@ -29,17 +29,10 @@ import org.apache.james.mailbox.tools.jpa.migrator.exception.JpaMigrateException
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * The class that will manage the migration commands for the James JPA database.
- * All SQL commands should be moved from JAVA code to a separate file.
- */
 public class JpaMigrator {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(JpaMigrator.class);
     
-    /**
-     * The package name where all commands reside.
-     */
     private static final String JPA_MIGRATION_COMMAND_PACKAGE = JpaMigrateCommand.class.getPackage().getName();
 
     /**<p>Executes the database migration for the provided JIRAs numbers.

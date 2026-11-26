@@ -20,9 +20,6 @@ package org.apache.james.protocols.smtp.hook;
 
 import org.apache.james.protocols.smtp.SMTPSession;
 
-/**
- * Hook for unknown commands
- */
 public interface UnknownHook extends Hook {
 
     /**

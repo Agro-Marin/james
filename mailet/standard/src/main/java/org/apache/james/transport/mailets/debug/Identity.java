@@ -24,15 +24,10 @@ package org.apache.james.transport.mailets.debug;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMailet;
 
-/**
- * Opposite of Null Mailet. It let any incoming mail untouched. Used only for
- * debugging.
- */
 public class Identity extends GenericMailet {
 
     @Override
     public void service(Mail mail) {
-        //Do nothing
     }
 
     @Override

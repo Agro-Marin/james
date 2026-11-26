@@ -199,7 +199,7 @@ class LmtpServerTest {
             server.write(ByteBuffer.wrap(("RCPT TO: <bob@examplebis.local>\r\n").getBytes(StandardCharsets.UTF_8)));
             readBytes(server);
             server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-            readBytes(server); // needed to synchronize
+            readBytes(server);
             server.write(ByteBuffer.wrap(("header:value\r\n\r\nbody").getBytes(StandardCharsets.UTF_8)));
             server.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
             server.write(ByteBuffer.wrap((".").getBytes(StandardCharsets.UTF_8)));
@@ -226,7 +226,7 @@ class LmtpServerTest {
             server.write(ByteBuffer.wrap(("RCPT TO: <cedric@examplebis.local>\r\n").getBytes(StandardCharsets.UTF_8)));
             readBytes(server);
             server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-            readBytes(server); // needed to synchronize
+            readBytes(server);
             server.write(ByteBuffer.wrap(("header:value\r\n\r\nbody").getBytes(StandardCharsets.UTF_8)));
             server.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
             server.write(ByteBuffer.wrap((".").getBytes(StandardCharsets.UTF_8)));
@@ -392,7 +392,7 @@ class LmtpServerTest {
             server.write(ByteBuffer.wrap(("RCPT TO: <cedric@examplebis.local>\r\n").getBytes(StandardCharsets.UTF_8)));
             readBytes(server);
             server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-            readBytes(server); // needed to synchronize
+            readBytes(server);
             server.write(ByteBuffer.wrap(("header:value\r\n\r\nbody").getBytes(StandardCharsets.UTF_8)));
             server.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
             server.write(ByteBuffer.wrap((".").getBytes(StandardCharsets.UTF_8)));
@@ -444,7 +444,7 @@ class LmtpServerTest {
             server.write(ByteBuffer.wrap(("RCPT TO: <cedric@examplebis.local>\r\n").getBytes(StandardCharsets.UTF_8)));
             readBytes(server);
             server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-            readBytes(server); // needed to synchronize
+            readBytes(server);
             server.write(ByteBuffer.wrap(("header:value\r\n\r\nbody").getBytes(StandardCharsets.UTF_8)));
             server.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
             server.write(ByteBuffer.wrap((".").getBytes(StandardCharsets.UTF_8)));
@@ -484,7 +484,7 @@ class LmtpServerTest {
             server.write(ByteBuffer.wrap(("RCPT TO: <bob@examplebis.local>\r\n").getBytes(StandardCharsets.UTF_8)));
             readBytes(server);
             server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-            readBytes(server); // needed to synchronize
+            readBytes(server);
             server.write(ByteBuffer.wrap(("header:value\r\n\r\nbody").getBytes(StandardCharsets.UTF_8)));
             server.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
             server.write(ByteBuffer.wrap((".").getBytes(StandardCharsets.UTF_8)));
@@ -525,7 +525,7 @@ class LmtpServerTest {
             server.write(ByteBuffer.wrap(("RCPT TO: <cedric@examplebis.local>\r\n").getBytes(StandardCharsets.UTF_8)));
             readBytes(server);
             server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-            readBytes(server); // needed to synchronize
+            readBytes(server);
             server.write(ByteBuffer.wrap(("header:value\r\n\r\nbody").getBytes(StandardCharsets.UTF_8)));
             server.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
             server.write(ByteBuffer.wrap((".").getBytes(StandardCharsets.UTF_8)));

@@ -102,9 +102,6 @@ public interface MessageMapper extends Mapper {
             .subscribeOn(Schedulers.boundedElastic());
     }
 
-    /**
-     * Return the count of messages in the mailbox
-     */
     long countMessagesInMailbox(Mailbox mailbox)
             throws MailboxException;
 
@@ -131,9 +128,6 @@ public interface MessageMapper extends Mapper {
             .subscribeOn(Schedulers.boundedElastic());
     }
 
-    /**
-     * Return the uid of the first unseen message. If non can be found null will get returned
-     */
     MessageUid findFirstUnseenMessageUid(Mailbox mailbox) throws MailboxException;
 
     default Mono<Optional<MessageUid>> findFirstUnseenMessageUidReactive(Mailbox mailbox) {
@@ -187,10 +181,8 @@ public interface MessageMapper extends Mapper {
         ImmutableList.Builder<UpdatedFlags> result = ImmutableList.builder();
 
         FlagsUpdateCalculator calculator = new FlagsUpdateCalculator(new Flags(RECENT), FlagsUpdateMode.REMOVE);
-        // Convert to MessageRanges so we may be able to optimize the flag update
         List<MessageRange> ranges = MessageRange.toRanges(members);
         for (MessageRange range : ranges) {
-            // A concurrent reset may have cleared a message first: only the reset that cleared it claims it.
             Iterators.toStream(updateFlags(mailbox, calculator, range))
                 .filter(updated -> updated.getOldFlags().contains(RECENT))
                 .forEach(result::add);

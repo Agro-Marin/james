@@ -66,11 +66,6 @@ public class AllButStartTlsLineBasedChannelHandler extends LineBasedFrameDecoder
             if (hasCommandInjection(trimedLowerCasedInput) || startTlsInFlight) {
                 throw new CommandInjectionDetectedException(trimedLowerCasedInput);
             }
-            // Prevents further reads on this channel to avoid race conditions
-            // Framer can accept IMAP requests sent concurrently while the channel is
-            // not yet encrypted allowing man-in-the-middle attacks relying on race conditions
-            // Disabling auto-read when framing STARTTLS prevents accepting other frames until STARTTLS
-            // is fully active.
             if (hasStartTLS(trimedLowerCasedInput)) {
                 ctx.channel().attr(ATTRIBUTE_KEY).set(true);
             }

@@ -28,9 +28,6 @@ import org.apache.james.mailbox.MessageSequenceNumber;
 
 import com.google.common.base.Joiner;
 
-/**
- * Keys human response text that may be displayed to the user.
- */
 public class HumanReadableText {
 
     public static final HumanReadableText STARTTLS = new HumanReadableText("org.apache.james.imap.STARTTLS", "Begin TLS negotiation now.");

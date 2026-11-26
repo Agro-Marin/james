@@ -86,6 +86,6 @@ public class SenderHostIs extends GenericMatcher {
             LOGGER.info(e.getMessage());
         }
 
-        return null;    //No match.
+        return null;
     }
 }

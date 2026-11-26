@@ -85,7 +85,6 @@ class EventRetrieverTest {
             .collectList()
             .block();
 
-        // should return non-critical groups last
         assertThat(retrievedGroups).containsExactly(criticalGroup, nonCriticalGroup);
     }
 }

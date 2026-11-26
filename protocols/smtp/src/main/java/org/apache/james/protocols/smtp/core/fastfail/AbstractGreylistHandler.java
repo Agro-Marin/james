@@ -34,9 +34,6 @@ import org.apache.james.protocols.smtp.hook.RcptHook;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Abstract base class which implement GreyListing.
- */
 public abstract class AbstractGreylistHandler implements RcptHook {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractGreylistHandler.class);
 
@@ -86,7 +83,6 @@ public abstract class AbstractGreylistHandler implements RcptHook {
             long createTimeStamp = 0;
             int count = 0;
             
-            // get the timestamp when he triplet was last seen
             Iterator<String> data = getGreyListData(ipAddress, sender, recip);
             
             if (data.hasNext()) {
@@ -97,7 +93,6 @@ public abstract class AbstractGreylistHandler implements RcptHook {
             LOGGER.debug("Triplet {} | {} | {} -> TimeStamp: {}", ipAddress, sender, recip, createTimeStamp);
 
 
-            // if the timestamp is bigger as 0 we have allready a triplet stored
             if (createTimeStamp > 0) {
                 Instant acceptTime = Instant.ofEpochMilli(createTimeStamp).plus(tempBlockTime);
         
@@ -107,23 +102,18 @@ public abstract class AbstractGreylistHandler implements RcptHook {
                     
                     LOGGER.debug("Update triplet {} | {} | {} -> timestamp: {}", ipAddress, sender, recip, time);
                     
-                    // update the triplet..
                     updateTriplet(ipAddress, sender, recip, count, time);
 
                 }
             } else {
                 LOGGER.debug("New triplet {} | {} | {}", ipAddress, sender, recip);
            
-                // insert a new triplet
                 insertTriplet(ipAddress, sender, recip, count, time);
       
-                // Tempory block on new triplet!
                 return TEMPORARY_REJECT;
             }
 
-            // some kind of random cleanup process
             if (Math.random() > 0.99) {
-                // cleanup old entries
             
                 LOGGER.debug("Delete old entries");
             
@@ -132,7 +122,6 @@ public abstract class AbstractGreylistHandler implements RcptHook {
             }
 
         } catch (Exception e) {
-            // just log the exception
             LOGGER.error("Error on greylist method: {}", e.getMessage());
         }
         return HookResult.DECLINED;

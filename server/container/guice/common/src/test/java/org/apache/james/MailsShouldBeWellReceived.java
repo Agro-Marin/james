@@ -288,7 +288,6 @@ public interface MailsShouldBeWellReceived {
         smtpSender.sendMessageWithHeaders(from, users, uniqueMessage);
     }
 
-    // Unique per call, so that tests sharing one server (PER_CLASS) do not see each other's users and mails
     default String uniqueUser(String localPartPrefix) {
         return localPartPrefix + "-" + UUID.randomUUID() + "@" + DOMAIN;
     }

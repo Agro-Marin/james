@@ -26,13 +26,8 @@ import org.apache.james.imap.api.display.HumanReadableText;
 import org.apache.james.imap.api.message.SectionType;
 
 public class FetchPartPathDecoder {
-    /**
-     * Going to need to make one array copy so might as well ensure plenty of
-     * space
-     */
     private static final int ARRAY_INCREMENT = 20;
 
-    /** Embedded RFC882 messages are rare so start size one array */
     private static final int ARRAY_INITIAL_SIZE = 1;
 
     private SectionType sectionType;

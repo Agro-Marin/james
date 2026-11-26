@@ -103,7 +103,6 @@ public interface MailQueueContract {
     @Test
     default void queueShouldSupportBigMail() throws Exception {
         String name = "name1";
-        // 12 MB of text
         String messageText = Strings.repeat("0123456789\r\n", 1024 * 1024);
         FakeMail mail = defaultMail()
             .name(name)
@@ -489,7 +488,6 @@ public interface MailQueueContract {
                 try {
                     itemQueue.put(e);
                 } catch (InterruptedException ignored) {
-                    //ignored
                 }
                 return Mono.empty();
             }).subscribe();

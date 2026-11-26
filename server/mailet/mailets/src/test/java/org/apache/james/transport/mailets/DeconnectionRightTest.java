@@ -43,7 +43,6 @@ class DeconnectionRightTest {
         "2024-07-01T18:00:00.00Z",
         "2024-07-01T18:00:00.01Z",
         "2024-07-01T20:00:00.00Z"})
-    // 2024-07-01 => monday
     void noDelaywithUTC(String dateTime) throws Exception {
         Clock clock = Clock.fixed(Instant.parse(dateTime), ZoneId.of("UTC"));
         DeconnectionRight testee = new DeconnectionRight(clock);
@@ -71,8 +70,6 @@ class DeconnectionRightTest {
         "2024-07-02T03:00:00.01Z",
         "2024-07-02T06:59:59.99Z"
     })
-    // 2024-07-01 => monday
-    // 2024-07-01 => tuesday
     void tomorrowWithUTC(String dateTime) throws Exception {
         Instant now = Instant.parse(dateTime);
         ZoneId zone = ZoneId.of("UTC");
@@ -109,7 +106,6 @@ class DeconnectionRightTest {
         "2024-07-07T03:00:00.01Z",
         "2024-07-08T06:59:59.99Z"
     })
-    // 2024-07-01 => monday
     void afterWeekendWithUTC(String dateTime) throws Exception {
         Instant now = Instant.parse(dateTime);
         ZoneId zone = ZoneId.of("UTC");
@@ -143,7 +139,6 @@ class DeconnectionRightTest {
         "2024-07-01T05:00:00.00Z",
         "2024-07-01T10:15:30.00Z",
         "2024-07-01T18:00:00.00Z"})
-    // 2024-07-01 => monday
     void noDelaywithUTCPlus2(String dateTime) throws Exception {
         Clock clock = Clock.fixed(Instant.parse(dateTime), ZoneId.of("UTC"));
         DeconnectionRight testee = new DeconnectionRight(clock);
@@ -164,7 +159,7 @@ class DeconnectionRightTest {
         });
     }
 
-    @Test// 2024-03-30 => saturday before time change
+    @Test
     void handleTimeChange() throws Exception {
         Instant now = Instant.parse("2024-03-30T05:00:00.00Z");
         ZoneId zone = ZoneId.of("UTC");
@@ -186,7 +181,6 @@ class DeconnectionRightTest {
             softly.assertThat(mailetContext.getSentMails()).hasSize(1);
             softly.assertThat(mailetContext.getSentMails().get(0).getDelay().get()).isEqualTo(new FakeMailContext.Delay(
                 Duration.between(ZonedDateTime.ofInstant(now, zone),
-                        // 7am on next monday besides time change
                         ZonedDateTime.ofInstant(Instant.parse("2024-04-01T05:00:00.00Z"), ZoneId.of("UTC")))
                     .toSeconds(), TimeUnit.SECONDS
             ));

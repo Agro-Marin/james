@@ -137,7 +137,6 @@ class PerRecipientRateLimitMailetIntegrationTest {
 
     @Test
     void recipientShouldNotReceivedEmailWhenRateLimitExceeded() throws Exception {
-        // acceptable
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -151,7 +150,6 @@ class PerRecipientRateLimitMailetIntegrationTest {
 
         awaitFirstMessage();
 
-        // exceeded
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -163,7 +161,6 @@ class PerRecipientRateLimitMailetIntegrationTest {
                 .sender(SENDER)
                 .recipient(RECIPIENT));
 
-        // Then
         awaitAtMostOneMinute.until(() -> jamesServer.getProbe(MailRepositoryProbeImpl.class).getRepositoryMailCount(ERROR_REPOSITORY) == 1);
 
         assertThat(mailboxProbe.searchMessage(MultimailboxesSearchQuery.from(SearchQuery.of(SearchQuery.all())).build(), RECIPIENT, SEARCH_LIMIT_DEFAULT)
@@ -173,7 +170,6 @@ class PerRecipientRateLimitMailetIntegrationTest {
 
     @Test
     void rateLimitShouldBeAppliedPerRecipient() throws Exception {
-        // acceptable
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -187,7 +183,6 @@ class PerRecipientRateLimitMailetIntegrationTest {
 
         awaitFirstMessage();
 
-        // RECIPIENT: exceeded, RECIPIENT2: acceptable
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -199,7 +194,6 @@ class PerRecipientRateLimitMailetIntegrationTest {
                 .sender(SENDER)
                 .recipients(RECIPIENT, RECIPIENT2));
 
-        // Then
         awaitAtMostOneMinute.until(() -> jamesServer.getProbe(MailRepositoryProbeImpl.class).getRepositoryMailCount(ERROR_REPOSITORY) == 1);
 
         SoftAssertions.assertSoftly(softly -> {
@@ -212,7 +206,6 @@ class PerRecipientRateLimitMailetIntegrationTest {
 
     @Test
     void allRecipientShouldNotReceivedEmailWhenAllRateLimitExceeded() throws Exception {
-        // acceptable
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -226,7 +219,6 @@ class PerRecipientRateLimitMailetIntegrationTest {
 
         awaitFirstMessage();
 
-        // exceeded all
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -238,7 +230,6 @@ class PerRecipientRateLimitMailetIntegrationTest {
                 .sender(SENDER)
                 .recipients(RECIPIENT, RECIPIENT2));
 
-        // Then
         awaitAtMostOneMinute.until(() -> jamesServer.getProbe(MailRepositoryProbeImpl.class).getRepositoryMailCount(ERROR_REPOSITORY) == 1);
 
         SoftAssertions.assertSoftly(softly -> {
@@ -251,7 +242,6 @@ class PerRecipientRateLimitMailetIntegrationTest {
 
     @Test
     void rateLimitShouldNotBeAppliedPerSender() throws Exception {
-        // acceptable. SENDER
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -265,7 +255,6 @@ class PerRecipientRateLimitMailetIntegrationTest {
 
         awaitFirstMessage();
 
-        // exceeded. SENDER2
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER2, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -285,7 +274,6 @@ class PerRecipientRateLimitMailetIntegrationTest {
 
     @Test
     void recipientShouldNotReceivedEmailWhenSizeLimitExceeded() throws Exception {
-        // send a message with size 7420 bytes
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()

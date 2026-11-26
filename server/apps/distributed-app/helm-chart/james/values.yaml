@@ -1,16 +1,13 @@
 dns:
-  ## Default domain for all emailing components
   emailDomain: "example.com"
   jmapUrl: "jmap.example.com"
   adminUrl: "admin.example.com"
   smtpHostname: "smtp.example.com"
 
-# Default values for james
 james:
   replicaJmapInstanceCount: 1
   replicaImapSmtpInstanceCount: 1
   image: apache/james:distributed-3.8.0
-  ## Environment for James
   env:
     jamesCassandraKeyspace: sandbox_james
     jamesCassandraCacheKeyspace: sandbox_james_cache
@@ -40,18 +37,14 @@ james:
   tls:
     secretName: the-name-of-a-secret
 
-# Requires Prometheus Operator to be installed
 serviceMonitor:
   enabled: false
-  # Labels for Prometheus Operator to detect ServiceMonitor. Cannot be empty 
   additionalLabels:
     change-me: change-me
-  # Scrape interval. Use Prometheus default value if not specified
   interval: 30s
 
 ingress:
   enabled: false
-  # ingressClassName: "change-me"
   annotations:
     cert-manager.io/cluster-issuer: name-of-the-cluster-issuer
   tls:
@@ -59,36 +52,17 @@ ingress:
 
 adminIngress:
   enabled: false
-  # ingressClassName: "change-me"
   annotations:
     cert-manager.io/cluster-issuer: name-of-the-cluster-issuer
   tls:
       secretName: the-name-of-a-secret
 
-###
-# Please refer to the values.yaml from the Helm package for databases
-# for a better explaination of the Cassandra parameters.
-###
 cassandra:
   deploy: "as-pod"
   namespace: change-me
   replicaCount: 1
-# deploy: as-ref
-# ips:
-#   - "1.2.3.4"
-#   - "5.6.7.8"
-#   - "9.10.11.12"
 
-###
-# Please refer to the values.yaml from the Helm package for databases
-# for a better explaination of the Elastic Search parameters.
-###
 elasticsearch:
   deploy: "as-pod"
   namespace: change-me
   replicaCount: 1
-# deploy: as-ref
-# ips:
-#   - "1.2.3.4"
-#   - "5.6.7.8"
-#   - "9.10.11.12"

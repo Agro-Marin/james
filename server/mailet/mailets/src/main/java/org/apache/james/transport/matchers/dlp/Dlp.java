@@ -40,39 +40,6 @@ import org.apache.mailet.base.GenericMatcher;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Enable evaluation of incoming emails against DLP rules (Data Leak Prevention) attached to the sender domains.
- *
- * Example:
- *
- *  &lt;mailet match="DLP" class="ToRepository"&gt;
- *     &lt;repositoryPath&gt;/var/mail/quarantine&lt;/repositoryPath&gt;
- *  &lt;/mailet&gt;
- *
- *  Rules can be administered via webAdmin, cf: https://james.apache.org/server/manage-webadmin.html#Administrating_DLP_Configuration
- *
- *  Only available on top of Memory and Cassandra storages.
- *
- *  Additionally a cache can be added to reduce queries done to the underlying database.
- *
- *  Example:
- *
- *  &lt;mailet match="DLP=cache:60s" class="ToRepository"&gt;
- *     &lt;repositoryPath&gt;/var/mail/quarantine&lt;/repositoryPath&gt;
- *  &lt;/mailet&gt;
- *
- *  Will query the DLP rules for a given domain only every 60 seconds.
- *
- *  Please note that querying DLP rules on top of Cassandra relies on Event sourcing, involves reading a potentially
- *  large event stream and involves some SERIAL reads (LightWeight transactions) for each processed emails.
- *
- *  Efficiency of the cache can be tracked with the following metrics:
- *
- *   - dlp.cache.hitRate
- *   - dlp.cache.missCount
- *   - dlp.cache.hitCount
- *   - dlp.cache.size
- */
 public class Dlp extends GenericMatcher {
 
     private static final AttributeName DLP_MATCHED_RULE = AttributeName.of("DlpMatchedRule");

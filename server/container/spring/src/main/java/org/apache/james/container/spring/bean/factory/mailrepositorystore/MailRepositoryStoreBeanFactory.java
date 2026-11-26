@@ -43,31 +43,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 
-/**
- * Provides a registry of mail repositories. A mail repository is uniquely
- * identified by its destinationURL, type and model.
- */
 public class MailRepositoryStoreBeanFactory extends AbstractBeanFactory implements MailRepositoryStore, Configurable {
     private static final Logger LOGGER = LoggerFactory.getLogger(MailRepositoryStoreBeanFactory.class);
 
-    /**
-     * Map of [destinationURL + type]->Repository
-     */
     private Map<MailRepositoryUrl, MailRepository> repositories;
 
-    /**
-     * Map of [protocol(destinationURL) + type ]->classname of repository;
-     */
     private Map<Protocol, String> classes;
 
-    /**
-     * Map of [protocol(destinationURL) + type ]->default config for repository.
-     */
     private Map<Protocol, HierarchicalConfiguration<ImmutableNode>> defaultConfigs;
 
-    /**
-     * The configuration used by the instance
-     */
     private HierarchicalConfiguration<ImmutableNode> configuration;
 
     @Override
@@ -133,8 +117,6 @@ public class MailRepositoryStoreBeanFactory extends AbstractBeanFactory implemen
             HierarchicalConfiguration<ImmutableNode> defConf = null;
 
             if (repConf.getKeys("config").hasNext()) {
-                // Get the default configuration for these protocol/type
-                // combinations.
                 defConf = repConf.configurationAt("config");
             }
 
@@ -181,10 +163,6 @@ public class MailRepositoryStoreBeanFactory extends AbstractBeanFactory implemen
             String repClass = classes.get(destination.getProtocol());
             LOGGER.debug("obtained repository: {} to handle: {}", repClass, destination.getProtocol().getValue());
 
-            // If default values have been set, create a new repository
-            // configuration element using the default values
-            // and the values in the selector.
-            // If no default values, just use the selector.
             final CombinedConfiguration config = new CombinedConfiguration();
             HierarchicalConfiguration<ImmutableNode> defConf = defaultConfigs.get(destination.getProtocol());
             if (defConf != null) {
@@ -195,7 +173,6 @@ public class MailRepositoryStoreBeanFactory extends AbstractBeanFactory implemen
             config.addConfiguration(builder);
 
             try {
-                // Use the classloader which is used for bean instance stuff
                 @SuppressWarnings("unchecked")
                 Class<MailRepository> clazz = (Class<MailRepository>) getBeanFactory().getBeanClassLoader().loadClass(repClass);
                 reply = (MailRepository) getBeanFactory().autowire(clazz, ConfigurableListableBeanFactory.AUTOWIRE_AUTODETECT, false);

@@ -341,8 +341,6 @@ public class Redirect extends GenericMailet implements RedirectNotify {
             LOGGER.debug("Initializing");
         }
 
-        // check that all init parameters have been declared in
-        // allowedInitParameters
         checkInitParameters(getAllowedInitParameters());
 
         if (getInitParameters().isStatic()

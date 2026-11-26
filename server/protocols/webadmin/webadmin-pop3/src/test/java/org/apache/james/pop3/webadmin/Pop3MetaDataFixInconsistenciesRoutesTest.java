@@ -306,7 +306,6 @@ class Pop3MetaDataFixInconsistenciesRoutesTest {
 
     @Test
     void errorsPropertyShouldBeNotEmptyWhenProcessFailure() {
-        // Failure, Because missing data in CassandraMessageDAOV3
         imapUidDAO.insert(MESSAGE_1).block();
 
         String taskId = given()

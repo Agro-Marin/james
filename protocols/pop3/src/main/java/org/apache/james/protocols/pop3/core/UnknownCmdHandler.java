@@ -28,16 +28,9 @@ import org.apache.james.util.MDCBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Default command handler for handling unknown commands
- */
 public class UnknownCmdHandler extends UnknownCommandHandler<POP3Session> {
     private static final Logger LOGGER = LoggerFactory.getLogger(UnknownCmdHandler.class);
 
-    /**
-     * Handler method called upon receipt of an unrecognized command. Returns an
-     * error response and logs the command.
-     */
     @Override
     public Response onCommand(POP3Session session, Request request) {
         MDCBuilder.withMdc(

@@ -37,21 +37,9 @@ import org.apache.james.protocols.smtp.hook.RcptHook;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
-  * Handler for DNSRBL processing. The DNSRBL handler should be called as early as possible to
-  * prevent bad actors to drain James resources. One can argue It makes sense to implement the
-  * handler as a ConnectHandler, so the blocklist check is on connect. However, if authorized
-  * user connects (e.g. SMTP AUTH) it makes sense to check DNSRBL after AUTH stage.Therefore it
-  * makes sense to implement the DNSRBL handler at MAIL FROM stage. One caveat: According to
-  * <a href="https://datatracker.ietf.org/doc/html/rfc4954#section-5">RFC 4954</a> auth information
-  * can optionally provided as ESMTP AUTH parameter with a single value in the 'MAIL FROM:' command.
-  */
 public class DNSRBLHandler implements MailHook, RcptHook {
     private static final Logger LOGGER = LoggerFactory.getLogger(DNSRBLHandler.class);
 
-    /**
-     * The lists of rbl servers to be checked to limit spam
-     */
     private String[] whitelist;
     private String[] blacklist;
         
@@ -69,8 +57,6 @@ public class DNSRBLHandler implements MailHook, RcptHook {
      * @param whitelist The array which contains the whitelist
      */
     public void setWhitelist(String[] whitelist) {
-        // We need to copy the String array because of possible security issues.
-        // Similar to https://issues.apache.org/jira/browse/PROTOCOLS-18
         if (whitelist != null) {
             this.whitelist = new String[whitelist.length];
             for (int i = 0; i < whitelist.length; i++) {
@@ -86,8 +72,6 @@ public class DNSRBLHandler implements MailHook, RcptHook {
      * @param blacklist The array which contains the blacklist
      */
     public void setBlacklist(String[] blacklist) {
-        // We need to copy the String array because of possible security issues.
-        // Similar to https://issues.apache.org/jira/browse/PROTOCOLS-18
         if (blacklist != null) {
             this.blacklist = new String[blacklist.length];
             for (int i = 0; i < blacklist.length; i++) {
@@ -105,17 +89,9 @@ public class DNSRBLHandler implements MailHook, RcptHook {
         this.getDetail = getDetail;
     }
 
-    /**
-     *
-     * This checks DNSRBL whitelists and blacklists.  If the remote IP is whitelisted
-     * it will be permitted to send e-mail, otherwise if the remote IP is blacklisted,
-     * the sender will only be permitted to send e-mail to postmaster (RFC 2821) or
-     * abuse (RFC 2142), unless authenticated.
-     */
     protected void checkDNSRBL(SMTPSession session, String ipAddress) {
 
         if (whitelist == null && blacklist == null) {
-            // no whitelist/blacklist configured
             return;
         }
 
@@ -147,13 +123,10 @@ public class DNSRBLHandler implements MailHook, RcptHook {
                         "Connection from {} restricted by {} to SMTP AUTH/postmaster/abuse.",
                         ipAddress, rbl);
 
-                    // we should try to retrieve details
                     if (getDetail) {
                         Collection<String> txt = resolveTXTRecords(reversedOctets + rbl);
 
-                        // Check if we found a txt record
                         if (!txt.isEmpty()) {
-                            // Set the detail
                             String blocklistedDetail = txt.iterator().next().toString();
 
                             session.setAttachment(RBL_DETAIL,
@@ -165,7 +138,6 @@ public class DNSRBLHandler implements MailHook, RcptHook {
                         State.Connection);
                     return;
                 } else {
-                    // if it is unknown, it isn't blocked
                     LOGGER.debug("unknown host exception thrown: {}", rbl);
                 }
             }
@@ -173,12 +145,10 @@ public class DNSRBLHandler implements MailHook, RcptHook {
     }
 
     private boolean isBlocklisted(SMTPSession session) {
-        // only check IP addresses that are not authorized to relay
         if (session.isRelayingAllowed()) {
             LOGGER.info("Ipaddress {} is allowed to relay. Don't check it", session.getRemoteAddress().getAddress());
             return false;
         } else if (session.getAttachment(RBL_CHECK_PERFORMED, State.Connection).isEmpty()) {
-            // perform rbl check only once and store the result in connection state
             checkDNSRBL(session, session.getRemoteAddress().getAddress().getHostAddress());
             session.setAttachment(RBL_CHECK_PERFORMED, true, State.Connection);
         }

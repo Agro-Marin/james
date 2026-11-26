@@ -22,9 +22,6 @@ package org.apache.james.ai.classic;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Periodically reloads corpus.
- */
 class CorpusLoaderThread extends Thread {
     private static final Logger LOGGER = LoggerFactory.getLogger(CorpusLoaderThread.class);
 
@@ -35,9 +32,6 @@ class CorpusLoaderThread extends Thread {
         this.analysis = analysis;
     }
 
-    /**
-     * Thread entry point.
-     */
     @Override
     public void run() {
         LOGGER.info("CorpusLoader thread started: will wake up every " + BayesianAnalysis.CORPUS_RELOAD_INTERVAL + " ms");

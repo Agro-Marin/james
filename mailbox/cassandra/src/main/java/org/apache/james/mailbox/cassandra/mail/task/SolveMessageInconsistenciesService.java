@@ -115,13 +115,6 @@ public class SolveMessageInconsistenciesService {
         }
     }
 
-    /**
-     * The message is referenced in ImapUid but its content is missing in MessageV3.
-     *
-     * This happens when deleted index entries are resurrected (eg: tombstones purged before being repaired)
-     * while the message content is not. The entry is not propagated to MessageId: doing so would expose
-     * a message that can not be read. It is reported instead.
-     */
     private static class ImapUidEntryWithoutContent implements Inconsistency {
         private final CassandraMessageMetadata message;
 
@@ -204,7 +197,6 @@ public class SolveMessageInconsistenciesService {
             ComposedMessageIdWithMetaData id = messageFromImapUid.getComposedMessageId();
             return messageIdDAO.updateMetadata(id.getComposedMessageId(),
                     UpdatedFlags.builder()
-                        // The update only writes flag changes: diff against the stale record so that extra flags get removed
                         .oldFlags(messageFromMessageId.getComposedMessageId().getFlags())
                         .newFlags(id.getFlags())
                         .modSeq(id.getModSeq())
@@ -536,7 +528,6 @@ public class SolveMessageInconsistenciesService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(SolveMessageInconsistenciesService.class);
     private static final Duration PERIOD = Duration.ofSeconds(1);
-    // Entries of messages created recently are never removed: their content could be written but not visible yet
     private static final Duration CLEANUP_GRACE_PERIOD = Duration.ofDays(1);
     private static final long UUID_EPOCH_OFFSET_IN_100NS = 0x01B21DD213814000L;
 
@@ -591,8 +582,6 @@ public class SolveMessageInconsistenciesService {
             .onErrorResume(error -> Mono.just(new FailedToRetrieveRecord(message)));
     }
 
-    // Entries resurrected in both ImapUid and MessageId are consistent with each other: the content is thus checked
-    // for every entry when a cleanup is requested.
     private Mono<Inconsistency> checkContentIfNeeded(CassandraMessageMetadata message, RunningOptions runningOptions) {
         if (!runningOptions.isCleanupEntriesWithoutContent()) {
             return Mono.empty();
@@ -664,7 +653,6 @@ public class SolveMessageInconsistenciesService {
             .switchIfEmpty(Mono.just(NO_INCONSISTENCY));
     }
 
-    // Upon optimistic consistency, an empty read is retried with the READ execution profile (QUORUM by default)
     private Mono<Boolean> hasContent(CassandraMessageId messageId) {
         return messageDAOV3.retrieveMessage(messageId, FetchType.METADATA)
             .hasElement();

@@ -51,7 +51,6 @@ public class LineHandlerUpstreamHandler<S extends ProtocolSession> extends Chann
             buf.getBytes(0, bytes);
             Response response = handler.onLine(session, bytes);
             if (response != null) {
-                // TODO: This kind of sucks but I was not able to come up with something more elegant here
                 ((ProtocolSessionImpl) session).getProtocolTransport().writeResponse(response, session);
             }
         } finally {

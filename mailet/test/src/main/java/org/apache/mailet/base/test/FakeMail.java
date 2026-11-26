@@ -522,9 +522,6 @@ public class FakeMail implements Mail {
         this.size = size;
     }
 
-    /**
-     * Read the FakeMail from an <code>ObjectInputStream</code>.
-     */
     @SuppressWarnings("unchecked")
     private void readObject(java.io.ObjectInputStream in) throws IOException, ClassNotFoundException {
         try {
@@ -546,8 +543,6 @@ public class FakeMail implements Mail {
         remoteHost = (String) in.readObject();
         remoteAddr = (String) in.readObject();
         setLastUpdated((Date) in.readObject());
-        // the following is under try/catch to be backwards compatible
-        // with messages created with James version <= 2.2.0a8
         try {
             setAttributesRaw((Map<String, Object>) in.readObject());
         } catch (OptionalDataException ode) {
@@ -572,9 +567,6 @@ public class FakeMail implements Mail {
                 b -> b.getValue().getValue().value()));
     }
 
-    /**
-     * Write the FakeMail to an <code>ObjectOutputStream</code>.
-     */
     private void writeObject(java.io.ObjectOutputStream out) throws IOException {
         out.writeObject(sender);
         out.writeObject(recipients);

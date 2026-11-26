@@ -49,47 +49,20 @@ import org.apache.james.lifecycle.api.LifecycleUtil;
 
 import com.google.common.io.CountingInputStream;
 
-/**
- * This object wraps a MimeMessage, only loading the underlying MimeMessage
- * object when needed. Also tracks if changes were made to reduce unnecessary
- * saves.
- *
- * This class is not thread safe.
- */
 public class MimeMessageWrapper extends MimeMessage implements Disposable {
     private static final String MIME_VERSION_HEADER = "MIME-Version";
 
-    /**
-     * System property which tells JAMES if it should copy a message in memory
-     * or via a temporary file. Default is the file
-     */
     public static final String USE_MEMORY_COPY = "james.message.usememorycopy";
     private static final int UNKNOWN = -1;
 
-    /**
-     * Can provide an input stream to the data
-     */
     protected MimeMessageSource source = null;
 
-    /**
-     * This is false until we parse the message
-     */
     protected boolean messageParsed = false;
 
-    /**
-     * This is false until we parse the message
-     */
     protected boolean headersModified = false;
 
-    /**
-     * This is false until we parse the message
-     */
     protected boolean bodyModified = false;
 
-    /**
-     * Keep a reference to the sourceIn so we can close it only when we dispose
-     * the message.
-     */
     private InputStream sourceIn;
 
     private long initialHeaderSize;
@@ -171,17 +144,11 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
                 }
 
             } catch (IOException ex) {
-                // should never happen, but just in case...
                 throw new MessagingException("IOException while copying message", ex);
             }
         }
     }
 
-    /**
-     * Overrides default javamail behaviour by not altering the Message-ID by
-     * default, see <a href="https://issues.apache.org/jira/browse/JAMES-875">JAMES-875</a> and
-     * <a href="https://issues.apache.org/jira/browse/JAMES-1010">JAMES-1010</a>
-     */
     @Override
     protected void updateMessageID() throws MessagingException {
         if (getMessageID() == null) {
@@ -207,7 +174,6 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
      */
     protected void loadHeaders() throws MessagingException {
         if (headers != null) {
-            // Another thread has already loaded these headers
         } else if (source != null) {
             try (InputStream in = source.getInputStream()) {
                 headers = createInternetHeaders(in);
@@ -241,21 +207,18 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
      */
     public void loadMessage() throws MessagingException {
         if (messageParsed) {
-            // Another thread has already loaded this message
         } else if (source != null) {
             sourceIn = null;
             try {
                 sourceIn = source.getInputStream();
 
                 parse(sourceIn);
-                // TODO is it ok?
                 saved = true;
 
             } catch (IOException ioe) {
                 try {
                     sourceIn.close();
                 } catch (IOException e) {
-                    //ignore exception during close
                 }
                 sourceIn = null;
                 throw new MessagingException("Unable to parse stream: " + ioe.getMessage(), ioe);
@@ -292,26 +255,17 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         return headersModified;
     }
 
-    /**
-     * Rewritten for optimization purposes
-     */
     @Override
     public void writeTo(OutputStream os) throws IOException, MessagingException {
         writeTo(os, os);
 
     }
 
-    /**
-     * Rewritten for optimization purposes
-     */
     @Override
     public void writeTo(OutputStream os, String[] ignoreList) throws IOException, MessagingException {
         writeTo(os, os, ignoreList);
     }
 
-    /**
-     * Write
-     */
     public void writeTo(OutputStream headerOs, OutputStream bodyOs) throws IOException, MessagingException {
         writeTo(headerOs, bodyOs, new String[0]);
     }
@@ -323,27 +277,14 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
     public void writeTo(OutputStream headerOs, OutputStream bodyOs, String[] ignoreList, boolean preLoad) throws IOException, MessagingException {
         
         if (!preLoad && source != null && !isBodyModified()) {
-            // We do not want to instantiate the message... just read from
-            // source
-            // and write to this outputstream
 
-            // First handle the headers
             try (InputStream in = source.getInputStream()) {
                 InternetHeaders myHeaders;
                 MailHeaders parsedHeaders = new MailHeaders(in);
 
-                // check if we should use the parsed headers or not
                 if (!isHeaderModified()) {
                     myHeaders = parsedHeaders;
                 } else {
-                    // Headers were modified via setHeader/addHeader, which already updated
-                    // this.headers (checkModifyHeaders ensures it is loaded from source first).
-                    // Calling saveChanges() here would trigger updateHeaders() on every MIME
-                    // body part, which re-parses Content-Type parameters and fails on malformed
-                    // MIME structures (e.g. unbalanced quoted strings). Since we are in the fast
-                    // path (body is unmodified), the body-derived headers have not changed and
-                    // saveChanges() is not needed to reflect them.
-                    // See JAMES-1320 (checkModifyHeaders already guarantees headers != null)
                     if (headers == null) {
                         loadHeaders();
                     }
@@ -354,14 +295,10 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
                 in.transferTo(bodyOs);
             }
         } else {
-            // save the changes as the message was modified
-            // See JAMES-1320
             if (!saved) {
                 saveChanges();
             }
 
-            // MimeMessageUtil.writeToInternal(this, headerOs, bodyOs,
-            // ignoreList);
             if (headers == null) {
                 loadHeaders();
             }
@@ -395,10 +332,6 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         }
     }
 
-    /**
-     * Corrects JavaMail 1.1 version which always returns -1. Only corrected for
-     * content less than 5000 bytes, to avoid memory hogging.
-     */
     @Override
     public int getLineCount() throws MessagingException {
         InputStream in;
@@ -410,15 +343,11 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         if (in == null) {
             return UNKNOWN;
         }
-        // Wrap input stream in LineNumberReader
-        // Not sure what encoding to use really...
         try (InputStream input = in;
             InputStreamReader isr = builderReader(input)) {
-            // Read through all the data
             char[] block = new char[4096];
             try (LineNumberReader counter = new LineNumberReader(isr)) {
                 while (counter.read(block) > UNKNOWN) {
-                    // Just keep reading
                 }
                 return counter.getLineNumber();
             }
@@ -434,9 +363,6 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         return new InputStreamReader(in);
     }
 
-    /**
-     * Returns size of message, ie headers and content
-     */
     public long getMessageSize() throws MessagingException {
         if (source != null && !isModified()) {
             try {
@@ -458,10 +384,6 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         }
     }
 
-    /**
-     * We override all the "headers" access methods to be sure that we loaded
-     * the headers
-     */
 
     @Override
     public String[] getHeader(String name) throws MessagingException {
@@ -528,12 +450,7 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
     }
 
     private void checkModifyHeaders() throws MessagingException {
-        // Disable only-header loading optimizations for JAMES-559
-        /*
-         * if (!messageParsed) { loadMessage(); }
-         */
 
-        // End JAMES-559
         if (headers == null) {
             loadHeaders();
         }
@@ -570,10 +487,6 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         super.addHeaderLine(line);
     }
 
-    /**
-     * The message is changed when working with headers and when altering the
-     * content. Every method that alter the content will fallback to this one.
-     */
     @Override
     public void setDataHandler(DataHandler arg0) throws MessagingException {
         modified = true;
@@ -588,7 +501,6 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
             try {
                 sourceIn.close();
             } catch (IOException e) {
-                //ignore exception during close
             }
         }
         if (source != null) {
@@ -598,8 +510,6 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
 
     @Override
     protected void parse(InputStream is) throws MessagingException {
-        // the super implementation calls
-        // headers = createInternetHeaders(is);
         parseUnsynchronized(is);
         messageParsed = true;
     }
@@ -630,39 +540,9 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         this.modified = false;
     }
 
-    /**
-     * If we already parsed the headers then we simply return the updated ones.
-     * Otherwise we parse
-     */
     @Override
     protected InternetHeaders createInternetHeaders(InputStream is) throws MessagingException {
-        /*
-         * This code is no more needed: see JAMES-570 and new tests
-         * 
-         * InternetHeaders can be a bit awkward to work with due to its own
-         * internal handling of header order. This hack may not always be
-         * necessary, but for now we are trying to ensure that there is a
-         * Return-Path header, even if just a placeholder, so that later, e.g.,
-         * in LocalDelivery, when we call setHeader, it will remove any other
-         * Return-Path headers, and ensure that ours is on the top. addHeader
-         * handles header order, but not setHeader. This may change in future
-         * JavaMail. But if there are other Return-Path header values, let's
-         * drop our placeholder.
-         * 
-         * MailHeaders newHeaders = new MailHeaders(new
-         * ByteArrayInputStream((f.RETURN_PATH + ": placeholder").getBytes()));
-         * newHeaders.setHeader(RFC2822Headers.RETURN_PATH, null);
-         * newHeaders.load(is); String[] returnPathHeaders =
-         * newHeaders.getHeader(RFC2822Headers.RETURN_PATH); if
-         * (returnPathHeaders.length > 1)
-         * newHeaders.setHeader(RFC2822Headers.RETURN_PATH,
-         * returnPathHeaders[1]);
-         */
 
-        // Keep this: skip the headers from the stream
-        // we could put that code in the else and simple write an "header"
-        // skipping
-        // reader for the others.
         MailHeaders newHeaders = new MailHeaders(is);
 
         if (headers != null) {
@@ -688,7 +568,6 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
             InputStream is;
             try {
                 is = source.getInputStream();
-                // skip the headers.
                 new MailHeaders(is);
                 return is;
             } catch (IOException e) {
@@ -719,23 +598,13 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         } else {
             try {
 
-                // Try to optimize if possible to prevent OOM on big mails.
-                // See JAMES-1252 for an example
                 if (!bodyModified && source != null) {
-                    // ok only the headers were modified so we don't need to
-                    // copy the whole message content into memory
                     InputStream in = source.getInputStream();
                     
-                    // skip over headers from original stream we want to use the
-                    // in memory ones
                     new MailHeaders(in);
 
-                    // now construct the new stream using the in memory headers
-                    // and the body from the original source
                     return new SequenceInputStream(new InternetHeadersInputStream(getAllHeaderLines()), in);
                 } else {
-                    // the body was changed so we have no other solution to copy
-                    // it into memory first :(
                     UnsynchronizedByteArrayOutputStream out = new UnsynchronizedByteArrayOutputStream();
                     writeTo(out);
                     return out.toInputStream();

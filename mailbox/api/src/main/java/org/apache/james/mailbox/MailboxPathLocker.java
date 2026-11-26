@@ -46,14 +46,8 @@ public interface MailboxPathLocker {
 
     <T> Publisher<T> executeReactiveWithLockReactive(MailboxPath path, Publisher<T> execution, LockType lockType);
 
-    /**
-     * Execute code while holding a lock
-     */
     interface LockAwareExecution<T> {
 
-        /**
-         * Execute code block
-         */
         T execute() throws MailboxException;
     }
 

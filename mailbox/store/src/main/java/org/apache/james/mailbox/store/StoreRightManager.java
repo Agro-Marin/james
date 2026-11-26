@@ -224,13 +224,6 @@ public class StoreRightManager implements RightManager {
         }
         Rfc4314Rights rights = myRights(mailbox, session);
 
-        /*
-         * then go through shared flags. RFC 4314 section 4:
-         * Changing flags: STORE
-         * - the server MUST check if the user has "t" (expunge) right
-         * - when the user modifies \Deleted flag "s" (seen) right
-         * - when the user modifies \Seen flag "w" (write) - for all other message flags.
-         */
         return rights.contains(Right.Insert) ||
             rights.contains(Right.PerformExpunge) ||
             checkDeleteFlag(rights, sharedPermanentFlags) ||
@@ -278,8 +271,6 @@ public class StoreRightManager implements RightManager {
 
     private void assertHaveAccessTo(Mailbox mailbox, MailboxSession session) throws InsufficientRightsException, MailboxNotFoundException {
         if (!mailbox.generateAssociatedPath().belongsTo(session)) {
-            // Use the effective rights (positive entries minus applicable negative entries) rather
-            // than the raw positive ACL entry, so that a negative ACL removing Administer is honoured.
             Rfc4314Rights rights = myRights(mailbox, session);
             if (rights.isEmpty()) {
                 throw new MailboxNotFoundException(mailbox.getMailboxId());
@@ -292,11 +283,9 @@ public class StoreRightManager implements RightManager {
     @VisibleForTesting
     void assertUserHasAccessToShareeDomains(Username user, Map<EntryKey, Rfc4314Rights> entries) throws DifferentDomainException {
         if (IS_CROSS_DOMAIN_ACCESS_ALLOWED) {
-            // In this case, we impose no limitations.
             return;
         }
 
-        // If cross-domain sharing is disabled, a user may only access their own domain.
         if (entries.keySet().stream()
             .filter(entry -> !entry.getNameType().equals(NameType.special))
             .map(EntryKey::getName)
@@ -341,8 +330,6 @@ public class StoreRightManager implements RightManager {
         }
 
         MailboxACL.EntryKey userAsKey = MailboxACL.EntryKey.createUserEntryKey(mailboxSession.getUser());
-        // Expose the full ACL only when the user effectively holds Administer (i.e. after applicable
-        // negative ACL entries have been subtracted), not merely from their raw positive entry.
         Rfc4314Rights effectiveRights = aclResolver.resolveRights(mailboxSession.getUser(), acl, mailbox.getUser());
         if (effectiveRights.contains(MailboxACL.Right.Administer)) {
             return acl;
@@ -351,9 +338,6 @@ public class StoreRightManager implements RightManager {
         return new MailboxACL(ImmutableMap.of(userAsKey, ownRights));
     }
 
-    /** Sets an ACL for a mailbox *WITHOUT* checking if the user of current session is allowed to do so.
-     * We need this when creating a mailbox, to copy the ACL of the parent mailbox for all users.
-     */
     public Mono<Void> setRightsReactiveWithoutAccessControl(MailboxPath mailboxPath, MailboxACL mailboxACL, MailboxSession session) {
         try {
             assertUserHasAccessToShareeDomains(mailboxPath.getUser(), mailboxACL.getEntries());

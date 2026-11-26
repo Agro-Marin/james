@@ -18,12 +18,7 @@
   under the License.                                           
  -->
  
-<!--
-   This template file can be used as example for James Server configuration
-   DO NOT USE IT AS SUCH AND ADAPT IT TO YOUR NEEDS
--->
  
-<!-- See http://james.apache.org/server/3/config.html for usage -->
 
 <managesieveservers>
 
@@ -31,37 +26,22 @@
 
      <jmxName>managesieveserver</jmxName>
 
-     <!-- Configure this to bind to a specific inetaddress -->
-     <!-- Please NOTE: you should add this IP also to your RemoteAddrNotInNetwork -->
      <!-- in order to avoid relay check for locallly generated bounces -->
-     <!-- 
-            Port 4190 is the well-known/IANA registered port for ManageSieve.
-            -->
      <bind>0.0.0.0:4190</bind>
 
      <connectionBacklog>200</connectionBacklog>
 
-     <!-- Set to true to support STARTTLS or TLS for the Socket.
-      -->
      <tls socketTLS="false" startTLS="false">
-       <!-- To create a new keystore execute:
-        keytool -genkey -alias james -keyalg RSA -keystore /path/to/james/conf/keystore
-         -->
        <keystore>file://conf/keystore</keystore>
        <secret>yoursecret</secret>
        <provider>org.bouncycastle.jce.provider.BouncyCastleProvider</provider>
-       <!-- The algorithm is optional and only needs to be specified when using something other
-        than the Sun JCE provider - You could use IbmX509 with IBM Java runtime. -->
        <algorithm>SunX509</algorithm>
      </tls>
          
-        <!-- connection timeout in secconds -->
         <connectiontimeout>360</connectiontimeout>
 
-        <!-- Set the maximum simultaneous incoming connections for this service -->
         <connectionLimit>0</connectionLimit>
          
-        <!-- Set the maximum simultaneous incoming connections per IP for this service -->
         <connectionLimitPerIP>0</connectionLimitPerIP>
   
    </managesieveserver>

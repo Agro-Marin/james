@@ -123,8 +123,6 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
         }
     }
 
-    // A selected-state command resolves its sequence numbers against what this session knows; messages added
-    // since its last EXISTS are announced first, so it can name them and no response names them before EXISTS.
     private Mono<Void> announceAddedUids(R request, ImapSession session, Responder responder) {
         SelectedMailbox selected = session.getSelected();
         if (selected == null || request.getCommand().validForState(ImapSessionState.AUTHENTICATED) || !selected.applyAddedUids()) {
@@ -157,10 +155,6 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
         return unsolicitedResponses(session, responder, false, useUids);
     }
 
-    /**
-     * Sends any unsolicited responses to the client, such as EXISTS and FLAGS
-     * responses when the selected mailbox is modified by another user.
-     */
     protected Mono<Void> unsolicitedResponses(ImapSession session, ImapProcessor.Responder responder, boolean omitExpunged, boolean useUid) {
         final SelectedMailbox selected = session.getSelected();
         if (selected == null) {
@@ -172,20 +166,15 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
     }
 
     private Mono<Void> unsolicitedResponses(ImapSession session, ImapProcessor.Responder responder, SelectedMailbox selected, boolean omitExpunged, boolean useUid) {
-        // Expunges go first, so that EXISTS counts what the client holds after them: a MOVE into the selected mailbox
-        // reads "* 1 EXPUNGE" "* 1 EXISTS", not "* 2 EXISTS" "* 1 EXPUNGE".
         return Mono.fromRunnable(() -> {
-                // Expunged messages
                 if (!omitExpunged) {
                     final Collection<MessageUid> expungedUids = selected.expungedUids();
                     if (!expungedUids.isEmpty()) {
-                        // Check if QRESYNC was enabled. If so we MUST use VANISHED responses
                         if (EnableProcessor.getEnabledCapabilities(session).contains(ImapConstants.SUPPORTS_QRESYNC)) {
                             addVanishedResponse(selected, expungedUids, responder);
                         } else {
                             addExpungedResponses(selected, expungedUids, responder);
                         }
-                        // Only reset the events if we send the EXPUNGE or VANISHED responses. See IMAP-286
                         selected.resetExpungedUids(expungedUids);
                     }
                 }
@@ -193,7 +182,6 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
             .then(Mono.fromCallable(selected::applyAddedUids))
             .flatMap(sizeChanged -> sizeChanged ? selected.claimRecent().thenReturn(true) : Mono.just(false))
             .doOnNext(sizeChanged -> {
-                // New message response
                 if (sizeChanged) {
                     addExistsResponses(selected, responder);
                 }
@@ -209,9 +197,6 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
     private void addExpungedResponses(SelectedMailbox selected, Collection<MessageUid> expungedUids, ImapProcessor.Responder responder) {
         for (MessageUid uid : expungedUids) {
 
-            // we need to remove the message in the loop to the sequence numbers
-            // are updated correctly.
-            // See 7.4.1. EXPUNGE Response
             final NullableMessageSequenceNumber msn = selected.remove(uid);
             ExpungeResponse response = new ExpungeResponse(msn);
             responder.respond(response);
@@ -251,11 +236,6 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
         announceFlags(responder, selected, new Flags(), session.getMailboxSession());
     }
 
-    /**
-     * Sends FLAGS and PERMANENTFLAGS when a keyword in the given message flags, or one learnt from events, was not
-     * yet sent to the client, so that every FETCH naming it comes after them (IMAP-303). The flags of a FETCH are
-     * read from the store and can carry a keyword another session set before its event reached this mailbox.
-     */
     protected void announceFlags(Responder responder, SelectedMailbox selected, Flags messageFlags, MailboxSession mailboxSession) {
         selected.announceApplicableFlags(messageFlags).ifPresent(applicableFlags -> {
             responder.respond(new FlagsResponse(applicableFlags));
@@ -277,9 +257,6 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
                 MessageUid uid = mr.getComposedMessageId().getUid();
                 selected.msn(uid).fold(() -> {
                     LOGGER.debug("No message found with uid {} in the uid<->msn mapping for mailbox {}. This may be because it was deleted by a concurrent session. So skip it..", uid, selected.getMailboxId().serialize());
-                    // skip this as it was not found in the mapping
-                    //
-                    // See IMAP-346
                     return null;
                 }, msn -> {
 
@@ -298,8 +275,6 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
                     announceFlags(responder, selected, flags, mailboxSession);
                     final FetchResponse response;
 
-                    // Check if we also need to return the MODSEQ in the response. This is true if CONDSTORE or
-                    // if QRESYNC was enabled, and the mailbox supports the permant storage of mod-sequences
                     if (condstoreEnabled || qresyncEnabled) {
                         response = new FetchResponse(msn, flags, uidOut, null, mr.getModSeq(), null, null, null, null, null, null, null, null);
                     } else {
@@ -338,7 +313,6 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
 
     private void handleResponseException(ImapProcessor.Responder responder, MailboxException e, HumanReadableText message, ImapSession session) {
         LOGGER.error("{}", message, e);
-        // TODO: consider whether error message should be passed to the user
         final StatusResponse response = factory.untaggedNo(message);
         responder.respond(response);
     }
@@ -434,15 +408,10 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
             if (selected.existsCount() <= 0) {
                 return Optional.empty();
             }
-            // Take care of "*" and "*:*" values by return the last message in
-            // the mailbox. See IMAP-289
             MessageUid lastUid = selected.getLastUid().orElse(MessageUid.MIN_VALUE);
             if (lowVal == Long.MAX_VALUE && highVal == Long.MAX_VALUE) {
                 return Optional.of(MessageRange.one(lastUid));
             } else if (highVal == Long.MAX_VALUE && lastUid.compareTo(MessageUid.of(lowVal)) < 0) {
-                // Sequence uid ranges which use *:<uid-higher-then-last-uid>
-                // MUST return at least the highest uid in the mailbox
-                // See IMAP-291
                 return Optional.of(MessageRange.one(lastUid));
             } 
             return Optional.of(MessageRange.range(MessageUid.of(lowVal), MessageUid.of(highVal)));
@@ -452,10 +421,8 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
     private MessageRange msnRangeToMessageRange(SelectedMailbox selected, long lowVal, long highVal)
             throws MessageRangeException {
         if (lowVal == Long.MAX_VALUE && highVal == Long.MAX_VALUE) {
-            // Take care of "*" and "*:*" values by returning the last message in the mailbox. See IMAP-289
             return selected.getLastUid().map(MessageRange::one).orElseGet(MessageRange::all);
         } else if (lowVal == 1 && highVal == Long.MAX_VALUE) {
-            // Take care of "1:*" values by returning all messages in the mailbox. See IMAP-289
             return MessageRange.all();
         }
 
@@ -543,9 +510,6 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
     }
     
     
-    /**
-     * Send VANISHED responses if needed. 
-     */
     protected void respondVanished(SelectedMailbox selectedMailbox, List<MessageRange> ranges, Responder responder) {
         Set<MessageUid> vanishedUids = new HashSet<>();
         for (MessageRange range : ranges) {
@@ -556,7 +520,6 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
                 selectedMailbox.msn(from).foldSilent(
                     () -> vanishedUids.add(copy),
                     msn -> {
-                        // ignore still there
                         return true;
                     });
                 from = from.next();

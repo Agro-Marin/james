@@ -54,7 +54,6 @@ class DefaultWebPushClientSSRFTest {
 
   @Test
   def pushShouldNotReachAHostReboundToAForbiddenAddress(): Unit = {
-    // Resolves to a public address the first time, to the push server the connection would land on afterwards
     val counter: AtomicInteger = new AtomicInteger(0)
     val rebinding: HostResolver = _ => if (counter.getAndIncrement() == 0) {
       Seq(InetAddress.getByName("93.184.216.34"))
@@ -73,8 +72,6 @@ class DefaultWebPushClientSSRFTest {
 
   @Test
   def pushShouldSucceedThroughTheValidatingResolver(): Unit = {
-    // Server side request forgery prevention is on: only the address policy is relaxed, so that the
-    // loopback bound push server can be reached and the resolver the client connects with is exercised
     val testee: DefaultWebPushClient = new DefaultWebPushClient(CONFIGURATION,
       new SSRFValidator(policy = (_: InetAddress) => None))
 

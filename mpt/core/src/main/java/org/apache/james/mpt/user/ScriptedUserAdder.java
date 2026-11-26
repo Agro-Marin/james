@@ -31,11 +31,6 @@ import org.apache.james.mpt.protocol.ProtocolSessionBuilder;
 import org.apache.james.mpt.session.ExternalSessionFactory;
 import org.apache.james.util.Port;
 
-/**
- * Adds a user by executing a script at a port.
- * The user name and password supplied will be substituted 
- * for the variables <code>${user}</code> and <code>${password}</code>.
- */
 public class ScriptedUserAdder implements UserAdder {
 
     private static final String SCRIPT_NAME = "Add User Script";

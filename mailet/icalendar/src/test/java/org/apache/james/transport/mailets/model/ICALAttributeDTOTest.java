@@ -139,7 +139,6 @@ class ICALAttributeDTOTest {
             .replyTo(sender);
 
         SoftAssertions.assertSoftly(softly -> {
-            // iCal4j normalizes UTC properties during relaxed parsing.
             softly.assertThat(ical.getDtstamp()).contains("20170106T115036Z");
             softly.assertThat(ical.getIcal()).isEqualTo(new String(ics, StandardCharsets.UTF_8));
             softly.assertThat(ical.getMethod()).contains("REQUEST");
@@ -161,7 +160,6 @@ class ICALAttributeDTOTest {
             .replyTo(sender);
 
         SoftAssertions.assertSoftly(softly -> {
-            // Text access preserves the parsed value even when its TZID cannot be resolved.
             softly.assertThat(ical.getRecurrenceId()).contains("20170111T090000");
             softly.assertThat(ical.getIcal()).isEqualTo(new String(ics, StandardCharsets.UTF_8));
             softly.assertThat(ical.getDtstamp()).contains("20170106T115036Z");

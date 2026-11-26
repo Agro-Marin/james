@@ -25,9 +25,6 @@ import jakarta.mail.Flags;
 
 import org.apache.james.imap.api.message.response.ImapResponseMessage;
 
-/**
- * Carries a RFC3501 <code>Flags</code> response.
- */
 public class FlagsResponse implements ImapResponseMessage {
     private final Flags flags;
 

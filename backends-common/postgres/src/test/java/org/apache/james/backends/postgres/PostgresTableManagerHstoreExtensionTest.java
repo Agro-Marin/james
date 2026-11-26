@@ -66,7 +66,6 @@ class PostgresTableManagerHstoreExtensionTest {
 
     @BeforeEach
     void setUp() {
-        // A database of its own: the one of PostgresExtension already has the hstore extension
         databaseName = "hstore_" + UUID.randomUUID().toString().replace("-", "");
         server.start();
         server.execute(DEFAULT_DATABASE, "postgres", "CREATE DATABASE " + databaseName);
@@ -128,7 +127,6 @@ class PostgresTableManagerHstoreExtensionTest {
     }
 
     private Mono<Map<?, ?>> readHstore(Connection connection) {
-        // An untyped select, as the DAOs do (selectFrom(TABLE_NAME) then record.get(field, LinkedHashMap.class))
         return Mono.from(DSL.using(connection, SQLDialect.POSTGRES).selectFrom(TABLE))
             .map(record -> record.get(HSTORE_COLUMN, LinkedHashMap.class));
     }

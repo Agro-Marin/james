@@ -89,12 +89,10 @@ public class ManageSieveChannelUpstreamHandler extends ChannelInboundHandlerAdap
                 manageSieveSession.setState(Session.State.UNAUTHENTICATED);
                 attachment.stopDetectingCommandInjection();
 
-                // RFC-5804 section 1.7 returning capabilities is mandated after STARTTLS
                 String capabilities = manageSieveProcessor.handleRequest(manageSieveSession, "CAPABILITY");
                 attachment.write(capabilities);
             }
         } catch (NotEnoughDataException ex) {
-            // Do nothing will keep the cumulation
         }
     }
 
@@ -133,14 +131,12 @@ public class ManageSieveChannelUpstreamHandler extends ChannelInboundHandlerAdap
     }
 
     private void logout(ChannelHandlerContext ctx) {
-        // logout on error not sure if that is the best way to handle it
         Session session = ctx.channel().attr(NettyConstants.SESSION_ATTRIBUTE_KEY).getAndSet(null);
         try {
             if (session != null) {
                 manageSieveProcessor.close(session);
             }
         } finally {
-            // Make sure we close the channel after all the buffers were flushed out
             Channel channel = ctx.channel();
             if (channel.isActive()) {
                 channel.writeAndFlush(Unpooled.EMPTY_BUFFER).addListener(ChannelFutureListener.CLOSE);
@@ -199,10 +195,8 @@ public class ManageSieveChannelUpstreamHandler extends ChannelInboundHandlerAdap
         responseWriter.resetCumulation();
         Session session = ctx.channel().attr(NettyConstants.SESSION_ATTRIBUTE_KEY).get();
         if (session != null && session.getState() == Session.State.AUTHENTICATION_IN_PROGRESS) {
-            // A discarded SASL response cannot be resumed; release the exchange before accepting another command.
             manageSieveProcessor.close(session);
         }
-        // Max line length exceeded. See also JAMES-1190.
         responseWriter.write("NO Maximum command line length exceeded\r\n");
     }
 }

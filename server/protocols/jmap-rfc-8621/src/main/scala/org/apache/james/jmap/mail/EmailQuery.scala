@@ -56,7 +56,6 @@ object FilterQuery {
     case operator: FilterOperator => rejectMailboxFilters(operator)
   }
 
-  // A single OR of inMailbox conditions next to criteria free of mailbox filters
   private def hasSingleInMailboxDisjunction(filterOperator: FilterOperator): Boolean =
     filterOperator.inMailboxDisjunctionCondition.exists(disjunction =>
       filterOperator.countNestedMailboxFilter == disjunction.countNestedMailboxFilter)
@@ -108,7 +107,6 @@ case class FilterOperator(operator: Operator,
     case _ => 0
   }.sum
 
-  // The mailboxes of an OR made only of inMailbox conditions: matching any of them
   val inMailboxDisjunction: Option[Seq[MailboxId]] =
     if (operator == Or && conditions.nonEmpty && conditions.forall(_.inMailboxFilterOnly)) {
       Some(conditions.flatMap {
@@ -119,7 +117,6 @@ case class FilterOperator(operator: Operator,
       None
     }
 
-  // The inMailbox disjunction among the conditions of an AND, when it holds exactly one
   def inMailboxDisjunctionCondition: Option[FilterOperator] =
     if (operator == And) {
       conditions.collect {

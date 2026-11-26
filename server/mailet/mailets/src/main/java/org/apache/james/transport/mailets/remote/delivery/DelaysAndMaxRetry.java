@@ -81,7 +81,6 @@ public class DelaysAndMaxRetry {
 
     private static List<Delay> createDelayList(String delaysAsString) {
         if (delaysAsString == null) {
-            // Use default delayTime.
             return ImmutableList.of(new Delay());
         }
 

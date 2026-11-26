@@ -30,9 +30,6 @@ public class InetNetworkBuilderTest {
     private InetNetworkBuilder inetNetworkBuilder;
     private InetNetwork inetNetwork;
 
-    /**
-     * Verify that InetNetworkBuild return correctly initialized Inet4Network.
-     */
     @Test
     void testInetNetworkBuilderDnsV4() throws UnknownHostException {
 
@@ -46,9 +43,6 @@ public class InetNetworkBuilderTest {
 
     }
 
-    /**
-     * Verify that InetNetworkBuild return correctly initialized Inet6Network.
-     */
     @Test
     void testInetNetworkBuilderDnsV6() throws UnknownHostException {
 

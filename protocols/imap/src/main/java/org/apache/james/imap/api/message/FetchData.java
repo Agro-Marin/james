@@ -69,9 +69,6 @@ public class FetchData {
             return this;
         }
 
-        /**
-         * Set to true if the VANISHED FETCH modifier was used as stated in <code>QRESYNC</code> extension
-         */
         public Builder vanished(boolean vanished) {
             this.vanished = vanished;
             return this;
@@ -109,10 +106,8 @@ public class FetchData {
         BODY,
         BODY_STRUCTURE,
         MODSEQ,
-        // https://www.rfc-editor.org/rfc/rfc8474.html#section-5.3
         EMAILID,
         THREADID,
-        // https://www.rfc-editor.org/rfc/rfc8514.html#section-4.2
         SAVEDATE
     }
 
@@ -156,9 +151,6 @@ public class FetchData {
         return partialRange;
     }
 
-    /**
-     * Return true if the VANISHED FETCH modifier was used as stated in <code>QRESYNC<code> extension
-     */
     public boolean getVanished() {
         return vanished;
     }

@@ -97,12 +97,6 @@ class StripAttachmentTest {
         jamesServer.shutdown();
     }
 
-    /**
-     * The main goal of this test is to check StripAttachment.
-     * - StripAttachments put *.tmp attachments in an attribute and remove all other
-     * - OnlyText keeps only text part
-     * - RecoverAttachment recovers attachments from attribute
-     */
     @Test
     void stripAttachmentShouldPutAttachmentsInMailAttributeWhenConfiguredForIt() throws Exception {
         MimeMessage message = MimeMessageBuilder.mimeMessageBuilder()

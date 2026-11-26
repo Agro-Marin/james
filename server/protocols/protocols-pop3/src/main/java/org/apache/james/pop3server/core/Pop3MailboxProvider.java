@@ -51,7 +51,6 @@ public class Pop3MailboxProvider {
     public Mailbox open(POP3Session session, Username username) throws IOException {
         MailboxSession mailboxSession = null;
         try {
-            // Credentials have already been verified by the selected SASL mechanism.
             mailboxSession = mailboxManager.authenticate(username).withoutDelegation();
             session.stopDetectingCommandInjection();
             mailboxManager.startProcessingRequest(mailboxSession);

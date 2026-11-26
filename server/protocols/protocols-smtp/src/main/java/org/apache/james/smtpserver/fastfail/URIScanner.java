@@ -35,7 +35,6 @@ import org.slf4j.LoggerFactory;
 public class URIScanner {
     private static final Logger LOGGER = LoggerFactory.getLogger(URIScanner.class);
 
-    // These regular expressions "inspired" by Spamassassin
     private static final String reserved = ";/?:@&=+$,[]\\#|";
 
     private static final String reservedNoColon = ";/?@&=+$,[]\\#|";
@@ -54,22 +53,16 @@ public class URIScanner {
 
     private static final String uriRE = "(?-xism:\\b(?:" + schemeRE + ":[" + uricNoColon + "]|" + schemelessRE + ")[" + uricSet + "#]*)";
 
-    /** Pre-compiled pattern that matches URIs */
     private static final Pattern uriPattern = Pattern.compile(uriRE);
 
-    /** Pre-compiled pattern that matches URI scheme strings */
     private static final Pattern schemePattern = Pattern.compile("^" + schemeRE + ":");
 
-    /** Pre-compiled pattern used to cleanup a found URI string */
     private static final Pattern uriCleanup = Pattern.compile("^<(.*)>$");
 
-    /** Pre-compiled pattern used to cleanup a found URI string */
     private static final Pattern uriCleanup2 = Pattern.compile("[\\]\\)>#]$");
 
-    /** Pre-compile pattern for identifying "mailto" patterns */
     private static final Pattern uriCleanup3 = Pattern.compile("^(?i)mailto:([^\\/]{2})(.*)$");
 
-    // These regular expressions also "inspired" by Spamassassin
     private static final String esc = "\\\\";
 
     private static final String period = "\\.";
@@ -112,64 +105,30 @@ public class URIScanner {
 
     private static final String Addr_spec_re = "(?-xism:" + local_part + "\\s*\\@\\s*" + domain + ")";
 
-    /** Pre-compiled pattern for matching "schemeless" mailto strings */
     private static final Pattern emailAddrPattern = Pattern.compile(Addr_spec_re);
 
-    /** Simple reqular expression to match an octet part of an IP address */
     private static final String octet = "(?:[1-2][0-9][0-9])|(?:[1-9][0-9])|(?:[0-9])";
 
-    /**
-     * Simple regular expression to match a part of a domain string in the
-     * TLDLookup cache.
-     */
     private static final String tld = "[A-Za-z0-9\\-]*";
 
-    /** Simple regular expression that matches a two-part TLD */
     private static final String tld2 = tld + "\\." + tld;
 
-    /** Simple regular expression that matches a three-part TLD */
     private static final String tld3 = tld + "\\." + tld + "\\." + tld;
 
-    /**
-     * Regular expression that matches and captures parts of a possible one-part
-     * TLD domain string
-     */
     private static final String tldCap = "(" + tld + "\\.(" + tld + "))$";
 
-    /**
-     * Regular expression that matches and captures parts of a possible two-part
-     * TLD domain string
-     */
     private static final String tld2Cap = "(" + tld + "\\.(" + tld2 + "))$";
 
-    /**
-     * Regular expression that matches and captures parts of a possible
-     * three-part TLD domain string
-     */
     private static final String tld3Cap = "(" + tld + "\\.(" + tld3 + "))$";
 
-    /** Regular expression that matches and captures parts of an IP address */
     private static final String ipCap = "((" + octet + ")\\.(" + octet + ")\\.(" + octet + ")\\.(" + octet + "))$";
 
-    /** Pre-compiled pattern that matches IP addresses */
     private static final Pattern ipCapPattern = Pattern.compile(ipCap);
 
-    /**
-     * Pre-compiled pattern that matches domain string that is possibly
-     * contained in a one-part TLD
-     */
     private static final Pattern tldCapPattern = Pattern.compile(tldCap);
 
-    /**
-     * Pre-compiled pattern that matches domain string that is possibly
-     * contained in a two-part TLD
-     */
     private static final Pattern tld2CapPattern = Pattern.compile(tld2Cap);
 
-    /**
-     * Pre-compiled pattern that matches domain string that is possibly
-     * contained in a three-part TLD
-     */
     private static final Pattern tld3CapPattern = Pattern.compile(tld3Cap);
 
     /**
@@ -210,7 +169,6 @@ public class URIScanner {
     protected static HashSet<String> scanContentForHosts(CharSequence content) {
         HashSet<String> set = new HashSet<>();
 
-        // look for URIs
         Matcher mat = uriPattern.matcher(content);
         while (mat.find()) {
             String found = mat.group();
@@ -245,7 +203,6 @@ public class URIScanner {
             }
         }
 
-        // look for "schemeless" email addresses, too
         mat = emailAddrPattern.matcher(content);
         while (mat.find()) {
             String found = mat.group();
@@ -304,16 +261,13 @@ public class URIScanner {
         String domain = null;
         Matcher mat;
 
-        // IP addrs
         mat = ipCapPattern.matcher(host);
         if (mat.find()) {
-            // reverse the octets now
             domain = mat.group(5) + "." + mat.group(4) + "." + mat.group(3) + "." + mat.group(2);
             LOGGER.debug("domain=\"{}\"", domain);
             return domain;
         }
 
-        // 3-part TLDs
         mat = tld3CapPattern.matcher(host);
         if (mat.find()) {
             String tld = mat.group(2);
@@ -324,7 +278,6 @@ public class URIScanner {
             }
         }
 
-        // 2-part TLDs
         mat = tld2CapPattern.matcher(host);
         if (mat.find()) {
             String tld = mat.group(2);
@@ -335,7 +288,6 @@ public class URIScanner {
             }
         }
 
-        // 1-part TLDs
         mat = tldCapPattern.matcher(host);
         if (mat.find()) {
             String tld = mat.group(2);

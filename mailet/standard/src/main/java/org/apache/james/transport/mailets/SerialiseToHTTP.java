@@ -44,27 +44,10 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.base.Strings;
 
-/**
- * Serialise the email and pass it to an HTTP call
- * 
- * Sample configuration:
- * 
- * <mailet match="All" class="SerialiseToHTTP">
- *         <name>URL</name> <value>url where serialised message will be posted</value>
- *         <name>ParameterKey</name> <value>An arbitrary parameter be added to the post</value>
- *         <name>ParameterValue</name> <value>A value for the arbitrary parameter</value>
- *         <name>MessageKeyName</name> <value>Field name for the serialised message</value>
- *         <name>passThrough</name> <value>true or false</value>
- * </mailet>
- * 
- */
 @Experimental
 public class SerialiseToHTTP extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(SerialiseToHTTP.class);
 
-    /**
-     * The name of the header to be added.
-     */
     private String url;
     private String parameterKey = null;
     private String parameterValue = null;
@@ -83,14 +66,11 @@ public class SerialiseToHTTP extends GenericMailet {
             messageKeyName = m;
         }
 
-        // Check if needed config values are used
         if (targetUrl == null || targetUrl.equals("")) {
             throw new MessagingException(
                     "Please configure a targetUrl (\"url\")");
         } else {
             try {
-                // targetUrl = targetUrl + ( targetUrl.contains("?") ? "&" :
-                // "?") + parameterKey + "=" + parameterValue;
                 url = new URI(targetUrl).toURL().toExternalForm();
             } catch (MalformedURLException | URISyntaxException e) {
                 throw new MessagingException(
@@ -98,7 +78,6 @@ public class SerialiseToHTTP extends GenericMailet {
             }
         }
 
-        // record the result
         if (LOGGER.isDebugEnabled()) {
             LOGGER.debug("I will attempt to deliver serialised messages to "
                     + targetUrl

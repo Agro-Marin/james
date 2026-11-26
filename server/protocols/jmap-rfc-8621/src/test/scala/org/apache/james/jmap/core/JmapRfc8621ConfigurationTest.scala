@@ -31,7 +31,6 @@ import org.junit.jupiter.api.Test
 class JmapRfc8621ConfigurationTest {
   private def configurationWith(properties: (String, String)*): JmapRfc8621Configuration = {
     val underlying = new PropertiesConfiguration()
-    // James reads jmap.properties with a comma list delimiter, see PropertiesProvider
     underlying.setListDelimiterHandler(new DefaultListDelimiterHandler(','))
     properties.foreach { case (key, value) => underlying.addProperty(key, value) }
     JmapRfc8621Configuration.from(underlying)

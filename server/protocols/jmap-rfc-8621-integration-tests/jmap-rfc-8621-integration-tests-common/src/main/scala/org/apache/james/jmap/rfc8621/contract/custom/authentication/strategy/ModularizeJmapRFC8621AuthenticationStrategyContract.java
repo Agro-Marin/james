@@ -242,12 +242,8 @@ public abstract class ModularizeJmapRFC8621AuthenticationStrategyContract {
 
     @Test
     public void givenXUserStrategyWhenMissingXUserSecretHeaderShouldFail(GuiceJamesServer server) throws Throwable {
-        // given a server with XUserAuthenticationStrategy
-        // The XUserAuthenticationStrategy is configured with a secret: "secret1"
         setupJamesServerWithXUserStrategy(server, Optional.of(List.of("secret1")));
 
-        // when a request is made without the X-User-Secret header
-        // then the request should fail with a 401 status code
         given()
             .headers(getHeadersWith(new Header("X-User", BOB().asString())))
             .body(ECHO_REQUEST_OBJECT())
@@ -261,12 +257,8 @@ public abstract class ModularizeJmapRFC8621AuthenticationStrategyContract {
 
     @Test
     public void givenXUserStrategyWhenInvalidateXUserSecretHeaderShouldFail(GuiceJamesServer server) throws Throwable {
-        // given a server with XUserAuthenticationStrategy
-        // The XUserAuthenticationStrategy is configured with a secret: "secret1"
         setupJamesServerWithXUserStrategy(server, Optional.of(List.of("secret1")));
 
-        // when a request is made with an invalid X-User-Secret header
-        // then the request should fail with a 401 status code
         given()
             .header(new Header("X-User", BOB().asString()))
             .header(new Header("X-User-Secret", "invalid"))
@@ -281,13 +273,9 @@ public abstract class ModularizeJmapRFC8621AuthenticationStrategyContract {
 
     @Test
     public void givenXUserStrategyWhenValidateXUserSecretHeaderShouldSuccess(GuiceJamesServer server) throws Throwable {
-        // given a server with XUserAuthenticationStrategy
-        // The XUserAuthenticationStrategy is configured with a secret: "secret1"
         String secret = "secret1";
         setupJamesServerWithXUserStrategy(server, Optional.of(List.of(secret)));
 
-        // when a request is made with an invalid X-User-Secret header
-        // then the request should fail with a 401 status code
         given()
             .header(new Header("X-User", BOB().asString()))
             .header(new Header("X-User-Secret", secret))
@@ -300,12 +288,8 @@ public abstract class ModularizeJmapRFC8621AuthenticationStrategyContract {
 
     @Test
     public void givenXUserStrategyWithAbsentXUserSecretWhenValidRequestShouldSuccess(GuiceJamesServer server) throws Throwable {
-        // given a server with XUserAuthenticationStrategy
-        // The XUserAuthenticationStrategy is configured with absent secret
         setupJamesServerWithXUserStrategy(server, Optional.empty());
 
-        // when a request is made with an invalid X-User-Secret header
-        // then the request should fail with a 401 status code
         given()
             .header(new Header("X-User", BOB().asString()))
             .when()
@@ -320,8 +304,6 @@ public abstract class ModularizeJmapRFC8621AuthenticationStrategyContract {
         List<String> validatedSecretList = List.of("secret1", "secret2", "secret3");
         setupJamesServerWithXUserStrategy(server, Optional.of(validatedSecretList));
 
-        // when a request is made with an invalid X-User-Secret header
-        // then the request should fail with a 401 status code
         given()
             .header(new Header("X-User", BOB().asString()))
             .header(new Header("X-User-Secret", validatedSecretList.get(ThreadLocalRandom.current().nextInt(3))))

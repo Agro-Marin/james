@@ -23,16 +23,6 @@ import org.apache.james.jmap.core.SetError
 import org.apache.mailet.Mail
 import reactor.core.scala.publisher.SMono
 
-/**
- * Extension point allowing to reject an EmailSubmission/set creation before the mail gets spooled,
- * the JMAP counterpart of the SMTP `RcptHook` / `MailHook` mechanism.
- *
- * Returning a `SetError` turns the creation into a `notCreated` entry: the client is told
- * synchronously rather than through an asynchronous bounce.
- *
- * Implementations are expected to emit `None` when the mail is accepted, and `Some(setError)` 
- * when it is rejected. 
- */
 trait EmailSubmissionSetValidation {
   def validate(mail: Mail): SMono[Option[SetError]]
 }

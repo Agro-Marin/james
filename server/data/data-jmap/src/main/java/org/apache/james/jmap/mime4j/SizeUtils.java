@@ -84,7 +84,6 @@ public class SizeUtils {
         return countingOutputStream.getCount();
     }
 
-    // Inspired from DefaultMessageWriter
     public static long sizeOfMultipart(Multipart multipart)
         throws IOException {
         long result = 0;
@@ -106,13 +105,13 @@ public class SizeUtils {
         }
 
         for (Entity bodyPart : multipart.getBodyParts()) {
-            result += 2 + boundary.length() + 2; // -- boudary CRLF
+            result += 2 + boundary.length() + 2;
             result += sizeOf(bodyPart.getHeader());
             result += sizeOf(bodyPart);
-            result += 2; // CRLF
+            result += 2;
         }
 
-        result += 2 + boundary.length() + 2 + 2; // -- boudary -- CRLF
+        result += 2 + boundary.length() + 2 + 2;
         if (epilogue != null) {
             result += epilogue.length();
         }
@@ -120,7 +119,6 @@ public class SizeUtils {
     }
 
 
-    // Taken from DefaultMessageWriter
     private static ContentTypeField getContentType(Multipart multipart) {
         Entity parent = multipart.getParent();
         if (parent == null) {
@@ -141,7 +139,6 @@ public class SizeUtils {
         return contentType;
     }
 
-    // Taken from DefaultMessageWriter
     private static ByteSequence getBoundary(ContentTypeField contentType) {
         String boundary = contentType.getBoundary();
         if (boundary == null) {

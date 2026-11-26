@@ -30,9 +30,6 @@ import org.apache.james.server.core.MimeMessageInputStreamSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * handles DATA command
- */
 public class JamesDataCmdHandler extends DataCmdHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(JamesDataCmdHandler.class);
 

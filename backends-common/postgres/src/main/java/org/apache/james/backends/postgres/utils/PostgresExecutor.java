@@ -195,15 +195,12 @@ public class PostgresExecutor {
                 }
                 return executePage(pageQuery, Optional.of(page.getLast()), pageSize);
             })
-            // prefetch 1 page: do not read ahead more than what is needed
             .concatMapIterable(Function.identity(), 1);
     }
 
     private Mono<List<Record>> executePage(BiFunction<DSLContext, Optional<Record>, SelectLimitStep<? extends Record>> pageQuery, Optional<Record> lastRecord, int pageSize) {
         return executeRows(dslContext -> Flux.from(pageQuery.apply(dslContext, lastRecord).limit(pageSize)))
             .collectList()
-            // expand subscribes to the next page without downstream demand, and collectList only requests upon demand:
-            // cache forces the page to be read right away so that the connection is released, and replays it later
             .cache();
     }
 
@@ -330,13 +327,6 @@ public class PostgresExecutor {
             .then(Mono.error(timeoutException));
     }
 
-    /**
-     * Cancelling the reactive pipeline (timeout, or a downstream short-circuit like `any`, `next`, `take`...) does not stop
-     * the query on the Postgres server side: the connection stays busy until the query completes, and is handed back to
-     * the pool in that state. Asking Postgres to cancel the running query ensures the connection is quickly usable again.
-     * <p>
-     * Asking Postgres to cancel a query that already completed is a no-op.
-     */
     private Mono<Void> cancelRunningQuery(Connection connection) {
         return unwrapPostgresqlConnection(connection)
             .map(postgresqlConnection -> postgresqlConnection.cancelRequest()
@@ -357,9 +347,6 @@ public class PostgresExecutor {
         return Optional.empty();
     }
 
-    // PostgreSQL rolls back the transaction of a deadlock's victim, and sends a DML statement's RETURNING rows only once
-    // it completes: a victim changed nothing, and running its statement or its transaction again is what PostgreSQL
-    // advises. Two sessions expunging overlapping UIDs of a mailbox can lock its rows in different orders.
     private Predicate<Throwable> retryableStatementException() {
         return preparedStatementConflictException().or(deadlockVictim());
     }

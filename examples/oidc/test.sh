@@ -1,10 +1,7 @@
 #!/bin/sh
 
-# You need to start the compose project before running this script!
 
 set -eu
-# Uncomment the following line to print more information.
-# set -x
 
 GET_TOKEN_RESPONSE=`curl --location 'http://sso.example.com:8080/auth/realms/oidc/protocol/openid-connect/token' \
                                   --header 'Content-Type: application/x-www-form-urlencoded' \
@@ -76,7 +73,6 @@ else
 	echo "Error: SMTP XOAUTH2 logout"
 fi
 
-# Logout
 
 curl --location 'http://sso.example.com:8080/auth/realms/oidc/protocol/openid-connect/logout' \
 --header 'Content-Type: application/x-www-form-urlencoded' \

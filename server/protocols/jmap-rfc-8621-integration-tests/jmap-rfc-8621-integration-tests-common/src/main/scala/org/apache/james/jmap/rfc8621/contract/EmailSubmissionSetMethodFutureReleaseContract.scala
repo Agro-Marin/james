@@ -335,7 +335,6 @@ trait EmailSubmissionSetMethodFutureReleaseContract {
 
     Thread.sleep(1000)
 
-    // Ensure Andre did not receive the email
     val requestAndre =
       s"""{
          |  "using": ["urn:ietf:params:jmap:core","urn:ietf:params:jmap:mail"],
@@ -642,7 +641,6 @@ trait EmailSubmissionSetMethodFutureReleaseContract {
       .body(request)
       .post
 
-    // Ensure Andre receive the email immediately
     val requestAndre =
       s"""{
          |  "using": ["urn:ietf:params:jmap:core","urn:ietf:params:jmap:mail"],
@@ -784,7 +782,6 @@ trait EmailSubmissionSetMethodFutureReleaseContract {
 
     Thread.sleep(1000)
 
-    // Ensure Andre did not receive the email
     val requestAndre =
       s"""{
          |  "using": ["urn:ietf:params:jmap:core","urn:ietf:params:jmap:mail"],
@@ -1522,7 +1519,6 @@ trait EmailSubmissionSetMethodFutureReleaseContract {
       .body(request)
       .post
 
-    // Ensure Andre receive the email immediately
     val requestAndre =
       s"""{
          |  "using": ["urn:ietf:params:jmap:core","urn:ietf:params:jmap:mail"],
@@ -1606,7 +1602,6 @@ trait EmailSubmissionSetMethodFutureReleaseContract {
       .body(request)
       .post
 
-    // Ensure Andre receive the email immediately
     val requestAndre =
       s"""{
          |  "using": ["urn:ietf:params:jmap:core","urn:ietf:params:jmap:mail"],

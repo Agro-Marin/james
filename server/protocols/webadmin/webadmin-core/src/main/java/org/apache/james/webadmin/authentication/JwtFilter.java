@@ -52,7 +52,7 @@ public class JwtFilter implements AuthenticationFilter {
                 .map(value -> value.substring(AUTHORIZATION_HEADER_PREFIX.length()));
 
             checkHeaderPresent(bearer);
-            String login = retrieveUser(bearer); // includes standard token verification: format, signature, expiration, etc.
+            String login = retrieveUser(bearer);
             checkIsAdmin(bearer);
 
             request.attribute(LOGIN, login);

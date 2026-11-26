@@ -79,13 +79,11 @@ public class ClassPathResource implements Resource {
             return currentThreadClassLoader;
         }
         
-        // No thread context class loader -> use class loader of this class.
         ClassLoader currentClassClassLoader = ClassPathResource.class.getClassLoader();
         if (currentClassClassLoader != null) {
             return currentClassClassLoader;
         }
         
-        // getClassLoader() returning null indicates the bootstrap ClassLoader
         return getSystemClassLoader();
     }
 
@@ -93,7 +91,6 @@ public class ClassPathResource implements Resource {
         try {
             return Thread.currentThread().getContextClassLoader();
         } catch (Throwable ex) {
-            // Cannot access thread context ClassLoader - falling back...
             return null;
         }
     }
@@ -102,8 +99,6 @@ public class ClassPathResource implements Resource {
         try {
             return ClassLoader.getSystemClassLoader();
         } catch (Throwable ex) {
-            // Cannot access system ClassLoader - oh well, maybe the
-            // caller can live with null...
             return null;
         }
     }

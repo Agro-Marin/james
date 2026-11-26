@@ -42,7 +42,6 @@ public class POP3StartTlsResponse extends POP3Response implements StartTlsRespon
      */
     @Override
     public Response immutable() {
-        // We need to override this and return a StartTlsResponse. See ROTOCOLS-89
         return new StartTlsResponse() {
             
             @Override

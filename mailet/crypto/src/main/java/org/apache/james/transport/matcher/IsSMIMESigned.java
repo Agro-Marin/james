@@ -37,10 +37,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * checks if a mail is smime signed. 
-
- */
 public class IsSMIMESigned extends GenericMatcher {
     private static final Logger LOGGER = LoggerFactory.getLogger(IsSMIMESigned.class);
 
@@ -70,12 +66,6 @@ public class IsSMIMESigned extends GenericMatcher {
         }
     }
 
-    /**
-     * A <code>multipart/signed</code> body is not necessarily S/MIME: PGP/MIME (RFC 3156) relies on the very
-     * same content type and only the <code>protocol</code> parameter tells the two apart (RFC 8551 section 3.4.3).
-     * Handing a PGP signature over to the S/MIME parser makes it choke on ASN.1 it can not read, hence we require
-     * the protocol to explicitly designate a PKCS#7 signature.
-     */
     private boolean isPkcs7SignedMultipart(MimeMessage message) throws MessagingException {
         if (!message.isMimeType("multipart/signed")) {
             return false;

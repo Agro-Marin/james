@@ -64,7 +64,6 @@ public class ConnectionPerIpLimitUpstreamHandler extends ChannelInboundHandlerAd
         if (atomicCount == null) {
             atomicCount = new AtomicInteger(1);
             AtomicInteger oldAtomicCount = connections.putIfAbsent(remoteIp, atomicCount);
-            // if another thread put a new counter for this ip, we must use the other one.
             if (oldAtomicCount != null) {
                 oldAtomicCount.incrementAndGet();
             }

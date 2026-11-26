@@ -40,28 +40,6 @@ import com.github.fge.lambdas.Throwing;
 import com.google.common.collect.ImmutableMap;
 
 
-/**
- * Sends the message through daemonized SpamAssassin (spamd), visit <a
- * href="http://spamassassin.apache.org/">spamassassin.apache.org/</a> for info
- * on configuration. The header X-Spam-Status is added to every message, this
- * contains the score and the threshold score for spam (usually 5.0). If the
- * message exceeds the threshold, the header X-Spam-Flag will be added with the
- * value of YES. The default host for spamd is localhost and the default port is
- * 783.
- *
- * <pre>
- * <code>
- *  org.apache.james.spamassassin.status - Holds the status
- *  org.apache.james.spamassassin.flag   - Holds the flag
- * </code>
- * </pre>
- *
- * Sample Configuration:
- *
- * <pre>
- * &lt;mailet notmatch="SenderHostIsLocal" class="SpamAssassin"&gt;
- * </pre>
- */
 public class SpamAssassin extends GenericMailet {
     private final MetricFactory metricFactory;
     private final UsersRepository usersRepository;
@@ -79,7 +57,6 @@ public class SpamAssassin extends GenericMailet {
     public void service(Mail mail) throws MessagingException {
         MimeMessage message = mail.getMessage();
 
-        // Invoke SpamAssassin connection and scan the message
         SpamAssassinInvoker sa = new SpamAssassinInvoker(metricFactory, spamAssassinHost.getHostName(), spamAssassinHost.getPort());
         mail.getRecipients()
             .forEach(
@@ -103,7 +80,6 @@ public class SpamAssassin extends GenericMailet {
                 "status", result.getStatus().name())))
             .log("Mail scanned with SpamAssassin.");
 
-        // Add headers per recipient to mail object
         for (Attribute attribute : result.getHeadersAsAttributes()) {
             mail.addSpecificHeaderForRecipient(PerRecipientHeaders.Header.builder()
                 .name(attribute.getName().asString())

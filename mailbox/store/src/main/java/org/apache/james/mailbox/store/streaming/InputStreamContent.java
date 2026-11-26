@@ -58,7 +58,6 @@ public final class InputStreamContent implements Content {
 
     @Override
     public InputStream getInputStream() throws IOException {
-        // wrap the streams in a BoundedInputStream to make sure it really match with the stored size.
         switch (type) {
         case FULL:
             return m.getFullContent();

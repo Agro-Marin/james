@@ -64,7 +64,6 @@ public class SequencedLiteral implements Literal {
         for (Literal part : parts) {
             Optional<byte[][]> partChunks = part.asBytesSequence();
             if (partChunks.isEmpty()) {
-                // A single non-in-memory part forces the whole sequence to be streamed.
                 return Optional.empty();
             }
             Collections.addAll(chunks, partChunks.get());

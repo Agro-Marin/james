@@ -24,11 +24,6 @@ import org.apache.james.mailbox.exception.MailboxException;
 import org.apache.james.mailbox.model.MailboxPath;
 import org.reactivestreams.Publisher;
 
-/**
- * Some distributed mailboxes do not require any locking ( eg : Cassandra )
- *
- * This PathLocker avoid useless locking when these mailboxes are used
- */
 public class NoMailboxPathLocker implements MailboxPathLocker {
     @Override
     public <T> T executeWithLock(MailboxPath path, LockAwareExecution<T> execution, LockType lockType) throws MailboxException {

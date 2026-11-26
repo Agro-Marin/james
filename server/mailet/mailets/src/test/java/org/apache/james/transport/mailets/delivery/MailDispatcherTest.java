@@ -128,7 +128,6 @@ class MailDispatcherTest {
         try {
             testee.dispatch(mail);
         } catch (Exception e) {
-            // ignore
         }
 
         assertThat(counter.get()).isEqualTo(4);
@@ -160,7 +159,6 @@ class MailDispatcherTest {
         try {
             testee.dispatch(mail);
         } catch (Exception e) {
-            // ignore
         }
 
         assertThat(counter.get()).isEqualTo(1);

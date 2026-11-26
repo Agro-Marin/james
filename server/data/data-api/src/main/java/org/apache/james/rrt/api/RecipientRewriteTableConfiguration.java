@@ -38,7 +38,6 @@ public class RecipientRewriteTableConfiguration {
     public static final RecipientRewriteTableConfiguration DEFAULT_ENABLED = new RecipientRewriteTableConfiguration(RECURSIVE_MAPPING_ENABLED, DEFAULT_ENABLED_MAPPING_LIMIT);
     public static final RecipientRewriteTableConfiguration DISABLED = new RecipientRewriteTableConfiguration(!RECURSIVE_MAPPING_ENABLED, DISABLED_MAPPING_LIMIT);
 
-    // The maximum mappings which will process before throwing exception
     private final int mappingLimit;
 
     private final boolean recursive;

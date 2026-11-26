@@ -27,19 +27,10 @@ import java.util.List;
 import org.apache.james.core.MailAddress;
 import org.apache.james.core.MaybeSender;
 
-/**
- * The MailEnvelope of a SMTP-Transaction
- */
 public interface MailEnvelope {
 
-    /**
-     * Return the size of the message. If the message is "empty" it will return -1
-     */
     long getSize();
 
-    /**
-     * Return the recipients which where supplied in the RCPT TO: command
-     */
     List<MailAddress> getRecipients();
 
     /**
@@ -69,15 +60,7 @@ public interface MailEnvelope {
         return MaybeSender.of(getSender());
     }
 
-    /**
-     * Return the OutputStream of the message
-     * 
-     * TODO: Think about how to remove this!
-     */
     OutputStream getMessageOutputStream() throws IOException;
 
-    /**
-     * Return the InputStream of the message
-     */
     InputStream getMessageInputStream() throws IOException;
 }

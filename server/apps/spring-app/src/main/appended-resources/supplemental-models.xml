@@ -80,10 +80,6 @@ d5c550739c4c0cb7ca527ef46c9aed72fb215eee  org.springframework.web-3.0.5.RELEASE.
     <project>
         <groupId>org.springframework</groupId>
         <artifactId>spring-orm</artifactId>
-        <!-- 
-        cff2c955d1a510bab6e1eb2d1ced309f6ec37ce9  spring-orm-3.0.5.RELEASE.jar
-        cff2c955d1a510bab6e1eb2d1ced309f6ec37ce9  org.springframework.orm-3.0.5.RELEASE.jar        
-         -->
           <licenses>
             <license>
             <name>Apache License, Version 2.0</name>
@@ -102,10 +98,6 @@ d5c550739c4c0cb7ca527ef46c9aed72fb215eee  org.springframework.web-3.0.5.RELEASE.
     <project>
         <groupId>org.springframework</groupId>
         <artifactId>spring-expression</artifactId>
-        <!-- 
-        5b8e53877cb58c94f15a0d8172da3569f4b4f3fb  spring-expression-3.0.5.RELEASE.jar
-        5b8e53877cb58c94f15a0d8172da3569f4b4f3fb  org.springframework.expression-3.0.5.RELEASE.jar
-         -->
           <licenses>
             <license>
             <name>ApApache License, Version 2.0</name>           
@@ -124,10 +116,6 @@ d5c550739c4c0cb7ca527ef46c9aed72fb215eee  org.springframework.web-3.0.5.RELEASE.
     <project>
         <groupId>org.springframework</groupId>
         <artifactId>spring-asm</artifactId>
-        <!-- 
-        07f22a0e9f325e6565b4ea56b479ad76311d146b  org.springframework.asm-3.0.5.RELEASE.jar
-        07f22a0e9f325e6565b4ea56b479ad76311d146b  spring-asm-3.0.5.RELEASE.jar
-         -->
           <licenses>
             <license>
             <name>Apache License, Version 2.0</name>
@@ -146,10 +134,6 @@ d5c550739c4c0cb7ca527ef46c9aed72fb215eee  org.springframework.web-3.0.5.RELEASE.
     <project>
         <groupId>org.springframework</groupId>
         <artifactId>spring-core</artifactId>
-        <!-- 
-        1633e94943d57746ef76910489f1cd71fe667e04  spring-core-3.0.5.RELEASE.jar
-        1633e94943d57746ef76910489f1cd71fe667e04  org.springframework.core-3.0.5.RELEASE.jar
-         -->
           <licenses>
             <license>
             <name>Apache License, Version 2.0</name>
@@ -168,10 +152,6 @@ d5c550739c4c0cb7ca527ef46c9aed72fb215eee  org.springframework.web-3.0.5.RELEASE.
     <project>
         <groupId>org.springframework</groupId>
         <artifactId>spring-web</artifactId>
-        <!-- 
-        d5c550739c4c0cb7ca527ef46c9aed72fb215eee  spring-web-3.0.5.RELEASE.jar
-        d5c550739c4c0cb7ca527ef46c9aed72fb215eee  org.springframework.web-3.0.5.RELEASE.jar
-         -->
           <licenses>
             <license>
             <name>Apache License, Version 2.0</name>
@@ -190,10 +170,6 @@ d5c550739c4c0cb7ca527ef46c9aed72fb215eee  org.springframework.web-3.0.5.RELEASE.
     <project>
         <groupId>org.springframework</groupId>
         <artifactId>spring-beans</artifactId>
-        <!-- 
-        4b352a9c3b427294e264ca4d460d07417ca9350e  org.springframework.beans-3.0.5.RELEASE.jar
-        4b352a9c3b427294e264ca4d460d07417ca9350e  spring-beans-3.0.5.RELEASE.jar
-         -->
           <licenses>
             <license>
             <name>Apache License, Version 2.0</name>
@@ -212,10 +188,6 @@ d5c550739c4c0cb7ca527ef46c9aed72fb215eee  org.springframework.web-3.0.5.RELEASE.
     <project>
         <groupId>org.springframework</groupId>
         <artifactId>spring-context</artifactId>
-        <!-- 
-6b05e397566cc7750d2d25f81a7441fe1aeecb75  org.springframework.context-3.0.5.RELEASE.jar
-6b05e397566cc7750d2d25f81a7441fe1aeecb75  spring-context-3.0.5.RELEASE.jar
-         -->
           <licenses>
             <license>
             <name>Apache License, Version 2.0</name>
@@ -234,10 +206,6 @@ d5c550739c4c0cb7ca527ef46c9aed72fb215eee  org.springframework.web-3.0.5.RELEASE.
     <project>
         <groupId>org.springframework</groupId>
         <artifactId>spring-jdbc</artifactId>
-        <!-- 
-        2af0bad1d8d681ed2e014b684287acc448ab30cb  spring-jdbc-3.0.5.RELEASE.jar
-        2af0bad1d8d681ed2e014b684287acc448ab30cb  org.springframework.jdbc-3.0.5.RELEASE.jar
-         -->
           <licenses>
             <license>
             <name>Apache License, Version 2.0</name>
@@ -256,10 +224,6 @@ d5c550739c4c0cb7ca527ef46c9aed72fb215eee  org.springframework.web-3.0.5.RELEASE.
     <project>
         <groupId>org.springframework</groupId>
         <artifactId>spring-tx</artifactId>
-        <!-- 
-91eb9bd9baa61a62590a8093667107cb2c7c8184  org.springframework.transaction-3.0.5.RELEASE.jar
-91eb9bd9baa61a62590a8093667107cb2c7c8184  spring-tx-3.0.5.RELEASE.jar
-         -->
           <licenses>
             <license>
             <name>Apache License, Version 2.0</name>
@@ -278,10 +242,6 @@ d5c550739c4c0cb7ca527ef46c9aed72fb215eee  org.springframework.web-3.0.5.RELEASE.
     <project>
         <groupId>org.springframework</groupId>
         <artifactId>spring-jms</artifactId>
-        <!-- 
-        5a880fd07605747e5a641f78fd8039a761c5865e  spring-jms-3.0.5.RELEASE.jar
-        5a880fd07605747e5a641f78fd8039a761c5865e  org.springframework.jms-3.0.5.RELEASE.jar
-         -->
           <licenses>
             <license>
             <name>Apache License, Version 2.0</name>
@@ -299,10 +259,6 @@ d5c550739c4c0cb7ca527ef46c9aed72fb215eee  org.springframework.web-3.0.5.RELEASE.
   <supplement>
     <project>
         <groupId>org.springframework</groupId>
-<!-- 
-0c7a17803cc10512e26e285073639543f0c7c764  org.springframework.aop-3.0.5.RELEASE.jar
-0c7a17803cc10512e26e285073639543f0c7c764  spring-aop-3.0.5.RELEASE.jar
- -->
         <artifactId>spring-aop</artifactId>
           <licenses>
             <license>
@@ -320,11 +276,6 @@ d5c550739c4c0cb7ca527ef46c9aed72fb215eee  org.springframework.web-3.0.5.RELEASE.
   </supplement>
   
   
-<!-- 
-
-===========================================================
-The Legion Of The Bouncy Castle
- -->
    <supplement>
     <project>
         <groupId>org.bouncycastle</groupId>
@@ -345,11 +296,6 @@ The Legion Of The Bouncy Castle
         </organization>
     </project>
   </supplement>
- <!-- 
- 
- =============================================================
- The AOP Alliance
-  -->
    <supplement>
     <project>
         <groupId>aopalliance</groupId>
@@ -360,11 +306,6 @@ The Legion Of The Bouncy Castle
         </organization>
     </project>
   </supplement>
- <!-- 
- 
- =============================================================
- Doug Lea
-  -->
    <supplement>
     <project>
         <groupId>concurrent</groupId>
@@ -375,11 +316,6 @@ The Legion Of The Bouncy Castle
         </organization>
     </project>
   </supplement>
- <!-- 
- 
- =============================================================
- Drew Noakes
-  -->
    <supplement>
     <project>
         <groupId>com.drewnoakes</groupId>
@@ -390,12 +326,6 @@ The Legion Of The Bouncy Castle
         </organization>
     </project>
   </supplement>  
-<!-- 
-
-
-==============================================================
-dnsjava
- -->
    <supplement>
     <project>
         <groupId>dnsjava</groupId>
@@ -406,11 +336,6 @@ dnsjava
         </organization>
     </project>
   </supplement>  
-<!-- 
-
-=============================================================
-Boilerpipe
- -->
    <supplement>
     <project>
         <groupId>de.l3s.boilerpipe</groupId>
@@ -421,11 +346,6 @@ Boilerpipe
         </organization>
     </project>
   </supplement>  
-<!-- 
-
-=============================================================
-John Cowan
- -->
   <supplement>
     <project>
         <groupId>org.ccil.cowan.tagsoup</groupId>
@@ -436,11 +356,6 @@ John Cowan
         </organization>
     </project>
   </supplement>  
-<!-- 
-
-=============================================================
-Serp
- -->
   <supplement>
     <project>
         <groupId>net.sourceforge.serp</groupId>

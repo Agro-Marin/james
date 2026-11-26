@@ -47,12 +47,6 @@ public class SentDateComparator extends AbstractHeaderComparator {
 
     public static final Comparator<MailboxMessage> SENTDATE = new SentDateComparator();
     private static final Logger LOGGER = LoggerFactory.getLogger(SentDateComparator.class);
-    // Some sent e-mail have this form : Wed,  3 Jun 2015 09:05:46 +0000 (UTC)
-    // Java 8 Time library RFC_1123_DATE_TIME corresponds to Wed,  3 Jun 2015 09:05:46 +0000 only
-    // This REGEXP is here to match ( in order to remove ) the possible invalid end of a header date
-    // Example of matching patterns :
-    //  (UTC)
-    //  (CEST)
     private static final Pattern DATE_SANITIZING_PATTERN = Pattern.compile(" *\\(.*\\) *");
 
     public static Optional<ZonedDateTime> toISODate(String value) {
@@ -61,7 +55,6 @@ public class SentDateComparator extends AbstractHeaderComparator {
                 sanitizeDateStringHeaderValue(value),
                 ImapDateTimeFormatter.rfc5322()));
         } catch (Exception e) {
-            // Fallback if possible to mime4j parsing - zoneId information is lost
             return OptionalUtils.executeIfEmpty(
                 Optional.ofNullable(DateTimeFieldLenientImpl.PARSER
                     .parse(new RawField("Date", value), SILENT))
@@ -74,9 +67,6 @@ public class SentDateComparator extends AbstractHeaderComparator {
 
      @VisibleForTesting
      static String sanitizeDateStringHeaderValue(String value) {
-        // Some sent e-mail have this form : Wed,  3 Jun 2015 09:05:46 +0000 (UTC)
-        // Java 8 Time library RFC_1123_DATE_TIME corresponds to Wed,  3 Jun 2015 09:05:46 +0000 only
-        // This method is here to convert the first date into something parsable by RFC_1123_DATE_TIME DateTimeFormatter
         Matcher sanitizerMatcher = DATE_SANITIZING_PATTERN.matcher(value);
         if (sanitizerMatcher.find()) {
             return StringUtils.normalizeSpace(value.substring(0, sanitizerMatcher.start()));

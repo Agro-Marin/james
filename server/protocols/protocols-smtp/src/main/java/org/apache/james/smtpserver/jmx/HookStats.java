@@ -32,9 +32,6 @@ import javax.management.StandardMBean;
 import org.apache.james.lifecycle.api.Disposable;
 import org.apache.james.protocols.smtp.hook.HookReturnCode;
 
-/**
- * JMX Bean which keep track of statistics for a given Hook
- */
 public class HookStats extends StandardMBean implements HookStatsMBean, Disposable {
 
     private final AtomicLong ok = new AtomicLong(0);
@@ -101,7 +98,6 @@ public class HookStats extends StandardMBean implements HookStatsMBean, Disposab
         try {
             mbeanserver.unregisterMBean(new ObjectName(name));
         } catch (Exception e) {
-            // ignore here
         }
     }
 

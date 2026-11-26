@@ -43,9 +43,6 @@ import spark.Request;
 import spark.Response;
 import spark.Service;
 
-/**
- * Content adapted from https://github.com/prometheus/client_java/blob/master/simpleclient_servlet/src/main/java/io/prometheus/client/exporter/MetricsServlet.java
- */
 public class MetricsRoutes implements PublicRoutes {
 
     public static final String BASE = "/metrics";

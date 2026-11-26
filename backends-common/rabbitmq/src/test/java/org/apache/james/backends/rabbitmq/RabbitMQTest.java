@@ -144,7 +144,6 @@ class RabbitMQTest {
             String queueName = createQueue(channel);
             publishAMessage(channel);
 
-            //wait for message to be effectively published
             Thread.sleep(200);
             rabbitMQ.restart();
             awaitAtMostOneMinute.until(() -> containerIsRestarted(rabbitMQ));
@@ -231,12 +230,8 @@ class RabbitMQTest {
         @Nested
         class BroadCast {
 
-            // In the following case, each consumer will receive the messages produced by the
-            // producer
-            // To do so, each consumer will bind it's queue to the producer exchange.
             @Test
             void rabbitMQShouldSupportTheBroadcastCase() throws Exception {
-                // Declare a single exchange and three queues attached to it.
                 channel1.exchangeDeclare(EXCHANGE_NAME, DIRECT_EXCHANGE, DURABLE);
 
                 String queue2 = channel2.queueDeclare().getQueue();
@@ -253,7 +248,6 @@ class RabbitMQTest {
                 channel3.basicConsume(queue3, consumer3);
                 channel4.basicConsume(queue4, consumer4);
 
-                // the publisher will produce 10 messages
                 IntStream.range(0, 10)
                     .mapToObj(String::valueOf)
                     .map(RabbitMQTest.this::asBytes)
@@ -264,7 +258,6 @@ class RabbitMQTest {
                     () -> countReceivedMessages(consumer2, consumer3, consumer4) == 30);
 
                 Integer[] expectedResult = IntStream.range(0, 10).boxed().toArray(Integer[]::new);
-                // Check every subscriber have received all the messages.
                 assertThat(consumer2.getConsumedMessages()).containsOnly(expectedResult);
                 assertThat(consumer3.getConsumedMessages()).containsOnly(expectedResult);
                 assertThat(consumer4.getConsumedMessages()).containsOnly(expectedResult);
@@ -274,19 +267,14 @@ class RabbitMQTest {
         @Nested
         class WorkQueue {
 
-            // In the following case, consumers will receive the messages produced by the
-            // producer but will share them.
-            // To do so, we will bind a single queue to the producer exchange.
             @Test
             void rabbitMQShouldSupportTheWorkQueueCase() throws Exception {
                 int nbMessages = 100;
 
-                // Declare the exchange and a single queue attached to it.
                 channel1.exchangeDeclare(EXCHANGE_NAME, "direct", DURABLE);
                 channel1.queueDeclare(WORK_QUEUE, DURABLE, !EXCLUSIVE, AUTO_DELETE, ImmutableMap.of());
                 channel1.queueBind(WORK_QUEUE, EXCHANGE_NAME, ROUTING_KEY);
 
-                // Publisher will produce 100 messages
                 IntStream.range(0, nbMessages)
                     .mapToObj(String::valueOf)
                     .map(RabbitMQTest.this::asBytes)
@@ -333,7 +321,6 @@ class RabbitMQTest {
                             try {
                                 TimeUnit.SECONDS.sleep(1);
                             } catch (InterruptedException e) {
-                                //do nothing
                             }
                         },
                         (consumerTag -> { }));
@@ -426,7 +413,6 @@ class RabbitMQTest {
                     TimeUnit.SECONDS.sleep(1);
                     channel2.basicAck(message.getEnvelope().getDeliveryTag(), false);
                 } catch (InterruptedException e) {
-                    //do nothing
                 }
             }
 
@@ -539,7 +525,6 @@ class RabbitMQTest {
                             }
                             TimeUnit.SECONDS.sleep(1);
                         } catch (InterruptedException e) {
-                            //do nothing
                         }
                     },
                     (consumerTag -> { }));
@@ -569,26 +554,21 @@ class RabbitMQTest {
                 String conversation3 = "c3";
                 String conversation4 = "c4";
 
-                // Declare the exchange and a single queue attached to it.
                 channel1.exchangeDeclare(EXCHANGE_NAME, DIRECT_EXCHANGE, DURABLE);
 
                 String queue1 = channel1.queueDeclare().getQueue();
-                // 1 will follow conversation 1 and 2
                 channel1.queueBind(queue1, EXCHANGE_NAME, conversation1);
                 channel1.queueBind(queue1, EXCHANGE_NAME, conversation2);
 
                 String queue2 = channel2.queueDeclare().getQueue();
-                // 2 will follow conversation 2 and 3
                 channel2.queueBind(queue2, EXCHANGE_NAME, conversation2);
                 channel2.queueBind(queue2, EXCHANGE_NAME, conversation3);
 
                 String queue3 = channel3.queueDeclare().getQueue();
-                // 3 will follow conversation 3 and 4
                 channel3.queueBind(queue3, EXCHANGE_NAME, conversation3);
                 channel3.queueBind(queue3, EXCHANGE_NAME, conversation4);
 
                 String queue4 = channel4.queueDeclare().getQueue();
-                // 4 will follow conversation 1 and 4
                 channel4.queueBind(queue4, EXCHANGE_NAME, conversation1);
                 channel4.queueBind(queue4, EXCHANGE_NAME, conversation4);
 
@@ -674,7 +654,6 @@ class RabbitMQTest {
 
         @Test
         @Disabled("Now, it fail, Because using Flux.take and concatMap")
-        // See https://github.com/reactor/reactor-rabbitmq/issues/176
         void consumingShouldSuccessWhenAckConcurrentWithFluxTake() throws Exception {
             ReceiverProvider receiverProvider = rabbitMQExtension.getReceiverProvider();
             int counter = 5;
@@ -699,7 +678,6 @@ class RabbitMQTest {
 
         @Test
         @Disabled("Now, sometimes pass, sometimes fail. Because using Flux.take and flatMap, It can be re-produce it by try 'Repeat until failure' of Intellij")
-        // See https://github.com/reactor/reactor-rabbitmq/issues/176
         void consumingShouldSuccessWhenAckConcurrentWithFluxTakeAndFlatMap() throws Exception {
             ReceiverProvider receiverProvider = rabbitMQExtension.getReceiverProvider();
             int counter = 5;
@@ -731,7 +709,6 @@ class RabbitMQTest {
         try {
             closeable.close();
         } catch (Exception e) {
-            //ignore error
         }
     }
 

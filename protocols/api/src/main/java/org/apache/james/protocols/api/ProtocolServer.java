@@ -26,19 +26,10 @@ import java.util.List;
  */
 public interface ProtocolServer {
 
-    /**
-     * Start the server
-     */
     void bind() throws Exception;
     
-    /**
-     * Stop the server
-     */
     void unbind();
     
-    /**
-     * return true if the server is bound
-     */
     boolean isBound();
 
     /**

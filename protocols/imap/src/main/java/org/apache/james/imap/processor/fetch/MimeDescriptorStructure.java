@@ -17,9 +17,6 @@
  * under the License.                                           *
  ****************************************************************/
 
-/**
- * 
- */
 package org.apache.james.imap.processor.fetch;
 
 import java.util.ArrayList;
@@ -78,7 +75,6 @@ final class MimeDescriptorStructure implements FetchResponse.Structure {
 
     private static List<String> createParameters(MimeDescriptor descriptor) throws MailboxException {
         final List<String> results = new ArrayList<>();
-        // TODO: consider revising this
         for (Map.Entry<String, String> entry : descriptor.contentTypeParameters().entrySet()) {
             results.add(entry.getKey());
             results.add(entry.getValue());

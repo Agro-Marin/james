@@ -154,8 +154,6 @@ public class FileBlobStoreDAO implements BlobStoreDAO {
         File tempFile = createTempFile(blob);
         boolean tempFileHandled = false;
         try {
-            // Overwrites blob (and its metadata) should be supported. Prepare payload and metadata on a temp file first,
-            // then atomically replace the target blob so concurrent saves do not expose partially written data.
             writeToTempFile(tempFile, inputStream, metadata);
             replaceBlob(tempFile, blob);
             tempFileHandled = true;
@@ -242,8 +240,6 @@ public class FileBlobStoreDAO implements BlobStoreDAO {
         return Mono.fromCallable(() -> {
                 File bucketRoot = new File(root, bucketName.asString());
                 Path rootPath = bucketRoot.toPath();
-                // Blob ids may contain '/' (eg. recovery sidecar keys or hierarchy-aware blob IDs) and are then stored in nested
-                // directories, so we walk the tree and rebuild the id from the bucket-root-relative path.
                 return Files.walk(rootPath)
                     .filter(Files::isRegularFile)
                     .filter(path -> !isStagingFile(path))

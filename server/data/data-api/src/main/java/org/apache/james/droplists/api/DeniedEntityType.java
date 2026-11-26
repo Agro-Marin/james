@@ -18,16 +18,7 @@
  ****************************************************************/
 package org.apache.james.droplists.api;
 
-/**
- * Enum representing the types of entities that can be denied when managing email droplists.
- */
 public enum DeniedEntityType {
-    /**
-     * Represents denying an address entity.
-     */
     ADDRESS,
-    /**
-     * Represents denying a domain entity.
-     */
     DOMAIN
 }

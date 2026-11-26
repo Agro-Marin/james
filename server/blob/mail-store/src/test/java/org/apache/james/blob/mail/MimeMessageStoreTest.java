@@ -119,7 +119,6 @@ class MimeMessageStoreTest {
         MimeMessagePartsId parts = testee.save(message).block();
         Mono.from(blobStore.delete(blobStore.getDefaultBucketName(), parts.getHeaderBlobId())).block();
 
-        // Mimics JamesMailSpooler: an onErrorContinue downstream must not truncate the blob parts read
         Throwable error = Flux.just(parts)
             .flatMap(partsId -> testee.read(partsId)
                 .then(Mono.<Throwable>empty())

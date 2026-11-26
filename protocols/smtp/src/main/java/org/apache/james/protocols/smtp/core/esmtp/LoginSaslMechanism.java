@@ -29,9 +29,6 @@ import org.apache.james.protocols.api.sasl.SaslMechanism;
 import org.apache.james.protocols.api.sasl.SaslMechanismNames;
 import org.apache.james.protocols.api.sasl.SaslStep;
 
-/**
- * SMTP-only AUTH LOGIN framing backed by the configured PLAIN mechanism.
- */
 public class LoginSaslMechanism implements SaslMechanism {
     private static final byte[] USERNAME_PROMPT = "Username:".getBytes(StandardCharsets.US_ASCII);
     private static final byte[] PASSWORD_PROMPT = "Password:".getBytes(StandardCharsets.US_ASCII);

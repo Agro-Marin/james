@@ -21,23 +21,14 @@
 package org.apache.james.sieverepository.api.exception;
 
 public class QuotaExceededException extends SieveRepositoryException {
-    /**
-     * Creates a new instance of QuotaExceededException.
-     */
     public QuotaExceededException() {
         super();
     }
 
-    /**
-     * Creates a new instance of QuotaExceededException.
-     */
     public QuotaExceededException(String message, Throwable cause) {
         super(message, cause);
     }
 
-    /**
-     * Creates a new instance of QuotaExceededException.
-     */
     public QuotaExceededException(String message) {
         super(message);
     }

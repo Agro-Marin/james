@@ -67,24 +67,6 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.primitives.Chars;
 
-/**
- * <p>
- * Wraps a MimeMessage adding routing information (from SMTP) and some simple
- * API enhancements.
- * </p>
- * <p>
- * From James version > 2.2.0a8 "mail attributes" have been added. Backward and
- * forward compatibility is supported:
- * <ul>
- * <li>messages stored in file repositories <i>without</i> attributes by James
- * version <= 2.2.0a8 will be processed by later versions as having an empty
- * attributes hashmap;</li>
- * <li>messages stored in file repositories <i>with</i> attributes by James
- * version > 2.2.0a8 will be processed by previous versions, ignoring the
- * attributes.</li>
- * </ul>
- * </p>
- */
 public class MailImpl implements Disposable, Mail {
 
     /**
@@ -328,10 +310,6 @@ public class MailImpl implements Disposable, Mail {
 
         detectPossibleLoop(currentName, loopThreshold, separator);
 
-        // Checking if the original mail name is too long, perhaps because of a
-        // loop caused by a configuration error.
-        // it could cause a "null pointer exception" in AvalonMailRepository
-        // much harder to understand.
         String newName = currentName + generateRandomSuffix(suffixLength, separator);
         return stripFirstCharsIfNeeded(nameMaxLength, newName);
     }
@@ -347,7 +325,6 @@ public class MailImpl implements Disposable, Mail {
     private static void detectPossibleLoop(String currentName, int loopThreshold, char separator) throws MessagingException {
         long occurrences = currentName.chars().filter(c -> Chars.saturatedCast(c) == separator).count();
 
-        // It looks like a configuration loop. It's better to stop.
         if (occurrences > loopThreshold) {
             throw new MessagingException("Unable to create a new message name: too long. Possible loop in config.xml.");
         }
@@ -356,55 +333,17 @@ public class MailImpl implements Disposable, Mail {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MailImpl.class);
 
-    /**
-     * We hardcode the serialVersionUID so that from James 1.2 on, MailImpl will
-     * be deserializable (so your mail doesn't get lost)
-     */
     public static final long serialVersionUID = -4289663364703986260L;
-    /**
-     * The error message, if any, associated with this mail.
-     */
     private String errorMessage;
-    /**
-     * The state of this mail, which determines how it is processed.
-     */
     private String state;
-    /**
-     * The MimeMessage that holds the mail data.
-     */
     private MimeMessageWrapper message;
-    /**
-     * The sender of this mail.
-     */
     private MailAddress sender;
-    /**
-     * The collection of recipients to whom this mail was sent.
-     */
     private Collection<MailAddress> recipients;
-    /**
-     * The identifier for this mail message
-     */
     private String name;
-    /**
-     * The remote host from which this mail was sent.
-     */
     private String remoteHost = "localhost";
-    /**
-     * The remote address from which this mail was sent.
-     */
     private String remoteAddr = "127.0.0.1";
-    /**
-     * The last time this message was updated.
-     */
     private Date lastUpdated = new Date();
-    /**
-     * Attributes added to this MailImpl instance
-     */
     private Map<AttributeName, Attribute> attributes;
-    /**
-     * Specific headers for some recipients
-     * These headers will be added at delivery time
-     */
     private PerRecipientHeaders perRecipientSpecificHeaders;
 
     private MailImpl(String name,
@@ -507,9 +446,6 @@ public class MailImpl implements Disposable, Mail {
 
     public void setMessageNoCopy(MimeMessageWrapper message) throws MessagingException {
         if (this.message != message) {
-            // If a setMessage is called on a Mail that already have a message
-            // (discouraged) we have to make sure that the message we remove is
-            // correctly unreferenced and disposed, otherwise it will keep locks
             if (this.message != null) {
                 LifecycleUtil.dispose(this.message);
             }
@@ -545,17 +481,12 @@ public class MailImpl implements Disposable, Mail {
 
     @Override
     public void setLastUpdated(Date lastUpdated) {
-        // Make a defensive copy to ensure that the date
-        // doesn't get changed external to the class
         if (lastUpdated != null) {
             lastUpdated = new Date(lastUpdated.getTime());
         }
         this.lastUpdated = lastUpdated;
     }
 
-    // Serializable Methods
-    // TODO: These need some work. Currently very tightly coupled to
-    // the internal representation.
 
     /**
      * Read the MailImpl from an <code>ObjectInputStream</code>.
@@ -618,8 +549,6 @@ public class MailImpl implements Disposable, Mail {
      */
     @SuppressWarnings("unchecked")
     private void setAttributesUsingJavaSerializable(ObjectInputStream in) throws IOException, ClassNotFoundException {
-        // the following is under try/catch to be backwards compatible
-        // with messages created with James version <= 2.2.0a8
         try {
             setAttributesRaw((Map<String, Object>) in.readObject());
         } catch (OptionalDataException ode) {

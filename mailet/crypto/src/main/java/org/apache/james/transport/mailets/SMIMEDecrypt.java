@@ -52,31 +52,6 @@ import org.bouncycastle.mail.smime.SMIMEUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * This mailet decrypts a s/mime encrypted message. It takes as input an
- * encrypted message and it tries to dechiper it using the key specified in its
- * configuration. If the decryption is successful the mail will be changed and
- * it will contain the decrypted message. The mail attribute
- * <code>org.apache.james.SMIMEDecrypt</code> will contain the public
- * certificate of the key used in the process. 
- * 
- * The configuration parameters of this mailet are summarized below. The firsts
- * define the keystore where the key that will be used to decrypt messages is
- * saved.
- * <ul>
- * <li>keyStoreType (default: system dependent): defines the type of the store.
- * Usually jks, pkcs12 or pkcs7</li>
- * <li>keyStoreFileName (mandatory): private key store path.</li>
- * <li>keyStorePassword (default: ""): private key store password</li>
- * </ul>
- * The other parameters define which private key have to be used. (if the store
- * contains more than one key).
- * <ul>
- * <li>keyAlias: private key alias.</li>
- * <li>keyPass: private key password</li>
- * </ul>
- * 
- */
 public class SMIMEDecrypt extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(SMIMEDecrypt.class);
 
@@ -140,7 +115,6 @@ public class SMIMEDecrypt extends GenericMailet {
                     if (id.match(certificateHolder)) {
                         try {
                             JceKeyTransEnvelopedRecipient recipient = new JceKeyTransEnvelopedRecipient(keyHolder.getPrivateKey());
-                            // strippedMessage contains the decrypted message.
                             strippedMessage = SMIMEUtil.toMimeBodyPart(info.getContent(recipient));
                             LOGGER.info("Encrypted message decrypted");
                         } catch (Exception e) {
@@ -155,13 +129,7 @@ public class SMIMEDecrypt extends GenericMailet {
             }
         }
 
-        // if the decryption has been successful..
         if (strippedMessage != null) {
-            // I put the private key's public certificate as a mailattribute.
-            // I create a list of certificate because I want to minic the
-            // behavior of the SMIMEVerifySignature mailet. In that way
-            // it is possible to reuse the same matchers to analyze
-            // the result of the operation.
             ArrayList<AttributeValue<?>> list = new ArrayList<>(1);
             try {
                 list.add(AttributeValue.of(keyHolder.getCertificate().getEncoded()));
@@ -170,7 +138,6 @@ public class SMIMEDecrypt extends GenericMailet {
             }
             mail.setAttribute(new Attribute(mailAttribute, AttributeValue.of(list)));
 
-            // I start the message stripping.
             try {
                 MimeMessage newMessage = new MimeMessage(message);
                 newMessage.setText(text(strippedMessage), StandardCharsets.UTF_8.name());

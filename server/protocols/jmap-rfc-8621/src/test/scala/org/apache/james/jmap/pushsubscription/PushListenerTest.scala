@@ -311,12 +311,9 @@ class PushListenerTest {
     val decryptedPayload = s"""{"@type":"StateChange","changed":{"$bobAccountId":{"Email":"${state1.value.toString}","Mailbox":"${state2.value.toString}"}}}"""
     val encryptedPayload = argumentCaptor.getValue.payload
     SoftAssertions.assertSoftly(softly => {
-      // We positionned well the Content-Encoding header
       softly.assertThat(argumentCaptor.getValue.contentCoding.toJava).contains(Aes128gcm)
-      // We are able to decrypt the payload
       softly.assertThat(new String(hybridDecrypt.decrypt(encryptedPayload, null), StandardCharsets.UTF_8))
         .isEqualTo(decryptedPayload)
-      // The content had been well modified by the encryption
       softly.assertThat(Hashing.sha256().hashBytes(encryptedPayload))
         .isNotEqualTo(Hashing.sha256().hashBytes(decryptedPayload.getBytes(StandardCharsets.UTF_8)))
     })

@@ -19,9 +19,6 @@
 
 package org.apache.james.protocols.lmtp.core;
 
-/**
- * Returns the WELCOME response to the client after it established a connection
- */
 public class WelcomeMessageHandler extends org.apache.james.protocols.smtp.core.WelcomeMessageHandler {
     
     private static final String SERVICE_TYPE = "LMTP";

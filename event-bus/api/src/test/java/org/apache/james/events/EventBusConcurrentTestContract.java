@@ -77,7 +77,7 @@ public interface EventBusConcurrentTestContract {
             eventBus().register(countingListener1, new GroupA());
             eventBus().register(countingListener2, new GroupB());
             eventBus().register(countingListener3, new GroupC());
-            int totalGlobalRegistrations = 3; // GroupA + GroupB + GroupC
+            int totalGlobalRegistrations = 3;
 
             ConcurrentTestRunner.builder()
                 .reactorOperation((threadNumber, operationNumber) -> eventBus().dispatch(EVENT, NO_KEYS))
@@ -99,7 +99,7 @@ public interface EventBusConcurrentTestContract {
             Mono.from(eventBus().register(countingListener2, KEY_2)).block();
             Mono.from(eventBus().register(countingListener3, KEY_3)).block();
 
-            int totalKeyListenerRegistrations = 3; // KEY1 + KEY2 + KEY3
+            int totalKeyListenerRegistrations = 3;
             int totalEventBus = 1;
 
             ConcurrentTestRunner.builder()
@@ -123,13 +123,13 @@ public interface EventBusConcurrentTestContract {
             eventBus().register(countingListener2, new GroupB());
             eventBus().register(countingListener3, new GroupC());
 
-            int totalGlobalRegistrations = 3; // GroupA + GroupB + GroupC
+            int totalGlobalRegistrations = 3;
             int totalEventDeliveredGlobally = totalGlobalRegistrations * TOTAL_DISPATCH_OPERATIONS;
 
             Mono.from(eventBus().register(countingListener1, KEY_1)).block();
             Mono.from(eventBus().register(countingListener2, KEY_2)).block();
             Mono.from(eventBus().register(countingListener3, KEY_3)).block();
-            int totalKeyListenerRegistrations = 3; // KEY1 + KEY2 + KEY3
+            int totalKeyListenerRegistrations = 3;
             int totalEventDeliveredByKeys = totalKeyListenerRegistrations * TOTAL_DISPATCH_OPERATIONS;
 
             ConcurrentTestRunner.builder()
@@ -182,7 +182,7 @@ public interface EventBusConcurrentTestContract {
             eventBus2().register(countingListener2, new GroupB());
             eventBus2().register(countingListener3, new GroupC());
 
-            int totalGlobalRegistrations = 3; // GroupA + GroupB + GroupC
+            int totalGlobalRegistrations = 3;
 
             ConcurrentTestRunner.builder()
                 .reactorOperation((threadNumber, operationNumber) -> eventBus().dispatch(EVENT, NO_KEYS))
@@ -209,8 +209,8 @@ public interface EventBusConcurrentTestContract {
             Mono.from(eventBus2().register(countingListener2, KEY_2)).block();
             Mono.from(eventBus2().register(countingListener3, KEY_3)).block();
 
-            int totalKeyListenerRegistrations = 3; // KEY1 + KEY2 + KEY3
-            int totalEventBus = 2; // eventBus1 + eventBus2
+            int totalKeyListenerRegistrations = 3;
+            int totalEventBus = 2;
 
             ConcurrentTestRunner.builder()
                 .reactorOperation((threadNumber, operationNumber) -> eventBus().dispatch(EVENT, ALL_KEYS))
@@ -232,7 +232,7 @@ public interface EventBusConcurrentTestContract {
             eventBus2().register(countingListener1, EventDeadLettersContract.GROUP_A);
             eventBus2().register(countingListener2, new GroupB());
             eventBus2().register(countingListener3, new GroupC());
-            int totalGlobalRegistrations = 3; // GroupA + GroupB + GroupC
+            int totalGlobalRegistrations = 3;
             int totalEventDeliveredGlobally = totalGlobalRegistrations * TOTAL_DISPATCH_OPERATIONS;
 
             Mono.from(eventBus().register(countingListener1, KEY_1)).block();
@@ -244,8 +244,8 @@ public interface EventBusConcurrentTestContract {
             Mono.from(eventBus3().register(countingListener3, KEY_1)).block();
             Mono.from(eventBus3().register(countingListener3, KEY_2)).block();
 
-            int totalKeyListenerRegistrations = 2; // KEY1 + KEY2
-            int totalEventBus = 3; // eventBus1 + eventBus2 + eventBus3
+            int totalKeyListenerRegistrations = 2;
+            int totalEventBus = 3;
             int totalEventDeliveredByKeys = totalKeyListenerRegistrations * totalEventBus * TOTAL_DISPATCH_OPERATIONS;
 
             ConcurrentTestRunner.builder()

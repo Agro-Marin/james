@@ -74,7 +74,6 @@ import io.restassured.http.ContentType;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-// Tasks scoped to the test's own user, mailboxes or messages: the tests share one server
 @Tag(BasicFeature.TAG)
 class RabbitMQWebAdminServerUserTaskSerializationIntegrationTest {
     private static class MailboxIdPair {
@@ -110,7 +109,7 @@ class RabbitMQWebAdminServerUserTaskSerializationIntegrationTest {
         mailboxProbe = guiceJamesServer.getProbe(MailboxProbeImpl.class);
 
         RestAssured.requestSpecification = WebAdminUtils.buildRequestSpecification(webAdminGuiceProbe.getWebAdminPort())
-            .setUrlEncodingEnabled(false) // no further automatically encoding by Rest Assured client. rf: https://issues.apache.org/jira/projects/JAMES/issues/JAMES-3936
+            .setUrlEncodingEnabled(false)
             .build();
         RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
     }
@@ -162,7 +161,6 @@ class RabbitMQWebAdminServerUserTaskSerializationIntegrationTest {
                 .getString("taskId"))
             .toList();
 
-        // expect all tasks to complete within 2 minutes
         Awaitility.await()
             .atMost(Duration.ofMinutes(2))
             .untilAsserted(() -> taskIds.forEach(taskId -> given()

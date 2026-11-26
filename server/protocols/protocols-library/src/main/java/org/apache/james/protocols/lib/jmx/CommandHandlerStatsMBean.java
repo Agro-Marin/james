@@ -18,14 +18,7 @@
  ****************************************************************/
 package org.apache.james.protocols.lib.jmx;
 
-/**
- * JMX MBean for CommandHandler
- */
 public interface CommandHandlerStatsMBean extends HandlerStatsMBean {
 
-    /**
-     * Return all implemented commands by this handler
-
-     */
     String[] getCommands();
 }

@@ -256,7 +256,6 @@ public class PostgresJamesServerMain implements JamesServerMain {
         Module users = Modules.combine(new UsersRepositoryModuleChooser(new PostgresUsersRepositoryModule())
             .chooseModules(configuration.getUsersRepositoryImplementation()));
         if (odooConfiguration.filter(OdooConfiguration::usersEnabled).isPresent()) {
-            // The users table stays: PostgresDelegationStore keeps delegations in it.
             users = Modules.override(users).with(new OdooUsersModule());
         }
         return List.of(PostgresUsersRepositoryModule.USER_CONFIGURATION_MODULE, users);

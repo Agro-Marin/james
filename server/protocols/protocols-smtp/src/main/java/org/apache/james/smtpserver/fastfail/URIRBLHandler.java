@@ -48,13 +48,8 @@ import org.apache.mailet.Mail;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Extract domains from message and check against URIRBLServer. For more
- * information see <a href="http://www.surbl.org">www.surbl.org</a>
- */
 public class URIRBLHandler implements JamesMessageHook, ProtocolHandler {
 
-    /** This log is the fall back shared by all instances */
     private static final Logger LOGGER = LoggerFactory.getLogger(URIRBLHandler.class);
 
     private static final ProtocolSession.AttachmentKey<String> LISTED_DOMAIN = ProtocolSession.AttachmentKey.of("LISTED_DOMAIN", String.class);
@@ -114,13 +109,10 @@ public class URIRBLHandler implements JamesMessageHook, ProtocolHandler {
             Optional<String> target = session.getAttachment(LISTED_DOMAIN, State.Transaction);
             String detail = null;
 
-            // we should try to retrieve details
             if (uRblServer.isPresent() && target.isPresent() && getDetail) {
                 Collection<String> txt = dnsService.findTXTRecords(target.get() + "." + uRblServer.get());
 
-                // Check if we found a txt record
                 if (!txt.isEmpty()) {
-                    // Set the detail
                     detail = txt.iterator().next();
 
                 }
@@ -162,7 +154,6 @@ public class URIRBLHandler implements JamesMessageHook, ProtocolHandler {
             LOGGER.debug("scanning: \"{}\"", part.getContent());
             HashSet<String> newDom = URIScanner.scanContentForDomains(domains, part.getContent().toString());
 
-            // Check if new domains are found and add the domains
             if (newDom != null && newDom.size() > 0) {
                 domains.addAll(newDom);
             }
@@ -176,7 +167,6 @@ public class URIRBLHandler implements JamesMessageHook, ProtocolHandler {
                 MimeBodyPart mimeBodyPart = (MimeBodyPart) multipart.getBodyPart(index);
                 HashSet<String> newDomains = scanMailForDomains(mimeBodyPart, session);
 
-                // Check if new domains are found and add the domains
                 if (newDomains != null && newDomains.size() > 0) {
                     domains.addAll(newDomains);
                 }
@@ -185,9 +175,6 @@ public class URIRBLHandler implements JamesMessageHook, ProtocolHandler {
         return domains;
     }
 
-    /**
-     * Check method
-     */
     protected boolean check(SMTPSession session, Mail mail) {
         MimeMessage message;
 
@@ -209,14 +196,12 @@ public class URIRBLHandler implements JamesMessageHook, ProtocolHandler {
 
                         dnsService.getByName(address);
 
-                        // store server name for later use
                         session.setAttachment(URBLSERVER, uRblServer, State.Transaction);
                         session.setAttachment(LISTED_DOMAIN, target, State.Transaction);
 
                         return true;
 
                     } catch (UnknownHostException uhe) {
-                        // domain not found. keep processing
                     }
                 }
             }

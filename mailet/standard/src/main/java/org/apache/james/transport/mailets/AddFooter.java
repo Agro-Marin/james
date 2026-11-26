@@ -39,11 +39,6 @@ import org.apache.mailet.base.RFC2822Headers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Takes the message and attaches a footer message to it.  Right now, it only
- * supports simple messages.  Needs to have additions to make it support
- * messages with alternate content types or with attachments.
- */
 public class AddFooter extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(AddFooter.class);
 
@@ -108,7 +103,6 @@ public class AddFooter extends GenericMailet {
             }
             return added;
         }
-        //Give up... we won't attach the footer to this MimePart
         return false;
     }
 
@@ -132,15 +126,9 @@ public class AddFooter extends GenericMailet {
         }
     }
 
-    /**
-     * Prepends the content of the MimePart as HTML to the existing footer
-     */
     private String attachFooterToHTML(String content) throws MessagingException,
             IOException {
         
-        /* This HTML part may have a closing <BODY> tag.  If so, we
-         * want to insert out footer immediately prior to that tag.
-         */
         Matcher matcher = BODY_CLOSING_TAG.matcher(content);
         if (!matcher.find()) {
             return content + getFooterHTML();

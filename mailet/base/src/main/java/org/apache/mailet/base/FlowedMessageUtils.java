@@ -64,59 +64,45 @@ public final class FlowedMessageUtils {
     private static final char LF = '\n';
 
     private FlowedMessageUtils() {
-        // this class cannot be instantiated
     }
     
-    /**
-     * Decodes a text previously wrapped using "format=flowed".
-     */
     public static String deflow(String text, boolean delSp) {
         String[] lines = text.split("\r\n|\n", -1);
         StringBuffer result = null;
         StringBuffer resultLine = new StringBuffer();
         int resultLineQuoteDepth = 0;
         boolean resultLineFlowed = false;
-        // One more cycle, to close the last line
         for (int i = 0; i <= lines.length; i++) {
             String line = i < lines.length ? lines[i] : null;
             int actualQuoteDepth = 0;
             
             if (line != null) {
                 if (line.equals(RFC2646_SIGNATURE)) {
-                    // signature handling (the previous line is not flowed)
                     resultLineFlowed = false;
                 } else if (line.length() > 0 && line.charAt(0) == RFC2646_QUOTE) {
-                    // Quote
                     actualQuoteDepth = 1;
                     while (actualQuoteDepth < line.length() && line.charAt(actualQuoteDepth) == RFC2646_QUOTE) {
                         actualQuoteDepth++;
                     }
-                    // if quote-depth changes wrt the previous line then this is not flowed
                     if (resultLineQuoteDepth != actualQuoteDepth) {
                         resultLineFlowed = false;
                     }
                     line = line.substring(actualQuoteDepth);
                     
                 } else {
-                    // if quote-depth changes wrt the first line then this is not flowed
                     if (resultLineQuoteDepth > 0) {
                         resultLineFlowed = false;
                     }
                 }
                     
                 if (line.length() > 0 && line.charAt(0) == RFC2646_SPACE) {
-                    // Line space-stuffed
                     line = line.substring(1);
                 }
                 
-            // if the previous was the last then it was not flowed
             } else {
                 resultLineFlowed = false;
             }
 
-            // Add the PREVIOUS line.
-            // This often will find the flow looking for a space as the last char of the line.
-            // With quote changes or signatures it could be the following line to void the flow.
             if (!resultLineFlowed && i > 0) {
                 if (resultLineQuoteDepth > 0) {
                     resultLine.insert(0, RFC2646_SPACE);
@@ -137,7 +123,6 @@ public final class FlowedMessageUtils {
             
             if (line != null) {
                 if (!line.equals(RFC2646_SIGNATURE) && line.endsWith("" + RFC2646_SPACE) && i < lines.length - 1) {
-                    // Line flowed (NOTE: for the split operation the line having i == lines.length is the last that does not end with RFC2646_CRLF)
                     if (delSp) {
                         line = line.substring(0, line.length() - 1);
                     }
@@ -153,9 +138,6 @@ public final class FlowedMessageUtils {
         return result.toString();
     }
     
-    /**
-     * Obtains the content of the encoded message, if previously encoded as <code>format=flowed</code>.
-     */
     public static String deflow(Message m) throws IOException, MessagingException {
         ContentType ct = new ContentType(m.getContentType());
         String format = ct.getParameter("format");
@@ -170,10 +152,6 @@ public final class FlowedMessageUtils {
         }
     }
     
-    /**
-     * If the message is <code>format=flowed</code> 
-     * set the encoded version as message content.
-     */
     public static void deflowMessage(Message m) throws MessagingException, IOException {
         ContentType ct = new ContentType(m.getContentType());
         String format = ct.getParameter("format");
@@ -194,16 +172,10 @@ public final class FlowedMessageUtils {
     }
     
     
-    /**
-     * Encodes a text (using standard with).
-     */
     public static String flow(String text, boolean delSp) {
         return flow(text, delSp, RFC2646_WIDTH);
     }
 
-    /**
-     * Encodes a text.
-     */
     public static String flow(String text, boolean delSp, int width) {
         int lastIndex = text.length() - 1;
 
@@ -221,7 +193,6 @@ public final class FlowedMessageUtils {
                 lineStartIndex++;
             }
 
-            // We support both LF and CRLF line endings. To cover both cases we search for LF.
             int lineFeedIndex = text.indexOf(LF, lineStartIndex);
             boolean lineBreakFound = lineFeedIndex != -1;
             int lineEndIndex = lineBreakFound ? lineFeedIndex : text.length();
@@ -231,7 +202,6 @@ public final class FlowedMessageUtils {
                 lineEndIndex--;
             }
 
-            // Special case: signature separator
             if (lineEndIndex - lineStartIndex == RFC2646_SIGNATURE.length() &&
                 text.regionMatches(lineStartIndex, RFC2646_SIGNATURE, 0, RFC2646_SIGNATURE.length())
             ) {
@@ -248,12 +218,10 @@ public final class FlowedMessageUtils {
                 continue;
             }
 
-            // Remove trailing spaces
             while (lineEndIndex > lineStartIndex && text.charAt(lineEndIndex - 1) == RFC2646_SPACE) {
                 lineEndIndex--;
             }
 
-            // Special case: a quoted line without any content
             if (lineStartIndex == lineEndIndex && quoteDepth > 0) {
                 for (int i = 0; i < quoteDepth; i++) {
                     result.append(RFC2646_QUOTE);
@@ -267,7 +235,6 @@ public final class FlowedMessageUtils {
                         lineEndIndex - lineStartIndex >= RFC2646_FROM.length() &&
                             text.regionMatches(lineStartIndex, RFC2646_FROM, 0, RFC2646_FROM.length())
                     ) {
-                        // This line needs space stuffing
                         result.append(RFC2646_SPACE);
                         prefixLength = 1;
                     }
@@ -298,7 +265,6 @@ public final class FlowedMessageUtils {
                     }
 
                     if (breakIndex < lineStartIndex) {
-                        // Not able to cut a word: skip to word end even if greater than the max width
                         breakIndex = lineStartIndex + remainingWidth;
                         while (breakIndex < lineEndIndex &&
                             ((delSp && isAlphaChar(text, breakIndex)) ||
@@ -313,7 +279,6 @@ public final class FlowedMessageUtils {
                     if (breakIndex >= lineEndIndex) {
                         breakIndex = lineEndIndex;
                     } else if (Character.isHighSurrogate(text.charAt(breakIndex - 1))) {
-                        // Don't break surrogate pairs apart
                         breakIndex++;
                     }
                 }
@@ -340,16 +305,10 @@ public final class FlowedMessageUtils {
         return result.toString();
     }
     
-    /**
-     * Encodes the input text and sets it as the new message content.
-     */
     public static void setFlowedContent(Message m, String text, boolean delSp) throws MessagingException {
         setFlowedContent(m, text, delSp, RFC2646_WIDTH, true, null);
     }
     
-    /**
-     * Encodes the input text and sets it as the new message content.
-     */
     public static void setFlowedContent(Message m, String text, boolean delSp, int width, boolean preserveCharset, String charset) throws MessagingException {
         String coded = flow(text, delSp, width);
         if (preserveCharset) {
@@ -370,16 +329,10 @@ public final class FlowedMessageUtils {
         m.saveChanges();
     }
     
-    /**
-     * Encodes the message content (if text/plain).
-     */
     public static void flowMessage(Message m, boolean delSp) throws MessagingException, IOException {
         flowMessage(m, delSp, RFC2646_WIDTH);
     }
 
-    /**
-     * Encodes the message content (if text/plain).
-     */
     public static void flowMessage(Message m, boolean delSp, int width) throws MessagingException, IOException {
         ContentType ct = new ContentType(m.getContentType());
         if (!ct.getBaseType().equals("text/plain")) {
@@ -396,20 +349,11 @@ public final class FlowedMessageUtils {
         m.saveChanges();
     }
     
-    /**
-     * Checks whether the char is part of a word.
-     * <p>RFC assert a word cannot be splitted (even if the length is greater than the maximum length).
-     */
     public static boolean isAlphaChar(String text, int index) {
-        // Note: a list of chars is available here:
-        // http://www.zvon.org/tmRFC/RFC2646/Output/index.html
         char c = text.charAt(index); 
         return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
     }
 
-    /**
-     * Checks whether the input message is <code>format=flowed</code>.
-     */
     public static boolean isFlowedTextMessage(Message m) throws MessagingException {
         ContentType ct = new ContentType(m.getContentType());
         String format = ct.getParameter("format");

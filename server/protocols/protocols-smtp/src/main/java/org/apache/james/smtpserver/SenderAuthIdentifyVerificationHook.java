@@ -54,9 +54,6 @@ import org.slf4j.LoggerFactory;
 import com.github.fge.lambdas.Throwing;
 import com.google.common.net.InternetDomainName;
 
-/**
- * Handler which check if the authenticated user is incorrect
- */
 public class SenderAuthIdentifyVerificationHook extends AbstractSenderAuthIdentifyVerificationHook implements JamesMessageHook {
     private static final Logger LOGGER = LoggerFactory.getLogger(SenderAuthIdentifyVerificationHook.class);
 
@@ -165,7 +162,6 @@ public class SenderAuthIdentifyVerificationHook extends AbstractSenderAuthIdenti
                     .orElse(HookResult.DECLINED);
             } catch (MessagingException e) {
                 if (session.getUsername() == null) {
-                    // Ignore invalid from header for relays
                     return HookResult.DECLINED;
                 } else {
                     LOGGER.warn("Local user {} attempted to use an invalid From header", session.getUsername(), e);
@@ -203,7 +199,7 @@ public class SenderAuthIdentifyVerificationHook extends AbstractSenderAuthIdenti
                 return fromDoesNotMatchAuthUser(session, internetAddress);
             } catch (AddressException e) {
                 LOGGER.warn("Local user {} attempted to use an invalid From header", session.getUsername(), e);
-                return session.getUsername() != null; // Accept external invalid form header, reject invalid from from our users.
+                return session.getUsername() != null;
             }
         }
         return false;

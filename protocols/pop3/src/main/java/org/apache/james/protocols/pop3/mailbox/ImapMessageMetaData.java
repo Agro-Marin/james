@@ -18,10 +18,6 @@
  ****************************************************************/
 package org.apache.james.protocols.pop3.mailbox;
 
-/**
- * Hold meta data for a IMAP message. Construct unique POP3 UIDL from IMAP UID.
- * See JAMES-1264.
- */
 public final class ImapMessageMetaData extends MessageMetaData {
 
     public ImapMessageMetaData(Long uid, long size) {

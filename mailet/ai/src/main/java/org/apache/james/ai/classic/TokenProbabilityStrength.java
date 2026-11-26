@@ -19,24 +19,9 @@
 
 package org.apache.james.ai.classic;
 
-/**
- * Inner class for managing Token Probability Strengths during the
- * computeSpamProbability phase.
- * 
- * By probability <i>strength</i> we mean the absolute distance of a
- * probability from the middle value 0.5.
- * 
- * It implements Comparable so that it's sorting is automatic.
- */
 class TokenProbabilityStrength implements Comparable<TokenProbabilityStrength> {
-    /**
-     * Message token.
-     */
     String token = null;
 
-    /**
-     * Token's computed probability strength.
-     */
     double strength = Math.abs(0.5 - BayesianAnalyzer.DEFAULT_TOKEN_PROBABILITY);
 
     /**

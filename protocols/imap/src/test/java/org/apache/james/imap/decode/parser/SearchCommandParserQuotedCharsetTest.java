@@ -190,7 +190,6 @@ class SearchCommandParserQuotedCharsetTest {
             parser.decode(reader, TAG, false, session);
             fail("A protocol exception should be thrown when charset is incompatible with input");
         } catch (DecodingException e) {
-            // expected
         }
     }
 

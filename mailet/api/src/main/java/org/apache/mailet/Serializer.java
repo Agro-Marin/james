@@ -92,7 +92,6 @@ public interface Serializer<T> {
                     URL_SERIALIZER,
                     new CollectionSerializer<>(),
                     new MapSerializer<>(),
-                    // To be dropped in 3.9.0
                     new FSTSerializer(),
                     new OptionalSerializer<>())
                 .collect(ImmutableMap.toImmutableMap(Serializer::getName, Function.identity()));
@@ -692,7 +691,6 @@ public interface Serializer<T> {
 
         @Override
         public byte[] duplicate(byte[] value) {
-            // Assume byte arrays never to be mutated
             return value;
         }
 

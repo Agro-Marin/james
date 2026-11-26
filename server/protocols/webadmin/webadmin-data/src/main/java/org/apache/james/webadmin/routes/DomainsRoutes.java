@@ -103,19 +103,16 @@ public class DomainsRoutes implements Routes {
     public void define(Service service) {
         this.service = service;
 
-        // Domain endpoints
         defineGetDomains();
         defineDomainExists();
         defineAddDomain();
         defineDeleteDomain();
 
-        // Domain aliases endpoints
         defineListAliases(service);
         defineAddAlias(service);
         defineRemoveAlias(service);
         defineListUsersOfDomain(service);
 
-        // delete data of all users of a domain
         service.post(DELETE_ALL_USERS_DATA_OF_A_DOMAIN_PATH, deleteAllUsersData(), jsonTransformer);
     }
 

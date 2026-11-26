@@ -37,11 +37,6 @@ import com.google.common.collect.ImmutableList;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Processor which implements the UNSELECT extension.
- * 
- * See RFC3691
- */
 public class UnselectProcessor extends AbstractMailboxProcessor<UnselectRequest> implements CapabilityImplementingProcessor {
     private static final List<Capability> UNSELECT = ImmutableList.of(SUPPORTS_UNSELECT);
 

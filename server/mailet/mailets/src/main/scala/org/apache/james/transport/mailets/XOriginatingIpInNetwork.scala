@@ -30,15 +30,6 @@ object XOriginatingIpInNetwork {
   val X_ORIGINATING_IP: String = "X-Originating-IP"
 }
 
-/**
-  * <p>
-  * Checks the first X_ORIGINATING_IP IP address against a comma-delimited list
-  * of IP addresses, domain names or sub-nets.
-  * </p>
-  * <p>
-  * See [[AbstractNetworkMatcher]] for details on how to specify entries.
-  * </p>
-  */
 class XOriginatingIpInNetwork extends AbstractNetworkMatcher {
   override def `match`(mail: Mail): JavaCollection[MailAddress] = matchOnOriginatingAddr(mail).getOrElse(ImmutableList.of())
 

@@ -289,7 +289,6 @@ class CassandraIndexTableHandlerTest {
 
     @Test
     void updateIndexOnDeleteShouldRemoveUidFromRecentAnyway() {
-        // Clean up strategy if some flags updates missed
         MailboxMessage message = mock(MailboxMessage.class);
         when(message.createFlags()).thenReturn(new Flags(Flags.Flag.RECENT));
         when(message.getUid()).thenReturn(MESSAGE_UID);
@@ -513,7 +512,6 @@ class CassandraIndexTableHandlerTest {
 
     @Test
     void updateIndexOnFlagsUpdateShouldAddRecentOnSettingRecentFlag() {
-        // Clean up strategy if some flags updates missed
         MailboxMessage message = mock(MailboxMessage.class);
         when(message.createFlags()).thenReturn(new Flags());
         when(message.getUid()).thenReturn(MESSAGE_UID);
@@ -534,7 +532,6 @@ class CassandraIndexTableHandlerTest {
 
     @Test
     void updateIndexOnFlagsUpdateShouldRemoveRecentOnUnsettingRecentFlag() {
-        // Clean up strategy if some flags updates missed
         MailboxMessage message = mock(MailboxMessage.class);
         when(message.createFlags()).thenReturn(new Flags(Flags.Flag.RECENT));
         when(message.getUid()).thenReturn(MESSAGE_UID);

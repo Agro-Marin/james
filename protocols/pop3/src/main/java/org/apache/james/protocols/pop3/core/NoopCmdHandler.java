@@ -34,9 +34,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles NOOP command
- */
 public class NoopCmdHandler extends AbstractPOP3CommandHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(NoopCmdHandler.class);
     private static final Collection<String> COMMANDS = ImmutableSet.of("NOOP");
@@ -48,10 +45,6 @@ public class NoopCmdHandler extends AbstractPOP3CommandHandler {
         this.metricFactory = metricFactory;
     }
 
-    /**
-     * Handler method called upon receipt of a NOOP command. Like all good
-     * NOOPs, does nothing much.
-     */
     @Override
     public Response onCommand(POP3Session session, Request request) {
         return metricFactory.decorateSupplierWithTimerMetric("pop3-noop", () ->

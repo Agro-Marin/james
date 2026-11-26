@@ -115,18 +115,6 @@ public class ListProcessor<T extends ListRequest> extends AbstractMailboxProcess
         return CAPA;
     }
 
-    /**
-     * (from rfc3501)<br>
-     * The LIST command returns a subset of names from the complete set of all
-     * names available to the client. Zero or more untagged LIST replies are
-     * returned, containing the name attributes, hierarchy delimiter, and name;
-     * see the description of the LIST reply for more detail.<br>
-     * ...<br>
-     * An empty ("" string) mailbox name argument is a special request to return
-     * the hierarchy delimiter and the root name of the name given in the
-     * reference. The value returned as the root MAY be the empty string if the
-     * reference is non-rooted or is an empty string.
-     */
 
     @Override
     protected Mono<Void> processRequestReactive(T request, ImapSession session, Responder responder) {
@@ -156,8 +144,6 @@ public class ListProcessor<T extends ListRequest> extends AbstractMailboxProcess
     }
 
     private void respondNamespace(String referenceName, Responder responder, MailboxSession mailboxSession) {
-        // An empty mailboxName signifies a request for the hierarchy
-        // delimiter and root name of the referenceName argument
         String referenceRoot = ModifiedUtf7.decodeModifiedUTF7(computeReferenceRoot(referenceName, mailboxSession));
 
         responder.respond(createResponse(
@@ -171,7 +157,6 @@ public class ListProcessor<T extends ListRequest> extends AbstractMailboxProcess
 
     private String computeReferenceRoot(String referenceName, MailboxSession mailboxSession) {
         if (!referenceName.isEmpty() && referenceName.charAt(0) == MailboxConstants.NAMESPACE_PREFIX_CHAR) {
-            // A qualified reference name - get the root element
             int firstDelimiter = referenceName.indexOf(mailboxSession.getPathDelimiter());
             if (firstDelimiter == -1) {
                 return referenceName;
@@ -179,16 +164,10 @@ public class ListProcessor<T extends ListRequest> extends AbstractMailboxProcess
                 return referenceName.substring(0, firstDelimiter);
             }
         } else {
-            // A relative reference name, return "" to indicate it is
-            // non-rooted
             return "";
         }
     }
 
-    /**
-     * One of the request's patterns, combined with its reference. isRelative tells whether its names are listed
-     * relative to the user's namespace.
-     */
     private record ListPattern(MailboxQuery query, Predicate<String> nameMatches, boolean isRelative) {
         boolean matches(MailboxPath path, PathConverter pathConverter, MailboxSession mailboxSession) {
             return query.isPathMatch(path)
@@ -217,9 +196,6 @@ public class ListProcessor<T extends ListRequest> extends AbstractMailboxProcess
             .toList();
     }
 
-    /**
-     * The mailboxes matching any of the patterns, each once, with the first pattern it matches (RFC 5258 3).
-     */
     private Flux<Matched> search(List<ListPattern> patterns, MailboxSession mailboxSession) {
         return Flux.fromIterable(patterns)
             .concatMap(pattern -> getMailboxManager().search(pattern.query(), Minimal, mailboxSession)
@@ -230,7 +206,6 @@ public class ListProcessor<T extends ListRequest> extends AbstractMailboxProcess
     private Mono<Void> respondMailboxList(T request, ImapSession session,
                                           Responder responder, MailboxSession mailboxSession) {
         if (request.selectRemote()) {
-            // https://www.rfc-editor.org/rfc/rfc5258.html. NOT YET SUPPORT `REMOTE`
             return Mono.empty();
         }
         List<ListPattern> patterns = listPatterns(request, session, mailboxSession);
@@ -338,10 +313,6 @@ public class ListProcessor<T extends ListRequest> extends AbstractMailboxProcess
             .build()));
     }
 
-    /**
-     * RFC 5258 3.5: a matching mailbox gets CHILDINFO when a descendant is subscribed, but only for a descendant
-     * that is not listed itself, as a redundant CHILDINFO SHOULD be suppressed.
-     */
     private List<Pair<MailboxPath, ListResponse>> listRecursiveMatch(ImapSession session, Map<MailboxPath, Matched> searchedResultMap,
                                                                      List<MailboxPath> allSubscribedSearch, Set<MailboxPath> listedSubscriptions,
                                                                      MailboxSession mailboxSession, ListRequest listRequest) {

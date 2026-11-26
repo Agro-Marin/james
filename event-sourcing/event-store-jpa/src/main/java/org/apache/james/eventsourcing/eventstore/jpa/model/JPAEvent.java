@@ -40,9 +40,6 @@ import com.google.common.base.Objects;
 
 
 
-/**
- * JPAEvent class for the James Event Sourcing to be used for JPA persistence.
- */
 @Entity(name = "JPAEvent")
 @Table(name = JPAEvent.JAMES_EVENTS, indexes = {
     @Index(name = "AGGREGATE_ID_INDEX", columnList = "AGGREGATE_ID")
@@ -98,12 +95,6 @@ public class JPAEvent {
     @Column(name = "EVENT", nullable = false, length = 1048576000)
     private String event = "";
 
-    /**
-     * Default no-args constructor for JPA class enhancement.
-     * The constructor need to be public or protected to be used by JPA.
-     * See:  http://docs.oracle.com/javaee/6/tutorial/doc/bnbqa.html
-     * Do not us this constructor, it is for JPA only.
-     */
     protected JPAEvent() {
     }
 

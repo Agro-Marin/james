@@ -35,21 +35,12 @@ import org.junit.jupiter.api.extension.ParameterContext;
 import org.junit.jupiter.api.extension.ParameterResolutionException;
 import org.junit.jupiter.api.extension.ParameterResolver;
 
-/**
- * JUnit 5 extension providing an embedded Artemis broker for JMS queue tests.
- * Replaces the legacy ActiveMQ BrokerService-based extension.
- */
 public class BrokerExtension implements ParameterResolver, BeforeAllCallback, AfterAllCallback {
 
     public static final String STATISTICS = "Statistics";
 
-    /** Unique broker ID counter to avoid conflicts when multiple tests run. */
     private static final AtomicInteger BROKER_COUNTER = new AtomicInteger(0);
 
-    /**
-     * Generate a random queue name for the embedded broker.
-     * Priority support is handled by Artemis natively; no extra configuration needed.
-     */
     public static MailQueueName generateRandomQueueName() {
         String queueName = new RandomStringGenerator.Builder().withinRange('a', 'z').build().generate(10);
         return MailQueueName.of(queueName);

@@ -42,9 +42,6 @@ import org.apache.james.mime4j.util.ContentUtil;
 
 import com.google.common.io.CountingOutputStream;
 
-/**
- * Factory for creating message bodies.
- */
 public class AvoidBinaryBodyBufferingBodyFactory implements BodyFactory {
 
     public static final BasicBodyFactory INSTANCE = new BasicBodyFactory();

@@ -60,10 +60,6 @@ class ContentRecoveryMessageContentSaverTest {
     private static final byte[] HEADER_BYTES = "Subject: test\r\n\r\n".getBytes(StandardCharsets.UTF_8);
     private static final ByteSource BODY = ByteSource.wrap("body".getBytes(StandardCharsets.UTF_8));
 
-    /**
-     * 2026-09-04T00:00:00Z is exactly 690 times the default 30 days generation duration, which keeps the
-     * expected prefixes below readable rather than recomputed from the formula under test.
-     */
     private static final Clock CLOCK = Clock.fixed(Instant.parse("2026-09-04T00:00:00Z"), ZoneOffset.UTC);
 
     static Stream<Arguments> blobIdFactories() {

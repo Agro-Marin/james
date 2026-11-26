@@ -30,13 +30,10 @@ public class WelcomeMessageHandler implements ConnectHandler<POP3Session> {
     public Response onConnect(POP3Session session) {
         StringBuilder responseBuffer = new StringBuilder();
         
-        // Generate the timestamp which can be also used with APOP. See RFC1939 APOP
         responseBuffer.append("<").append(session.getSessionID()).append(".").append(System.currentTimeMillis()).append("@").append(session.getConfiguration().getHelloName()).append("> ");
         
-        // store the timestamp for later usage
         session.setAttachment(POP3Session.APOP_TIMESTAMP, responseBuffer.toString(), State.Connection);
         
-        // complete the response banner and send it back to the client
         responseBuffer.append("POP3 server (").append(session.getConfiguration().getSoftwareName()).append(") ready ");
         return new POP3Response(POP3Response.OK_RESPONSE, responseBuffer.toString());
     }

@@ -52,9 +52,6 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * Data access management for mailbox.
- */
 public class JPAMailboxMapper extends JPATransactionalMapper implements MailboxMapper {
 
     private static final char SQL_WILDCARD_CHAR = '%';

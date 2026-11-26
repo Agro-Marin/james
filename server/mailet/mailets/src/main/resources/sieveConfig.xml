@@ -18,10 +18,7 @@
  -->
 <!-- Sieve configuration. -->
 <sieve>
-    <!-- Declare supported command mappings -->
     <commandMap>
-        <!-- Condition Commands -->
-        <!--  RFC3082 - Implementations MUST support these: -->
         <entry> 
             <name>if</name> 
             <class>org.apache.jsieve.commands.If</class>
@@ -43,8 +40,6 @@
             <class>org.apache.jsieve.commands.Stop</class>
         </entry>            
 
-        <!--  Action Commands -->       
-        <!--  RFC3082 - Implementations MUST support these: -->
         <entry>
             <name>keep</name>
             <class>org.apache.jsieve.commands.Keep</class>
@@ -57,7 +52,6 @@
             <name>redirect</name>
             <class>org.apache.jsieve.commands.Redirect</class>
         </entry>            
-         <!--  RFC3082 - Implementations SHOULD support these: -->      
         <entry>
             <name>reject</name>
             <class>org.apache.jsieve.commands.optional.Reject</class>
@@ -67,22 +61,18 @@
             <class>org.apache.jsieve.commands.optional.FileInto</class>
         </entry>            
 
-        <!-- JUnit Commands for Testing -->       
         <entry>
             <name>throwtestexception</name>
             <class>org.apache.jsieve.junit.commands.ThrowTestException</class>
         </entry>
         
-        <!-- Extension Commands -->       
         <entry>
             <name>log</name>
             <class>org.apache.jsieve.commands.extensions.Log</class>
         </entry>                        
     </commandMap>
 
-    <!-- Declare supported test mappings -->    
     <testMap>
-        <!--  RFC3082 - Implementations MUST support these tests: -->
         <entry>
             <name>address</name>
             <class>org.apache.jsieve.tests.Address</class>
@@ -120,16 +110,13 @@
             <class>org.apache.jsieve.tests.True</class>
         </entry>            
 
-        <!--  RFC3082 - Implementations SHOULD support these: -->
         <entry>
             <name>envelope</name>
             <class>org.apache.jsieve.tests.optional.Envelope</class>
         </entry>            
     </testMap>
 
-    <!-- Declare supported comparator mappings -->    
     <comparatorMap>
-        <!--  RFC3082 - Implementations MUST support these: -->
         <entry>
             <name>i;octet</name>
             <class>org.apache.jsieve.comparators.Octet</class>

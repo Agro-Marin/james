@@ -33,9 +33,6 @@ public record SaslInitialRequest(String mechanismName, Optional<byte[]> initialR
         this.initialResponse = initialResponse.map(byte[]::clone);
     }
 
-    /**
-     * Returns a defensive copy of the decoded initial client response.
-     */
     public Optional<byte[]> initialResponse() {
         return initialResponse.map(byte[]::clone);
     }

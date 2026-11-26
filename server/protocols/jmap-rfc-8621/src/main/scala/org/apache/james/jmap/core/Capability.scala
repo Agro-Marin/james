@@ -119,9 +119,9 @@ final case class CoreCapabilityFactory(configration: JmapRfc8621Configuration) e
   override def create(urlPrefixes: UrlPrefixes, username: Username): Capability = CoreCapability(CoreCapabilityProperties(
     configration.maxUploadSize,
     MaxConcurrentUpload(4L),
-    MaxSizeRequest(10_000_000L), // See MaxSizeRequest.DEFAULT compile-time refinement only works with literals
+    MaxSizeRequest(10_000_000L),
     MaxConcurrentRequests(4L),
-    MaxCallsInRequest(16L), // See MaxCallsInRequest.DEFAULT compile-time refinement only works with literals
+    MaxCallsInRequest(16L),
     configration.maxObjectsInGet,
     configration.maxObjectsInSet,
     collationAlgorithms = List("i;unicode-casemap")))
@@ -138,10 +138,6 @@ case object WebSocketCapabilityFactory extends CapabilityFactory {
 
 case class WebPushVapidCapability(properties: WebPushVapidCapabilityProperties, identifier: CapabilityIdentifier = JMAP_WEBPUSH_VAPID) extends Capability
 
-/**
- * RFC 9749: tells clients the key that authenticates the Web Push requests of this server. Only advertised when
- * Web Push is enabled and a VAPID key pair is configured.
- */
 case class WebPushVapidCapabilityFactory(configuration: JmapRfc8621Configuration) extends CapabilityFactory {
   override def id(): CapabilityIdentifier = JMAP_WEBPUSH_VAPID
 

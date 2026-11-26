@@ -28,23 +28,14 @@ import org.apache.james.protocols.api.ProtocolSession;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * All the handlers access this interface to communicate with
- * SMTPHandler object
- */
 
 public interface SMTPSession extends ProtocolSession {
 
-    // Keys used to store/lookup data in the internal state hash map
-    /** Sender's email address */
     AttachmentKey<MaybeSender> SENDER = AttachmentKey.of("SENDER_ADDRESS", MaybeSender.class);
-    /** The message recipients */
     @SuppressWarnings("unchecked")
     AttachmentKey<List<MailAddress>> RCPT_LIST = AttachmentKey.of("RCPT_LIST", (Class<List<MailAddress>>) (Object) List.class);
-    /** HELO or EHLO */
     AttachmentKey<String> CURRENT_HELO_MODE = AttachmentKey.of("CURRENT_HELO_MODE", String.class);
     AttachmentKey<String> CURRENT_HELO_NAME = AttachmentKey.of("CURRENT_HELO_NAME", String.class);
-    /** Set when the authenticated account was granted the right to use identities other than its own */
     AttachmentKey<Boolean> ALLOW_USE_OTHER_IDENTITY = AttachmentKey.of("ALLOW_USE_OTHER_IDENTITY", Boolean.class);
 
     /**
@@ -75,9 +66,6 @@ public interface SMTPSession extends ProtocolSession {
      */
     boolean isRelayingAllowed();
     
-    /**
-     * Set if reallying is allowed
-     */
     void setRelayingAllowed(boolean relayingAllowed);
 
     /**

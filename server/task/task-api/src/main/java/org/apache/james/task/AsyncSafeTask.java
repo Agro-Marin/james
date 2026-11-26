@@ -19,11 +19,5 @@
 
 package org.apache.james.task;
 
-/**
- * Marker interface for a task that can safely run in parallel with other tasks.
- * This means it will not likely interfere with the operations of other tasks, and be able to handle issues arising
- * from parallel execution; e.g. if the task lists some messages and then tries to access them, it must gracefully
- * handle the situation when they have been deleted in the meantime.
- */
 public interface AsyncSafeTask extends Task {
 }

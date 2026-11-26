@@ -44,10 +44,6 @@ import com.github.fge.lambdas.Throwing;
 import com.google.common.base.Splitter;
 import com.google.common.collect.Lists;
 
-/**
- * Sends the message through daemonized SpamAssassin (spamd), visit <a
- * href="SpamAssassin.org">SpamAssassin.org</a> for info on configuration.
- */
 public class SpamAssassinInvoker {
     private static final Logger LOGGER = LoggerFactory.getLogger(SpamAssassinInvoker.class);
 
@@ -131,7 +127,6 @@ public class SpamAssassinInvoker {
             writer.write(CRLF);
             writer.flush();
 
-            // pass the message to spamd
             message.writeTo(out);
             out.flush();
             socket.shutdownOutput();

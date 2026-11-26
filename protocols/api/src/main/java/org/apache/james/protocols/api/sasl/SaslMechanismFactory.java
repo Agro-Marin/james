@@ -23,9 +23,6 @@ import org.apache.commons.configuration2.HierarchicalConfiguration;
 import org.apache.commons.configuration2.ex.ConfigurationException;
 import org.apache.commons.configuration2.tree.ImmutableNode;
 
-/**
- * Creates a SASL mechanism for one server configuration block.
- */
 public interface SaslMechanismFactory {
     SaslMechanism create(HierarchicalConfiguration<ImmutableNode> serverConfiguration) throws ConfigurationException;
 }

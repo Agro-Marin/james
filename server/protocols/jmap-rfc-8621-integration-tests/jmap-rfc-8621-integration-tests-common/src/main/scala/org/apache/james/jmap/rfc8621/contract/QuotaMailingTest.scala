@@ -108,7 +108,6 @@ trait QuotaMailingTest {
 
     andreSendMailToBob(server)
 
-    // Bob receives a mail big enough to trigger a configured threshold
     awaitAtMostTwoMinutes.until(() => listMessageIds().size == 2)
 
     val ids: List[String] = listMessageIds().asScala.toList
@@ -145,12 +144,10 @@ trait QuotaMailingTest {
 
     andreSendMailToBob(server)
 
-    // Bob receives a mail big enough to trigger a 10% configured threshold
     awaitAtMostTwoMinutes.until(() => listMessageIds().size == 2)
 
     andreSendMailToBob(server)
 
-    // Bob receives a mail big enough to trigger a 20% configured threshold
     awaitAtMostTwoMinutes.until(() => listMessageIds().size == 4)
     val ids: List[String] = listMessageIds().asScala.toList
     val idString: String = concatMessageIds(ids)

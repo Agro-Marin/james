@@ -73,8 +73,6 @@
     <subsection name="Apache James IMAP API">
       <p><code>apache-james-imap-api</code> contains the interfaces, exceptions and Constants needed by the other projects.</p>
       <p>The following diagram represents some key (not all) interfaces of the IMAP API project.</p>
-<!--      Add an updated image... -->
-<!--      <img src="images/uml/org.apache.james.imap.api.png"/>-->
     </subsection>
     <subsection name="Apache James IMAP Message">
       <p><code>apache-james-imap-message</code> allows to encode, decode and structure the IMAP requests and responses.</p>

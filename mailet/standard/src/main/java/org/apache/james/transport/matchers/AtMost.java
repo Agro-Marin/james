@@ -39,26 +39,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Checks that a mail did at most X executions on a specific operation.
- *
- * <p> If no executions have been performed previously for Y attribute, it will be set up.</p>
- * <p> In the mail, every time the check succeeds, its counter will be incremented by one.
- * The check fails when the defined X limit is reached.</p>
- *
- * <ul>
- * <li>X - count of how many times a specific operation is performed</li>
- * <li>Y - name of attribute represented for specific operation executions, default value is: <i>AT_MOST_EXECUTIONS</i></li>
- * </ul>
- *
- * <p>The example below will match a mail with at most 3 executions on the mailet</p>
- * with attribute name <i>AT_MOST_EXECUTIONS</i></p>
- *
- * <pre><code>
- * &lt;mailet match=&quot;AtMost=AT_MOST_EXECUTIONS:3&quot; class=&quot;&lt;any-class&gt;&quot;&gt;
- * &lt;/mailet&gt;
- * </code></pre>
- */
 public class AtMost extends GenericMatcher {
     static final AttributeName AT_MOST_EXECUTIONS = AttributeName.of("AT_MOST_EXECUTIONS");
     private static final String CONDITION_SEPARATOR = ":";

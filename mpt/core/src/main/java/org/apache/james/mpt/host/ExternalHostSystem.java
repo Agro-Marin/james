@@ -33,17 +33,6 @@ import org.apache.james.mpt.api.UserAdder;
 import org.apache.james.mpt.session.ExternalSessionFactory;
 import org.apache.james.util.Port;
 
-/**
- * <p>
- * Connects to a host system serving on an open port.
- * </p>
- * <p>
- * This is typically used for functional integration testing of a complete
- * server system (including sockets). Apache James MPT AntLib provides an <a
- * href='http://ant.apache.org'>Ant</a> task suitable for this use
- * case.
- * </p>
- */
 public class ExternalHostSystem extends ExternalSessionFactory implements ImapHostSystem {
 
     private final UserAdder userAdder;

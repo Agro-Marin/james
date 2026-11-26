@@ -30,9 +30,6 @@ public class EntryTypeExtraField extends LongExtraField implements WithZipHeader
     public static final EntryTypeExtraField TYPE_MAILBOX_ANNOTATION = new EntryTypeExtraField(ZipEntryType.MAILBOX_ANNOTATION);
     public static final EntryTypeExtraField TYPE_MESSAGE = new EntryTypeExtraField(ZipEntryType.MESSAGE);
 
-    /**
-     * Only for ExtraFieldUtils.register
-     */
     public EntryTypeExtraField() {
         super();
     }

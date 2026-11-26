@@ -49,9 +49,6 @@ public abstract class AbstractLifecycleBeanPostProcessor<T> implements BeanPostP
         try {
             Class<T> lClass = getLifeCycleInterface();
             if (lClass.isInstance(bean)) {
-                // Check if the bean is registered in the context.
-                // If not it was created by the container and so there
-                // is no need to execute the callback.
                 if (factory.containsBeanDefinition(name)) {
                     executeLifecycleMethodBeforeInit((T) bean, name);
                 }
@@ -68,9 +65,6 @@ public abstract class AbstractLifecycleBeanPostProcessor<T> implements BeanPostP
         try {
             Class<T> lClass = getLifeCycleInterface();
             if (lClass.isInstance(bean)) {
-                // Check if the bean is registered in the context.
-                // If not it was created by the container and so there is no
-                // need to execute the callback.
                 if (factory.containsBeanDefinition(name)) {
                     executeLifecycleMethodAfterInit((T) bean, name);
                 }

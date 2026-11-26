@@ -24,10 +24,6 @@ import java.io.InputStream;
 import java.io.PushbackInputStream;
 
 
-/**
- * Adds extra dot if dot occurs in message body at beginning of line (according
- * to RFC1939)
- */
 public class ExtraDotInputStream extends InputStream {
 
     boolean startLine = true;
@@ -76,12 +72,10 @@ public class ExtraDotInputStream extends InputStream {
 
     @Override
     public void mark(int readlimit) {
-        // not supported
     }
 
     @Override
     public void reset() throws IOException {
-        // not supported
     }
 
     @Override

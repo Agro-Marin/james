@@ -32,19 +32,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * This matcher allow you to know if the sender of an email is part of a RRT loop.
- *
- * This is useful when bouncing upon RRT execution issues: we don't want to create a bouncing loop
- * (as the execution of that RRT loop will fail).
- *
- * Example:
- *
- * <pre><code>
- * &lt;mailet match=&quot;IsSenderInRRTLoop&quot; class=&quot;&lt;any-class&gt;&quot;/&gt;
- * </code></pre>
- *
- */
 public class IsSenderInRRTLoop extends GenericMatcher {
 
     private final RecipientRewriteTable recipientRewriteTable;

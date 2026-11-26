@@ -120,7 +120,6 @@ class IdleProcessorLifecycleTest {
 
         testee.processRequestReactive(new IdleRequest(TAG), session, new RecordingResponder()).block();
 
-        // popLineHandler was invoked exactly once for the IDLE handler, base handler preserved
         assertThat(session.popCount.get()).isEqualTo(1);
         assertThat(session.handlers).containsExactly(baseHandler);
     }

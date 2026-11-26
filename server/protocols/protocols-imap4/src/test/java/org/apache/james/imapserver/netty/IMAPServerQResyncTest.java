@@ -201,10 +201,6 @@ class IMAPServerQResyncTest extends AbstractIMAPServerTest {
         readBytes(clientConnection);
         clientConnection.write(ByteBuffer.wrap(("a1 ENABLE QRESYNC\r\n").getBytes(StandardCharsets.UTF_8)));
         readStringUntil(clientConnection, s -> s.contains("a1 OK ENABLE completed."));
-        // MSN 1 => UID 2 MATCH
-        // MSN 13 => UID 17 MATCH
-        // MSN 28 => UID 30 MISMATCH stored value is 34
-        // Thus we know we can skip resynchronisation for UIDs up to 17
         clientConnection.write(ByteBuffer.wrap(String.format("I00104 SELECT INBOX (QRESYNC (%d %d 1:37 (1,13,28 2,17,30)))\r\n", uidValidity.asLong(), highestModSeq.asLong()).getBytes(StandardCharsets.UTF_8)));
 
         assertThat(readStringUntil(clientConnection, s -> s.contains("I00104 OK [READ-WRITE] SELECT completed.")))
@@ -232,10 +228,6 @@ class IMAPServerQResyncTest extends AbstractIMAPServerTest {
         readBytes(clientConnection);
         clientConnection.write(ByteBuffer.wrap(("a1 ENABLE QRESYNC\r\n").getBytes(StandardCharsets.UTF_8)));
         readStringUntil(clientConnection, s -> s.contains("a1 OK ENABLE completed."));
-        // MSN 1 => UID 2 MATCH
-        // MSN 13 => UID 17 MATCH
-        // MSN 28 => UID 32 MISMATCH stored value is 34 (32 not being stored)
-        // Thus we know we can skip resynchronisation for UIDs up to 17
         clientConnection.write(ByteBuffer.wrap(String.format("I00104 SELECT INBOX (QRESYNC (%d %d 1:37 (1,13,28 2,17,32)))\r\n", uidValidity.asLong(), highestModSeq.asLong()).getBytes(StandardCharsets.UTF_8)));
 
         assertThat(readStringUntil(clientConnection, s -> s.contains("I00104 OK [READ-WRITE] SELECT completed.")))
@@ -401,7 +393,7 @@ class IMAPServerQResyncTest extends AbstractIMAPServerTest {
         clientConnection.write(ByteBuffer.wrap(String.format("I00104 UID FETCH 12:37 (FLAGS) (CHANGEDSINCE %d)\r\n", highestModSeq.asLong()).getBytes(StandardCharsets.UTF_8)));
 
         assertThat(readStringUntil(clientConnection, s -> s.contains("I00104 OK FETCH completed.")))
-            .filteredOn(s -> s.contains("FLAGS")) // No FLAGS FETCH responses
+            .filteredOn(s -> s.contains("FLAGS"))
             .hasSize(1);
     }
 
@@ -582,7 +574,6 @@ class IMAPServerQResyncTest extends AbstractIMAPServerTest {
 
     @Test
     void closeShouldNotReturnHighestModseqWhenUsingQResync() throws Exception {
-        // See https://www.rfc-editor.org/errata_search.php?rfc=5162
         memoryIntegrationResources.getMailboxManager()
             .createMailbox(MailboxPath.forUser(USER, "other"), mailboxSession);
 

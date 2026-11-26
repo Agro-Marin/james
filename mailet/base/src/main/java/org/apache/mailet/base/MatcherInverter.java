@@ -30,10 +30,6 @@ import org.apache.mailet.Mail;
 import org.apache.mailet.Matcher;
 import org.apache.mailet.MatcherConfig;
 
-/**
- * This class can be used as a wrapper for getting the "not matched" recipients
- * 
- */
 public class MatcherInverter implements Matcher {
 
     private final Matcher wrappedMatcher;
@@ -62,18 +58,11 @@ public class MatcherInverter implements Matcher {
         wrappedMatcher.init(config);
     }
 
-    /**
-     * Return a Collection of "not matched" recipients
-     *
-     */
     @Override
     public Collection<MailAddress> match(Mail mail) throws MessagingException {
-        // Create a new recipient Collection cause mail.getRecipients() give a reference to the internal 
-        // list of recipients. If we make changes there the original collection whould be corrupted
         Collection<MailAddress> recipients = new ArrayList<>(mail.getRecipients());
         Collection<MailAddress> matchedRcpts = wrappedMatcher.match(mail);
         
-        // check if a only a part of the recipients matched
         if (matchedRcpts != null) {
             recipients.removeAll(matchedRcpts);
             if (recipients.isEmpty()) {

@@ -47,19 +47,10 @@ import scala.collection.JavaConverters;
 @PersistenceUnit(unitName = "James")
 public class JPAEventStore implements EventStore {
 
-    /**
-     * The entity manager to access the database.
-     */
     private EntityManagerFactory entityManagerFactory;
 
-    /**
-     * The JSON serializer to serialize the event data.
-     */
     private JsonEventSerializer jsonEventSerializer;
 
-    /**
-     * Constructs a JPAEventStore.
-     */
     @Inject
     public JPAEventStore(EntityManagerFactory entityManagerFactory, JsonEventSerializer jsonEventSerializer) {
         this.jsonEventSerializer = jsonEventSerializer;

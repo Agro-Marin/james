@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# testssl.sh against marin/conf's TLS ports (tls_check.py), on the postgres-app the last build packaged.
-#
-#   marin/tls-check/run.sh
 set -euo pipefail
 
 MARIN=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)

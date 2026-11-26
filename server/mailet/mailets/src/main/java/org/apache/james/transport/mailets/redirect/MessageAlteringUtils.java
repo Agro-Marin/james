@@ -81,14 +81,10 @@ public class MessageAlteringUtils {
         this.originalMail = originalMail;
     }
 
-    /**
-     * Builds the message of the newMail in case it has to be altered.
-     */
     private MimeMessage alteredMessage() throws MessagingException {
         MimeMessage originalMessage = originalMail.getMessage();
         MimeMessage newMessage = new MimeMessage(Session.getDefaultInstance(System.getProperties(), null));
 
-        // Copy the relevant headers
         copyRelevantHeaders(originalMessage, newMessage);
 
         String head = new MimeMessageUtils(originalMessage).getMessageHeaders();
@@ -104,10 +100,8 @@ public class MessageAlteringUtils {
     }
 
     private MimeMultipart generateMultipartContent(MimeMessage originalMessage, String head) throws Exception {
-        // Create the message body
         MimeMultipart multipart = new MimeMultipart("mixed");
 
-        // Create the message
         MimeMultipart mpContent = new MimeMultipart("alternative");
         mpContent.addBodyPart(getBodyPart(originalMail, originalMessage, head));
 
@@ -232,9 +226,6 @@ public class MessageAlteringUtils {
         return builder.toString();
     }
 
-    /**
-     * Utility method for obtaining a string representation of a Message's body
-     */
     private String getMessageBody(MimeMessage message) throws Exception {
         ByteArrayOutputStream bodyOs = new ByteArrayOutputStream();
         MimeMessageUtil.writeMessageBodyTo(message, bodyOs);

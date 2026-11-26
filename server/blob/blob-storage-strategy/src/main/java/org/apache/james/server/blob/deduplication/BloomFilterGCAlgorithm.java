@@ -246,7 +246,6 @@ public class BloomFilterGCAlgorithm {
     private final GenerationAwareBlobId.Configuration generationAwareBlobIdConfiguration;
     private final Instant now;
 
-    // Avoids two subsequent run to have the same false positives.
     private final String salt;
 
     public BloomFilterGCAlgorithm(BlobReferenceSource referenceSource,

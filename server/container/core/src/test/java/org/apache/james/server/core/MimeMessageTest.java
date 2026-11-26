@@ -196,7 +196,6 @@ public class MimeMessageTest {
         BodyPart b1 = content1.getBodyPart(0);
         b1.setContent("test€", "text/plain; charset=Cp1252");
         mm.setContent(content1, mm.getContentType());
-        // .setHeader(RFC2822Headers.CONTENT_TYPE,contentType);
         mm.saveChanges();
 
         assertThat(getCleanedMessageSource(mm)).isEqualTo(getMultipartMessageExpected1());
@@ -211,7 +210,6 @@ public class MimeMessageTest {
 
         mm.setContent("mynewcoòàùntent€à!", "text/plain; charset=cp1252");
         mm.setHeader(RFC2822Headers.CONTENT_TYPE, "binary/octet-stream");
-        // mm.setHeader("Content-Transfer-Encoding","8bit");
         mm.saveChanges();
 
         assertThat(getCleanedMessageSource(mm)).isEqualTo(getMultipartMessageExpected3());
@@ -226,20 +224,6 @@ public class MimeMessageTest {
                 + "Testà\r\n";
     }
 
-    /**
-     * This test is not usable in different locale environment.
-     */
-    /*
-     * public void testMissingEncodingAddHeader() throws Exception {
-     * 
-     * 
-     * MimeMessage mm = getMissingEncodingAddHeaderMessage();
-     * mm.setHeader("Content-Transfer-Encoding", "quoted-printable");
-     * mm.saveChanges();
-     * 
-     * assertEquals(getMissingEncodingAddHeaderExpected(),getCleanedMessageSource
-     * (mm)); }
-     */
     protected String getCleanedMessageSource(MimeMessage mm) throws Exception {
         ByteArrayOutputStream out2;
         out2 = new ByteArrayOutputStream();
@@ -320,12 +304,6 @@ public class MimeMessageTest {
         LifecycleUtil.dispose(message);
     }
 
-    /**
-     * http://issues.apache.org/jira/browse/GERONIMO-4261
-     * 
-     * This bug was in geronimo-javamail_1.4-1.5 Has been fixed in
-     * geronimo-javamail_1.4-1.6
-     */
     @Test
     public void testGeronimoIndexOutOfBounds() throws Exception {
         String message = "                  \r\n" + "Subject: test\r\n" + "\r\n" + "Body\r\n";

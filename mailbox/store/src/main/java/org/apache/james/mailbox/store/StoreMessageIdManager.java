@@ -209,7 +209,6 @@ public class StoreMessageIdManager implements MessageIdManager {
             .filterWhen(metaData -> canRead.apply(metaData.getComposedMessageId().getMailboxId()), DEFAULT_CONCURRENCY);
     }
 
-    // Unlike groupBy + filterWhen, never leaves rejected elements buffered: those would stall the Flux once the groupBy prefetch is reached
     private Function<MailboxId, Mono<Boolean>> cachedReadRight(MailboxSession session) {
         Function<MailboxId, Mono<Boolean>> hasReadRight = hasRightsOnMailboxReactive(session, Right.Read);
         Map<MailboxId, Mono<Boolean>> rightsByMailbox = new ConcurrentHashMap<>();

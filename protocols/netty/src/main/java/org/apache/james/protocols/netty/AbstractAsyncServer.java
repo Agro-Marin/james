@@ -51,9 +51,6 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 
-/**
- * Abstract base class for Servers which want to use async io
- */
 public abstract class AbstractAsyncServer implements ProtocolServer {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractAsyncServer.class);
@@ -104,13 +101,6 @@ public abstract class AbstractAsyncServer implements ProtocolServer {
         this.writeBufferWaterMark = writeBufferWaterMark;
     }
 
-    /**
-     * Set the IO-worker thread count to use.
-     *
-     * IO threads are used for receiving and framing IMAP messages.
-     *
-     * Default is nCores * 2
-     */
     public void setIoWorkerCount(int ioWorker) {
         if (started) {
             throw new IllegalStateException("Can only be set when the server is not running");
@@ -118,13 +108,6 @@ public abstract class AbstractAsyncServer implements ProtocolServer {
         this.ioWorker = ioWorker;
     }
 
-    /**
-     * Set the Boss-worker thread count to use.
-     *
-     * Boss threads are responsible of accepting new connections.
-     *
-     * Default is to not use boss threads and let the IO threads hand over this responsibility.
-     */
     public void setBossWorkerCount(Optional<Integer> bossWorker) {
         if (started) {
             throw new IllegalStateException("Can only be set when the server is not running");
@@ -159,7 +142,6 @@ public abstract class AbstractAsyncServer implements ProtocolServer {
 
         ChannelInitializer<SocketChannel> factory = createPipelineFactory();
 
-        // Configure the pipeline factory.
         bootstrap.childHandler(factory);
 
         configureBootstrap(bootstrap);
@@ -172,11 +154,7 @@ public abstract class AbstractAsyncServer implements ProtocolServer {
         started = true;
     }
 
-    /**
-     * Configure the bootstrap before it get bound
-     */
     protected void configureBootstrap(ServerBootstrap bootstrap) {
-        // Bind and start to accept incoming connections.
         bootstrap.option(ChannelOption.SO_BACKLOG, backlog);
         bootstrap.option(ChannelOption.SO_REUSEADDR, true);
         bootstrap.childOption(ChannelOption.TCP_NODELAY, true);
@@ -216,9 +194,6 @@ public abstract class AbstractAsyncServer implements ProtocolServer {
             .collect(ImmutableList.toImmutableList());
     }
 
-    /**
-     * Create ChannelPipelineFactory to use by this Server implementation
-     */
     protected abstract ChannelInitializer<SocketChannel> createPipelineFactory();
 
     /**

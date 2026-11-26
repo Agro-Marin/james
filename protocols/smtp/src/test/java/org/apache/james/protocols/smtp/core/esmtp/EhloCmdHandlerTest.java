@@ -31,24 +31,18 @@ class EhloCmdHandlerTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
-        // Standard domain names
         "example.com",
         "mail.example.com",
         "sub.domain.example.org",
-        // RFC 1123: labels may start with a digit
         "mx-ll-110-164-x-x.2s1n",
         "1mail.example.com",
         "123.example.com",
-        // Pure alphanumeric (single label, no dot)
         "localhost",
         "mailserver",
-        // Devices announcing themselves with their MAC address
         "A2:9B:D4:8A:AA:47",
         "a29bd48aaa47",
-        // IPv4
         "192.168.1.1",
         "10.0.0.1",
-        // IPv6 with brackets
         "[::1]",
         "[2001:db8::1]",
     })
@@ -58,19 +52,14 @@ class EhloCmdHandlerTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
-        // Empty or blank
         "",
-        // Labels starting or ending with hyphen
         "-example.com",
         "example-.com",
         "example.-com",
         "example.com-",
-        // Empty label (double dot)
         "example..com",
-        // Invalid characters
         "exam ple.com",
         "example.com!",
-        // Separators only
         ":",
         ":::::",
     })

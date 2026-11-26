@@ -71,7 +71,6 @@ class LocalDeliveryTest {
 
     @Test
     void mailShouldBeWellDeliveredByDefaultToUserWhenVirtualHostingIsTurnedOn() throws Exception {
-        // Given
         Username username = Username.of("receiver@domain.com");
         MailboxPath inbox = MailboxPath.inbox(username);
         MailboxSession session = mailboxManager.createSystemSession(username);
@@ -79,19 +78,16 @@ class LocalDeliveryTest {
         when(usersRepository.supportVirtualHosting()).thenReturn(true);
         when(usersRepository.getUsername(new MailAddress(username.asString()))).thenReturn(username);
 
-        // When
         Mail mail = createMail();
         testee.init(config);
         testee.service(mail);
 
-        // Then
         assertThat(mailboxManager.getMailbox(inbox, session).getMailboxCounters(session).getCount())
             .isEqualTo(1L);
     }
 
     @Test
     void mailShouldBeWellDeliveredByDefaultToUserWhenVirtualHostingIsTurnedOff() throws Exception {
-        // Given
         Username username = Username.of("receiver");
         MailboxPath inbox = MailboxPath.inbox(username);
         MailboxSession session = mailboxManager.createSystemSession(username);
@@ -100,12 +96,10 @@ class LocalDeliveryTest {
         when(usersRepository.getUsername(new MailAddress("receiver@localhost"))).thenReturn(username);
         when(usersRepository.getUsername(new MailAddress(RECEIVER_DOMAIN_COM))).thenReturn(username);
 
-        // When
         Mail mail = createMail();
         testee.init(config);
         testee.service(mail);
 
-        // Then
         assertThat(mailboxManager.getMailbox(inbox, session).getMailboxCounters(session).getCount())
             .isEqualTo(1L);
     }

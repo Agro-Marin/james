@@ -489,15 +489,12 @@ class SelectedMailboxImplTest {
         EventListener.ReactiveEventListener listenerA = mock(EventListener.ReactiveEventListener.class);
         EventListener.ReactiveEventListener listenerB = mock(EventListener.ReactiveEventListener.class);
 
-        // Register initial listener A, then new listener B arrives
         selectedMailbox.registerIdle(listenerA);
         selectedMailbox.registerIdle(listenerB);
 
-        // Delayed cleanup of A should NOT unregister B
         selectedMailbox.unregisterIdle(listenerA);
         assertThat(selectedMailbox.isIdling()).isTrue();
 
-        // Cleanup of B should successfully unregister
         selectedMailbox.unregisterIdle(listenerB);
         assertThat(selectedMailbox.isIdling()).isFalse();
     }

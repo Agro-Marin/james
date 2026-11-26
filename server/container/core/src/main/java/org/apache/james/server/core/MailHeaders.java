@@ -30,14 +30,6 @@ import jakarta.mail.internet.InternetHeaders;
 import org.apache.commons.io.output.UnsynchronizedByteArrayOutputStream;
 import org.apache.mailet.base.RFC2822Headers;
 
-/**
- * This interface defines a container for mail headers. Each header must use
- * MIME format:
- * 
- * <pre>
- * name: value
- * </pre>
- */
 public class MailHeaders extends InternetHeaders implements Serializable, Cloneable {
 
     private static final long serialVersionUID = 238748126601L;
@@ -101,11 +93,6 @@ public class MailHeaders extends InternetHeaders implements Serializable, Clonea
         return (value != null && value.length != 0);
     }
 
-    /**
-     * If the new header is a Return-Path we get sure that we add it to the top
-     * Javamail, at least until 1.4.0 does the wrong thing if it loaded a stream
-     * with a return-path in the middle.
-     */
     @Override
     public synchronized void addHeader(String arg0, String arg1) {
         if (RFC2822Headers.RETURN_PATH.equalsIgnoreCase(arg0)) {
@@ -116,11 +103,6 @@ public class MailHeaders extends InternetHeaders implements Serializable, Clonea
         modified();
     }
 
-    /**
-     * If the new header is a Return-Path we get sure that we add it to the top
-     * Javamail, at least until 1.4.0 does the wrong thing if it loaded a stream
-     * with a return-path in the middle.
-     */
     @Override
     public synchronized void setHeader(String arg0, String arg1) {
         if (RFC2822Headers.RETURN_PATH.equalsIgnoreCase(arg0)) {
@@ -168,7 +150,6 @@ public class MailHeaders extends InternetHeaders implements Serializable, Clonea
             Enumeration<String> headerLines = getAllHeaderLines();
             while (headerLines.hasMoreElements()) {
                 c += headerLines.nextElement().length();
-                // CRLF
                 c += 2;
             }
             size = c;

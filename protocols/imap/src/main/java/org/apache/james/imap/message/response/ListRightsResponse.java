@@ -27,9 +27,6 @@ import org.apache.james.imap.api.message.response.ImapResponseMessage;
 import org.apache.james.imap.message.MailboxName;
 import org.apache.james.mailbox.model.MailboxACL;
 
-/**
- * LISTRIGHTS Response.
- */
 public final class ListRightsResponse implements ImapResponseMessage {
     private final MailboxACL.EntryKey entryKey;
     private final MailboxName mailboxName;

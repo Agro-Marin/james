@@ -32,19 +32,6 @@ import org.apache.james.util.html.HtmlTextExtractor;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMailet;
 
-/**
- * This mailet converts HTML parts of a message into Plain text.
- *
- * It starts looking for multipart/alternative containing a text/plain and a text/html part
- * and only keep the text/plain part. Then in a second pass replaces remaining text/html by
- * their textual content, infered by parsing the HTML content and handling common tags.
- *
- * Eg:
- *
- * <mailet matcher="All" class="ToPlainText"/>
- *
- * Only available for servers having JMAP, not available for JPA.
- */
 public class ToPlainText extends GenericMailet {
     private final HtmlTextExtractor htmlTextExtractor;
 
@@ -65,7 +52,6 @@ public class ToPlainText extends GenericMailet {
         }
     }
 
-    // true if the message content is mutated
     private boolean removeHtmlFromMultipartAlternative(MimeMessage mimeMessage) throws IOException, MessagingException {
         if (mimeMessage.getContent() instanceof Multipart) {
             Multipart multipart = (Multipart) mimeMessage.getContent();
@@ -74,7 +60,6 @@ public class ToPlainText extends GenericMailet {
         return false;
     }
 
-    // true if the message content is mutated
     private boolean removeHtmlFromMultipartAlternative(BodyPart bodyPart) throws IOException, MessagingException {
         if (bodyPart.getContent() instanceof Multipart) {
             Multipart multipart = (Multipart) bodyPart.getContent();
@@ -83,7 +68,6 @@ public class ToPlainText extends GenericMailet {
         return false;
     }
 
-    // true if the message content is mutated
     private boolean removeHtmlFromMultipartAlternativeForContent(Multipart multipart) throws MessagingException, IOException {
         boolean mutated = false;
         if (multipart.getContentType().startsWith("multipart/alternative")) {
@@ -103,7 +87,6 @@ public class ToPlainText extends GenericMailet {
         return mutated;
     }
 
-    // true if the message content is mutated
     private boolean convertRemainingHtmlToPlainText(MimeMessage mimeMessage) throws IOException, MessagingException {
         if (mimeMessage.getContentType().startsWith("text/html")) {
             mimeMessage.setContent(htmlTextExtractor.toPlainText(IOUtils.toString(mimeMessage.getInputStream())), "text/plain");
@@ -116,7 +99,6 @@ public class ToPlainText extends GenericMailet {
         return false;
     }
 
-    // true if the message content is mutated
     private boolean convertRemainingHtmlToPlainText(BodyPart bodyPart) throws IOException, MessagingException {
         if (bodyPart.getContent() instanceof Multipart) {
             Multipart multipart = (Multipart) bodyPart.getContent();

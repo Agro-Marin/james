@@ -46,15 +46,8 @@ import io.netty.util.concurrent.GlobalEventExecutor;
 public class LMTPServer extends AbstractProtocolAsyncServer implements LMTPServerMBean {
     private static final Logger LOGGER = LoggerFactory.getLogger(LMTPServer.class);
 
-    /**
-     * The maximum message size allowed by this SMTP server. The default value,
-     * 0, means no limit.
-     */
     private long maxMessageSize = 0;
 
-    /**
-     * The administrator supplied texts of the error responses.
-     */
     private SMTPErrorMessages errorMessages = SMTPErrorMessages.DEFAULT;
     private final LMTPConfigurationImpl lmtpConfig = new LMTPConfigurationImpl();
     private final LMTPMetricsImpl lmtpMetrics;
@@ -81,8 +74,6 @@ public class LMTPServer extends AbstractProtocolAsyncServer implements LMTPServe
         super.doConfigure(configuration);
         if (isEnabled()) {
 
-            // get the message size limit from the conf file and multiply
-            // by 1024, to put it in bytes
             maxMessageSize = configuration.getLong("maxmessagesize", maxMessageSize) * 1024;
             if (maxMessageSize > 0) {
                 LOGGER.info("The maximum allowed message size is {} bytes.", maxMessageSize);
@@ -92,15 +83,11 @@ public class LMTPServer extends AbstractProtocolAsyncServer implements LMTPServe
 
             errorMessages = SMTPErrorMessages.parse(configuration);
 
-            // get the lmtpGreeting
             lmtpGreeting = configuration.getString("lmtpGreeting", null);
 
         }
     }
 
-    /**
-     * A class to provide SMTP handler configuration to the handlers
-     */
     public class LMTPConfigurationImpl extends LMTPConfiguration {
 
         protected LMTPConfigurationImpl() {

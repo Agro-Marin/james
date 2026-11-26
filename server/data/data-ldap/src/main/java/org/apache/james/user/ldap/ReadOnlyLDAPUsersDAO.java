@@ -211,13 +211,6 @@ public class ReadOnlyLDAPUsersDAO implements UsersDAO, Configurable {
         return entries.build();
     }
 
-    /**
-     * Relies on the simple paged results control (RFC 2696) so that listing a large directory is not capped by the
-     * server size limit. The paging cookie is bound to the LDAP connection thus all pages are read on the same connection.
-     *
-     * As the connection is not handled by the pool, we mimic its retry of operations failing due to an invalid connection
-     * (eg failover): the search is retried once on a new connection, as long as no entry was handed over yet.
-     */
     private void pagedSearch(String dn, Filter filter, String attributes, Consumer<SearchResultEntry> entryConsumer) throws LDAPException {
         AtomicBoolean entryHandedOver = new AtomicBoolean(false);
         Consumer<SearchResultEntry> trackingConsumer = entry -> {
@@ -426,7 +419,6 @@ public class ReadOnlyLDAPUsersDAO implements UsersDAO, Configurable {
                 .map(predicate -> asLdapFilter(predicate, usernameAttribute))
                 .toList())
             .build());
-        // Only the base DN of the searched domain needs to be scanned
         List<String> dns = UsersPaginationHelpers.domain(predicates)
             .map(domain -> List.of(userBase(domain)))
             .orElseGet(() -> allDNs().toList());
@@ -442,10 +434,6 @@ public class ReadOnlyLDAPUsersDAO implements UsersDAO, Configurable {
         };
     }
 
-    /**
-     * Only the username attribute is retrieved, and only the 'limit' first usernames after the anchor are retained
-     * in memory while the (paged) LDAP search results are being read.
-     */
     private Flux<Username> firstUsernamesAfter(List<String> dns, Filter filter, Predicate<Username> predicate, Optional<Username> anchor, Optional<Integer> limit) {
         return Mono.fromCallable(() -> collectFirstUsernamesAfter(dns, filter, predicate, anchor, limit))
             .flatMapIterable(usernames -> usernames)

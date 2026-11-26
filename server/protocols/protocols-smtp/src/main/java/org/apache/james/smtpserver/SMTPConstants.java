@@ -25,9 +25,6 @@ import org.apache.mailet.Mail;
 
 import io.netty.util.AttributeKey;
 
-/**
- * Constants which are used within SMTP Session
- */
 public interface SMTPConstants {
 
     ProtocolSession.AttachmentKey<Mail> MAIL = ProtocolSession.AttachmentKey.of("MAIL", Mail.class);

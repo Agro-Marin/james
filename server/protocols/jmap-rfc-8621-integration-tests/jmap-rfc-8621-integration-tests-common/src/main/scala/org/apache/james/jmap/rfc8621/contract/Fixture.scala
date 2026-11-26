@@ -198,7 +198,6 @@ object Fixture {
   val USER: Username = Username.fromLocalPartWithDomain("user", DOMAIN)
   val USER_PASSWORD: String = "user"
 
-  // These tokens copied from class JwtTokenVerifierTest
   val USER_TOKEN: String =
     "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyQGRvbWFpbi50bGQifQ.U-dUPv6OU6KO5N7CooHUfMkCd" +
       "FJHx2F3H4fm7Q79g1BPfBSkifPj5xyVlZ0JwEGXypC4zBw9ay3l4DxzX7D_6p1Hx_ihXsoLx1Ca-WUo44x-XRSpPfgxiZjHCJkGBLMV3RZlA" +

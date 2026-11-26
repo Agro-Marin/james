@@ -18,20 +18,8 @@
  ****************************************************************/
 package org.apache.james.droplists.api;
 
-/**
- * Enum representing the scope of ownership that can be used when managing email droplists.
- */
 public enum OwnerScope {
-    /**
-     * Represents domain and user level ownership
-     */
     GLOBAL,
-    /**
-     * Represents ownership at the domain level.
-     */
     DOMAIN,
-    /**
-     * Represents ownership at the user level.
-     */
     USER
 }

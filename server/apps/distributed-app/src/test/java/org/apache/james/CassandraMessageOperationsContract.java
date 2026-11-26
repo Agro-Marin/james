@@ -101,7 +101,6 @@ interface CassandraMessageOperationsContract {
     @Test
     @Disabled("TODO wait to https://github.com/linagora/james-project/issues/4872")
     default void noCallToBlobStoreWhenMoveMessages(GuiceJamesServer server) throws Exception {
-        // Given Mailbox1, Mailbox2. And a message in Mailbox1
         String myBox1 = "MyBox1" + UUID.randomUUID();
         String myBox2 = "MyBox2" + UUID.randomUUID();
         MailboxProbeImpl mailboxProbe = server.getProbe(MailboxProbeImpl.class);
@@ -125,14 +124,12 @@ interface CassandraMessageOperationsContract {
             StatementRecorder statementRecorder = server.getProbe(TestingSessionProbe.class)
                 .getTestingSession()
                 .recordStatements();
-            // When move MyBox1 -> MyBox2
             imapClient.moveFirstMessage(myBox2);
 
             imapClient.awaitMessageCount(CALMLY_AWAIT, 0);
             imapClient.select(myBox2)
                 .awaitMessageCount(CALMLY_AWAIT, 1);
 
-            // Then no call to blob store
             assertSoftly(softly -> {
                 softly.assertThat(statementRecorder.listExecutedStatements(
                         StatementRecorder.Selector.preparedStatementStartingWith("SELECT * FROM blobpartsinbucket WHERE")))
@@ -147,7 +144,6 @@ interface CassandraMessageOperationsContract {
     @Test
     @Disabled("TODO wait to https://github.com/linagora/james-project/issues/4872")
     default void noCallToBlobStoreWhenResetTheFlags(GuiceJamesServer server) throws Exception {
-        // Given Mailbox1 And a message in Mailbox1
         String myBox1 = "MyBox1" + UUID.randomUUID();
         MailboxProbeImpl mailboxProbe = server.getProbe(MailboxProbeImpl.class);
         mailboxProbe.createMailbox("#private", JAMES_USER_1, myBox1);
@@ -170,12 +166,10 @@ interface CassandraMessageOperationsContract {
                 .getTestingSession()
                 .recordStatements();
 
-            // When reset flags
             imapClient.setFlagsForAllMessagesInMailbox("\\Flaged1");
 
             Thread.sleep(2000);
 
-            // Then no call to blob store
             assertSoftly(softly -> {
                 softly.assertThat(statementRecorder.listExecutedStatements(
                         StatementRecorder.Selector.preparedStatementStartingWith("SELECT * FROM blobpartsinbucket WHERE")))

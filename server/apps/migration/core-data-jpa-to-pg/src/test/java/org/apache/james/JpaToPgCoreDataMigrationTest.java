@@ -163,7 +163,6 @@ class JpaToPgCoreDataMigrationTest {
 
     @Test
     void should_migrate_jpa_schema_to_pg_schema() throws Exception {
-        // Given
         var domain = givenJpaDomain();
         var user = givenJpaUser(domain);
         var recipientRewrite = givenJpaRecipientRewrite(domain);
@@ -172,10 +171,8 @@ class JpaToPgCoreDataMigrationTest {
         var dropListEntry = givenJpaDropList();
         var sieve = givenJpaSieveEntry(domain);
 
-        // When
         dataMigration.start();
 
-        // Then
         verifyPgDomain(domain);
         verifyPgUser(user);
         verifyPgRecipientRewrite(recipientRewrite);
@@ -187,7 +184,6 @@ class JpaToPgCoreDataMigrationTest {
 
     @Test
     void should_be_idempotent_when_run_twice() throws Exception {
-        // Given
         var domain = givenJpaDomain();
         var user = givenJpaUser(domain);
         var recipientRewrite = givenJpaRecipientRewrite(domain);
@@ -196,11 +192,9 @@ class JpaToPgCoreDataMigrationTest {
         var dropListEntry = givenJpaDropList();
         var sieve = givenJpaSieveEntry(domain);
 
-        // When
         dataMigration.start();
         dataMigration.start();
 
-        // Then
         verifyPgDomain(domain);
         verifyPgUser(user);
         verifyPgRecipientRewrite(recipientRewrite);
@@ -288,7 +282,6 @@ class JpaToPgCoreDataMigrationTest {
             softly.assertThat(actual.getErrorMessage()).isEqualTo(expected.getErrorMessage());
             softly.assertThat(actual.getRemoteHost()).isEqualTo(expected.getRemoteHost());
             softly.assertThat(actual.getRemoteAddr()).isEqualTo(expected.getRemoteAddr());
-            // JPA implementation trucates the date to seconds losing precision in the process
             softly.assertThat(actual.getLastUpdated().toInstant()).isEqualTo(expected.getLastUpdated().toInstant().truncatedTo(ChronoUnit.SECONDS));
             softly.assertThat(actual.getPerRecipientSpecificHeaders()).isEqualTo(expected.getPerRecipientSpecificHeaders());
         }));

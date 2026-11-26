@@ -33,17 +33,6 @@ import org.apache.mailet.base.GenericMailet;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 
-/**
- * This mailet removes all of the headers starting with a given prefix in the message (global) and per recipient (specific).
- *
- * Sample configuration:
- *
- * <pre><code>
- * &lt;mailet match="All" class="RemoveMimeHeaderByPrefix"&gt;
- *   &lt;name&gt;X-APPLICATIVE-HEADER-&lt;/name&gt;
- * &lt;/mailet&gt;
- * </code></pre>
- */
 
 public class RemoveMimeHeaderByPrefix extends GenericMailet {
 
@@ -80,7 +69,7 @@ public class RemoveMimeHeaderByPrefix extends GenericMailet {
     protected void removeSpecific(Mail mail) {
         mail.getPerRecipientSpecificHeaders().getRecipientsWithSpecificHeaders()
                 .stream()
-                .collect(Collectors.toList()) // Streaming for concurrent modifications
+                .collect(Collectors.toList())
                 .forEach(recipient -> 
                     mail.getPerRecipientSpecificHeaders()
                         .getHeadersForRecipient(recipient)

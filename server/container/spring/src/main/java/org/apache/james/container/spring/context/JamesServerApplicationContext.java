@@ -33,10 +33,6 @@ import org.springframework.core.io.Resource;
  */
 public class JamesServerApplicationContext extends ClassPathXmlApplicationContext implements JamesResourceLoader {
 
-    /**
-     * The resourceloader to use. This must be defined as static, otherwise it
-     * will fail to startup..
-     */
     private static final JamesResourceLoader resourceLoader = new DefaultJamesResourceLoader(new JamesServerResourceLoader("../"));
 
     public JamesServerApplicationContext(String[] configs) {
@@ -48,16 +44,12 @@ public class JamesServerApplicationContext extends ClassPathXmlApplicationContex
         resourceLoader.validate(file);
     }
 
-    /**
-     * Protected accessor for the resource loader.
-     */
     protected JamesResourceLoader getResourceLoader() {
         return resourceLoader;
     }
     
     @Override
     public Resource getResource(String fileURL) {
-        // delegate the loading to the resourceloader
         Resource r = getResourceLoader().getResource(fileURL);
         if (r == null) {
             r = super.getResource(fileURL);

@@ -34,15 +34,9 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.base.Preconditions;
 
-/**
- * This class can be used to run a mocked SPAMD daemon
- */
 public class MockSpamd implements Runnable {
     private static final Logger LOGGER = LoggerFactory.getLogger(MockSpamd.class);
 
-    /**
-     * Mailcontent which is 100% spam
-     */
     public static final String GTUBE = "-SPAM-";
     public static final String NOT_SPAM = "Spam: False ; 3 / 5";
     public static final String SPAM = "Spam: True ; 1000 / 5";

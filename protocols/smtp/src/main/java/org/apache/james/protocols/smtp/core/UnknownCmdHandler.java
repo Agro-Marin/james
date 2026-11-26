@@ -41,14 +41,8 @@ import org.apache.james.protocols.smtp.hook.UnknownHook;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
-  * Default command handler for handling unknown commands
-  */
 public class UnknownCmdHandler extends AbstractHookableCmdHandler<UnknownHook> {
 
-    /**
-     * The name of the command handled by the command handler
-     */
     private static final Collection<String> COMMANDS = ImmutableSet.of(UnknownCommandHandler.COMMAND_IDENTIFIER);
     private static final String MISSING_CURR_COMMAND = "";
     public static final ProtocolSession.AttachmentKey<String> CURR_COMMAND = ProtocolSession.AttachmentKey.of("CURR_COMMAND", String.class);

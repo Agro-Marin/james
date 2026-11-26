@@ -57,10 +57,6 @@ public abstract class AbstractProtocolHandlerChain implements ProtocolHandlerCha
             .findFirst();
     }
 
-    /**
-     * ExtensibleHandler wiring. This should get called after the class was constructed
-     * and every stuff was set
-     */
     public void wireExtensibleHandlers() throws WiringException {
         List<ProtocolHandler> handlers = getHandlers();
         for (ProtocolHandler handler : handlers) {

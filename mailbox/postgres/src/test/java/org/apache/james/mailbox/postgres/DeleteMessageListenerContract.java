@@ -261,7 +261,6 @@ public abstract class DeleteMessageListenerContract {
 
     @Test
     void deleteMailboxShouldCleanUpThreadData() throws Exception {
-        // append a message
         MessageManager.AppendResult message = inboxManager.appendMessage(MessageManager.AppendCommand.from(Message.Builder.of()
             .setSubject("Test")
             .setMessageId("Message-ID")
@@ -287,7 +286,6 @@ public abstract class DeleteMessageListenerContract {
 
     @Test
     void deleteMessageShouldCleanUpThreadData() throws Exception {
-        // append a message
         MessageManager.AppendResult message = inboxManager.appendMessage(MessageManager.AppendCommand.from(Message.Builder.of()
             .setSubject("Test")
             .setMessageId("Message-ID")

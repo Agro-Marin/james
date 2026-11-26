@@ -37,22 +37,11 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.NodeList;
 
-/**
- * Provides a set of SQL String resources (eg SQL Strings) to use for a database
- * connection.<br>
- * This class allows SQL strings to be customised to particular database
- * products, by detecting product information from the jdbc DatabaseMetaData
- * object.
- * 
- */
 public class SqlResources {
-    /** A map of statement types to SQL statements */
     private final Map<String, String> sql = new HashMap<>();
 
-    /** A map of engine specific options */
     private final Map<String, String> dbOptions = new HashMap<>();
 
-    /** A set of all used String values */
     private static final Map<String, String> stringTable = java.util.Collections.synchronizedMap(new HashMap<>());
 
     /**
@@ -80,9 +69,7 @@ public class SqlResources {
      *            replaced where found in the input strings
      */
     public void init(File sqlFile, String sqlDefsSection, Connection conn, Map<String, String> configParameters) throws Exception {
-        // Parse the sqlFile as an XML document.
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-        // Disable XXE cf CWE-611 https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
         factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
         factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
@@ -121,9 +108,7 @@ public class SqlResources {
      *            replaced where found in the input strings
      */
     public void init(InputStream input, String sqlDefsSection, Connection conn, Map<String, String> configParameters) throws Exception {
-        // Parse the InputStream as an XML document.
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-        // Disable XXE cf CWE-611 https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
         factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
         factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
@@ -146,26 +131,20 @@ public class SqlResources {
      * @throws SQLException
      */
     protected void init(Document sqlDoc, String sqlDefsSection, Connection conn, Map<String, String> configParameters) throws SQLException {
-        // First process the database matcher, to determine the
-        // sql statements to use.
         Element dbMatcherElement = (Element) (sqlDoc.getElementsByTagName("dbMatchers").item(0));
         String dbProduct = null;
         if (dbMatcherElement != null) {
             dbProduct = matchDbConnection(conn, dbMatcherElement);
         }
 
-        // Now get the options valid for the database product used.
         Element dbOptionsElement = (Element) (sqlDoc.getElementsByTagName("dbOptions").item(0));
         if (dbOptionsElement != null) {
-            // First populate the map with default values
             populateDbOptions("", dbOptionsElement, dbOptions);
-            // Now update the map with specific product values
             if (dbProduct != null) {
                 populateDbOptions(dbProduct, dbOptionsElement, dbOptions);
             }
         }
 
-        // Now get the section defining sql for the repository required.
         NodeList sections = sqlDoc.getElementsByTagName("sqlDefs");
         int sectionsCount = sections.getLength();
         Element sectionElement = null;
@@ -184,10 +163,7 @@ public class SqlResources {
             throw new RuntimeException(exceptionBuffer);
         }
 
-        // Get parameters defined within the file as defaults,
-        // and use supplied parameters as overrides.
         Map<String, String> parameters = new HashMap<>();
-        // First read from the <params> element, if it exists.
         Element parametersElement = (Element) (sectionElement.getElementsByTagName("parameters").item(0));
         if (parametersElement != null) {
             NamedNodeMap params = parametersElement.getAttributes();
@@ -199,45 +175,31 @@ public class SqlResources {
                 parameters.put(paramName, paramValue);
             }
         }
-        // Then copy in the parameters supplied with the call.
         parameters.putAll(configParameters);
 
-        // 2 maps - one for storing default statements,
-        // the other for statements with a "db" attribute matching this
-        // connection.
         Map<String, String> defaultSqlStatements = new HashMap<>();
         Map<String, String> dbProductSqlStatements = new HashMap<>();
 
-        // Process each sql statement, replacing string parameters,
-        // and adding to the appropriate map..
         NodeList sqlDefs = sectionElement.getElementsByTagName("sql");
         int sqlCount = sqlDefs.getLength();
         for (int i = 0; i < sqlCount; i++) {
-            // See if this needs to be processed (is default or product
-            // specific)
             Element sqlElement = (Element) (sqlDefs.item(i));
             String sqlDb = sqlElement.getAttribute("db");
             Map<String, String> sqlMap;
             if (sqlDb.equals("")) {
-                // default
                 sqlMap = defaultSqlStatements;
             } else if (sqlDb.equals(dbProduct)) {
-                // Specific to this product
                 sqlMap = dbProductSqlStatements;
             } else {
-                // for a different product
                 continue;
             }
 
-            // Get the key and value for this SQL statement.
             String sqlKey = sqlElement.getAttribute("name");
             if (sqlKey == null) {
-                // ignore statements without a "name" attribute.
                 continue;
             }
             String sqlString = sqlElement.getFirstChild().getNodeValue();
 
-            // Do parameter replacements for this sql string.
             StringBuilder replaceBuffer = new StringBuilder(64);
             for (Map.Entry<String, String> entry : parameters.entrySet()) {
                 replaceBuffer.setLength(0);
@@ -245,20 +207,16 @@ public class SqlResources {
                 sqlString = substituteSubString(sqlString, replaceBuffer.toString(), entry.getValue());
             }
 
-            // See if we already have registered a string of this value
             String shared = stringTable.get(sqlString);
-            // If not, register it -- we will use it next time
             if (shared == null) {
                 stringTable.put(sqlString, sqlString);
             } else {
                 sqlString = shared;
             }
 
-            // Add to the sqlMap - either the "default" or the "product" map
             sqlMap.put(sqlKey, sqlString);
         }
 
-        // Copy in default strings, then overwrite product-specific ones.
         sql.putAll(defaultSqlStatements);
         sql.putAll(dbProductSqlStatements);
     }
@@ -283,13 +241,10 @@ public class SqlResources {
 
         NodeList dbMatchers = dbMatchersElement.getElementsByTagName("dbMatcher");
         for (int i = 0; i < dbMatchers.getLength(); i++) {
-            // Get the values for this matcher element.
             Element dbMatcher = (Element) dbMatchers.item(i);
             String dbMatchName = dbMatcher.getAttribute("db");
             Pattern dbProductPattern = Pattern.compile(dbMatcher.getAttribute("databaseProductName"), Pattern.CASE_INSENSITIVE);
 
-            // If the connection databaseProcuctName matches the pattern,
-            // use the match name from this matcher.
             if (dbProductPattern.matcher(dbProductName).find()) {
                 return dbMatchName;
             }
@@ -312,14 +267,10 @@ public class SqlResources {
     private void populateDbOptions(String dbProduct, Element dbOptionsElement, Map<String, String> dbOptionsMap) {
         NodeList dbOptions = dbOptionsElement.getElementsByTagName("dbOption");
         for (int i = 0; i < dbOptions.getLength(); i++) {
-            // Get the values for this option element.
             Element dbOption = (Element) dbOptions.item(i);
-            // Check is this element is pertinent to the dbProduct
-            // Notice that a missing attribute returns "", good for defaults
             if (!dbProduct.equalsIgnoreCase(dbOption.getAttribute("db"))) {
                 continue;
             }
-            // Put into the map
             dbOptionsMap.put(dbOption.getAttribute("name"), dbOption.getAttribute("value"));
         }
     }

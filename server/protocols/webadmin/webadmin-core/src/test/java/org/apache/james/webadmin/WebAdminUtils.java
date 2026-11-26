@@ -63,10 +63,6 @@ public class WebAdminUtils {
             this.metricFactory = metricFactory;
         }
 
-        /**
-         * JVM-wide synchronized start method to avoid the all too common random port allocation conflict
-         * that occurs when parallelly testing webadmin maven modules.
-         */
         public Startable createServer() {
             return () -> Mono.fromCallable(this::createServerSingleTry)
                 .retryWhen(Retry.backoff(10, Duration.ofMillis(10))
@@ -114,6 +110,6 @@ public class WebAdminUtils {
 
     public static RequestSpecification spec(Port port) {
         return given().spec(buildRequestSpecification(port).build())
-            .urlEncodingEnabled(false); // no further automatically encoding by Rest Assured client. rf: https://issues.apache.org/jira/projects/JAMES/issues/JAMES-3936
+            .urlEncodingEnabled(false);
     }
 }

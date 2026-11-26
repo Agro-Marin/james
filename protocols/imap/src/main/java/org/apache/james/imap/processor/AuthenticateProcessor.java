@@ -54,9 +54,6 @@ import com.google.common.collect.ImmutableList;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Processor which handles the AUTHENTICATE command. Supported authentication mechanisms are PLAIN, XOAUTH2, and OAUTHBEARER.
- */
 public class AuthenticateProcessor extends AbstractAuthProcessor<AuthenticateRequest> implements CapabilityImplementingProcessor {
     public static final String AUTH_PLAIN = "AUTH=PLAIN";
     public static final Capability AUTH_PLAIN_CAPABILITY = Capability.of(AUTH_PLAIN);
@@ -115,7 +112,6 @@ public class AuthenticateProcessor extends AbstractAuthProcessor<AuthenticateReq
             .map(mechanism -> Capability.of("AUTH=" + mechanism.name()))
             .collect(ArrayList::new, ArrayList::add, ArrayList::addAll);
 
-        // Support for SASL-IR. See RFC4959
         caps.add(SASL_CAPABILITY);
         return ImmutableList.copyOf(caps);
     }

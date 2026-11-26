@@ -166,7 +166,6 @@ class AuthAnnounceTest {
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(smtpProtocol.getReplyCode()).isEqualTo(250);
             softly.assertThat(smtpProtocol.getReplyString())
-                // SSL is required
                 .doesNotContain("250-AUTH LOGIN PLAIN");
         });
     }

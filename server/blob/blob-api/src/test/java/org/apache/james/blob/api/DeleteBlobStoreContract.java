@@ -166,7 +166,6 @@ public interface DeleteBlobStoreContract {
                         throw new RuntimeException("Should not read partial blob when an other thread is deleting it. Size : " + string.length());
                     }
                 } catch (ObjectStoreException exception) {
-                    // normal behavior here
                 }
 
                 Mono.from(store.delete(defaultBucketName, blobId)).block();
@@ -192,7 +191,6 @@ public interface DeleteBlobStoreContract {
                         throw new RuntimeException("Should not read partial blob when an other thread is deleting it. Size : " + string.length());
                     }
                 } catch (ObjectStoreException exception) {
-                    // normal behavior here
                 }
 
                 Mono.from(store.delete(defaultBucketName, blobId)).block();

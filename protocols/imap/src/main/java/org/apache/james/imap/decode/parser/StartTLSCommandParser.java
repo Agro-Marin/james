@@ -30,9 +30,6 @@ import org.apache.james.imap.decode.ImapRequestLineReader;
 import org.apache.james.imap.decode.base.AbstractImapCommandParser;
 import org.apache.james.imap.message.request.StartTLSRequest;
 
-/**
- * Parse STARTTLS commands
- */
 public class StartTLSCommandParser extends AbstractImapCommandParser {
 
     @Inject

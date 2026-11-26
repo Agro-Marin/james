@@ -85,9 +85,6 @@ public class JMXStateMailetProcessorListener implements MailetProcessorListener,
         }
     }
 
-    /**
-     * Register all JMX MBeans
-     */
     private void registerMBeans() throws JMException {
         String baseObjectName = "org.apache.james:type=component,component=mailetcontainer,name=processor,processor=" + name;
 
@@ -95,9 +92,6 @@ public class JMXStateMailetProcessorListener implements MailetProcessorListener,
         registerMatchers(baseObjectName, processor.getMatchers().iterator(), 0);
     }
 
-    /**
-     * Register the Mailets as JMX MBeans
-     */
     private void registerMailets(String parentMBeanName, Iterator<Mailet> mailets) throws JMException {
         int i = 0;
         while (mailets.hasNext()) {
@@ -132,10 +126,7 @@ public class JMXStateMailetProcessorListener implements MailetProcessorListener,
             String matcherMBeanName = parentMBeanName + ",subtype" + nestingLevel + "=matcher,index" + nestingLevel + "=" + (i++) + ",matchername" + nestingLevel + "=" + matcherManagement.getMatcherName();
             registerMBean(matcherMBeanName, matcherManagement);
             matcherMap.put(matcher, matcherManagement);
-            // Handle CompositeMatcher which were added by JAMES-948
             if (matcher instanceof CompositeMatcher) {
-                // we increment the nesting as we have one more child level and
-                // register the child matchers
                 registerMatchers(matcherMBeanName, ((CompositeMatcher) matcher).getMatchers().iterator(), nestingLevel + 1);
             }
 
@@ -157,9 +148,6 @@ public class JMXStateMailetProcessorListener implements MailetProcessorListener,
         matcherMap.clear();
     }
 
-    /**
-     * Unregister all JMX MBeans
-     */
     private void unregisterMBeans() {
         List<ObjectName> unregistered = new ArrayList<>();
         for (ObjectName name : mbeans) {
@@ -167,7 +155,6 @@ public class JMXStateMailetProcessorListener implements MailetProcessorListener,
                 mbeanserver.unregisterMBean(name);
                 unregistered.add(name);
             } catch (JMException e) {
-                // logger.error("Unable to unregister mbean " + name, e);
             }
         }
         mbeans.removeAll(unregistered);

@@ -35,9 +35,6 @@ import org.apache.james.protocols.pop3.mailbox.Mailbox;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles the APOP command
- */
 public abstract class AbstractApopCmdHandler extends AbstractPassCmdHandler {
 
     private static final Collection<String> COMMANDS = ImmutableSet.of("APOP");
@@ -51,7 +48,6 @@ public abstract class AbstractApopCmdHandler extends AbstractPassCmdHandler {
     @Override
     public Response onCommand(POP3Session session, Request request) {
         if (!session.getAttachment(POP3Session.APOP_TIMESTAMP, State.Connection).isPresent()) {
-            // APOP timestamp was not found in the session so APOP is not supported
             return POP3Response.ERR;
         }
         
@@ -72,7 +68,6 @@ public abstract class AbstractApopCmdHandler extends AbstractPassCmdHandler {
             Response response = doAuth(session, username, parts[1]);
             
             if (POP3Response.OK_RESPONSE.equals(response.getRetCode())) {
-                // the auth was successful so set the user
                 session.setUsername(username);
             }
             return response;

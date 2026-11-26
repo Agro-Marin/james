@@ -29,11 +29,6 @@ import org.apache.james.protocols.api.ProtocolConfiguration;
 import com.google.common.collect.ImmutableSet;
 
 
-/**
- * Provides a number of server-wide constant values to the
- * SMTPHandlers
- *
- */
 public interface SMTPConfiguration extends ProtocolConfiguration {
     record SenderVerificationConfiguration(SenderVerificationMode mode, boolean allowUnauthenticatedSender) {
 

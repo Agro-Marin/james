@@ -23,9 +23,6 @@
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
     <bean id="messageIdFactory" class="org.apache.james.mailbox.store.mail.model.DefaultMessageId.Factory" />
-    <!--
-      Mailbox Managers
-     -->
 
     <import resource="classpath:META-INF/spring/mailbox-locker.xml"/>
     <import resource="classpath:META-INF/spring/mailbox-jpa.xml"/>
@@ -33,18 +30,9 @@
     <import resource="classpath:META-INF/spring/mailbox-index-lucene.xml" />
     <import resource="classpath:META-INF/spring/mailbox-memory.xml"/>
 
-    <!-- 
-      Mailbox Copier
-     -->
     <bean id="mailboxcopier" class="org.apache.james.mailbox.tools.copier.MailboxCopierImpl"/>
 
-    <!-- 
-      Mailbox ACL Resolver
-     -->
     <bean id="aclResolver" class="org.apache.james.mailbox.acl.UnionMailboxACLResolver"/>
-    <!--
-      Attachments
-     -->
     <bean id="messageParser" class="org.apache.james.mailbox.store.mail.model.impl.MessageParserImpl"/>
 
     <bean id="allowAllReadOnlyAnnotationPredicate"

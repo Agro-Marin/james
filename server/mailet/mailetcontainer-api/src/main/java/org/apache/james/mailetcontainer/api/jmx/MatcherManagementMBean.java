@@ -19,29 +19,14 @@
 
 package org.apache.james.mailetcontainer.api.jmx;
 
-/**
- * management interface for one Matcher instance
- */
 public interface MatcherManagementMBean extends MailProcessorManagementMBean {
 
-    /**
-     * Return the name of the Matcher
-     */
     String getMatcherName();
 
-    /**
-     * Return the matcher condition
-     */
     String getMatcherCondition();
 
-    /**
-     * Return the count of how many times the Matcher matched
-     */
     long getMatchedCount();
 
-    /**
-     * Return the count of how many times the Matcher not matches
-     */
     long getNotMatchedCount();
 
 }

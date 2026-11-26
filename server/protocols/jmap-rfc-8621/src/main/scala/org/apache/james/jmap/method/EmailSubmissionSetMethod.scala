@@ -259,10 +259,6 @@ class EmailSubmissionSetMethod @Inject()(serializer: EmailSubmissionSetSerialize
         SFlux.concat(SMono.just(explicitInvocation), emailSetCall)
       })
 
-  /**
-   * Sent mails cannot be canceled and EmailSubmission storage is not implemented: neither update nor destroy can succeed.
-   * Submissions created by this very call are known (and already sent); any other id is unknown.
-   */
   private def notUpdated(id: UnparsedEmailSubmissionId, creationResults: CreationResults): (UnparsedEmailSubmissionId, SetError) =
     creationResults.createdSubmission(id)
       .map(submissionId => UnparsedEmailSubmissionId(submissionId.value) -> SetError(EmailSubmissionSetMethod.cannotUnsend,
@@ -367,7 +363,6 @@ class EmailSubmissionSetMethod @Inject()(serializer: EmailSubmissionSetSerialize
       EmailSubmissionCreationResponse(submissionId, sendAt) -> request.emailId
     }
 
-  // A missing identityId is tolerated unless the compatibility property is disabled, as some clients omit it
   private def validateIdentity(mailboxSession: MailboxSession, maybeIdentityId: Option[Id]): SMono[Option[Identity]] =
     maybeIdentityId match {
       case Some(id) => UnparsedIdentityId(id).validate
@@ -382,11 +377,6 @@ class EmailSubmissionSetMethod @Inject()(serializer: EmailSubmissionSetSerialize
   private def missingIdentityCompatibility: Boolean =
     Option(System.getProperty(EmailSubmissionSetMethod.MISSING_IDENTITY_COMPATIBILITY_PROPERTY)).forall(_.toBoolean)
 
-  /**
-   * Runs the pluggable validations against the mail about to be spooled. The first rejection wins,
-   * subsequent validations are not evaluated. As the mail holds the message content, it needs
-   * disposing whenever it does not reach the queue.
-   */
   private def applyValidations(mail: Mail): SMono[Mail] =
     SFlux.fromIterable(validations)
       .concatMap(_.validate(mail))
@@ -524,8 +514,6 @@ class EmailSubmissionSetMethod @Inject()(serializer: EmailSubmissionSetSerialize
 
   private def toMimeMessage(name: String, message: MessageResult): Try[MimeMessageWrapper] = {
     val source = MessageMimeMessageSource(name, message)
-    // if MimeMessageCopyOnWriteProxy throws an error in the constructor we
-    // have to manually care disposing our source.
     Try(new MimeMessageWrapper(source))
       .recover(e => {
         LifecycleUtil.dispose(source)

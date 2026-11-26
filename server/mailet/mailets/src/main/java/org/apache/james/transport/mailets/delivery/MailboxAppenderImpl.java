@@ -75,7 +75,6 @@ public class MailboxAppenderImpl implements MailboxAppender {
             .flatMap(id -> copyToExtraMailboxes(storageDirective, session, targetFolder, id));
     }
 
-    // Avoids using the MessageIdManager for JPA compatibility
     private Mono<ComposedMessageId> copyToExtraMailboxes(StorageDirective storageDirective, MailboxSession session, String targetFolder, ComposedMessageId id) {
         Collection<String> folders = storageDirective.getTargetFolders().get();
 

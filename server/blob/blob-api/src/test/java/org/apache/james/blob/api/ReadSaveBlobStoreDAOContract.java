@@ -153,7 +153,6 @@ public interface ReadSaveBlobStoreDAOContract {
         BucketName nonExisting = BucketName.of("non-existing-bucket");
         Mono.from(store.save(nonExisting, TEST_BLOB_ID, SHORT_BYTEARRAY)).block();
 
-        //read for a non-existing bucket would throw
         assertThatCode(() -> store.read(nonExisting, TEST_BLOB_ID))
             .doesNotThrowAnyException();
     }
@@ -369,7 +368,6 @@ public interface ReadSaveBlobStoreDAOContract {
     default Mono<Void> checkConcurrentSaveOperation(byte[] expected) {
         return Mono.from(testee().readBytes(TEST_BUCKET_NAME, TEST_BLOB_ID))
             .map(BlobStoreDAO.BytesBlob::payload)
-            //assertj is very cpu-intensive, let's compute the assertion only when arrays are different
             .filter(bytes -> !Arrays.equals(bytes, expected))
             .doOnNext(bytes -> assertThat(bytes).isEqualTo(expected))
             .then();

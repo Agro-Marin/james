@@ -135,10 +135,6 @@ public interface AnnotationMapper extends Mapper {
             .subscribeOn(Schedulers.boundedElastic());
     }
 
-    /**
-     * Getting total number of current annotation on mailbox
-     *
-     */
     int countAnnotations(MailboxId mailboxId);
 
     default Publisher<Integer> countAnnotationsReactive(MailboxId mailboxId) {

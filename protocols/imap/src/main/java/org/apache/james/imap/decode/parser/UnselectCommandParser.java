@@ -30,18 +30,10 @@ import org.apache.james.imap.decode.ImapRequestLineReader;
 import org.apache.james.imap.decode.base.AbstractImapCommandParser;
 import org.apache.james.imap.message.request.UnselectRequest;
 
-/**
- * Parse UNSELECT commands
- * 
- * See RFC3691
- */
 public class UnselectCommandParser extends AbstractImapCommandParser {
 
     @Inject
     public UnselectCommandParser(StatusResponseFactory statusResponseFactory) {
-        // from the RFC it seems like the command should be valid in any state.
-        // At least kind of, as we will return a "BAD" response if no mailbox is
-        // currently selected in the UnselectProcessor
         super(ImapConstants.UNSELECT_COMMAND, statusResponseFactory);
     }
 

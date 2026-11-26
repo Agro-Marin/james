@@ -141,13 +141,6 @@ public class MailDispatcher {
     public void dispatch(Mail mail) throws MessagingException {
         List<MailAddress> errors = customizeHeadersAndDeliver(mail);
         if (!errors.isEmpty() && !ignoreError) {
-            // If there were errors, we redirect the email to the ERROR
-            // processor.
-            // In order for this server to meet the requirements of the SMTP
-            // specification, mails on the ERROR processor must be returned to
-            // the sender. Note that this email doesn't include any details
-            // regarding the details of the failure(s).
-            // In the future we may wish to address this.
             Mail newMail = MailImpl.builder()
                 .name("error-" + mail.getName())
                 .sender(mail.getMaybeSender())
@@ -162,15 +155,12 @@ public class MailDispatcher {
             }
         }
         if (consume) {
-            // Consume this message
             mail.setState(Mail.GHOST);
         }
     }
 
     private List<MailAddress> customizeHeadersAndDeliver(Mail mail) throws MessagingException {
         MimeMessage message = mail.getMessage();
-        // Set Return-Path and remove all other Return-Path headers from the message
-        // This only works because there is a placeholder inserted by MimeMessageWrapper
         message.setHeader(RFC2822Headers.RETURN_PATH, mail.getMaybeSender().asPrettyString());
 
         return deliver(mail, message);

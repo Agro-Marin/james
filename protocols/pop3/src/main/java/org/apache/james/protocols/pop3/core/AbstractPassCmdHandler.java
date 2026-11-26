@@ -35,9 +35,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles PASS commands.
- */
 public abstract class AbstractPassCmdHandler extends RsetCmdHandler {
     private static final Collection<String> COMMANDS = ImmutableSet.of("PASS");
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractPassCmdHandler.class);
@@ -51,10 +48,6 @@ public abstract class AbstractPassCmdHandler extends RsetCmdHandler {
         this.metricFactory = metricFactory;
     }
 
-    /**
-     * Handler method called upon receipt of a PASS command. Reads in and
-     * validates the password.
-     */
     @Override
     public Response onCommand(POP3Session session, Request request) {
         return metricFactory.decorateSupplierWithTimerMetric("pop3-pass", () ->

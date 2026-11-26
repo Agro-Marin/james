@@ -39,9 +39,7 @@ public class DefaultLocalizer implements Localizer {
         if (text == null) {
             result = null;
         } else {
-            //FIXME implement the locale selection
             final Locale chosenLocale = Locale.US;
-            //FIXME implement the localized value lookup depending on chosenLocale
             result = text.getDefaultValue();
             
             Object[] params = text.getParameters();

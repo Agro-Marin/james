@@ -29,9 +29,6 @@ import java.util.stream.Collectors;
 
 import org.apache.james.mailbox.model.MessageRange;
 
-/**
- * Represents a range of UID or MSN values.
- */
 public final class IdRange implements Iterable<Long>, Comparable<IdRange> {
     /**
      * {@link Iterator} of a range of msn/uid
@@ -90,13 +87,10 @@ public final class IdRange implements Iterable<Long>, Comparable<IdRange> {
                     lastUid = true;
                 }
             } else {
-                // Make sure we handle the "*" and "*:*" correctly and don't
-                // remove ranges by error. See IMAP-289
                 if ((current.getLowVal() != Long.MAX_VALUE && current.getHighVal() != Long.MAX_VALUE) && (current.getHighVal() >= next.getLowVal() - 1)) {
                     if (next.getHighVal() > current.getHighVal()) {
                         current.setHighVal(next.getHighVal());
                     }
-                    // remove the merged id range and decrease the count
                     copy.remove(next);
                     i--;
                 }
@@ -192,7 +186,6 @@ public final class IdRange implements Iterable<Long>, Comparable<IdRange> {
 
     @Override
     public int compareTo(IdRange range2) {
-        // Correctly sort and respect "*" and "*:*" ranges. See IMAP-289
         if (getLowVal() == Long.MAX_VALUE && getHighVal() == Long.MAX_VALUE && range2.getLowVal() == Long.MAX_VALUE && range2.getHighVal() == Long.MAX_VALUE) {
             return 0;
         }

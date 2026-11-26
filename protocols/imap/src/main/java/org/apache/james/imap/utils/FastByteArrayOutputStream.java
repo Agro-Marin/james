@@ -22,11 +22,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
 
-/**
- * This class was forked from cassandra:
- * 
- * http://svn.apache.org/viewvc/cassandra/trunk/src/java/org/apache/cassandra/io/util/FastByteArrayOutputStream.java?view=co
- */
 
 /**
  * A specialized {@link OutputStream} for class for writing content to an
@@ -37,21 +32,10 @@ import java.io.UnsupportedEncodingException;
  * @see ByteArrayOutputStream
  */
 public class FastByteArrayOutputStream extends OutputStream {
-    /**
-     * The byte array containing the bytes written.
-     */
     protected byte[] buf;
 
-    /**
-     * The number of bytes written.
-     */
     protected int count;
 
-    /**
-     * Constructs a new ByteArrayOutputStream with a default size of 32 bytes.
-     * If more than 32 bytes are written to this instance, the underlying byte
-     * array will expand.
-     */
     public FastByteArrayOutputStream() {
         buf = new byte[32];
     }
@@ -86,11 +70,6 @@ public class FastByteArrayOutputStream extends OutputStream {
         buf = newbuf;
     }
 
-    /**
-     * Resets this stream to the beginning of the underlying byte array. All
-     * subsequent writes will overwrite any bytes previously stored in this
-     * stream.
-     */
     public void reset() {
         count = 0;
     }
@@ -187,7 +166,6 @@ public class FastByteArrayOutputStream extends OutputStream {
      */
     @Override
     public void write(byte[] buffer, int offset, int len) {
-        // avoid int overflow
         if (offset < 0 || offset > buffer.length || len < 0
                 || len > buffer.length - offset) {
             throw new IndexOutOfBoundsException();
@@ -196,7 +174,6 @@ public class FastByteArrayOutputStream extends OutputStream {
             return;
         }
 
-        /* Expand if necessary */
         expand(len);
         System.arraycopy(buffer, offset, buf, this.count, len);
         this.count += len;

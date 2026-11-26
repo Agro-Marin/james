@@ -50,9 +50,6 @@ import org.apache.james.imap.message.request.SearchRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Parse SEARCH commands
- */
 public class SearchCommandParser extends AbstractUidCommandParser {
     public static class Context {
         private Optional<Charset> previousCharset = Optional.empty();
@@ -161,8 +158,6 @@ public class SearchCommandParser extends AbstractUidCommandParser {
         try {
             return SearchKey.buildModSeq(request.number());
         } catch (DecodingException e) {
-            // Just consume the [<entry-name> <entry-type-req>] and ignore it
-            // See RFC4551 3.4. MODSEQ Search Criterion in SEARCH
             request.consumeQuoted();
             request.consumeWord(chr -> true);
             return SearchKey.buildModSeq(request.number());
@@ -382,7 +377,6 @@ public class SearchCommandParser extends AbstractUidCommandParser {
     private SearchKey old(ImapRequestLineReader request) throws DecodingException {
         nextIsD(request);
         try {
-            // Check if its OLDER keyword
             nextIsE(request);
             return older(request);
         } catch (DecodingException e) {
@@ -620,8 +614,6 @@ public class SearchCommandParser extends AbstractUidCommandParser {
 
     private SearchKey recent(ImapRequestLineReader request) throws DecodingException {
         final SearchKey result;
-        //nextIsE(request);
-        //nextIsC(request);
         nextIsE(request);
         nextIsN(request);
         nextIsT(request);
@@ -1067,7 +1059,6 @@ public class SearchCommandParser extends AbstractUidCommandParser {
                     throw new DecodingException(HumanReadableText.ILLEGAL_ARGUMENTS, "Unknown search key");
                 }
                 break;
-            // Check for SAVE options which is part of the SEARCHRES extension
             case 'P':
                 nextIsA(reader);
                 nextIsR(reader);
@@ -1091,8 +1082,6 @@ public class SearchCommandParser extends AbstractUidCommandParser {
             reader.nextWordChar();
             cap = consumeAndCap(reader);
         }
-        // if the options are empty then we parsed RETURN () which is a shortcut for ALL.
-        // See http://www.faqs.org/rfcs/rfc4731.html 3.1
         if (options.isEmpty()) {
             options.add(SearchResultOption.ALL);
         }
@@ -1106,7 +1095,6 @@ public class SearchCommandParser extends AbstractUidCommandParser {
             Pair<List<SearchResultOption>, Optional<PartialRange>> options = null;
             int c = ImapRequestLineReader.cap(request.nextWordChar());
             if (c == 'R') {
-                // if we found a R its either RECENT or RETURN so consume it
                 request.consume();
                 
                 nextIsE(request);
@@ -1135,12 +1123,10 @@ public class SearchCommandParser extends AbstractUidCommandParser {
                     request.eol();
                     finalKey = recent;
                 } else {
-                    // Parse the search term from the request
                     final SearchKey key = decode(session, request);
                     finalKey = SearchKey.buildAnd(Arrays.asList(recent, key));
                 }
             } else {
-                // Parse the search term from the request
                 finalKey = decode(session, request);
             }
            

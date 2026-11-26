@@ -81,7 +81,6 @@ class MessageToOpenSearchJsonTest {
                 .port(tika.getPort())
                 .timeoutInMillis(tika.getTimeoutInMillis())
                 .build()));
-        // 2015/06/07 00:00:00 0200 (Paris time zone)
         date = new Date(1433628000000L);
     }
 
@@ -336,7 +335,6 @@ class MessageToOpenSearchJsonTest {
 
     @Test
     void emailWithAttachmentsShouldConvertAttachmentsWhenIndexAttachmentsIsTrue() throws IOException {
-        // Given
         MailboxMessage mailWithNoInternalDate = new SimpleMailboxMessage(MESSAGE_ID,
                 THREAD_ID,
                 null,
@@ -348,14 +346,12 @@ class MessageToOpenSearchJsonTest {
         mailWithNoInternalDate.setModSeq(MOD_SEQ);
         mailWithNoInternalDate.setUid(UID);
 
-        // When
         MessageToOpenSearchJson messageToOpenSearchJson = new MessageToOpenSearchJson(
             new DefaultTextExtractor(),
             ZoneId.of("Europe/Paris"),
             IndexAttachments.YES, IndexHeaders.YES);
         String convertToJson = messageToOpenSearchJson.convertToJson(mailWithNoInternalDate).block();
 
-        // Then
         assertThatJson(convertToJson)
             .when(IGNORING_ARRAY_ORDER)
             .when(IGNORING_VALUES)
@@ -364,7 +360,6 @@ class MessageToOpenSearchJsonTest {
 
     @Test
     void emailWithAttachmentsShouldNotConvertAttachmentsWhenIndexAttachmentsIsFalse() throws IOException {
-        // Given
         MailboxMessage mailWithNoInternalDate = new SimpleMailboxMessage(MESSAGE_ID,
                 THREAD_ID,
                 null,
@@ -376,14 +371,12 @@ class MessageToOpenSearchJsonTest {
         mailWithNoInternalDate.setModSeq(MOD_SEQ);
         mailWithNoInternalDate.setUid(UID);
 
-        // When
         MessageToOpenSearchJson messageToOpenSearchJson = new MessageToOpenSearchJson(
             new DefaultTextExtractor(),
             ZoneId.of("Europe/Paris"),
             IndexAttachments.NO, IndexHeaders.YES);
         String convertToJson = messageToOpenSearchJson.convertToJson(mailWithNoInternalDate).block();
 
-        // Then
         assertThatJson(convertToJson)
             .when(IGNORING_ARRAY_ORDER)
             .when(IGNORING_VALUES)
@@ -489,7 +482,6 @@ class MessageToOpenSearchJsonTest {
 
     @Test
     void convertToJsonWithoutAttachmentShouldConvertEmailBoby() throws IOException {
-        // Given
         MailboxMessage message = new SimpleMailboxMessage(MESSAGE_ID,
             THREAD_ID,
             null,
@@ -501,14 +493,12 @@ class MessageToOpenSearchJsonTest {
         message.setModSeq(MOD_SEQ);
         message.setUid(UID);
 
-        // When
         MessageToOpenSearchJson messageToOpenSearchJson = new MessageToOpenSearchJson(
                 new DefaultTextExtractor(),
                 ZoneId.of("Europe/Paris"),
                 IndexAttachments.NO, IndexHeaders.YES);
         String convertToJsonWithoutAttachment = messageToOpenSearchJson.convertToJsonWithoutAttachment(message).block();
 
-        // Then
         assertThatJson(convertToJsonWithoutAttachment)
             .when(IGNORING_ARRAY_ORDER)
             .when(IGNORING_VALUES)
@@ -517,7 +507,6 @@ class MessageToOpenSearchJsonTest {
 
     @Test
     void convertToJsonShouldExtractHtmlText() throws IOException {
-        // Given
         MailboxMessage message = new SimpleMailboxMessage(MESSAGE_ID,
             THREAD_ID,
             date,
@@ -529,14 +518,12 @@ class MessageToOpenSearchJsonTest {
         message.setModSeq(MOD_SEQ);
         message.setUid(UID);
 
-        // When
         MessageToOpenSearchJson messageToOpenSearchJson = new MessageToOpenSearchJson(
                 new JsoupTextExtractor(),
                 ZoneId.of("Europe/Paris"),
                 IndexAttachments.NO, IndexHeaders.YES);
         String convertToJsonWithoutAttachment = messageToOpenSearchJson.convertToJsonWithoutAttachment(message).block();
 
-        // Then
         assertThatJson(convertToJsonWithoutAttachment)
             .when(IGNORING_ARRAY_ORDER)
             .inPath("htmlBody")
@@ -546,7 +533,7 @@ class MessageToOpenSearchJsonTest {
 
     @Test
     void shouldExtractSaveDate() throws IOException {
-        Date saveDate = new Date(1433628000000L); // 2015/06/07 00:00:00 0200 (Paris time zone)
+        Date saveDate = new Date(1433628000000L);
         MessageToOpenSearchJson messageToOpenSearchJson = new MessageToOpenSearchJson(
             new DefaultTextExtractor(),
             ZoneId.of("Europe/Paris"), IndexAttachments.YES, IndexHeaders.YES);

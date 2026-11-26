@@ -24,9 +24,6 @@ import org.apache.lucene.analysis.TokenFilter;
 import org.apache.lucene.analysis.TokenStream;
 import org.apache.lucene.analysis.tokenattributes.CharTermAttribute;
 
-/**
- * Normalizes token text to upper case.
- */
 public final class UpperCaseFilter extends TokenFilter {
     private final CharTermAttribute termAtt;
 

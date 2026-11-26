@@ -27,10 +27,6 @@ import org.apache.mailet.Mail;
 import org.apache.mailet.MailetException;
 import org.apache.mailet.base.GenericMailet;
 
-/**
- * Debugging purpose Mailet. Just throws an exception.
- *
- */
 public class ExceptionThrowingMailet extends GenericMailet {
 
     /**

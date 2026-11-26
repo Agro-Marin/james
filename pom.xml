@@ -48,13 +48,6 @@
     <inceptionYear>2006</inceptionYear>
 
     <developers>
-        <!--
-            Roles to use:
-            <role>Developer</role>
-            <role>Emeritus</role>
-            <role>PMC member</role>
-            <role>PMC chair</role>
-        -->
         <developer>
             <id>bago</id>
             <name>Stefano Bagnara</name>
@@ -594,42 +587,27 @@
     <distributionManagement>
         <site>
             <id>james-website</id>
-            <!--
-                Add postfix to build deploy url to avoid accidently overriding the common module's
-                website when using "-Psite-reports" by chance
-            -->
             <url>scpexe://people.apache.org/www/james.apache.org/${deployTechnicalSiteDirectory}</url>
         </site>
     </distributionManagement>
 
     <properties>
 
-        <!--
-            Following properties can be overridden in inheriting pom.xml if needed,
-            otherwise the set values are used by default.
-        -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.build.outputTimestamp>1980-01-01T00:00:02Z</project.build.outputTimestamp>
         <target.jdk>21</target.jdk>
         <maven.compiler.source>${target.jdk}</maven.compiler.source>
         <maven.compiler.target>${target.jdk}</maven.compiler.target>
         <james-skin.version>1.9-SNAPSHOT</james-skin.version>
-        <!--
-            This property contains the directory where to deploy when running using "-Psite-reports" profile
-            to avoid accidently overriding the common modules website. Empty by default.
-        -->
         <deployTechnicalSiteDirectory/>
 
         <james.groupId>org.apache.james</james.groupId>
         <james.protocols.groupId>${james.groupId}.protocols</james.protocols.groupId>
         <apache-mime4j.version>0.8.15</apache-mime4j.version>
         <apache.openjpa.version>4.1.1</apache.openjpa.version>
-        <!-- Align with EE10 Persistence 3.1 & Transactions 2.0: https://openjpa.apache.org/ -->
         <h2.version>2.3.232</h2.version>
         <log4j2.version>2.25.5</log4j2.version>
 
-        <!-- Align with Jakarta EE 10
-             https://jakarta.ee/release/10/ -->
         <jakarta.inject-api.version>2.0.1</jakarta.inject-api.version>
         <jakarta.annotation-api.version>2.1.1</jakarta.annotation-api.version>
         <jakarta.servlet-api.version>6.0.0</jakarta.servlet-api.version>
@@ -640,7 +618,7 @@
         <activmq-artemis.version>2.56.0</activmq-artemis.version>
         <apache-jspf-resolver.version>1.0.5</apache-jspf-resolver.version>
         <angus-mail.version>2.0.5</angus-mail.version>
-        <angus-activation.version>2.0.2</angus-activation.version><!-- Align with EE10 Activation 2.1: https://eclipse-ee4j.github.io/angus-activation/ -->
+        <angus-activation.version>2.0.2</angus-activation.version>
         <slf4j.version>2.0.17</slf4j.version>
         <circe.version>0.14.17</circe.version>
         <dnsjava.version>3.6.3</dnsjava.version>
@@ -664,7 +642,6 @@
         <kerby.version>2.1.1</kerby.version>
         <apache.httpcomponents.version>4.5.14</apache.httpcomponents.version>
 
-        <!-- maven-mailetdocs-plugin artifacts -->
         <maven-artifact.version>3.0-alpha-1</maven-artifact.version>
         <maven-plugin-annotations.version>3.15.1</maven-plugin-annotations.version>
         <maven-plugin-api.version>3.9.10</maven-plugin-api.version>
@@ -2287,12 +2264,10 @@
                 <artifactId>apps-webpush</artifactId>
                 <version>1.12.2</version>
                 <exclusions>
-                    <!-- https://cwe.mitre.org/data/definitions/502.html -->
                     <exclusion>
                         <groupId>com.google.code.gson</groupId>
                         <artifactId>gson</artifactId>
                     </exclusion>
-                    <!-- https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-22569 -->
                     <exclusion>
                         <groupId>com.google.protobuf</groupId>
                         <artifactId>protobuf-java</artifactId>
@@ -2304,12 +2279,10 @@
                 <artifactId>tink</artifactId>
                 <version>${tink.version}</version>
                 <exclusions>
-                    <!-- https://cwe.mitre.org/data/definitions/502.html -->
                     <exclusion>
                         <groupId>com.google.code.gson</groupId>
                         <artifactId>gson</artifactId>
                     </exclusion>
-                    <!-- https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-22569 -->
                     <exclusion>
                         <groupId>com.google.protobuf</groupId>
                         <artifactId>protobuf-java</artifactId>
@@ -2705,7 +2678,6 @@
                     </exclusion>
                 </exclusions>
             </dependency>
-            <!-- Artemis embedded server (replaces legacy ActiveMQ BrokerService) -->
             <dependency>
                 <groupId>org.apache.artemis</groupId>
                 <artifactId>artemis-jakarta-server</artifactId>
@@ -2790,7 +2762,6 @@
                         <groupId>commons-cli</groupId>
                         <artifactId>commons-cli</artifactId>
                     </exclusion>
-                    <!-- only used for the asynchronous executors -->
                     <exclusion>
                         <groupId>uk.nominet</groupId>
                         <artifactId>dnsjnio</artifactId>
@@ -3106,7 +3077,6 @@
                     <artifactId>mailetdocs-maven-plugin</artifactId>
                     <version>${project.version}</version>
                 </plugin>
-                <!-- Order by groupId / artifactId / scope -->
                 <plugin>
                     <groupId>com.github.ekryd.sortpom</groupId>
                     <artifactId>sortpom-maven-plugin</artifactId>
@@ -3132,15 +3102,6 @@
                             </configuration>
                         </execution>
                         <execution>
-                            <!--
-                             Use -PsortPom to switch from verify and
-                             fail to sort in place. Note that sort in place
-                             will rewrite the pom files and may introduce
-                             non-semantic changes in the xml:
-                             - attribute ordering,
-                             - empty tag format,
-                             - whitespace
-                             -->
                             <id>fix-pom-ordering</id>
                             <goals>
                                 <goal>verify</goal>
@@ -3309,11 +3270,8 @@
                     <version>1.2</version>
                     <configuration>
                         <doapOptions>
-                            <!-- See http://projects.apache.org/languages.html -->
                             <programmingLanguage>Java</programmingLanguage>
-                            <!-- http://projects.apache.org/categories.html -->
                             <category>mail, network-server</category>
-                            <!-- Default values -->
                             <bugDatabase>${project.issueManagement.url}</bugDatabase>
                             <created>${project.inceptionYear}-01-01</created>
                             <description>${project.description}</description>
@@ -3329,11 +3287,9 @@
                         </doapOptions>
                         <asfExtOptions>
                             <charter>${project.description}</charter>
-                            <!-- Default values -->
                             <pmc>${project.url}</pmc>
                             <name>${project.name}</name>
 
-                            <!-- If this Apache project implements a standard -->
                             <standards>
                                 <standard>
                                     <title>Extensible Stylesheet Language - Formatting Objects (XSL-FO 1.1)</title>
@@ -3408,10 +3364,6 @@
                     <version>3.3.0</version>
                     <executions>
                         <execution>
-                            <!--
-                            Disable remote resources processing by default.
-                            It is enabled selectively in the projects that need it
-                            -->
                             <id>process-resource-bundles</id>
                             <phase>none</phase>
                         </execution>
@@ -3474,10 +3426,8 @@
                     <version>${maven-surefire-plugin.version}</version>
                     <configuration>
                         <systemPropertyVariables>
-                            <!--https://issues.apache.org/jira/browse/JAMES-3724-->
                             <james.lifecycle.leak.detection.mode>NONE</james.lifecycle.leak.detection.mode>
                             <james.exit.on.startup.error>false</james.exit.on.startup.error>
-                            <!-- The embedded Artemis broker blocks every send above 90% disk usage, hanging the tests -->
                             <brokerconfig.maxDiskUsage>-1</brokerconfig.maxDiskUsage>
                         </systemPropertyVariables>
                         <argLine>-Djava.library.path=
@@ -3491,7 +3441,6 @@
                             --add-opens java.base/java.util.concurrent=ALL-UNNAMED
                             --add-opens java.base/java.util=ALL-UNNAMED</argLine>
                         <reuseForks>true</reuseForks>
-                        <!-- Fail tests longer than 30 minutes, prevent form random locking tests -->
                         <forkedProcessTimeoutInSeconds>1800</forkedProcessTimeoutInSeconds>
                         <excludedGroups>unstable</excludedGroups>
                     </configuration>
@@ -3529,7 +3478,6 @@
                     <artifactId>findbugs-maven-plugin</artifactId>
                     <version>3.0.5</version>
                     <configuration>
-                        <!-- required by dashboard plugin and jenkins -->
                         <xmlOutput>true</xmlOutput>
                         <effort>Max</effort>
                         <findbugsXmlOutput>true</findbugsXmlOutput>
@@ -3797,7 +3745,6 @@
         </plugins>
         <extensions>
             <extension>
-                <!-- Adding a Protocol to Deploy the Site (support for ssh/scp) -->
                 <groupId>org.apache.maven.wagon</groupId>
                 <artifactId>wagon-ssh-external</artifactId>
                 <version>3.4.2</version>
@@ -3806,7 +3753,6 @@
     </build>
     <reporting>
         <plugins>
-            <!-- Order matters. First project-info-reports, second jxr. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-project-info-reports-plugin</artifactId>
@@ -3822,11 +3768,6 @@
                             <report>issue-management</report>
                             <report>licenses</report>
                             <report>mailing-lists</report>
-                            <!--
-                            disabled to avoid slowly failing but non blocking  resolution
-                            https://issues.apache.org/jira/browse/JAMES-4180
-                            -->
-                            <!--<report>plugin-management</report>-->
                             <report>plugins</report>
                             <report>scm</report>
                             <report>summary</report>
@@ -3869,7 +3810,6 @@
                         <inputExclude>HOWTO_*</inputExclude>
                         <inputExclude>LICENSE.*</inputExclude>
                         <inputExclude>NOTICE.*</inputExclude>
-                        <!-- site resources -->
                         <inputExclude>src/site/resources/download*.cgi</inputExclude>
                         <inputExclude>src/site/resources/downloads/formatting.xml</inputExclude>
                         <inputExclude>src/site/resources/js/galleria/**</inputExclude>
@@ -3880,83 +3820,26 @@
                         <inputExclude>dist/**/*</inputExclude>
                         <inputExclude>**/derby.log</inputExclude>
                         <inputExclude>**/h2.log</inputExclude>
-                        <!-- Eclipse -->
                         <inputExclude>**/.*</inputExclude>
                         <inputExclude>.*/**/*</inputExclude>
-                        <!-- Schemas for offline use -->
                         <inputExclude>**/META-INF/XSD/activemq-core-*.xsd</inputExclude>
                         <inputExclude>**/META-INF/XSD/spring-beans-*.xsd</inputExclude>
                     </inputExcludes>
                 </configuration>
             </plugin>
-            <!--
-            Even using the -no-fork variant of hte tasks, generating this reports
-            triggers unresolved symbols errors which need to be further investigated
-            trakced in https://issues.apache.org/jira/browse/JAMES-4178
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <reportSets>
-                    <reportSet>
-                        <reports>
-                            <report>javadoc-no-fork</report>
-                            <report>test-javadoc-no-fork</report>
-                        </reports>
-                    </reportSet>
-                </reportSets>
-            </plugin>
--->
 
-            <!--
-            This plugin is not compatible with jdk21, so I disabled it
-            temporarily.
-            it appears the successor is spotbugs but we should do this migration
-            in a separate effort https://issues.apache.org/jira/browse/JAMES-4179
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>findbugs-maven-plugin</artifactId>
-            </plugin>
-
--->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>versions-maven-plugin</artifactId>
             </plugin>
 
-            <!--
-                <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-changes-plugin</artifactId>
-                <configuration>
-                <onlyCurrentVersion>true</onlyCurrentVersion>
-                <resolutionIds>Fixed</resolutionIds>
-                <statusIds>Resolved,Closed</statusIds>
-                <columnNames>Type,Key,Summary,Status,Resolution,Fix Version</columnNames>
-                </configuration>
-                <reportSets>
-                <reportSet>
-                <reports>
-                <report>jira-report</report>
-                </reports>
-                </reportSet>
-                </reportSets>
-                </plugin>
-            -->
         </plugins>
     </reporting>
 
     <profiles>
-        <!--
-            Switches between generating the documentation site (without using this profile) and
-            generating the technical reports site (using this profile)
-        -->
         <profile>
             <id>site-reports</id>
             <properties>
-                <!--
-                    This property contains the directory where to deploy when running using "-Psite-reports" profile
-                    to avoid accidently overriding the common modules website
-                -->
                 <deployTechnicalSiteDirectory>technical-reports/</deployTechnicalSiteDirectory>
             </properties>
 

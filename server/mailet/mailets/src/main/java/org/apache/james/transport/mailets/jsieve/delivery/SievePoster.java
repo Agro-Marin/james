@@ -67,7 +67,6 @@ public class SievePoster implements Poster {
         int startOfHost = endOfUser + 1;
         int endOfHost = url.indexOf('/', startOfHost);
         if (endOfUser < 0) {
-            // TODO: When user missing, append to a default location
             throw new MessagingException("Shared mailbox is not supported");
         } else {
             String host = url.substring(startOfHost, endOfHost);
@@ -88,10 +87,7 @@ public class SievePoster implements Poster {
     }
 
     private Username retrieveUser(String url, int startOfUser, int endOfUser, String host) throws MessagingException {
-        // lowerCase the user - see
-        // https://issues.apache.org/jira/browse/JAMES-1369
         String user = url.substring(startOfUser, endOfUser).toLowerCase(Locale.US);
-        // Check if we should use the full email address as username
         try {
             return usersRepository.getUsername(new MailAddress(user, host));
         } catch (UsersRepositoryException e) {

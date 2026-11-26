@@ -55,53 +55,11 @@ import org.slf4j.LoggerFactory;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 
-/**
- * <code>ManageSieveMailet</code> interprets mail from a local sender as
- * commands to manage Sieve scripts stored on the mail server. The commands are
- * a subset of those defined by <a
- * href=http://tools.ietf.org/html/rfc5804#section
- * -2>http://tools.ietf.org/html/rfc5804#section-2 "MessageToCoreToMessage"</a>.
- * 
- * <p>
- * For each supported command and associated response, the format is the same as
- * defined by RFC 5804, with the exception that when Sieve scripts are involved
- * in the exchange they are attached to the mail with the MIME type of
- * 'application/sieve' rather than being embedded in the command.
- * 
- * <p>
- * The command is written in the subject header of a mail received by this
- * mailet. Responses from this mailet are sent to the sender as mail with the
- * message body containing the response.
- * 
- * <p>
- * The following commands are supported:
- * <ul>
- * <li><a href=http://tools.ietf.org/html/rfc5804#section-2.4>CAPABILITY</a>
- * <li><a href=http://tools.ietf.org/html/rfc5804#section-2.5>HAVESPACE</a>
- * <li><a href=http://tools.ietf.org/html/rfc5804#section-2.6>PUTSCRIPT</a>
- * <li><a href=http://tools.ietf.org/html/rfc5804#section-2.7>LISTSCRIPTS</a>
- * <li><a href=http://tools.ietf.org/html/rfc5804#section-2.8>SETACTIVE</a>
- * <li><a href=http://tools.ietf.org/html/rfc5804#section-2.9>GETSCRIPT</a>
- * <li><a href=http://tools.ietf.org/html/rfc5804#section-2.10>DELETESCRIPT</a>
- * <li><a href=http://tools.ietf.org/html/rfc5804#section-2.11>RENAMESCRIPT</a>
- * <li><a href=http://tools.ietf.org/html/rfc5804#section-2.12>CHECKSCRIPT</a>
- * </ul>
- * 
- * <h2>An Important Note About Security</h2>
- * <p>
- * The mail server on which this mailet is deployed MUST robustly authenticate
- * the sender, who MUST be local.
- * <p>
- * Sieve provides powerful email processing capabilities that if hijacked can
- * expose the mail of individuals and organisations to intruders.
- */
 @Experimental
 public class ManageSieveMailet extends GenericMailet implements MessageToCoreToMessage.HelpProvider {
     private static final Logger LOGGER = LoggerFactory.getLogger(ManageSieveMailet.class);
 
-    // Injected
     private SieveRepository sieveRepository = null;
-    // Injected
     private SieveParser sieveParser = null;
     private Authenticator authenticator;
     private MessageToCoreToMessage transcoder = null;
@@ -112,7 +70,6 @@ public class ManageSieveMailet extends GenericMailet implements MessageToCoreToM
     @Override
     public void init() throws MessagingException {
         super.init();
-        // Validate resources
         if (null == sieveParser) {
             throw new MessagingException("Missing resource \"sieveparser\"");
         }
@@ -132,7 +89,6 @@ public class ManageSieveMailet extends GenericMailet implements MessageToCoreToM
 
     @Override
     public void service(Mail mail) throws MessagingException {
-        // Sanity checks
         if (!mail.hasSender()) {
             LOGGER.error("Sender is null");
             return;
@@ -142,9 +98,7 @@ public class ManageSieveMailet extends GenericMailet implements MessageToCoreToM
             return;
         }
 
-        // Update the Session for the current mail and execute
         SettableSession session = new SettableSession();
-        // ManageSieve-over-mail has historically exposed STARTTLS through its virtual session.
         session.setStartTlsSupported(true);
         if (mail.getAttribute(Mail.SMTP_AUTH_USER).isPresent()) {
             session.setState(Session.State.AUTHENTICATED);
@@ -158,7 +112,6 @@ public class ManageSieveMailet extends GenericMailet implements MessageToCoreToM
             transcoder.execute(session, mail.getMessage()));
         mail.setState(Mail.GHOST);
         
-        // And tidy up
         clearCaches();
     }
 

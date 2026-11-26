@@ -55,9 +55,6 @@ import com.google.common.collect.ImmutableList;
  **/
 public class HasException extends GenericMatcher {
 
-    /**
-     * The class of the specified exception class to match
-     */
     private Class<? extends Throwable> exceptionClass;
 
     /**

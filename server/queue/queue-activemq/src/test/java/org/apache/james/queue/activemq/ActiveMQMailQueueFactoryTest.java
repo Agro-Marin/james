@@ -67,11 +67,6 @@ public class ActiveMQMailQueueFactoryTest {
         }
     }
 
-    /**
-     * Blob-based test is kept as a nested class but now uses standard Artemis JMS.
-     * BlobMessages are not supported in Artemis; this test exercises the same queue
-     * using ObjectMessage transport (the new default).
-     */
     @Nested
     @ExtendWith(BrokerExtension.class)
     public static class ActiveMQMailQueueFactoryBlobsTest implements MailQueueFactoryContract<ManageableMailQueue>, ManageableMailQueueFactoryContract {

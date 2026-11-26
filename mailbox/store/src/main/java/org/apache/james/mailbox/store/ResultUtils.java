@@ -132,7 +132,6 @@ public class ResultUtils {
             public void field(Field field) throws MimeException {
                 String fieldValue;
                 if (field instanceof RawField) {
-                    // check if we can access the body in the raw form so no unfolding was done under the hood
                     ByteSequence raw = field.getRaw();
                     int len = raw.length();
                     int off = ((RawField) field).getDelimiterIdx() + 1;
@@ -219,7 +218,6 @@ public class ResultUtils {
 
     private static Optional<MimePart> locate(int[] path, MailboxMessage message) throws IOException, MimeException {
         try (InputStream stream = message.getFullContent()) {
-            // A missing part has empty content, see http://markmail.org/message/2jconrj7scvdi5dj
             return MimePart.message(stream.readAllBytes()).locate(path);
         }
     }

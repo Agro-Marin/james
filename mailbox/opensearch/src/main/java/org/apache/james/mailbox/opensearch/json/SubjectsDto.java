@@ -58,7 +58,7 @@ public record SubjectsDto(@JsonValue Set<String> subjects) {
         for (char c : subject.toCharArray()) {
             if (c == '[') {
                 inBrackets = true;
-                current.setLength(0); // reset
+                current.setLength(0);
             } else if (c == ']') {
                 if (inBrackets) {
                     result.add(current.toString());

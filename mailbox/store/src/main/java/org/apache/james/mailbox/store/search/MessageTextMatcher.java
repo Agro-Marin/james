@@ -39,15 +39,6 @@ import org.slf4j.LoggerFactory;
 import com.google.common.collect.ImmutableList;
 import com.google.common.io.CharStreams;
 
-/**
- * Finds a string in a message's decoded textual parts (text/*, and a multipart's preamble and epilogue), and in its
- * header field values when asked.
- *
- * Replaces mime4j's MessageMatcher, which reports a match only once the character after it is read, so a string ending
- * a part that has no trailing line break is never found, and which restarts a failed partial match from the failing
- * character alone, so it misses "abac" in "ababac". A non-textual part is not searched: its bytes, decoded as
- * characters, are noise.
- */
 public class MessageTextMatcher {
     private static final Logger LOGGER = LoggerFactory.getLogger(MessageTextMatcher.class);
     private static final MimeConfig MIME_CONFIG = MimeConfig.custom()

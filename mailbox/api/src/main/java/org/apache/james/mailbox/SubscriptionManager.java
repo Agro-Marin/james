@@ -25,11 +25,6 @@ import org.apache.james.mailbox.exception.SubscriptionException;
 import org.apache.james.mailbox.model.MailboxPath;
 import org.reactivestreams.Publisher;
 
-/**
- * Subscribes mailboxes to users. This is only needed to implement if the Mailbox should be usable via
- * IMAP. For POP3 only you don't need this at all.
- * 
- */
 public interface SubscriptionManager extends RequestAware {
     /**
      * Subscribes the user in the session to the given mailbox.

@@ -19,10 +19,6 @@
 
 package org.apache.james.mpt.exception;
 
-/**
- * An exception which is thrown when the actual response from a server is
- * different from that expected.
- */
 public class InvalidServerResponseException extends Exception {
 
     private static final long serialVersionUID = 6489140960152710438L;

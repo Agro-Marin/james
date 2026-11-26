@@ -129,14 +129,8 @@ import org.slf4j.LoggerFactory;
 @Experimental
 public class BayesianAnalysis extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(BayesianAnalysis.class);
-    /**
-     * The JDBCUtil helper class
-     */
     private final JDBCUtil theJDBCUtil = new JDBCUtil();
 
-    /**
-     * The JDBCBayesianAnalyzer class that does all the work.
-     */
     private final JDBCBayesianAnalyzer analyzer = new JDBCBayesianAnalyzer();
 
     DataSource datasource;
@@ -158,14 +152,8 @@ public class BayesianAnalysis extends GenericMailet {
         return "BayesianAnalysis Mailet";
     }
 
-    /**
-     * Holds value of property maxSize.
-     */
     private int maxSize = 100000;
 
-    /**
-     * Holds value of property lastCorpusLoadTime.
-     */
     private long lastCorpusLoadTime;
 
     private SystemContext fs;
@@ -200,9 +188,6 @@ public class BayesianAnalysis extends GenericMailet {
         this.fs = fs;
     }
 
-    /**
-     * Sets lastCorpusLoadTime to System.currentTimeMillis().
-     */
     private void touchLastCorpusLoadTime() {
 
         this.lastCorpusLoadTime = System.currentTimeMillis();
@@ -281,12 +266,10 @@ public class BayesianAnalysis extends GenericMailet {
             MimeMessage message = mail.getMessage();
 
             if (ignoreLocalSender && isSenderLocal(mail)) {
-                // ignore the message if the sender is local
                 return;
             }
 
             String[] headerArray = message.getHeader(headerName);
-            // ignore the message if already analyzed
             if (headerArray != null && headerArray.length > 0) {
                 return;
             }
@@ -316,7 +299,6 @@ public class BayesianAnalysis extends GenericMailet {
                     LOGGER.debug(headerName + ": " + probabilityString + "; From: " + senderString + "; Recipient(s): " + getAddressesString(recipients));
                 }
 
-                // Check if we should tag the subject
                 if (tagSubject) {
                     appendToSubject(message, " [" + probabilityString + (probability > 0.9 ? " SPAM" : " spam") + "]");
                 }
@@ -340,7 +322,6 @@ public class BayesianAnalysis extends GenericMailet {
     void loadData(Connection conn) throws java.sql.SQLException {
 
         try {
-            // this is synchronized to avoid concurrent update of the corpus
             synchronized (JDBCBayesianAnalyzer.DATABASE_LOCK) {
                 analyzer.tokenCountsClear();
                 analyzer.loadHamNSpam(conn);
@@ -392,9 +373,6 @@ public class BayesianAnalysis extends GenericMailet {
         }
     }
 
-    /**
-     * Saves changes resetting the original message id.
-     */
     private void saveChanges(MimeMessage message) throws MessagingException {
         String messageId = message.getMessageID();
         message.saveChanges();

@@ -32,9 +32,6 @@ import org.apache.james.imap.decode.ImapRequestStreamLineReader;
 import org.junit.jupiter.api.Test;
 
 class IdRangeParseTest  {
-    /**
-     * Test for https://issues.apache.org/jira/browse/IMAP-212
-     */
     @Test
     void testRangeInRandomOrder() throws Exception {
         int val1 = 1;
@@ -59,7 +56,6 @@ class IdRangeParseTest  {
             ranges(rangeAsString(0, val1));
             fail("Expecting DecodingException");
         } catch (DecodingException e) {
-            // number smaller then 1 should not work
         }
 
 
@@ -67,7 +63,6 @@ class IdRangeParseTest  {
             ranges(rangeAsString(Long.MAX_VALUE, val1));
             fail("Expecting DecodingException");
         } catch (DecodingException e) {
-            // number smaller then 1 should not work
         }
 
         IdRange[] ranges2 = ranges(rangeAsString(ImapConstants.MIN_NZ_NUMBER, ImapConstants.MAX_NZ_NUMBER));

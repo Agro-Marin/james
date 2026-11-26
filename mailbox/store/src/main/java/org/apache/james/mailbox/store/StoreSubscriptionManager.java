@@ -42,9 +42,6 @@ import org.reactivestreams.Publisher;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Manages subscriptions for Users and Mailboxes.
- */
 public class StoreSubscriptionManager implements SubscriptionManager {
     private static final int INITIAL_SIZE = 32;
     
@@ -139,7 +136,6 @@ public class StoreSubscriptionManager implements SubscriptionManager {
         try {
             mapper.execute(Mapper.toTransaction(() -> mapper.delete(new Subscription(session.getUser(), mailbox.asEscapedString()))));
             if (mailbox.belongsTo(session)) {
-                // Legacy purposes, remove subscriptions created prior to the MailboxPath migration. Noops for those created after.
                 mapper.execute(Mapper.toTransaction(() -> mapper.delete(new Subscription(session.getUser(), mailbox.getName()))));
             }
         } catch (MailboxException e) {
@@ -168,6 +164,5 @@ public class StoreSubscriptionManager implements SubscriptionManager {
 
     @Override
     public void startProcessingRequest(MailboxSession session) {
-        // Do nothing        
     }
 }

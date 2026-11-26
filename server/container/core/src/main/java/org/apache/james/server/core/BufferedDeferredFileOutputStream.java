@@ -50,40 +50,19 @@ import org.apache.james.lifecycle.api.Disposable;
  */
 public class BufferedDeferredFileOutputStream extends ThresholdingOutputStream implements Disposable {
 
-    /**
-     * The output stream to which data will be written prior to the theshold
-     * being reached.
-     */
     private ByteArrayOutputStream memoryOutputStream;
 
 
-    /**
-     * The output stream to which data will be written at any given time. This
-     * will always be one of <code>memoryOutputStream</code> or
-     * <code>diskOutputStream</code>.
-     */
     private OutputStream currentOutputStream;
 
 
-    /**
-     * The file to which output will be directed if the threshold is exceeded.
-     */
     private File outputFile;
 
-    /**
-     * The temporary file prefix.
-     */
     private final String prefix;
 
-    /**
-     * The temporary file suffix.
-     */
     private final String suffix;
 
 
-    /**
-     * True when close() has been called successfully.
-     */
     private boolean closed = false;
 
     /**
@@ -238,9 +217,6 @@ public class BufferedDeferredFileOutputStream extends ThresholdingOutputStream i
      * @exception IOException if this stream is not yet closed or an error occurs.
      */
     public void writeTo(final OutputStream out) throws IOException {
-        // we may only need to check if this is closed if we are working with a file
-        // but we should force the habit of closing wether we are working with
-        // a file or memory.
         if (!closed) {
             throw new IOException("Stream not closed");
         }
@@ -259,7 +235,6 @@ public class BufferedDeferredFileOutputStream extends ThresholdingOutputStream i
 
     @Override
     public void dispose() {
-        // Fasten GC of the big byte array
         memoryOutputStream = null;
     }
 }

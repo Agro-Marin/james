@@ -35,24 +35,11 @@ import java.util.Arrays;
 
 import org.junit.Test;
 
-/**
- * Copied from DeferredFileOutputStreamTest of commons-io
- */
 public class BufferedDeferredFileOutputStreamTest {
-    /**
-     * The test data as a string (which is the simplest form).
-     */
     private final String testString = "0123456789";
 
-    /**
-     * The test data as a byte array, derived from the string.
-     */
     private final byte[] testBytes = testString.getBytes();
 
-    /**
-     * Tests the case where the amount of data falls below the threshold, and
-     * is therefore confined to memory.
-     */
     @Test
     public void testBelowThreshold() {
         final BufferedDeferredFileOutputStream dfos =
@@ -70,11 +57,6 @@ public class BufferedDeferredFileOutputStreamTest {
         assertTrue(Arrays.equals(resultBytes, testBytes));
     }
 
-    /**
-     * Tests the case where the amount of data is exactly the same as the
-     * threshold. The behavior should be the same as that for the amount of
-     * data being below (i.e. not exceeding) the threshold.
-     */
     @Test
     public void testAtThreshold() {
         final BufferedDeferredFileOutputStream dfos =
@@ -92,16 +74,10 @@ public class BufferedDeferredFileOutputStreamTest {
         assertTrue(Arrays.equals(resultBytes, testBytes));
     }
 
-    /**
-     * Tests the case where the amount of data exceeds the threshold, and is
-     * therefore written to disk. The actual data written to disk is verified,
-     * as is the file itself.
-     */
     @Test
     public void testAboveThreshold() {
         final File testFile = new File("testAboveThreshold.dat");
 
-        // Ensure that the test starts from a clean base.
         testFile.delete();
 
         final BufferedDeferredFileOutputStream dfos =
@@ -117,20 +93,13 @@ public class BufferedDeferredFileOutputStreamTest {
 
         verifyResultFile(testFile);
 
-        // Ensure that the test starts from a clean base.
         testFile.delete();
     }
 
-    /**
-     * Tests the case where there are multiple writes beyond the threshold, to
-     * ensure that the <code>thresholdReached()</code> method is only called
-     * once, as the threshold is crossed for the first time.
-     */
     @Test
     public void testThresholdReached() {
         final File testFile = new File("testThresholdReached.dat");
 
-        // Ensure that the test starts from a clean base.
         testFile.delete();
 
         final BufferedDeferredFileOutputStream dfos =
@@ -151,19 +120,14 @@ public class BufferedDeferredFileOutputStreamTest {
 
         verifyResultFile(testFile);
 
-        // Ensure that the test starts from a clean base.
         testFile.delete();
     }
 
 
-    /**
-     * Test whether writeTo() properly writes small content.
-     */
     @Test
     public void testWriteToSmall() {
         final File testFile = new File("testWriteToMem.dat");
         final ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        // Ensure that the test starts from a clean base.
         testFile.delete();
 
         final BufferedDeferredFileOutputStream dfos =
@@ -178,7 +142,6 @@ public class BufferedDeferredFileOutputStreamTest {
                 dfos.writeTo(baos);
                 fail("Should not have been able to write before closing");
             } catch (final IOException ioe) {
-                // ok, as expected
             }
 
             dfos.close();
@@ -192,14 +155,10 @@ public class BufferedDeferredFileOutputStreamTest {
         testFile.delete();
     }
 
-    /**
-     * Test whether writeTo() properly writes large content.
-     */
     @Test
     public void testWriteToLarge() {
         final File testFile = new File("testWriteToFile.dat");
         final ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        // Ensure that the test starts from a clean base.
         testFile.delete();
 
         final BufferedDeferredFileOutputStream dfos =
@@ -214,7 +173,6 @@ public class BufferedDeferredFileOutputStreamTest {
                 dfos.writeTo(baos);
                 fail("Should not have been able to write before closeing");
             } catch (final IOException ioe) {
-                // ok, as expected
             }
 
             dfos.close();
@@ -228,9 +186,6 @@ public class BufferedDeferredFileOutputStreamTest {
         testFile.delete();
     }
 
-    /**
-     * Test specifying a temporary file and the threshold not reached.
-     */
     @Test
     public void testTempFileBelowThreshold() {
 
@@ -249,9 +204,6 @@ public class BufferedDeferredFileOutputStreamTest {
         assertNull("Check file is null-B", dfos.getFile());
     }
 
-    /**
-     * Test specifying a temporary file and the threshold is reached.
-     */
     @Test
     public void testTempFileAboveThreshold() {
 
@@ -275,13 +227,9 @@ public class BufferedDeferredFileOutputStreamTest {
 
         verifyResultFile(dfos.getFile());
 
-        // Delete the temporary file.
         dfos.getFile().delete();
     }
 
-    /**
-     * Test specifying a temporary file and the threshold is reached.
-     */
     @Test
     public void testTempFileAboveThresholdPrefixOnly() {
 
@@ -301,11 +249,10 @@ public class BufferedDeferredFileOutputStreamTest {
         assertNotNull("Check file not null", dfos.getFile());
         assertTrue("Check file exists", dfos.getFile().exists());
         assertTrue("Check prefix", dfos.getFile().getName().startsWith(prefix));
-        assertTrue("Check suffix", dfos.getFile().getName().endsWith(".tmp")); // ".tmp" is default
+        assertTrue("Check suffix", dfos.getFile().getName().endsWith(".tmp"));
 
         verifyResultFile(dfos.getFile());
 
-        // Delete the temporary file.
         dfos.getFile().delete();
     }
 
@@ -323,7 +270,6 @@ public class BufferedDeferredFileOutputStreamTest {
             (new BufferedDeferredFileOutputStream(testBytes.length - 5, prefix, suffix)).close();
             fail("Expected IllegalArgumentException ");
         } catch (final IllegalArgumentException e) {
-            // expected
         }
     }
 
@@ -347,7 +293,6 @@ public class BufferedDeferredFileOutputStreamTest {
             try {
                 fis.close();
             } catch (final IOException e) {
-                // Ignore an exception on close
             }
         } catch (final FileNotFoundException e) {
             fail("Unexpected FileNotFoundException");

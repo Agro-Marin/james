@@ -38,9 +38,6 @@ import org.apache.james.mailbox.model.MailboxACL;
 
 import com.google.common.base.CharMatcher;
 
-/**
- * SETACL Parser
- */
 public class SetACLCommandParser extends AbstractImapCommandParser {
 
     @Inject
@@ -82,10 +79,8 @@ public class SetACLCommandParser extends AbstractImapCommandParser {
         }
         try {
             if (CharMatcher.anyOf("" + MailboxACL.ADD_RIGHTS_MARKER + MailboxACL.REMOVE_RIGHTS_MARKER).matches(editModeAndRights.charAt(0))) {
-                // first character is the edit mode, to be excluded here
                 return MailboxACL.Rfc4314Rights.deserialize(editModeAndRights.substring(1));
             } else {
-                // no edit mode
                 return MailboxACL.Rfc4314Rights.deserialize(editModeAndRights);
             }
         } catch (UnsupportedRightException e) {

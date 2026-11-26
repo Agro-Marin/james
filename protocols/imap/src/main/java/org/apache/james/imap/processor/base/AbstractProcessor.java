@@ -88,8 +88,5 @@ public abstract class AbstractProcessor<M extends ImapMessage> implements ImapPr
      */
     protected abstract Mono<Void> doProcess(M acceptableMessage, Responder responder, ImapSession session);
 
-    /**
-     * Add request specific information to the MDC, for contextual logging
-     */
     protected abstract MDCBuilder mdc(M message);
 }

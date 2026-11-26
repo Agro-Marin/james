@@ -27,22 +27,11 @@ import com.datastax.oss.driver.api.core.config.DefaultDriverOption;
 import com.datastax.oss.driver.api.core.config.DriverExecutionProfile;
 
 public interface JamesExecutionProfiles {
-    /**
-     * James' application configuration allows for some operation to choose
-     * or not to enable LWTs.
-     *
-     * When LWTs are enabled underlying DAOs will use LWT execution profiles.
-     */
     enum ConsistencyChoice {
-        WEAK, // DAO should use default execution profile
-        STRONG // DAO should use LWT execution profile
+        WEAK,
+        STRONG
     }
 
-    /**
-     * Applied for SERIAL reads.
-     *
-     * This profile can allow, amongst other, to choose between SERIAL and LOCAL_SERIAL consistency level.
-     */
     static DriverExecutionProfile getLWTProfile(CqlSession session) {
         DriverExecutionProfile executionProfile = session.getContext().getConfig().getProfiles().get("LWT");
         return Optional.ofNullable(executionProfile)
@@ -55,13 +44,6 @@ public interface JamesExecutionProfiles {
             .withString(DefaultDriverOption.REQUEST_SERIAL_CONSISTENCY, DefaultConsistencyLevel.SERIAL.name());
     }
 
-    /**
-     * Applied for Caching related data.
-     *
-     * Can be used to set either ONE or LOCAL_ONE consistency level.
-     *
-     * If missing (inconsistency) the data can safely and automatically be recomputed from the main data source.
-     */
     static DriverExecutionProfile getCachingProfile(CqlSession session) {
         DriverExecutionProfile executionProfile = session.getContext().getConfig().getProfiles().get("CACHING");
         return Optional.ofNullable(executionProfile)
@@ -73,14 +55,6 @@ public interface JamesExecutionProfiles {
             .withString(DefaultDriverOption.REQUEST_CONSISTENCY, DefaultConsistencyLevel.ONE.name());
     }
 
-    /**
-     * For idempotent data (nether updated / deleted while referenced), we can downgrade the consistency level
-     * to ONE and implement a fallback to QUORUM on missing data (inconsistency).
-     *
-     * This optional behaviour is based on the fact that data is generally well replicated.
-     *
-     * Can be used to set either ONE or LOCAL_ONE consistency level.
-     */
     static DriverExecutionProfile getOptimisticConsistencyLevelProfile(CqlSession session) {
         DriverExecutionProfile executionProfile = session.getContext().getConfig().getProfiles().get("OPTIMISTIC_CONSISTENCY_LEVEL");
         return Optional.ofNullable(executionProfile)
@@ -92,9 +66,6 @@ public interface JamesExecutionProfiles {
             .withString(DefaultDriverOption.REQUEST_CONSISTENCY, DefaultConsistencyLevel.LOCAL_ONE.name());
     }
 
-    /**
-     * Applied for large background queries, EG applied for large entity listings upon tasks.
-     */
     static DriverExecutionProfile getBatchProfile(CqlSession session) {
         DriverExecutionProfile executionProfile = session.getContext().getConfig().getProfiles().get("BATCH");
         return Optional.ofNullable(executionProfile)
@@ -106,9 +77,6 @@ public interface JamesExecutionProfiles {
             .withLong(DefaultDriverOption.REQUEST_TIMEOUT, 3600000);
     }
 
-    /**
-     * Table creation
-     */
     static DriverExecutionProfile getTableCreationProfile(CqlSession session) {
         DriverExecutionProfile executionProfile = session.getContext().getConfig().getProfiles().get("TABLE_CREATION");
         return Optional.ofNullable(executionProfile)

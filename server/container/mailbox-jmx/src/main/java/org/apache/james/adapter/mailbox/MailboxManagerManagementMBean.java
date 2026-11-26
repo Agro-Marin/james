@@ -22,9 +22,6 @@ import java.util.List;
 
 import org.apache.james.mailbox.model.MailboxId;
 
-/**
- * JMX MBean for Mailbox management
- */
 public interface MailboxManagerManagementMBean {
 
     /**

@@ -33,9 +33,6 @@ import org.slf4j.LoggerFactory;
  */
 final class StageableMethod extends AbstractBasicStageable<Object> {
 
-    /**
-     * The method to be invoked to stage resources.
-     */
     private final Method stageMethod;
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DefaultStager.class);

@@ -31,17 +31,6 @@ import org.apache.mailet.base.GenericMatcher;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * <p>
- * Checks if the mail has a temporary remote delivery failure attribute set to false (meaning it's a temporary error)
- * </p>
- *
- * Example:
- *
- * <pre><code>
- * &lt;mailet match=&quot;IsRemoteDeliveryTemporaryError&quot; class=&quot;&lt;any-class&gt;&quot;/&gt;
- * </code></pre>
- */
 public class IsRemoteDeliveryTemporaryError extends GenericMatcher {
     @Override
     public Collection<MailAddress> match(Mail mail) {

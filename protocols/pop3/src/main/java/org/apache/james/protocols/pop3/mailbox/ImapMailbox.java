@@ -22,9 +22,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
 
-/**
- * An IMAP Mailbox adapter which is used in POP3 to retrieve messages
- */
 @Deprecated
 public abstract class ImapMailbox implements Mailbox {
 
@@ -52,9 +49,6 @@ public abstract class ImapMailbox implements Mailbox {
         return this.getMessage(Long.parseLong(uid));
     }
 
-    /**
-     * Remove the messages with the given uids
-     */
     public abstract void remove(long... uids) throws IOException;
 
     @Override

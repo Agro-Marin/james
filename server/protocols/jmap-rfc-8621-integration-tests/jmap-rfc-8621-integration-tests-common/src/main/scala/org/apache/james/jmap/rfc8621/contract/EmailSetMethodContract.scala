@@ -1616,9 +1616,6 @@ trait EmailSetMethodContract {
 
   @Test
   def createShouldFailWhenInsertRightIsRemovedByANegativeAclEntry(server: GuiceJamesServer): Unit = {
-    // Regression guard: unlike ACL mutation/visibility, Email/set gates on EFFECTIVE rights.
-    // Bob holds a raw positive Insert right negated by an IMAP-style negative ACL entry ("-bob i"),
-    // so his effective Insert is false and he must not be able to append into the delegated mailbox.
     val andrePath = MailboxPath.inbox(andreUsername)
     val mailboxId = server.getProbe(classOf[MailboxProbeImpl]).createMailbox(andrePath)
 
@@ -1661,14 +1658,12 @@ trait EmailSetMethodContract {
       .body
       .asString
 
-    // The message must not have been created in the delegated mailbox...
     assertThatJson(response)
       .inPath("methodResponses[0][1].notCreated.aaaaaa")
       .isObject
     assertThatJson(response)
       .inPath("methodResponses[0][1].created")
       .isAbsent()
-    // ...and must not be retrievable.
     assertThatJson(response)
       .inPath("methodResponses[1][1].list")
       .isEqualTo("[]")
@@ -5731,8 +5726,6 @@ trait EmailSetMethodContract {
 
   @Test
   def shouldNotUpdateInDelegatedMailboxesWhenWriteRightIsRemovedByANegativeAclEntry(server: GuiceJamesServer): Unit = {
-    // Regression guard: Email/set update gates on EFFECTIVE rights. Bob holds a raw positive Write
-    // right negated by an IMAP-style negative ACL entry, so updating keywords must be rejected.
     val andreMailbox: String = "andrecustom"
     val andrePath = MailboxPath.forUser(andreUsername, andreMailbox)
     server.getProbe(classOf[MailboxProbeImpl]).createMailbox(andrePath)
@@ -6729,8 +6722,6 @@ trait EmailSetMethodContract {
 
   @Test
   def emailSetDestroyShouldFailWhenDeleteRightIsRemovedByANegativeAclEntry(server: GuiceJamesServer): Unit = {
-    // Regression guard: Email/set destroy gates on EFFECTIVE rights. Bob holds a raw positive
-    // DeleteMessages right negated by an IMAP-style negative ACL entry, so destroy must be rejected.
     val mailboxProbe = server.getProbe(classOf[MailboxProbeImpl])
 
     val andreMailbox: String = "andrecustom"
@@ -6777,7 +6768,6 @@ trait EmailSetMethodContract {
       .body
       .asString
 
-    // The destroy is rejected...
     assertThatJson(response)
       .inPath("methodResponses[0][1].notDestroyed")
       .isEqualTo(
@@ -6787,7 +6777,6 @@ trait EmailSetMethodContract {
            |    "description": "Cannot find message with messageId: ${messageId.serialize}"
            |  }
            |}""".stripMargin)
-    // ...and the message is still there (Bob keeps the Read right).
     assertThatJson(response)
       .inPath("methodResponses[1][1].list")
       .isEqualTo(s"""[{ "id": "${messageId.serialize}" }]""")
@@ -6875,7 +6864,6 @@ trait EmailSetMethodContract {
           buildTestMessage))
       .getMessageId
 
-    // Move message from mailbox to anotherMailbox
     server.getProbe(classOf[JmapGuiceProbe])
       .setInMailboxes(messageId, bobUsername, anotherMailboxId)
 

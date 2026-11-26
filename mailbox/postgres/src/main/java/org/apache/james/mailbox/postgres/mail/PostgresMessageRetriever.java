@@ -67,7 +67,7 @@ public class PostgresMessageRetriever {
 
         @Override
         public Flux<Pair<SimpleMailboxMessage.Builder, Record>> doRetrieve(Flux<Pair<SimpleMailboxMessage.Builder, Record>> chain) {
-            return chain.collectList()  // convert to list to avoid hanging the database connection with Jooq
+            return chain.collectList()
                 .flatMapMany(list -> drain(list)
                     .flatMapSequential(pair -> Mono.fromCallable(() -> toMap(pair.getRight().get(ATTACHMENT_METADATA)))
                         .flatMap(this::getAttachments)
@@ -77,8 +77,6 @@ public class PostgresMessageRetriever {
                         }).switchIfEmpty(Mono.just(pair))));
         }
 
-        // The list must not keep a row once it is handed on: the content retriever then sets the message's content on
-        // the row's builder, and a list holding every row would hold every message of the fetch in memory at once
         private static <T> Flux<T> drain(List<T> list) {
             Queue<T> queue = new ArrayDeque<>(list);
             list.clear();

@@ -49,13 +49,6 @@ import reactor.core.publisher.Mono;
 
 public class DockerCassandra {
 
-    /**
-     * James uses a non privileged Cassandra user(role) in testing. To be able to do that, the non privileged user needs to be
-     * prepared along with a created keyspace.
-     *
-     * This process is done by using the default user provided by docker cassandra, it has the capability of creating roles,
-     * keyspaces, and granting permissions to those entities.
-     */
     public static class CassandraResourcesManager implements Closeable {
         private static final String CASSANDRA_SUPER_USER = "cassandra";
         private static final String CASSANDRA_SUPER_USER_PASSWORD = "cassandra";
@@ -114,11 +107,7 @@ public class DockerCassandra {
      * @return a string to append to image names in order to avoid conflict with concurrent builds
      */
     private static String buildSpecificImageDiscriminator() {
-        // If available try to access the image shared by all maven projects
-        // This avoids rebuilding one for each maven surefire fork.
-        // BUILD_ID should be set by the execution context, here JenkinsFile
         return getFixedBuildId()
-            // Default to an image discriminator specific to this JVM
             .orElse(UUID.randomUUID().toString());
     }
 

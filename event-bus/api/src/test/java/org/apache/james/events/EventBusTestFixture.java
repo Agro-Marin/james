@@ -282,7 +282,6 @@ public interface EventBusTestFixture {
     List<Group> ALL_GROUPS = ImmutableList.of(GROUP_A, GROUP_B, GROUP_C);
 
     java.time.Duration DEFAULT_FIRST_BACKOFF = java.time.Duration.ofMillis(5);
-    //Retry backoff configuration for testing with a shorter first backoff to accommodate the shorter retry interval in tests
     RetryBackoffConfiguration RETRY_BACKOFF_CONFIGURATION = RetryBackoffConfiguration.builder()
         .maxRetries(3)
         .firstBackoff(DEFAULT_FIRST_BACKOFF)

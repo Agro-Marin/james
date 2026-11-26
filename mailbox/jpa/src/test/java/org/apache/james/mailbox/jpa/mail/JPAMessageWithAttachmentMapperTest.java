@@ -65,7 +65,6 @@ class JPAMessageWithAttachmentMapperTest extends MessageWithAttachmentMapperTest
         MessageAttachmentMetadata attachmentMetadata = messageWith1Attachment.getAttachments().get(0);
         List<MessageAttachmentMetadata> messageAttachments = retrievedMessageIterator.next().getAttachments();
 
-        // JPA does not support MessageId
         assertThat(messageAttachments)
             .extracting(MessageAttachmentMetadata::getAttachment)
             .extracting("attachmentId", "size", "type")
@@ -97,7 +96,6 @@ class JPAMessageWithAttachmentMapperTest extends MessageWithAttachmentMapperTest
         MessageAttachmentMetadata attachmentMetadata2 = messageWith2Attachments.getAttachments().get(1);
         List<MessageAttachmentMetadata> messageAttachments = retrievedMessageIterator.next().getAttachments();
 
-        // JPA does not support MessageId
         assertThat(messageAttachments)
             .extracting(MessageAttachmentMetadata::getAttachment)
             .extracting("attachmentId", "size", "type")
@@ -124,7 +122,6 @@ class JPAMessageWithAttachmentMapperTest extends MessageWithAttachmentMapperTest
         saveMessages();
         MessageMapper.FetchType fetchType = MessageMapper.FetchType.FULL;
 
-        // JPA does not support MessageId
         MessageAssert.assertThat(messageMapper.findInMailbox(attachmentsMailbox, MessageRange.one(messageWith1Attachment.getUid()), fetchType, LIMIT).next())
             .isEqualToWithoutAttachment(messageWith1Attachment, fetchType);
     }

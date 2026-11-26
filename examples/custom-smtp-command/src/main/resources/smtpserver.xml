@@ -19,7 +19,6 @@
   under the License.
  -->
 
-<!-- Demonstrate how to configure custom hooks -->
 
 <smtpservers>
     <smtpserver enabled="true">

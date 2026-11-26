@@ -40,15 +40,9 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles HELO command
- */
 public class HeloCmdHandler extends AbstractHookableCmdHandler<HeloHook> {
 
     private static final String COMMAND_NAME = "HELO";
-    /**
-     * The name of the command handled by the command handler
-     */
     private static final Collection<String> COMMANDS = ImmutableSet.of(COMMAND_NAME);
 
     private static final Response DOMAIN_REQUIRED =  new SMTPResponse(SMTPRetCode.SYNTAX_ERROR_ARGUMENTS,
@@ -99,7 +93,6 @@ public class HeloCmdHandler extends AbstractHookableCmdHandler<HeloHook> {
         if (parameters == null) {
             return DOMAIN_REQUIRED;
         } else {
-            // store provided name
             session.setAttachment(SMTPSession.CURRENT_HELO_NAME, parameters, State.Connection);
             return null;
         }

@@ -37,42 +37,12 @@ import org.apache.mailet.Mail;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * <p>
- * This MessageHandler could be used to check message against spamd before
- * accept the email. So its possible to reject a message on smtplevel if a
- * configured hits amount is reached. The handler add the follow attributes to
- * the mail object:
- * 
- * <pre>
- * <code>
- * org.apache.james.spamassassin.status - Holds the status
- * org.apache.james.spamassassin.flag - Holds the flag
- * </code>
- * </pre>
- * 
- * </p>
- * <p>
- * Sample Configuration:
- * 
- * <pre>
- * &lt;handler class="org.apache.james.smtpserver.SpamAssassinHandler"&gt;
- *   &lt;spamdRejectionHits&gt;15.0&lt;/spamdRejectionHits&gt;
- *   &lt;checkAuthNetworks&gt;false&lt;/checkAuthNetworks&gt;
- * &lt;/handler&gt;
- * </pre>
- * 
- * </p>
- */
 public class SpamAssassinHandler implements JamesMessageHook, ProtocolHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(SpamAssassinHandler.class);
 
     private final MetricFactory metricFactory;
     private final SpamAssassinConfiguration spamAssassinConfiguration;
 
-    /**
-     * The hits on which the message get rejected
-     */
     private double spamdRejectionHits = 0.0;
 
     @Inject
@@ -99,21 +69,16 @@ public class SpamAssassinHandler implements JamesMessageHook, ProtocolHandler {
             SpamAssassinInvoker sa = new SpamAssassinInvoker(metricFactory, spamAssassinConfiguration.getHost().getHostName(), spamAssassinConfiguration.getHost().getPort());
             SpamAssassinResult result = sa.scanMail(message);
 
-            // Add the headers
             result.getHeadersAsAttributes().forEach(mail::setAttribute);
 
-            // Check if rejectionHits was configured
             if (spamdRejectionHits > 0) {
                 try {
                     double hits = Double.parseDouble(result.getHits());
 
-                    // if the hits are bigger the rejectionHits reject the
-                    // message
                     if (spamdRejectionHits <= hits) {
                         String buffer = "Rejected message from " + session.getAttachment(SMTPSession.SENDER, State.Transaction).toString() + " from host " + session.getRemoteAddress().getHostName() + " (" + session.getRemoteAddress().getAddress().getHostAddress() + ") This message reach the spam hits treshold. Required rejection hits: " + spamdRejectionHits + " hits: " + hits;
                         LOGGER.info(buffer);
 
-                        // Message reject .. abort it!
                         return HookResult.builder()
                             .hookReturnCode(HookReturnCode.deny())
                             .smtpDescription(DSNStatus.getStatus(DSNStatus.PERMANENT, DSNStatus.SECURITY_OTHER)
@@ -121,7 +86,6 @@ public class SpamAssassinHandler implements JamesMessageHook, ProtocolHandler {
                             .build();
                     }
                 } catch (NumberFormatException e) {
-                    // hits unknown
                 }
             }
         } catch (MessagingException e) {

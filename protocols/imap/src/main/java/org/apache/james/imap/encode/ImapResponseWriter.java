@@ -23,14 +23,6 @@ import java.io.IOException;
 
 import org.apache.james.imap.message.Literal;
 
-/**
- * <p>
- * Writes IMAP response.
- * </p>
- * <p>
- * Factors out basic IMAP reponse writing operations from higher level ones.
- * </p>
- */
 public interface ImapResponseWriter {
 
     /**

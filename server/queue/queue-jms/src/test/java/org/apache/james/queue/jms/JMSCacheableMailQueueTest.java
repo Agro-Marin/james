@@ -46,7 +46,6 @@ public class JMSCacheableMailQueueTest implements DelayedManageableMailQueueCont
 
     @BeforeEach
     void setUp(EmbeddedActiveMQ broker, MailQueueMetricExtension.MailQueueMetricTestSystem metricTestSystem) {
-        // Use InVM transport - broker ID matches BrokerExtension instance counter
         ActiveMQConnectionFactory connectionFactory = new ActiveMQConnectionFactory("vm://0");
         connectionFactory.setConsumerWindowSize(0);
         RawMailQueueItemDecoratorFactory mailQueueItemDecoratorFactory = new RawMailQueueItemDecoratorFactory();

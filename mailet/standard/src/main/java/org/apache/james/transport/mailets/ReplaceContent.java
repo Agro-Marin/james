@@ -32,55 +32,6 @@ import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Replace text contents
- * <p>This mailet allow to specific regular expression to replace text in subject and content.
- * 
- * <p>
- * Each expression is defined as:
- * <code>/REGEX_PATTERN/SUBSTITUTION_PATTERN/FLAGS/</code>
- * </p>
- * 
- * <p>
- * <code>REGEX_PATTERN</code> is a regex used for the match<br>
- * <code>SUBSTITUTION_PATTERN</code> is a substitution pattern<br>
- * <code>FLAGS</code> flags supported for the pattern:<br>
- *   i: case insensitive<br>
- *   m: multi line<br>
- *   x: extended (N/A)<br>
- *   r: repeat - keep matching until a substitution is possible<br>
- * </p>
- * 
- * <p>To identify subject and body pattern we use the tags &lt;subjectPattern&gt; and &lt;bodyPattern&gt;</p>
- *
- * <p>
- * Rules can be specified in external files.
- * Lines must be CRLF terminated and lines starting with # are considered commments.
- * Tags used to include external files are &lt;subjectPatternFile&gt; and 
- * &lt;bodyPatternFile&gt;
- * If file path starts with # then the file is loaded as a reasource.
- * </p>
- * 
- * <p>
- * Use of both files and direct patterns at the same time is allowed.
- * </p>
- * 
- * <p>
- * This mailet allow also to enforce the resulting charset for messages processed, when a replacement has been done.
- * To do that the tag &lt;charset&gt; must be specified.
- * </p>
- * 
- * <p>
- * NOTE:
- * Regexp rules must be escaped by regexp excaping rules and applying this 2 additional rules:<br>
- * - "/" char inside an expression must be prefixed with "\":
- *   e.g: "/\//-//" replaces "/" with "-"<br>
- * - when the rules are specified using &lt;subjectPattern&gt; or &lt;bodyPattern&gt; and
- *   "/,/" has to be used in a pattern string it must be prefixed with a "\".
- *   E.g: "/\/\/,//" replaces "/" with "," (the rule would be "/\//,//" but the "/,/" must
- *   be escaped.<br>
- * </p>
- */
 public class ReplaceContent extends GenericMailet {
 
     private static final String PARAMETER_NAME_SUBJECT_PATTERN = "subjectPattern";

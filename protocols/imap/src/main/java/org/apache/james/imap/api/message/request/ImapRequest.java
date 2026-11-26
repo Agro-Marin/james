@@ -23,9 +23,6 @@ import org.apache.james.imap.api.ImapCommand;
 import org.apache.james.imap.api.ImapMessage;
 import org.apache.james.imap.api.Tag;
 
-/**
- * The actual Imap request
- */
 public interface ImapRequest extends ImapMessage {
 
     /**

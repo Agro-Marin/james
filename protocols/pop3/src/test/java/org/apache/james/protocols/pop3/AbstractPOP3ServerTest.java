@@ -141,7 +141,6 @@ public abstract class AbstractPOP3ServerTest {
             assertThat(mInfo.size).isEqualTo((int) MESSAGE1.meta.getSize());
             assertThat(mInfo.number).isEqualTo(1);
 
-            // try to retrieve message that not exist
             mInfo = client.listMessage(10);
             assertThat(mInfo).isNull();
 
@@ -156,7 +155,6 @@ public abstract class AbstractPOP3ServerTest {
             assertThat(mInfo.identifier).isEqualTo(identifier + "-" + MESSAGE1.meta.getUid());
             assertThat(mInfo.number).isEqualTo(1);
 
-            // try to retrieve message that not exist
             mInfo = client.listUniqueIdentifier(10);
             assertThat(mInfo).isNull();
 
@@ -191,12 +189,10 @@ public abstract class AbstractPOP3ServerTest {
             checkMessage(MESSAGE1, reader);
             reader.close();
             
-            // does not exist
             reader = client.retrieveMessage(10);
             assertThat(reader).isNull();
             
             
-            // delete and check for the message again, should now be deleted
             assertThat(client.deleteMessage(1)).isTrue();
             reader = client.retrieveMessage(1);
             assertThat(reader).isNull();
@@ -238,11 +234,9 @@ public abstract class AbstractPOP3ServerTest {
             checkMessage(MESSAGE2, reader,1);
             reader.close();
             
-            // does not exist
             reader = client.retrieveMessageTop(10,100);
             assertThat(reader).isNull();
             
-            // delete and check for the message again, should now be deleted
             assertThat(client.deleteMessage(1)).isTrue();
             reader = client.retrieveMessageTop(1, 1000);
             assertThat(reader).isNull();
@@ -290,7 +284,6 @@ public abstract class AbstractPOP3ServerTest {
             info = client.listMessages();
             assertThat(info.length).isEqualTo(0);
             
-            // logout so the messages get expunged
             assertThat(client.logout()).isTrue();
 
             client.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
@@ -356,7 +349,6 @@ public abstract class AbstractPOP3ServerTest {
             assertThat(client.deleteMessage(1)).isTrue();
             assertThat(client.listMessages().length).isEqualTo(0);
             
-            // call RSET. After this the deleted mark should be removed again
             assertThat(client.reset()).isTrue();
             assertThat(client.listMessages().length).isEqualTo(1);
 
@@ -462,7 +454,6 @@ public abstract class AbstractPOP3ServerTest {
             client.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
             String welcomeMessage = client.getReplyString();
             
-            // check for valid syntax that include all info needed for APOP
             assertThat(welcomeMessage.trim()).matches(Pattern.compile("\\+OK \\<-?[0-9A-Fa-f]+\\.\\d+@.+\\> .+"));
             
             assertThat(client.sendCommand("APOP invalid invalid")).isEqualTo(POP3Reply.ERROR);

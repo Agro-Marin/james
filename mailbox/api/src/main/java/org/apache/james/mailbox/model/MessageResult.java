@@ -32,33 +32,6 @@ import org.apache.james.mailbox.ModSeq;
 import org.apache.james.mailbox.exception.MailboxException;
 
 
-/**
- * <p>
- * Used to get specific information about a Message without dealing with a
- * MimeMessage instance. Demanded information can be requested by binary
- * combining the constants.
- * </p>
- * 
- * <p>
- * I came to the Idea of the MessageResult because there are many possible
- * combinations of different requests (uid, msn, MimeMessage, Flags).
- * </p>
- * <p>
- * e.g. I want to have all uids, msns and flags of all messages. (a common IMAP
- * operation) Javamail would do it that way:
- * <ol>
- * <li>get all Message objects (Message[])</li>
- * <li>call Message.getMessageNumber()</li>
- * <li>call Message.getFlags()</li>
- * <li>call Folder.getUid(Message)</li>
- * </ol>
- * <p>
- * This means creating a lazy-loading MimeMessage instance. </br> So why don't
- * call getMessages(MessageResult.UID | MessageResult.MSN |
- * MessageResult.FLAGS)? This would leave a lot of room for the implementation
- * to optimize
- * </p>
- */
 
 public interface MessageResult extends Comparable<MessageResult> {
     MessageId getMessageId();
@@ -161,11 +134,6 @@ public interface MessageResult extends Comparable<MessageResult> {
     
     Headers getHeaders() throws MailboxException;
 
-    /**
-     * Returns the list of loaded attachments depending on the fetchType.
-     *
-     * These attachments will be loaded only for Full
-     */
     List<MessageAttachmentMetadata> getLoadedAttachments() throws MailboxException;
 
 }

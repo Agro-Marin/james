@@ -85,7 +85,6 @@ public interface TaskManagerContract {
         TaskId id = taskManager.submit(new MemoryReferenceTask(() -> {
             waitForTaskToBeLaunched.countDown();
             waitingForResultLatch.await();
-            //We sleep to handover the CPU to the scheduler
             Thread.sleep(1);
             count.incrementAndGet();
             return Task.Result.COMPLETED;
@@ -108,7 +107,6 @@ public interface TaskManagerContract {
         try {
             awaitUntilTaskHasStatus(id, TaskManager.Status.CANCELLED, taskManager);
         } catch (Exception e) {
-            //Should timeout
         }
         assertThat(taskManager.getExecutionDetails(id).getStatus()).isEqualTo(TaskManager.Status.COMPLETED);
     }
@@ -124,7 +122,6 @@ public interface TaskManagerContract {
         try {
             awaitUntilTaskHasStatus(id, TaskManager.Status.CANCELLED, taskManager);
         } catch (Exception e) {
-            //Should timeout
         }
         assertThat(taskManager.getExecutionDetails(id).getStatus()).isEqualTo(TaskManager.Status.FAILED);
     }

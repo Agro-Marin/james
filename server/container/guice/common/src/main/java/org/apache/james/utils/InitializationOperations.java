@@ -52,12 +52,6 @@ public class InitializationOperations {
             .collect(Collectors.toSet());
     }
 
-    /**
-     * Locate configuration performer for this class.
-     *
-     * We reorder the performer so that one class requirements are always satisfied (startable order is wrong for
-     * provisioned instances...)
-     */
     private Stream<InitializationOperation> configurationPerformerFor(Class<?> startable) {
         return initializationOperations.stream()
                 .filter(x -> startable.isAssignableFrom(x.forClass()))

@@ -120,7 +120,6 @@ public class BasicChannelInboundHandler extends ChannelInboundHandlerAdapter imp
                     resultHandler.onResponse(session, response, executionTime, cHandler);
                 }
                 if (response != null) {
-                    // TODO: This kind of sucks but I was able to come up with something more elegant here
                     ((ProtocolSessionImpl) session).getProtocolTransport().writeResponse(response, session);
                 }
             }
@@ -200,7 +199,6 @@ public class BasicChannelInboundHandler extends ChannelInboundHandlerAdapter imp
                     response = resultHandler.onResponse(pSession, response, executionTime, lHandler);
                 }
                 if (response != null) {
-                    // TODO: This kind of sucks but I was able to come up with something more elegant here
                     ((ProtocolSessionImpl) pSession).getProtocolTransport().writeResponse(response, pSession);
                 }
 
@@ -225,7 +223,6 @@ public class BasicChannelInboundHandler extends ChannelInboundHandlerAdapter imp
                 if (pSession != null) {
                     pSession.setProxyInformation(proxyInformation);
 
-                    // Refresh MDC info to account for proxying
                     MDCBuilder boundMDC = mdcContextFactory.onBound(protocol, ctx);
                     boundMDC.addToContext("proxy.source", proxyInformation.getSource().toString());
                     boundMDC.addToContext("proxy.destination", proxyInformation.getDestination().toString());
@@ -243,9 +240,6 @@ public class BasicChannelInboundHandler extends ChannelInboundHandlerAdapter imp
     }
 
 
-    /**
-     * Cleanup the channel
-     */
     protected void cleanup(ChannelHandlerContext ctx) {
         ProtocolSession session = (ProtocolSession) ctx.channel().attr(SESSION_ATTRIBUTE_KEY).getAndSet(null);
         if (session != null) {

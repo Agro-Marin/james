@@ -63,8 +63,6 @@ class PostgresExecutorDeadlockTest {
         executor.executeVoid(dslContext -> Mono.from(dslContext.dropTableIfExists(TABLE))).block();
     }
 
-    // The statement waits for row 2 before the transaction waits for row 1, so its deadlock check runs first and
-    // PostgreSQL chooses it as the victim.
     @Test
     void aStatementChosenAsADeadlockVictimShouldBeRunAgain() {
         Mono<Void> transaction = executor.executeTransaction(dslContext -> Mono.from(dslContext.deleteFrom(TABLE).where(ID.eq(2)))

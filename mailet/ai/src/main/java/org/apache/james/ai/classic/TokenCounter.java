@@ -23,13 +23,8 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.Map;
 
-/**
- * Counts tokens occurring in stream.
- * Totals are added to map.
- */
 public class TokenCounter extends Tokenizer {
 
-    /** Counts for token indexed by token */
     private final Map<String, Integer> countsByToken;
     
     /**
@@ -52,9 +47,6 @@ public class TokenCounter extends Tokenizer {
         return this;
     }
     
-    /**
-     * Updates count for token in map.
-     */
     @Override
     protected void next(String token) {
         Integer value;

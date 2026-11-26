@@ -39,7 +39,6 @@ public class HeloNameProvider {
 
     public String getHeloName() {
         if (heloName == null) {
-            // TODO: Maybe we should better just lookup the hostname via dns
             try {
                 return domainList.getDefaultDomain().name();
             } catch (DomainListException e) {

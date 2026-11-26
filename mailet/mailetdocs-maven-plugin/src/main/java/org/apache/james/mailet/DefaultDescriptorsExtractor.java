@@ -46,10 +46,6 @@ import com.thoughtworks.qdox.JavaProjectBuilder;
 import com.thoughtworks.qdox.model.JavaAnnotation;
 import com.thoughtworks.qdox.model.JavaClass;
 
-/**
- * Finds implementations of Mailet and Matchers in the source trees.
- * Extracts javadocs using QDox. <code>MailetInfo</code> is obtained by instantiation.
- */
 public class DefaultDescriptorsExtractor {
 
     private static final String MATCHER_CLASS_NAME = Matcher.class.getName();
@@ -332,7 +328,6 @@ public class DefaultDescriptorsExtractor {
             Class<?>[] interfaces = klass.getInterfaces();
             for (Class<?> anInterface : interfaces) {
                 res.add(anInterface);
-                // add also interfaces extensions
                 res.addAll(getAllInterfaces(anInterface));
             }
         }

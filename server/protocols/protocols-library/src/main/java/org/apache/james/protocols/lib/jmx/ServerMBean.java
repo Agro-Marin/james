@@ -18,58 +18,25 @@
  ****************************************************************/
 package org.apache.james.protocols.lib.jmx;
 
-/**
- * JMX MBean interface for servers
- */
 public interface ServerMBean {
 
-    /**
-     * Return the maximum allowed concurrent connections for the server
-     */
     int getMaximumConcurrentConnections();
 
-    /**
-     * Return true if the server is enabled
-     */
     boolean isEnabled();
 
-    /**
-     * Return true if startTLS is supported by the server
-     */
     boolean getStartTLSSupported();
 
     String[] getBoundAddresses();
 
-    /**
-     * Return the socket type of the server. Which can either be plain or secure
-     * 
-     */
     String getSocketType();
 
-    /**
-     * Return the service type of the server
-     * 
-     */
     String getServiceType();
 
-    /**
-     * Return true if the server is started, which basicly means it is bound to
-     * a address and accept connections
-     */
     boolean isStarted();
 
-    /**
-     * Start the server
-     */
     boolean start();
 
-    /**
-     * Stop the server
-     */
     boolean stop();
 
-    /**
-     * Return the timeout in seconds
-     */
     int getTimeout();
 }

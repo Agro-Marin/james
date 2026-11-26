@@ -131,9 +131,6 @@ public abstract class AbstractMessageRangeProcessor<R extends AbstractMessageRan
             .collect(ImmutableList.toImmutableList());
     }
 
-    // RFC 4315 COPYUID pairs the source UIDs (not the sequence numbers a COPY names) with their copies in order. The
-    // store copies the selected messages in UID order; if their count differs, one changed meanwhile and no pairing
-    // can be told, so the code is left out.
     private static Optional<StatusResponse.ResponseCode> copyUid(UidValidity uidValidity, List<MessageUid> sourceUids, List<IdRange> destination) {
         long copied = destination.stream().mapToLong(range -> range.getHighVal() - range.getLowVal() + 1).sum();
         if (copied == 0 || copied != sourceUids.size()) {

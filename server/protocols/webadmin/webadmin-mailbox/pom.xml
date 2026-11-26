@@ -249,7 +249,6 @@
                         -Xms512m -Xmx2048m</argLine>
                     <reuseForks>true</reuseForks>
                     <forkCount>2</forkCount>
-                    <!-- Fail tests longer than 30 minutes, prevent form random locking tests -->
                     <forkedProcessTimeoutInSeconds>1800</forkedProcessTimeoutInSeconds>
                     <excludedGroups>unstable</excludedGroups>
                 </configuration>

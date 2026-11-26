@@ -176,7 +176,6 @@ class MemoryUserDeletionIntegrationTest {
 
         webAdminApi.get("/tasks/" + taskId + "/await");
 
-        // Bob Inbox should no longer accept Alice access
         MailboxACL acls = server.getProbe(ACLProbeImpl.class).retrieveRights(MailboxPath.inbox(BOB));
         assertThat(acls.getEntries())
             .hasSize(1)

@@ -43,7 +43,6 @@ public abstract class AbstractProtocolTransport implements ProtocolTransport {
                 if (isStartTLSSupported()) {
                     startTLS = true;
                 } else {
-                    // StartTls is not supported by this transport, so throw a exception
                     throw new UnsupportedOperationException("StartTls is not supported by this ProtocolTransport implementation");
                 }
             }
@@ -54,19 +53,16 @@ public abstract class AbstractProtocolTransport implements ProtocolTransport {
             } else {
                 writeToClient(toBytes(response), session, startTLS);
             }
-            // reset state on starttls
             if (startTLS) {
                 session.resetState();
                 session.stopDetectingCommandInjection();
             }
 
             if (response.isEndSession()) {
-                // We can close the channel only after the client
                 session.pushLineHandler((session1, buffer) -> {
                     LOGGER.info("Received a command after close, discarding it.");
                     return null;
                 });
-                // close the channel if needed after the message was written out
                 close();
             }
         }
@@ -106,9 +102,6 @@ public abstract class AbstractProtocolTransport implements ProtocolTransport {
      */
     protected abstract void writeToClient(InputStream in, ProtocolSession session, boolean startTLS);
     
-    /**
-     * Close the Transport
-     */
     protected abstract void close();
 }
 

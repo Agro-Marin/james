@@ -22,9 +22,6 @@ import java.util.List;
 
 import org.apache.james.core.MailAddress;
 
-/**
- * JMX MBean for Droplist.
- */
 public interface DropListManagementMBean {
 
     /**

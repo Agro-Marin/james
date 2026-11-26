@@ -154,7 +154,6 @@ class Rspamd:
             "logging.inc": 'type = "file";\nfilename = "$LOGDIR/rspamd.log";\nlevel = "info";\n',
             "options.inc": f'dns {{ nameserver = ["127.0.0.1:{dns.port}"]; timeout = 1s; retransmits = 1; }}\n'
                            "local_addrs = [];\n",
-            # The suite's mail comes from loopback, which Rspamd takes for local and would not check.
             "spf.conf": "check_local = true;\n",
             "dmarc.conf": 'check_local = true;\nactions { reject = "reject"; quarantine = "add header"; }\n',
             "multimap.conf": 'E2E_SPAMMY { type = "header"; header = "Subject"; regexp = true; '

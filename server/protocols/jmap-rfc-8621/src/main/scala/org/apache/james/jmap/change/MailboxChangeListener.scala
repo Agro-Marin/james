@@ -82,7 +82,7 @@ case class MailboxChangeListener @Inject() (@Named(InjectionKeys.JMAP) eventBus:
   private def mergeStateChangeEvents(one: StateChangeEvent, other: StateChangeEvent): StateChangeEvent = StateChangeEvent(
     one.eventId,
     one.username,
-    one.map ++ other.map) // will keep the rightmost value
+    one.map ++ other.map)
 
   override def getDefaultGroup: Group = MailboxChangeListenerGroup()
 

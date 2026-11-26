@@ -52,19 +52,10 @@ public record SMTPErrorMessages(Optional<String> oversizedMail, Optional<String>
             Optional.ofNullable(configuration.getString("errorMessages.unknownUser", null)));
     }
 
-    /**
-     * Text of the response rejecting a mail exceeding the maximum message size.
-     */
     public String oversizedMailMessage() {
         return oversizedMail.orElse(DEFAULT_OVERSIZED_MAIL);
     }
 
-    /**
-     * Text of the response rejecting a recipient that does not exist.
-     *
-     * The rejected recipient is appended to the configured text, so that the client is always told which
-     * of its recipients got rejected.
-     */
     public String unknownUserMessage(MailAddress recipient) {
         return unknownUser.orElse(DEFAULT_UNKNOWN_USER) + " " + recipient.asString();
     }

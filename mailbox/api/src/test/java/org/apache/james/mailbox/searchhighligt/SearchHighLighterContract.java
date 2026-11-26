@@ -62,7 +62,6 @@ public interface SearchHighLighterContract {
     default void highlightSearchShouldReturnHighLightedSubjectWhenMatched() throws Exception {
         MailboxSession session = session(USERNAME1);
 
-        // Given m1,m2 with m1 has subject containing the searched word (Matthieu)
         ComposedMessageId m1 = appendMessage(MessageManager.AppendCommand.from(
                 Message.Builder.of()
                     .setTo("to@james.local")
@@ -79,7 +78,6 @@ public interface SearchHighLighterContract {
 
         verifyMessageWasIndexed(2);
 
-        // When searching for the word (Matthieu) in the subject
         MultimailboxesSearchQuery multiMailboxSearch = MultimailboxesSearchQuery.from(SearchQuery.of(SearchQuery.subject("Matthieu")))
             .inMailboxes(List.of(m2.getMailboxId()))
             .build();
@@ -88,7 +86,6 @@ public interface SearchHighLighterContract {
             .collectList()
             .block();
 
-        // Then highlightSearch should return the SearchSnippet with the highlightedSubject containing the word (Matthieu)
         assertThat(searchSnippets).hasSize(1);
         assertSoftly(softly -> {
             softly.assertThat(searchSnippets.getFirst().messageId()).isEqualTo(m1.getMessageId());
@@ -100,7 +97,6 @@ public interface SearchHighLighterContract {
     default void highlightSearchShouldReturnHighlightedBodyWhenMatched() throws Exception {
         MailboxSession session = session(USERNAME1);
 
-        // Given m1,m2 with m1 has body containing the searched word (contentA)
         ComposedMessageId m1 = appendMessage(MessageManager.AppendCommand.from(
                 Message.Builder.of()
                     .setTo("to@james.local")
@@ -117,13 +113,11 @@ public interface SearchHighLighterContract {
 
         verifyMessageWasIndexed(2);
 
-        // When searching for the word (contentA) in the body
         MultimailboxesSearchQuery multiMailboxSearch = MultimailboxesSearchQuery.from(SearchQuery.of(
                 SearchQuery.bodyContains("contentA")))
             .inMailboxes(List.of(m1.getMailboxId(), m2.getMailboxId()))
             .build();
 
-        // Then highlightSearch should return the SearchSnippet with the highlightedBody containing the word (contentA)
         List<SearchSnippet> searchSnippets = Flux.from(testee().highlightSearch(List.of(m1.getMessageId(), m2.getMessageId()), multiMailboxSearch, session))
             .collectList()
             .block();
@@ -137,7 +131,6 @@ public interface SearchHighLighterContract {
     @Test
     default void searchBothSubjectAndBodyHighLightShouldReturnEmptyWhenNotMatched() throws Exception {
         MailboxSession session = session(USERNAME1);
-        // Given m1,m2 with m1,m2 has both body+subject not containing the searched word (contentC)
         ComposedMessageId m1 = appendMessage(MessageManager.AppendCommand.from(
                 Message.Builder.of()
                     .setTo("to@james.local")
@@ -154,14 +147,12 @@ public interface SearchHighLighterContract {
 
         verifyMessageWasIndexed(2);
 
-        // When searching for the word (contentC) in both subject and body
         MultimailboxesSearchQuery multiMailboxSearch = MultimailboxesSearchQuery.from(SearchQuery.of(
                 SearchQuery.bodyContains("contentC"),
                 SearchQuery.subject("contentC")))
             .inMailboxes(List.of(m1.getMailboxId()))
             .build();
 
-        // Then highlightSearch should return an empty
         assertThat(Flux.from(testee().highlightSearch(List.of(m1.getMessageId(), m2.getMessageId()), multiMailboxSearch, session))
             .collectList()
             .block()).isEmpty();
@@ -170,7 +161,6 @@ public interface SearchHighLighterContract {
     @Test
     default void searchBothSubjectAndBodyHighLightShouldReturnEntryWhenMatched() throws Exception {
         MailboxSession session = session(USERNAME1);
-        // Given m1,m2 with m1 has body + subject containing the searched word (Naruto)
         ComposedMessageId m1 = appendMessage(MessageManager.AppendCommand.from(
                 Message.Builder.of()
                     .setTo("to@james.local")
@@ -187,14 +177,12 @@ public interface SearchHighLighterContract {
 
         verifyMessageWasIndexed(2);
 
-        // When searching for the word (Naruto) in both subject and body
         MultimailboxesSearchQuery multiMailboxSearch = MultimailboxesSearchQuery.from(SearchQuery.of(
                 SearchQuery.bodyContains("Naruto"),
                 SearchQuery.subject("Naruto")))
             .inMailboxes(List.of(m1.getMailboxId(), m2.getMailboxId()))
             .build();
 
-        // Then highlightSearch should return the SearchSnippet with the highlightedBody/highlightedSubject containing the word (Naruto)
         List<SearchSnippet> searchSnippets = Flux.from(testee().highlightSearch(List.of(m1.getMessageId(), m2.getMessageId()), multiMailboxSearch, session))
             .collectList()
             .block();
@@ -210,7 +198,6 @@ public interface SearchHighLighterContract {
     @Test
     default void highlightSearchShouldReturnMultipleResultsWhenMultipleMatches() throws Exception {
         MailboxSession session = session(USERNAME1);
-        // Given m1,m2 with m1,m2 has subject containing the searched word (WeeklyReport)
         ComposedMessageId m1 = appendMessage(MessageManager.AppendCommand.from(
                 Message.Builder.of()
                     .setTo("to@james.local")
@@ -227,12 +214,10 @@ public interface SearchHighLighterContract {
 
         verifyMessageWasIndexed(2);
 
-        // When searching for the word (WeeklyReport) in the subject
         MultimailboxesSearchQuery multiMailboxSearch = MultimailboxesSearchQuery.from(SearchQuery.of(SearchQuery.subject("WeeklyReport")))
             .inMailboxes(List.of(m1.getMailboxId(), m2.getMailboxId()))
             .build();
 
-        // Then highlightSearch should return the SearchSnippet with the highlightedSubject containing the word (WeeklyReport)
         List<SearchSnippet> searchSnippets = Flux.from(testee().highlightSearch(List.of(m1.getMessageId(), m2.getMessageId()), multiMailboxSearch, session))
             .collectList()
             .block();
@@ -253,12 +238,10 @@ public interface SearchHighLighterContract {
 
         verifyMessageWasIndexed(1);
 
-        // When searching for the word (Naruto and Itachi) in the subject
         MultimailboxesSearchQuery multiMailboxSearch = MultimailboxesSearchQuery.from(SearchQuery.of(SearchQuery.bodyContains("Naruto Itachi")))
             .inMailboxes(List.of(m1.getMailboxId()))
             .build();
 
-        // Then highlightSearch should return the SearchSnippet with the highlightedSubject containing the word (Naruto) (and) (Itachi)
         List<SearchSnippet> searchSnippets = Flux.from(testee().highlightSearch(List.of(m1.getMessageId()), multiMailboxSearch, session))
             .collectList()
             .block();
@@ -269,7 +252,6 @@ public interface SearchHighLighterContract {
     @Test
     default void highlightSearchShouldReturnEmptyResultsWhenKeywordNoMatch() throws Exception {
         MailboxSession session = session(USERNAME1);
-        // Given m1 that has both subject + body not containing the searched word (Vietnam)
         ComposedMessageId m1 = appendMessage(MessageManager.AppendCommand.from(
                 Message.Builder.of()
                     .setTo("to@james.local")
@@ -279,12 +261,10 @@ public interface SearchHighLighterContract {
 
         verifyMessageWasIndexed(1);
 
-        // When searching for the word (Vietnam) in the subject
         MultimailboxesSearchQuery multiMailboxSearch = MultimailboxesSearchQuery.from(SearchQuery.of(SearchQuery.subject("Vietnam")))
             .inMailboxes(List.of(m1.getMailboxId()))
             .build();
 
-        // Then highlightSearch should return an empty list
         assertThat(Flux.from(testee().highlightSearch(List.of(m1.getMessageId()), multiMailboxSearch, session))
             .collectList()
             .block()).isEmpty();
@@ -293,7 +273,6 @@ public interface SearchHighLighterContract {
     @Test
     default void highlightSearchShouldReturnEmptyResultsWhenMailboxIdNoMatch() throws Exception {
         MailboxSession session = session(USERNAME1);
-        // Given message m1 of mailbox Mailbox.inbox(username1)
         ComposedMessageId m1 = appendMessage(MessageManager.AppendCommand.from(
                 Message.Builder.of()
                     .setTo("to@james.local")
@@ -303,10 +282,8 @@ public interface SearchHighLighterContract {
 
         verifyMessageWasIndexed(1);
 
-        // When searching for the word (WeeklyReport) in the subject but in another mailbox
         MailboxId randomMailboxId = randomMailboxId(USERNAME1);
 
-        // Then highlightSearch should return an empty list
         assertThat(Flux.from(testee().highlightSearch(List.of(m1.getMessageId()),
                 MultimailboxesSearchQuery.from(SearchQuery.of(SearchQuery.subject("WeeklyReport")))
                     .inMailboxes(List.of(randomMailboxId)).build(), session))
@@ -317,7 +294,6 @@ public interface SearchHighLighterContract {
     @Test
     default void highlightSearchShouldNotReturnEntryWhenDoesNotAccessible() throws Exception {
         MailboxSession session = session(USERNAME1);
-        // Given messages of username1
         ComposedMessageId m1 = appendMessage(MessageManager.AppendCommand.from(
                 Message.Builder.of()
                     .setTo("to@james.local")
@@ -327,7 +303,6 @@ public interface SearchHighLighterContract {
 
         verifyMessageWasIndexed(1);
 
-        // When searching for the word (Matthieu) in the subject, but the mailbox is not accessible
         MailboxSession notAccessible = session(Username.of("notAccessible"));
         List<SearchSnippet> searchSnippets = Flux.from(testee().highlightSearch(List.of(m1.getMessageId()), MultimailboxesSearchQuery.from(SearchQuery.of(SearchQuery.subject("Matthieu")))
                 .inMailboxes(List.of(m1.getMailboxId()))
@@ -335,14 +310,12 @@ public interface SearchHighLighterContract {
             .collectList()
             .block();
 
-        // Then highlightSearch should not return username1 entry
         assertThat(searchSnippets).hasSize(0);
     }
 
     @Test
     default void highlightSearchShouldReturnEntryWhenHasAccessible() throws Exception {
         MailboxSession session = session(USERNAME1);
-        // Given messages of username1
         ComposedMessageId m1 = appendMessage(MessageManager.AppendCommand.from(
                 Message.Builder.of()
                     .setTo("to@james.local")
@@ -352,19 +325,16 @@ public interface SearchHighLighterContract {
 
         verifyMessageWasIndexed(1);
 
-        // Set right for delegated1 to access username1 mailbox
         Username delegated1 = Username.of("delegated");
         MailboxSession delegated1Session = session(delegated1);
         applyRightsCommand(m1.getMailboxId(), USERNAME1, delegated1);
 
-        // When searching for the word (Matthieu) in the subject
         List<SearchSnippet> searchSnippets = Flux.from(testee().highlightSearch(List.of(m1.getMessageId()), MultimailboxesSearchQuery.from(SearchQuery.of(SearchQuery.subject("Matthieu")))
                 .inMailboxes(List.of(m1.getMailboxId()))
                 .build(), delegated1Session))
             .collectList()
             .block();
 
-        // Then highlightSearch should return username1 entry
         assertThat(searchSnippets).hasSize(1);
         assertThat(searchSnippets.getFirst().highlightedSubject()).contains("Hallo, Thx <mark>Matthieu</mark> for your help");
     }
@@ -372,7 +342,6 @@ public interface SearchHighLighterContract {
     @Test
     default void highLightSearchShouldSupportConjunctionCriterionInMultiMessage() throws Exception {
         MailboxSession session = session(USERNAME1);
-        // Given m1,m2
         ComposedMessageId m1 = appendMessage(MessageManager.AppendCommand.from(
                 Message.Builder.of()
                     .setTo("to@james.local")
@@ -389,14 +358,12 @@ public interface SearchHighLighterContract {
 
         verifyMessageWasIndexed(2);
 
-        // When searching for the word (Naruto) or (Alex) in the subject
         MultimailboxesSearchQuery multiMailboxSearch = MultimailboxesSearchQuery.from(SearchQuery.of(
                 new SearchQuery.ConjunctionCriterion(SearchQuery.Conjunction.OR,
                     List.of(SearchQuery.subject("Naruto"), SearchQuery.subject("Alex")))))
             .inMailboxes(List.of(m1.getMailboxId(), m2.getMailboxId()))
             .build();
 
-        // Then highlightSearch should return the SearchSnippet with the highlightedSubject containing the word (Naruto) or (Alex)
         List<SearchSnippet> searchSnippets = Flux.from(testee().highlightSearch(List.of(m1.getMessageId(), m2.getMessageId()), multiMailboxSearch, session))
             .collectList()
             .block();
@@ -411,7 +378,6 @@ public interface SearchHighLighterContract {
     @Test
     default void highLightSearchShouldSupportConjunctionCriterionInSingleMessage() throws Exception {
         MailboxSession session = session(USERNAME1);
-        // Given m1,m2
         ComposedMessageId m1 = appendMessage(MessageManager.AppendCommand.from(
                 Message.Builder.of()
                     .setTo("to@james.local")
@@ -428,14 +394,12 @@ public interface SearchHighLighterContract {
 
         verifyMessageWasIndexed(2);
 
-        // When searching for the word (Naruto) or (Sasuke) in the subject
         MultimailboxesSearchQuery multiMailboxSearch = MultimailboxesSearchQuery.from(SearchQuery.of(
                 new SearchQuery.ConjunctionCriterion(SearchQuery.Conjunction.OR,
                     List.of(SearchQuery.subject("Naruto"), SearchQuery.subject("Sasuke")))))
             .inMailboxes(List.of(m1.getMailboxId(), m2.getMailboxId()))
             .build();
 
-        // Then highlightSearch should return the SearchSnippet with the highlightedSubject containing the word (Naruto) or (Sasuke)
         List<SearchSnippet> searchSnippets = Flux.from(testee().highlightSearch(List.of(m1.getMessageId(), m2.getMessageId()), multiMailboxSearch, session))
             .collectList()
             .block();
@@ -478,7 +442,6 @@ public interface SearchHighLighterContract {
                     .setBody("append contentA to inbox", StandardCharsets.UTF_8)),
             session).getId();
 
-        // m2 has an attachment with text content: "This is a beautiful banana"
         ComposedMessageId m2 = appendMessage(
             MessageManager.AppendCommand.builder()
                 .build(ClassLoaderUtils.getSystemResourceAsSharedStream("eml/emailWithTextAttachment.eml")),
@@ -537,7 +500,6 @@ public interface SearchHighLighterContract {
     default void highlightSearchShouldShortenGreaterThanCharacters() throws Exception {
         MailboxSession session = session(USERNAME1);
 
-        // Given m1,m2 with m1 has body containing the searched word (contentA)
         ComposedMessageId m1 = appendMessage(MessageManager.AppendCommand.from(
                 Message.Builder.of()
                     .setTo("to@james.local")
@@ -555,13 +517,11 @@ public interface SearchHighLighterContract {
 
         verifyMessageWasIndexed(2);
 
-        // When searching for the word (contentA) in the body
         MultimailboxesSearchQuery multiMailboxSearch = MultimailboxesSearchQuery.from(SearchQuery.of(
                 SearchQuery.bodyContains("contentA")))
             .inMailboxes(List.of(m1.getMailboxId(), m2.getMailboxId()))
             .build();
 
-        // Then highlightSearch should return the SearchSnippet with the highlightedBody containing the word (contentA)
         List<SearchSnippet> searchSnippets = Flux.from(testee().highlightSearch(List.of(m1.getMessageId(), m2.getMessageId()), multiMailboxSearch, session))
             .collectList()
             .block();

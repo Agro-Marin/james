@@ -40,25 +40,6 @@ import org.apache.mailet.base.DateFormats;
 import org.apache.mailet.base.GenericMailet;
 
 
-/**
- * <p>Adds an Expires header to the message, or enforces the period of an existing one.</p>
- *
- * <p>Sample configuration:</p>
- *
- * <pre><code>
- * &lt;mailet match="All" class="Expires"&gt;
- *   &lt;minAge&gt;1d&lt;/minAge&gt;
- *   &lt;maxAge&gt;1w&lt;/maxAge&gt;
- *   &lt;defaultAge&gt;4w&lt;/defaultAge&gt;
- * &lt;/mailet&gt;
- * </code></pre>
- *
- * Note that the Expires header is informational only. But some variants of James
- * will let you delete expired messages through the WebAdmin interface:
- * <code>
- * curl -XDELETE http://ip:port/messages?byExpiresHeader
- * </code>
- */
 public class Expires extends GenericMailet {
     
     public static final String EXPIRES = "Expires";

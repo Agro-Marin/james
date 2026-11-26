@@ -55,7 +55,6 @@ public abstract class AbstractAuthProcessor<R extends ImapRequest> extends Abstr
 
     private static final String ATTRIBUTE_NUMBER_OF_FAILURES = "org.apache.james.imap.processor.imap4rev1.NUMBER_OF_FAILURES";
 
-    // TODO: this should be configurable
     private static final int MAX_FAILURES = 3;
     private ImapConfiguration imapConfiguration;
 

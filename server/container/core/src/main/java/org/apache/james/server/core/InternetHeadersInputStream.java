@@ -65,7 +65,6 @@ public class InternetHeadersInputStream extends InputStream {
         if (headerLines.hasMoreElements()) {
             pos = 0;
             String line = (headerLines.nextElement() + LINE_SEPERATOR);
-            // Add seperator to show that headers are complete
             if (!headerLines.hasMoreElements()) {
                 line += LINE_SEPERATOR;
             }

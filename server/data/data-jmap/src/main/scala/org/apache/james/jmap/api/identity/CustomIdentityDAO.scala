@@ -195,8 +195,6 @@ class DefaultIdentitySupplier @Inject()(canSendFrom: CanSendFrom, usersRepositor
       .map(IdentityId(_))
 }
 
-// This class is intended to merge default (server-set0 identities with (user defined) custom identities
-// Using the custom identities we can stores deltas of the default (server-set) identities allowing to modify them.
 class IdentityRepository @Inject()(customIdentityDao: CustomIdentityDAO, identityFactory: DefaultIdentitySupplier) {
   def save(user: Username, creationRequest: IdentityCreationRequest): Publisher[Identity] =
     identityFactory.userCanSendFrom(user, creationRequest.email)

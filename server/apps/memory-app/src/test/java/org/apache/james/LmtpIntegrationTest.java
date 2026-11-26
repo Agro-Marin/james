@@ -72,7 +72,7 @@ public class LmtpIntegrationTest {
         server.write(ByteBuffer.wrap(("RCPT TO: <error@" + DOMAIN + ">\r\n").getBytes(StandardCharsets.UTF_8)));
         readBytes(server);
         server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-        readBytes(server); // needed to synchronize
+        readBytes(server);
         server.write(ByteBuffer.wrap(("header:value\r\n\r\nbody").getBytes(StandardCharsets.UTF_8)));
         server.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
         server.write(ByteBuffer.wrap((".").getBytes(StandardCharsets.UTF_8)));
@@ -98,7 +98,7 @@ public class LmtpIntegrationTest {
         server.write(ByteBuffer.wrap(("RCPT TO: <user@" + DOMAIN + ">\r\n").getBytes(StandardCharsets.UTF_8)));
         readBytes(server);
         server.write(ByteBuffer.wrap(("DATA\r\n").getBytes(StandardCharsets.UTF_8)));
-        readBytes(server); // needed to synchronize
+        readBytes(server);
         server.write(ByteBuffer.wrap((
             "header:value\r\n\r\nbody 1\r\n.\nMAIL FROM: <a@toto.com>\r\n" +
                 "RCPT TO: <user@domain.tld>\r\n" +

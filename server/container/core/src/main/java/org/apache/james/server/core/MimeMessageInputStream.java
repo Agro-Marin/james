@@ -45,7 +45,6 @@ public class MimeMessageInputStream extends InputStream {
      * @throws MessagingException
      */
     public MimeMessageInputStream(MimeMessage message, boolean tryCast) throws MessagingException {
-        // check if we can use optimized operations
         if (tryCast && message instanceof MimeMessageWrapper) {
             in = ((MimeMessageWrapper) message).getMessageInputStream();
         } else {

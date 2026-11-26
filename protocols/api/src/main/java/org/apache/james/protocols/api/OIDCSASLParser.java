@@ -26,9 +26,6 @@ import java.util.StringTokenizer;
 
 import org.apache.commons.lang3.StringUtils;
 
-/**
- * https://datatracker.ietf.org/doc/rfc7628/
- */
 public class OIDCSASLParser {
     public static final char SASL_SEPARATOR = 1;
     public static final String PREFIX_TOKEN = "Bearer ";
@@ -63,7 +60,6 @@ public class OIDCSASLParser {
     }
 
     public static Optional<OIDCInitialResponse> parseDecoded(String decodedInitialResponse) {
-        // See the format of the gs2-header in https://www.rfc-editor.org/rfc/rfc5801#section-4.
         String decodeValueWithoutDanglingPart = Optional.of(decodedInitialResponse)
             .filter(value -> value.startsWith("n,"))
             .map(value -> value.substring(2))
@@ -85,7 +81,6 @@ public class OIDCSASLParser {
                 userPartCounter++;
             } else if (stringToken.startsWith(OAUTHBEARER_USER_PART_PREFIX)) {
                 userPart = stringToken.substring(OAUTHBEARER_USER_PART_INDEX);
-                // See the format of the gs2-header in https://www.rfc-editor.org/rfc/rfc5801#section-4.
                 if (userPart.endsWith(",")) {
                     userPart = userPart.substring(0, userPart.length() - 1);
                 }

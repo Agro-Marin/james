@@ -86,13 +86,11 @@ class MailboxUsernameChangeTaskStepTest {
 
         MailboxSession cedricSession = mailboxManager.createSystemSession(CEDRIC);
         MailboxQuery allMailboxes = MailboxQuery.builder().matchesAllMailboxNames().build();
-        // Cedric sees the migrated mailbox
         assertThat(mailboxManager.search(allMailboxes, Minimal, cedricSession)
             .map(MailboxMetaData::getPath)
             .collectList()
             .block())
             .containsOnly(MailboxPath.inbox(BOB));
-        // Cedric can access the migrated mailbox
         assertThatCode(() -> mailboxManager.getMailbox(MailboxPath.inbox(BOB), cedricSession))
             .doesNotThrowAnyException();
     }

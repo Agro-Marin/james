@@ -39,20 +39,6 @@ import com.unboundid.ldap.sdk.LDAPConnectionPool;
 import com.unboundid.ldap.sdk.LDAPException;
 import com.unboundid.ldap.sdk.SearchResultEntry;
 
-/**
- * Matchers that allow looking up for LDAP group membership for each recipient.
- *
- * To enable this matcher one need first to add the james-server-mailet-ldap.jar in the externals-jars folder of your
- * James installation.
- *
- * In order to match the group membership:
- *
- * <pre><code>
- * &lt;mailet matcher=&quot;IsInLDAPGroup=cn=mygroup,ou=groups, dc=james,dc=org&quot; class=&quot;Null&quot;&gt;
- *
- * &lt;/mailet&gt;
- * </code></pre>
- */
 public class IsInLDAPGroup extends GenericMatcher {
     private final LDAPConnectionPool ldapConnectionPool;
     private final LdapRepositoryConfiguration configuration;

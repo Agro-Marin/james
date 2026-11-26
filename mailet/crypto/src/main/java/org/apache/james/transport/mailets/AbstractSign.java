@@ -122,39 +122,18 @@ public abstract class AbstractSign extends GenericMailet {
     
     private static final String REVERSE_PATH_PATTERN = "[reversePath]";
     
-    /**
-     * Holds value of property debug.
-     */
     private boolean debug;
     
-    /**
-     * Holds value of property keyHolderClass.
-     */
     private Class<?> keyHolderClass;
     
-    /**
-     * Holds value of property explanationText.
-     */
     private String explanationText;
     
-    /**
-     * Holds value of property keyHolder.
-     */
     private KeyHolder keyHolder;
     
-    /**
-     * Holds value of property postmasterSigns.
-     */
     private boolean postmasterSigns;
     
-    /**
-     * Holds value of property rebuildFrom.
-     */
     private boolean rebuildFrom;
     
-    /**
-     * Holds value of property signerName.
-     */
     private String signerName;
 
     @Inject
@@ -166,13 +145,7 @@ public abstract class AbstractSign extends GenericMailet {
      */
     protected abstract Set<String> getAllowedInitParameters();
     
-    /* ******************************************************************** */
-    /* ****************** Begin of setters and getters ******************** */
-    /* ******************************************************************** */
     
-    /**
-     * Initializer for property debug.
-     */
     protected void initDebug() {
         setDebug((getInitParameter("debug") == null) ? false : Boolean.parseBoolean(getInitParameter("debug")));
     }
@@ -193,9 +166,6 @@ public abstract class AbstractSign extends GenericMailet {
         this.debug = debug;
     }
     
-    /**
-     * Initializer for property keyHolderClass.
-     */
     protected void initKeyHolderClass() throws MessagingException {
         String keyHolderClassName = getInitParameter("keyHolderClass");
         if (keyHolderClassName == null) {
@@ -227,9 +197,6 @@ public abstract class AbstractSign extends GenericMailet {
         this.keyHolderClass = keyHolderClass;
     }
     
-    /**
-     * Initializer for property explanationText.
-     */
     protected void initExplanationText() {
         setExplanationText(getInitParameter("explanationText"));
         if (isDebug() && LOGGER.isDebugEnabled()) {
@@ -254,9 +221,6 @@ public abstract class AbstractSign extends GenericMailet {
         this.explanationText = explanationText;
     }
     
-    /**
-     * Initializer for property keyHolder.
-     */
     protected void initKeyHolder() throws Exception {
         Constructor<?> keyHolderConstructor;
         try {
@@ -302,7 +266,6 @@ public abstract class AbstractSign extends GenericMailet {
             LOGGER.debug("KeyStore related parameters: keyStoreFileName={}, keyStoreType={}, keyAlias={}", keyStoreFileName, keyStoreType, keyAlias);
         }
             
-        // Certificate preparation
         Object[] parameters = {keyStoreFileName, keyStorePassword, keyAlias, keyAliasPassword, keyStoreType};
         setKeyHolder((KeyHolder)keyHolderConstructor.newInstance(parameters));
         
@@ -333,9 +296,6 @@ public abstract class AbstractSign extends GenericMailet {
         this.keyHolder = keyHolder;
     }
     
-    /**
-     * Initializer for property postmasterSigns.
-     */
     protected void initPostmasterSigns() {
         setPostmasterSigns((getInitParameter("postmasterSigns") == null) ? false : Boolean.parseBoolean(getInitParameter("postmasterSigns")));
     }
@@ -357,9 +317,6 @@ public abstract class AbstractSign extends GenericMailet {
         this.postmasterSigns = postmasterSigns;
     }
     
-    /**
-     * Initializer for property rebuildFrom.
-     */
     protected void initRebuildFrom() throws MessagingException {
         setRebuildFrom((getInitParameter("rebuildFrom") == null) ? false : Boolean.parseBoolean(getInitParameter("rebuildFrom")));
         if (isDebug()) {
@@ -395,9 +352,6 @@ public abstract class AbstractSign extends GenericMailet {
         this.rebuildFrom = rebuildFrom;
     }
     
-    /**
-     * Initializer for property signerName.
-     */
     protected void initSignerName() {
         setSignerName(getInitParameter("signerName"));
         if (getSignerName() == null) {
@@ -427,14 +381,10 @@ public abstract class AbstractSign extends GenericMailet {
         this.signerName = signerName;
     }
     
-    /* ******************************************************************** */
-    /* ****************** End of setters and getters ********************** */
-    /* ******************************************************************** */    
     
     @Override
     public void init() throws MessagingException {
         
-        // check that all init parameters have been declared in allowedInitParameters
         checkInitParameters(getAllowedInitParameters());
         
         try {
@@ -482,7 +432,6 @@ public abstract class AbstractSign extends GenericMailet {
             
             MimeMessage originalMessage = mail.getMessage();
             
-            // do it
             MimeMultipart signedMimeMultipart;
             if (wrapperBodyPart != null) {
                 signedMimeMultipart = getKeyHolder().generate(wrapperBodyPart);
@@ -500,11 +449,9 @@ public abstract class AbstractSign extends GenericMailet {
             newMessage.setSender(new InternetAddress(getKeyHolder().getSignerAddress(), getSignerName()));
   
             if (isRebuildFrom()) {
-                // builds a new "mixed" "From:" header
                 InternetAddress modifiedFromIA = new InternetAddress(getKeyHolder().getSignerAddress(), mail.getMaybeSender().asString());
                 newMessage.setFrom(modifiedFromIA);
                 
-                // if the original "ReplyTo:" header is missing sets it to the original "From:" header
                 newMessage.setReplyTo(originalMessage.getReplyTo());
             }
             
@@ -517,13 +464,9 @@ public abstract class AbstractSign extends GenericMailet {
             
             mail.setMessage(newMessage);
             
-            // marks this mail as server-signed
             mail.setAttribute(new Attribute(SMIMEAttributeNames.SMIME_SIGNING_MAILET, AttributeValue.of(this.getClass().getName())));
-            // it is valid for us by definition (signed here by us)
             mail.setAttribute(new Attribute(SMIMEAttributeNames.SMIME_SIGNATURE_VALIDITY, AttributeValue.of("valid")));
             
-            // saves the trusted server signer address
-            // warning: should be same as the mail address in the certificate, but it is not guaranteed
             mail.setAttribute(new Attribute(SMIMEAttributeNames.SMIME_SIGNER_ADDRESS, AttributeValue.of(getKeyHolder().getSignerAddress())));
             
             if (isDebug()) {
@@ -560,7 +503,6 @@ public abstract class AbstractSign extends GenericMailet {
      * @return True if can be signed.
      */
     protected boolean isOkToSign(Mail mail) throws MessagingException {
-        // Is it a bounce?
         if (!mail.hasSender()) {
             LOGGER.info("Can not sign: no sender");
             return false;
@@ -569,7 +511,6 @@ public abstract class AbstractSign extends GenericMailet {
         MailAddress reversePath = mail.getMaybeSender().get();
 
         Optional<String> fetchedAuthUser = AttributeUtils.getValueAndCastFromMail(mail, Mail.SMTP_AUTH_USER, String.class);
-        // was the sender user SMTP authorized?
         if (!fetchedAuthUser.isPresent()) {
             LOGGER.info("Can not sign mail for sender <{}> as he is not a SMTP authenticated user", mail.getMaybeSender().asString());
             return false;
@@ -577,28 +518,23 @@ public abstract class AbstractSign extends GenericMailet {
 
         Username authUser = Username.of(fetchedAuthUser.get());
 
-        // The sender is the postmaster?
         if (Objects.equal(getMailetContext().getPostmaster(), reversePath)) {
-            // should not sign postmaster sent messages?
             if (!isPostmasterSigns()) {
                 LOGGER.info("Can not sign mails for postmaster");
                 return false;
             }
         } else {
-            // is the reverse-path user different from the SMTP authorized user?
             Username username = getUsername(reversePath);
             if (!username.equals(authUser)) {
                 LOGGER.info("SMTP logged in as <{}> but pretend to be sender <{}>", authUser.asString(), username.asString());
                 return false;
             }
-            // is there no "From:" address same as the reverse-path?
             if (!fromAddressSameAsReverse(mail)) {
                 LOGGER.info("Can not sign mails with empty FROM header field");
                 return false;
             }
         }
 
-        // if already signed return false
         MimeMessage mimeMessage = mail.getMessage();
         boolean isAlreadySigned = mimeMessage.isMimeType("multipart/signed")
             || mimeMessage.isMimeType("application/pkcs7-mime");

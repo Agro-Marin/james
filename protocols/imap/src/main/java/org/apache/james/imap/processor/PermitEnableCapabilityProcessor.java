@@ -38,14 +38,8 @@ public interface PermitEnableCapabilityProcessor extends CapabilityImplementingP
      */
     List<Capability> getPermitEnableCapabilities(ImapSession session);
     
-    /**
-     * Callback which is used when a ENABLED command was used to enable on of the CAPABILITIES which is managed by this implementation
-     */
     Mono<Void> enable(ImapMessage message, Responder responder, ImapSession session, Capability capability);
 
-    /**
-     * Exception which should get thrown if for whatever reason its not possible to enable a capability
-     */
     final class EnableException extends Exception {
         private static final long serialVersionUID = -4456052968041000753L;
 

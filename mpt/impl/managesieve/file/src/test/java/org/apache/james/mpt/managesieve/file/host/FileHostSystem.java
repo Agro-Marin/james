@@ -73,7 +73,6 @@ public class FileHostSystem extends JamesManageSieveHostSystem {
     public void afterTest() throws Exception {
         super.afterTest();
         File root = fileSystem.getFile(SIEVE_ROOT);
-        // Remove files from the previous test, if any
         if (root.exists()) {
             FileUtils.forceDelete(root);
         }

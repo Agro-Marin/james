@@ -61,10 +61,6 @@ class InvertMatcherWithCompositeMatcherTest {
 
     @Test
     void invertMatchOfAnAndCompositeMatcher() throws Exception {
-        //  <matcher name="invert-of-an-and-matcher" notmatch="org.apache.james.mailetcontainer.impl.matchers.And">
-        //     <matcher match="matcher1"/>
-        //     <matcher match="matcher2"/>
-        //  </matcher>
 
         when(matcher1.match(mail)).thenReturn(List.of(recipient1, recipient2));
         when(matcher2.match(mail)).thenReturn(List.of(recipient1, recipient2));
@@ -77,10 +73,6 @@ class InvertMatcherWithCompositeMatcherTest {
 
     @Test
     void invertMatchOfAnAndCompositeMatcherTwoNonMatchCase() throws Exception {
-        //  <matcher name="invert-of-an-and-matcher" notmatch="org.apache.james.mailetcontainer.impl.matchers.And">
-        //     <matcher match="matcher1"/>
-        //     <matcher match="matcher2"/>
-        //  </matcher>
 
         when(matcher1.match(mail)).thenReturn(List.of());
         when(matcher2.match(mail)).thenReturn(List.of());
@@ -93,10 +85,6 @@ class InvertMatcherWithCompositeMatcherTest {
 
     @Test
     void invertMatchOfANotCompositeMatcher() throws Exception {
-        //  <matcher name="invert-of-a-not-matcher" notmatch="org.apache.james.mailetcontainer.impl.matchers.Not">
-        //     <matcher match="matcher1"/>
-        //     <matcher match="matcher2"/>
-        //  </matcher>
 
         when(matcher1.match(mail)).thenReturn(List.of(recipient1));
         when(matcher2.match(mail)).thenReturn(List.of(recipient2));
@@ -109,10 +97,6 @@ class InvertMatcherWithCompositeMatcherTest {
 
     @Test
     void invertMatchOfANotCompositeMatcherTwoNonMatchCase() throws Exception {
-        //  <matcher name="invert-of-a-not-matcher" notmatch="org.apache.james.mailetcontainer.impl.matchers.Not">
-        //     <matcher match="matcher1"/>
-        //     <matcher match="matcher2"/>
-        //  </matcher>
 
         when(matcher1.match(mail)).thenReturn(List.of());
         when(matcher2.match(mail)).thenReturn(List.of());
@@ -125,10 +109,6 @@ class InvertMatcherWithCompositeMatcherTest {
 
     @Test
     void invertMatchOfAnOrCompositeMatcher() throws Exception {
-        //  <matcher name="invert-of-a-or-matcher" notmatch="org.apache.james.mailetcontainer.impl.matchers.Or">
-        //     <matcher match="matcher1"/>
-        //     <matcher match="matcher2"/>
-        //  </matcher>
 
         when(matcher1.match(mail)).thenReturn(List.of(recipient1));
         when(matcher2.match(mail)).thenReturn(List.of(recipient2));
@@ -141,10 +121,6 @@ class InvertMatcherWithCompositeMatcherTest {
 
     @Test
     void invertMatchOfAnOrCompositeMatcherTwoNonMatchCase() throws Exception {
-        //  <matcher name="invert-of-a-or-matcher" notmatch="org.apache.james.mailetcontainer.impl.matchers.Or">
-        //     <matcher match="matcher1"/>
-        //     <matcher match="matcher2"/>
-        //  </matcher>
 
         when(matcher1.match(mail)).thenReturn(List.of());
         when(matcher2.match(mail)).thenReturn(List.of());

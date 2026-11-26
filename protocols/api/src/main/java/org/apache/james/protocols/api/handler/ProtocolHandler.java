@@ -22,11 +22,6 @@ package org.apache.james.protocols.api.handler;
 import org.apache.commons.configuration2.Configuration;
 import org.apache.commons.configuration2.ex.ConfigurationException;
 
-/**
- * Just the base interface for all kind of "protocol" handlers.
- * 
- * Every of them should implement this interface
- */
 public interface ProtocolHandler {
 
     /**
@@ -36,9 +31,6 @@ public interface ProtocolHandler {
 
     }
 
-    /**
-     * Destroy object
-     */
     default void destroy() {
 
     }

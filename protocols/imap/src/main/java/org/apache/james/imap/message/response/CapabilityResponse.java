@@ -24,11 +24,6 @@ import java.util.Set;
 import org.apache.james.imap.api.message.Capability;
 import org.apache.james.imap.api.message.response.ImapResponseMessage;
 
-/**
- * A <code>CAPABILITY</code> response. See <code>7.2.1</code> of <a
- * href='http://james.apache.org/server/rfclist/imap4/rfc2060.txt'
- * rel='tag'>RFC2060</a>.
- */
 public class CapabilityResponse implements ImapResponseMessage {
 
     private final Set<Capability> capabilities;

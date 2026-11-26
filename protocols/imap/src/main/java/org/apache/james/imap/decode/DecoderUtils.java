@@ -31,9 +31,6 @@ import jakarta.mail.Flags;
 import org.apache.james.imap.api.display.HumanReadableText;
 import org.apache.james.imap.api.message.MessageFlags;
 
-/**
- * Utility procedures.
- */
 public final class DecoderUtils {
 
     private static final int ASCII_ZERO = '0';
@@ -77,13 +74,8 @@ public final class DecoderUtils {
             flags.add(Flags.Flag.SEEN);
         } else {
             if (flagString.equalsIgnoreCase(MessageFlags.RECENT_ALL_CAPS)) {
-                // RFC3501 specifically excludes \Recent
-                // The \Recent flag should be set automatically by the server so throw Exception
-                //
-                // See IMAP-316
                 throw new DecodingException(HumanReadableText.INVALID_SYSTEM_FLAG, "\\Recent flag is now allowed to set.");
             } else {
-                // RFC3501 allows novel flags
                 flags.add(flagString);
             }
         }
@@ -156,7 +148,6 @@ public final class DecoderUtils {
         if (chars == null) {
             result = false;
         } else if (chars.length() < 26) {
-            // Be liberal in what you accept
             result = false;
         } else {
             result = true;
@@ -246,7 +237,6 @@ public final class DecoderUtils {
      */
     public static int decodeMonth(char monthFirstChar, char monthSecondChar, char monthThirdChar) throws DecodingException {
         final int result;
-        // Bitwise magic! Eliminate possibility by three switches
         int possibleMonths = ALL_MONTH_BITS;
         switch (monthFirstChar) {
         case 'J':

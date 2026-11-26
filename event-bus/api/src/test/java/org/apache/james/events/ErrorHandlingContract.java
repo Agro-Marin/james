@@ -113,7 +113,6 @@ interface ErrorHandlingContract extends EventBusContract {
     @Test
     default void listenerShouldReceiveWhenFailsEqualsMaxRetries() {
         EventCollector eventCollector = eventCollector();
-        //do throw  RetryBackoffConfiguration.DEFAULT.DEFAULT_MAX_RETRIES
         doThrow(new RuntimeException())
             .doThrow(new RuntimeException())
             .doThrow(new RuntimeException())
@@ -131,7 +130,6 @@ interface ErrorHandlingContract extends EventBusContract {
     default void listenerShouldNotReceiveWhenFailsGreaterThanMaxRetries() throws Exception {
         EventCollector eventCollector = eventCollector();
 
-        //do throw  RetryBackoffConfiguration.DEFAULT.DEFAULT_MAX_RETRIES + 1 times
         doThrow(new RuntimeException())
             .doThrow(new RuntimeException())
             .doThrow(new RuntimeException())
@@ -180,9 +178,9 @@ interface ErrorHandlingContract extends EventBusContract {
             List<Instant> timeElapsed = throwingListener.timeElapsed;
             softly.assertThat(timeElapsed).hasSize(RETRY_BACKOFF_CONFIGURATION.getMaxRetries() + 1);
 
-            long minFirstDelayAfter = DEFAULT_FIRST_BACKOFF.toMillis(); // first backOff
-            long minSecondDelayAfter = DEFAULT_FIRST_BACKOFF.toMillis() / 2; // first_backOff * jitter factor (first_backOff * 0.5)
-            long minThirdDelayAfter = DEFAULT_FIRST_BACKOFF.toMillis(); // first_backOff * jitter factor (first_backOff * 1)
+            long minFirstDelayAfter = DEFAULT_FIRST_BACKOFF.toMillis();
+            long minSecondDelayAfter = DEFAULT_FIRST_BACKOFF.toMillis() / 2;
+            long minThirdDelayAfter = DEFAULT_FIRST_BACKOFF.toMillis();
 
             softly.assertThat(timeElapsed.get(1))
                 .isAfterOrEqualTo(timeElapsed.get(0).plusMillis(minFirstDelayAfter));
@@ -220,7 +218,6 @@ interface ErrorHandlingContract extends EventBusContract {
     default void deadLettersIsNotAppliedForKeyRegistrations() throws Exception {
         EventCollector eventCollector = eventCollector();
 
-        //do throw  RetryBackoffConfiguration.DEFAULT.DEFAULT_MAX_RETRIES + 1 times
         doThrow(new RuntimeException())
             .doThrow(new RuntimeException())
             .doThrow(new RuntimeException())
@@ -266,7 +263,6 @@ interface ErrorHandlingContract extends EventBusContract {
     @Test
     default void deadLetterShouldStoreWhenDispatchFailsGreaterThanMaxRetries() {
         EventCollector eventCollector = eventCollector();
-        //do throw  RetryBackoffConfiguration.DEFAULT.DEFAULT_MAX_RETRIES + 1 times
         doThrow(new RuntimeException())
             .doThrow(new RuntimeException())
             .doThrow(new RuntimeException())
@@ -295,7 +291,6 @@ interface ErrorHandlingContract extends EventBusContract {
     default void deadLetterShouldStoreWhenRedeliverFailsGreaterThanMaxRetries() {
         EventCollector eventCollector = eventCollector();
 
-        //do throw  RetryBackoffConfiguration.DEFAULT.DEFAULT_MAX_RETRIES + 1 times
         doThrow(new RuntimeException())
             .doThrow(new RuntimeException())
             .doThrow(new RuntimeException())
@@ -327,7 +322,6 @@ interface ErrorHandlingContract extends EventBusContract {
     default void retryShouldDeliverAsManyTimesAsInitialDeliveryAttempt() {
         EventCollector eventCollector = eventCollector();
 
-        //do throw  RetryBackoffConfiguration.DEFAULT.DEFAULT_MAX_RETRIES + 1 times
         doThrow(new RuntimeException())
             .doThrow(new RuntimeException())
             .doThrow(new RuntimeException())

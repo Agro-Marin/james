@@ -104,8 +104,6 @@ class GroupTest {
 
     @Test
     void deserializeShouldNotRequireTheClassToBeLoadable() throws Exception {
-        // Groups defined in extensions are not part of the default class path: deserialization
-        // must not rely on Class.forName so that such groups can still be reprocessed.
         assertThat(Group.deserialize("org.apache.james.events.Noone").asString())
             .isEqualTo("org.apache.james.events.Noone");
     }

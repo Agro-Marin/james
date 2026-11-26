@@ -30,9 +30,6 @@ import org.apache.james.core.Username;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * Mailbox session.
- */
 public class MailboxSession {
 
     public static class SessionId {
@@ -74,9 +71,6 @@ public class MailboxSession {
         }
     }
 
-    /**
-     * Id which will be used for a System session
-     */
     public static long SYSTEM_SESSION_ID = 0L;
 
     public static boolean isPrimaryAccount(MailboxSession mailboxSession) {
@@ -86,14 +80,8 @@ public class MailboxSession {
     }
 
     public enum SessionType {
-        /**
-         * Session was created via the System
-         */
         System,
         
-        /**
-         * Session belongs to a specific user which was authenticated somehow
-         */
         User
     }
 
@@ -124,9 +112,6 @@ public class MailboxSession {
         return type;
     }
     
-    /**
-     * Gets the session ID.
-     */
     public SessionId getSessionId() {
         return sessionId;
     }
@@ -162,9 +147,6 @@ public class MailboxSession {
         return attributes;
     }
 
-    /**
-     * Return server side, folder path separator
-     */
     public char getPathDelimiter() {
         return pathSeparator;
     }

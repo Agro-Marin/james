@@ -73,7 +73,6 @@ class PostgresMailboxManagerTest extends MailboxManagerTest<PostgresMailboxManag
 
     @Test
     void expungeMessageShouldCorrectWhenALotOfMessages() throws Exception {
-        // Given a mailbox with 6000 messages
         Username username = Username.of("tung");
         PostgresMailboxManager postgresMailboxManager = mailboxManager.get();
         MailboxSession session = postgresMailboxManager.createSystemSession(username);
@@ -86,13 +85,11 @@ class PostgresMailboxManagerTest extends MailboxManagerTest<PostgresMailboxManag
                 .setSubject("test" + i)
                 .setBody("testmail" + i, StandardCharsets.UTF_8)), session)), 100)
             .collectList().block();
-        // When expunge all messages
         inboxManager.setFlags(new Flags(Flags.Flag.DELETED), MessageManager.FlagsUpdateMode.ADD, MessageRange.all(), session);
 
         List<MessageUid> expungeList = inboxManager.expungeReactive(MessageRange.all(), session)
             .collectList().block();
 
-        // Then all messages are expunged
         assertThat(expungeList).hasSize(totalMessages);
     }
 }

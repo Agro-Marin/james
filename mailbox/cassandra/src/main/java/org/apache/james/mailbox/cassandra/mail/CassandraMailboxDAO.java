@@ -187,11 +187,6 @@ public class CassandraMailboxDAO {
         return Mono.just(UidValidity.of(uidValidityAsLong));
     }
 
-    /**
-     * Expected concurrency issue in the absence of performance expensive LightWeight transaction
-     * As the Uid validity is updated only when equal to 0 (1 chance out of 4 billion) the benefits of LWT don't
-     * outweigh the performance costs
-     */
     private Mono<Void> updateUidValidity(CassandraId cassandraId, UidValidity uidValidity) {
         return executor.executeVoid(updateUidValidityStatement.bind()
             .setUuid(ID, cassandraId.asUuid())

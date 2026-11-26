@@ -72,7 +72,6 @@ class AllowedUnauthenticatedSenderTest {
         @Test
         void unauthenticatedSenderWithIpRestrictionShouldBeRejectedFromWrongIp() throws Exception {
             // ip-restricted@example.com is only allowed from 172.34.56.0/24
-            // Proxy simulates connection from 127.0.0.1 which is not in that range
             try (SmtpClient client = SmtpClient.connectWithProxy(testSystem.getBindedAddress(), "127.0.0.1")) {
                 client.sendCommand("EHLO localhost");
                 assertThat(client.sendCommand("MAIL FROM: <ip-restricted@example.com>")).isEqualTo(550);
@@ -143,7 +142,7 @@ class AllowedUnauthenticatedSenderTest {
             Socket socket = new Socket(serverAddress.getAddress(), serverAddress.getPort());
             socket.setSoTimeout(5000);
             SmtpClient client = new SmtpClient(socket);
-            client.readResponse(); // consume greeting
+            client.readResponse();
             client.sendRaw("PROXY TCP4 " + sourceIp + " 127.0.0.1 12345 25");
             return client;
         }
@@ -169,7 +168,6 @@ class AllowedUnauthenticatedSenderTest {
             String line;
             while ((line = reader.readLine()) != null) {
                 sb.append(line);
-                // A final response line has a space after the 3-digit code (not a dash)
                 if (line.length() >= 4
                         && Character.isDigit(line.charAt(0))
                         && Character.isDigit(line.charAt(1))

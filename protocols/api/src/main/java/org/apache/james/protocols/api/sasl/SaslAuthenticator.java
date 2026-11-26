@@ -23,21 +23,10 @@ import java.util.Optional;
 
 import org.apache.james.core.Username;
 
-/**
- * Protocol-neutral authentication service available to SASL mechanisms.
- */
 public interface SaslAuthenticator {
-    /**
-     * Verifies password credentials and, when present, validates that the authenticated user may act as the
-     * requested authorization identity.
-     */
     SaslAuthenticationResult authenticatePassword(Username authenticationId,
                                                   Optional<Username> authorizationId,
                                                   String password);
 
-    /**
-     * Validates an already-authenticated identity, typically for token or Kerberos mechanisms that verified
-     * credentials inside the SASL exchange.
-     */
     SaslAuthenticationResult authorize(SaslIdentity identity);
 }

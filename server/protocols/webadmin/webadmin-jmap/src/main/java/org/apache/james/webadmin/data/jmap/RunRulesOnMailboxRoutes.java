@@ -119,7 +119,6 @@ public class RunRulesOnMailboxRoutes implements Routes {
     public void define(Service service) {
         service.post(MESSAGES_PATH, runRulesOnMailboxRoute(), jsonTransformer);
 
-        // TESTING only
         allMailboxesRoute.ifPresent(route -> service.post(MESSAGES_BASE, route, jsonTransformer));
     }
 

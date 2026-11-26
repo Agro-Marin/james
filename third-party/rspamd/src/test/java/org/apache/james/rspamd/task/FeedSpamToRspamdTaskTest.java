@@ -357,7 +357,7 @@ public class FeedSpamToRspamdTaskTest {
         SoftAssertions.assertSoftly(softly -> {
             assertThat(result).isEqualTo(Task.Result.COMPLETED);
             assertThat(task.snapshot().getSpamMessageCount()).isEqualTo(10);
-            assertThat(task.snapshot().getReportedSpamMessageCount()).isBetween(1L, 9L); // skip 0 and 10 cases cause their probability is very low (0.5^10)
+            assertThat(task.snapshot().getReportedSpamMessageCount()).isBetween(1L, 9L);
             assertThat(task.snapshot().getErrorCount()).isZero();
         });
     }

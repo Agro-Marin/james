@@ -110,7 +110,6 @@ public class CassandraBlobStoreTest implements CassandraBlobStoreContract, Dedup
     private void consumeStream(InputStream tmpMsgIn) throws IOException {
         byte[] discard = new byte[4096];
         while (tmpMsgIn.read(discard) != -1) {
-            // consume the rest of the stream
         }
     }
 }

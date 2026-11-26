@@ -58,8 +58,6 @@ public class CRLFTerminatedInputStream extends FilterInputStream {
                     previousLast = last;
                     last = b[off + r - 1];
                 } else {
-                    // Make sure we respect the offset. Otherwise it could let the RETRCmdHandler
-                    // hang forever. See JAMES-1222
                     last = b[off + r - 1];
                     if (off + r - 2 >= 0) {
                         previousLast = b[off + r - 2];

@@ -67,7 +67,6 @@ public class FileProtocolSessionBuilder extends ProtocolSessionBuilder {
      *            The ProtocolSession to add the elements to.
      */
     public void addTestFile(String fileName, ProtocolSession session) throws Exception {
-        // Need to find local resource.
         try (InputStream is = this.getClass().getResourceAsStream(fileName)) {
             if (is == null) {
                 throw new Exception("Test Resource '" + fileName + "' not found.");
@@ -162,7 +161,6 @@ public class FileProtocolSessionBuilder extends ProtocolSessionBuilder {
 
                     session.sub(sessionNumber, unorderedLines, location, lastClientMsg);
                 } else if (next.startsWith(COMMENT_TAG) || next.trim().length() == 0) {
-                    // ignore these lines.
                 } else if (next.startsWith(SESSION_TAG)) {
                     String number = next.substring(SESSION_TAG.length()).trim();
                     if (number.length() == 0) {

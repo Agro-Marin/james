@@ -57,7 +57,6 @@ class IMAPServerSSLConcurrentConnectionsTest extends AbstractIMAPServerTest {
 
     @Test
     void shouldSupportManyConcurrentSSLConnections() throws Exception {
-        //Failed for 3.7.0, this serves as a non regression test
         ConcurrentTestRunner.builder()
             .operation((a, b) -> {
                 IMAPSClient imapsClient = imapsImplicitClient(port);

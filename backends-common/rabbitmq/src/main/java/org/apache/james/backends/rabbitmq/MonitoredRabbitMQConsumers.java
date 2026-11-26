@@ -57,23 +57,11 @@ public interface MonitoredRabbitMQConsumers {
         };
     }
 
-    /**
-     * Shown in the health check cause.
-     */
     String name();
 
-    /**
-     * Connection pool of the RabbitMQ server hosting the queues.
-     */
     SimpleConnectionPool connectionPool();
 
-    /**
-     * Called on each check, as the monitored queues can change over time.
-     */
     List<String> queues();
 
-    /**
-     * Restarts the consumers, given the connection used by the check.
-     */
     Publisher<Void> restart(Connection connection);
 }

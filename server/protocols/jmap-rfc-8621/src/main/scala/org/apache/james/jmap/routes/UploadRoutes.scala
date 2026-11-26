@@ -125,11 +125,9 @@ class UploadRoutes @Inject()(@Named(InjectionKeys.RFC_8621) val authenticator: A
 
   private def handle(request: HttpServerRequest, response: HttpServerResponse, contentType: ContentType, session: MailboxSession, targetAccountId: AccountId): SMono[Void] =
     SMono.fromCallable(() => ReactorUtils.toInputStream(request.receive
-      // Unwrapping to byte array needed to solve data races and buffer reordering when using .asByteBuffer()
       .asByteArray()
       .map(array => ByteBuffer.wrap(array))))
       .flatMap(content => handle(targetAccountId, contentType, content, session, response))
-      // Reading that Flux[ByteBuffer] backed InputStream blocks, and authentication may well have completed on a non blocking thread
       .subscribeOn(ReactorUtils.BLOCKING_CALL_WRAPPER)
 
   def handle(accountId: AccountId, contentType: ContentType, content: InputStream, mailboxSession: MailboxSession, response: HttpServerResponse): SMono[Void] = {

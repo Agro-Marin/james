@@ -19,9 +19,6 @@
 
 package org.apache.james.mpt.api;
 
-/**
- * Adds domains on demand.
- */
 public interface DomainAdder {
     
     /**

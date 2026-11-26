@@ -39,7 +39,6 @@ public class BlobIdEntropy {
     public static final int DEFAULT_ENTROPY_BITS = 128;
     @VisibleForTesting
     static final int MIN_ENTROPY_BITS = 96;
-    /** The full SHA-256 output: the longest an id can usefully get. */
     static final int MAX_ENTROPY_BITS = 256;
     private static final int BITS_PER_BYTE = 8;
 

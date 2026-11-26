@@ -24,9 +24,6 @@ import java.util.Set;
 import org.apache.james.imap.api.message.Capability;
 import org.apache.james.imap.message.response.EnableResponse;
 
-/**
- * Encodes <code>Enable</code> response.
- */
 public class EnableResponseEncoder implements ImapResponseEncoder<EnableResponse> {
     @Override
     public Class<EnableResponse> acceptableMessages() {
@@ -37,7 +34,6 @@ public class EnableResponseEncoder implements ImapResponseEncoder<EnableResponse
     public void encode(EnableResponse response, ImapResponseComposer composer) throws IOException {
         Set<Capability> capabilities = response.getCapabilities();
         composer.untagged();
-        // Return ENABLED capabilities. See IMAP-323
         composer.message("ENABLED");
         for (Capability capability : capabilities) {
             composer.message(capability.asBytes());

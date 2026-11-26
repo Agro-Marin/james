@@ -23,11 +23,6 @@ import java.util.Objects;
 
 import com.google.common.base.Preconditions;
 
-/**
- * Implements extension fields allowed by RFC-8098
- *
- * https://tools.ietf.org/html/rfc8098#section-3.3
- */
 public class ExtensionField implements Field {
 
     public static Builder builder() {

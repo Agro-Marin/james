@@ -36,9 +36,6 @@ import com.google.common.base.MoreObjects;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Represent a Flag update for a message
- */
 public class UpdatedFlags {
 
     public static Builder builder() {
@@ -150,17 +147,11 @@ public class UpdatedFlags {
     }
 
     private final MessageUid uid;
-    /**
-     * The usage of Optional here is for backward compatibility (to be able to still dequeue older events)
-     */
     private final Optional<MessageId> messageId;
     private final Flags oldFlags;
     private final Flags newFlags;
     private final Flags modifiedFlags;
     private final ModSeq modSeq;
-    /**
-     * The usage of Optional here is for backward compatibility (to be able to still dequeue older events)
-     */
     private final Optional<Date> internalDate;
 
     private UpdatedFlags(MessageUid uid, Optional<MessageId> messageId, ModSeq modSeq, Flags oldFlags, Flags newFlags, Optional<Date> internalDate) {
@@ -253,9 +244,6 @@ public class UpdatedFlags {
     }
 
     
-    /**
-     * Return the new mod-sequence for the message
-     */
     public ModSeq getModSeq() {
         return modSeq;
     }

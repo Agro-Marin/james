@@ -43,40 +43,29 @@ class SSRFValidatorTest {
 
   @ParameterizedTest
   @ValueSource(strings = Array(
-    // Wildcard: reaches local services, and is not covered by any of the JDK predicates
     "0.0.0.0",
     "::",
-    // 0.0.0.0/8
     "0.1.2.3",
-    // Loopback
     "127.0.0.1",
     "127.0.0.9",
     "127.255.255.254",
     "::1",
-    // Site local
     "10.9.0.3",
     "172.16.0.1",
     "172.31.255.255",
     "192.168.102.35",
     "fec0::1",
-    // Link local, including the IPv4 cloud metadata endpoint
     "169.254.169.254",
     "fe80::1",
-    // IPv6 unique local (fc00::/7): isSiteLocalAddress only knows about the deprecated fec0::/10
     "fc00::1",
     "fd00::1",
-    // The IPv6 cloud metadata endpoint
     "fd00:ec2::254",
-    // Multicast
     "224.0.0.1",
     "239.255.255.255",
     "ff02::1",
-    // Shared address space (RFC 6598)
     "100.64.0.1",
     "100.127.255.255",
-    // Broadcast
     "255.255.255.255",
-    // IPv6 addresses embedding a forbidden IPv4 one
     "::127.0.0.1",
     "64:ff9b::7f00:1",
     "2002:7f00:1::1",
@@ -91,14 +80,12 @@ class SSRFValidatorTest {
     "8.8.8.8",
     "1.1.1.1",
     "93.184.216.34",
-    // Just outside of the site local and shared address space ranges
     "172.15.255.255",
     "172.32.0.1",
     "100.63.255.255",
     "100.128.0.0",
     "2001:4860:4860::8888",
     "2606:4700:4700::1111",
-    // Embedding a public IPv4 address
     "::ffff:8.8.8.8",
     "2002:808:808::1",
     "64:ff9b::808:808"))
@@ -109,7 +96,6 @@ class SSRFValidatorTest {
 
   @Test
   def forbiddenReasonShouldRejectIPv4MappedLoopbackHeldAsAnIPv6Address(): Unit = {
-    // InetAddress.getByName folds the IPv4-mapped form back into an Inet4Address, Inet6Address::getByAddress does not
     val mappedLoopback: Inet6Address = Inet6Address.getByAddress(null,
       Array[Byte](0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xff.toByte, 0xff.toByte, 127, 0, 0, 1), 0)
 
@@ -127,7 +113,6 @@ class SSRFValidatorTest {
 
   @Test
   def validateShouldRejectAHostResolvingToBothAPublicAndAForbiddenAddress(): Unit = {
-    // Validating the first address only would let the connection land on the second one
     val validator = new SSRFValidator(resolvingTo(PUBLIC_ADDRESS, LOOPBACK_ADDRESS))
 
     assertThatThrownBy(() => validator.validate(url("http://push.example.com")).block())
@@ -189,7 +174,6 @@ class SSRFValidatorTest {
 
   @Test
   def addressResolverGroupShouldRejectARebindingHost(): Unit = {
-    // A host that passes validation once, then resolves to a forbidden address
     val counter = new AtomicInteger(0)
     val validator = new SSRFValidator(_ => if (counter.getAndIncrement() == 0) Seq(PUBLIC_ADDRESS) else Seq(LOOPBACK_ADDRESS))
 

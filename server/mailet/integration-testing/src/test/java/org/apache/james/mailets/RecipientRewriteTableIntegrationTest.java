@@ -238,7 +238,6 @@ public class RecipientRewriteTableIntegrationTest {
         dataProbe.addDomain("domain1.com");
         dataProbe.addDomain("domain2.com");
 
-        // domain2 as the source, domain1 as the destination
         dataProbe.addDomainAliasMapping("domain2.com", "domain1.com");
 
         dataProbe.addUser("user@domain1.com", PASSWORD);
@@ -252,11 +251,9 @@ public class RecipientRewriteTableIntegrationTest {
             .select(TestIMAPClient.INBOX)
             .awaitMessage(awaitAtMostOneMinute);
 
-        // assert user  non existence
         assertThat(dataProbe.listUsers())
             .doesNotContain("user@domain2.com");
 
-        // assert alias address has no mailbox
         assertThat(jamesServer.getProbe(MailboxProbeImpl.class)
             .listUserMailboxes("user@doamin2.com"))
             .isEmpty();

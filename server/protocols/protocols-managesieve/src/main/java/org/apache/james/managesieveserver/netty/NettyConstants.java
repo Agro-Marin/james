@@ -23,11 +23,7 @@ import org.apache.james.protocols.api.ProxyInformation;
 
 import io.netty.util.AttributeKey;
 
-/**
- * Just some constants which are used with the Netty implementation
- */
 public interface NettyConstants {
-    // AllButStartTlsLineBasedChannelHandler reads this shared key to disable command-injection detection after STARTTLS.
     AttributeKey<ChannelManageSieveResponseWriter> RESPONSE_WRITER_ATTRIBUTE_KEY = AttributeKey.valueOf("session");
     AttributeKey<ProxyInformation> PROXY_INFO = AttributeKey.valueOf("ProxyInfo");
     AttributeKey<Session> SESSION_ATTRIBUTE_KEY = AttributeKey.valueOf("Session");

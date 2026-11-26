@@ -39,17 +39,6 @@ import org.apache.mailet.base.GenericMatcher;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * use:
- *
- * <pre>
- * <code>&lt;mailet match="HasHeader={&lt;header&gt;[=value]}+" class="..." /&gt;</code>
- * </pre>
- * <p/>
- * <p>
- * This matcher checks if the header is present in the message (global) and per recipient (specific). It complements the AddHeader mailet.
- * </p>
- */
 public class HasHeader extends GenericMatcher {
 
     private static String sanitizeHeaderField(String headerName) {
@@ -104,7 +93,7 @@ public class HasHeader extends GenericMatcher {
         @Override
         public Collection<MailAddress> isMatching(Mail mail) throws MessagingException {
             String[] headerArray = mail.getMessage().getHeader(headerName);
-            if (headerArray != null && headerArray.length > 0 && //
+            if (headerArray != null && headerArray.length > 0 &&
                     Arrays.stream(headerArray).anyMatch(value -> headerValue.equals(sanitizeHeaderField(value)))) {
                 return mail.getRecipients();
             }
@@ -153,10 +142,8 @@ public class HasHeader extends GenericMatcher {
         for (HeaderCondition headerCondition : headerConditions) {
             if (first) {
                 first = false;
-                // Keep the first list
                 matchingRecipients.addAll(headerCondition.isMatching(mail));
             } else {
-                // Ensure intersection (all must be true)
                 Collection<MailAddress> currentMatching = headerCondition.isMatching(mail);
                 matchingRecipients.removeIf(it -> !currentMatching.contains(it));
             }

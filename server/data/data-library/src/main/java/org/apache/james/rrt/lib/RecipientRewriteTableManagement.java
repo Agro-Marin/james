@@ -32,9 +32,6 @@ import org.apache.james.rrt.api.RecipientRewriteTableManagementMBean;
 
 import com.google.common.collect.ImmutableMap;
 
-/**
- * Management for RecipientRewriteTables
- */
 public class RecipientRewriteTableManagement extends StandardMBean implements RecipientRewriteTableManagementMBean {
 
     private final RecipientRewriteTable rrt;

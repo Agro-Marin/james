@@ -233,8 +233,6 @@ public class POP3ServerTest {
 
         @Test
         void startTLSShouldFailWhenAuthenticated() throws Exception {
-            // Avoids session fixation attacks as described in https://www.usenix.org/system/files/sec21-poddebniak.pdf
-            // section 6.2
             finishSetUp(pop3Configuration);
 
             pop3Client = new POP3SClient();
@@ -300,7 +298,6 @@ public class POP3ServerTest {
 
         usersRepository.addUser(Username.of("foo"), "bar");
 
-        // not authenticated
         POP3MessageInfo[] entries = pop3Client.listMessages();
         assertThat(entries).isNull();
 
@@ -319,25 +316,6 @@ public class POP3ServerTest {
         assertThat(p3i).isNull();
     }
 
-    // TODO: This currently fails with Async implementation because
-    // it use Charset US-ASCII to decode / Encode the protocol
-    // from the RFC I'm currently not understand if NON-ASCII chars
-    // are allowed at all. So this needs to be checked
-    /*
-     * public void testNotAsciiCharsInPassword() throws Exception {
-     * finishSetUp(m_testConfiguration);
-     *
-     * m_pop3Protocol = new POP3Client();
-     * m_pop3Protocol.connect("127.0.0.1",m_pop3ListenerPort);
-     *
-     * String pass = "bar" + (new String(new char[] { 200, 210 })) + "foo";
-     * m_usersRepository.addUser("foo", pass); InMemorySpoolRepository
-     * mockMailRepository = new InMemorySpoolRepository();
-     * m_mailServer.setUserInbox("foo", mockMailRepository);
-     *
-     * m_pop3Protocol.login("foo", pass); assertEquals(1,
-     * m_pop3Protocol.getState()); ContainerUtil.dispose(mockMailRepository); }
-     */
 
     @Test
     void testUnknownCommand() throws Exception {
@@ -449,7 +427,6 @@ public class POP3ServerTest {
 
     @Test
     void retrShouldNotHangForeverOnMalformedMessageEndingWithLF() throws Exception {
-        // GIVEN a user with one malformed message in its INBOX
         Username username = Username.of("foo2");
         usersRepository.addUser(username, "bar2");
         MailboxPath mailboxPath = MailboxPath.inbox(username);
@@ -463,7 +440,6 @@ public class POP3ServerTest {
             .appendMessage(MessageManager.AppendCommand.from(
                 new SharedByteArrayInputStream(content)), session);
 
-        // THEN retrieving it in POP3 times out
         finishSetUp(pop3Configuration);
         pop3Client = new POP3Client();
         InetSocketAddress bindedAddress = new ProtocolServerUtils(pop3Server).retrieveBindedAddress();
@@ -472,7 +448,6 @@ public class POP3ServerTest {
         POP3MessageInfo[] entries = pop3Client.listMessages();
         Reader r = pop3Client.retrieveMessage(entries[0].number);
 
-        // This no longer times out
         Executors.newSingleThreadExecutor()
             .submit(() -> {
                 try {
@@ -486,7 +461,6 @@ public class POP3ServerTest {
 
     @Test
     void retrShouldNotHangForeverOnMalformedMessageEndingWithoutLineBreak() throws Exception {
-        // GIVEN a user with one malformed message in its INBOX
         Username username = Username.of("foo2");
         usersRepository.addUser(username, "bar2");
         MailboxPath mailboxPath = MailboxPath.inbox(username);
@@ -500,7 +474,6 @@ public class POP3ServerTest {
             .appendMessage(MessageManager.AppendCommand.from(
                 new SharedByteArrayInputStream(content)), session);
 
-        // THEN retrieving it in POP3 times out
         finishSetUp(pop3Configuration);
         pop3Client = new POP3Client();
         InetSocketAddress bindedAddress = new ProtocolServerUtils(pop3Server).retrieveBindedAddress();
@@ -509,7 +482,6 @@ public class POP3ServerTest {
         POP3MessageInfo[] entries = pop3Client.listMessages();
         Reader r = pop3Client.retrieveMessage(entries[0].number);
 
-        // This do not time out
         Executors.newSingleThreadExecutor()
             .submit(() -> {
                 try {
@@ -523,7 +495,6 @@ public class POP3ServerTest {
 
     @Test
     void retrShouldNotHangForeverOnMalformedMessageEndingWithCR() throws Exception {
-        // GIVEN a user with one malformed message in its INBOX
         Username username = Username.of("foo2");
         usersRepository.addUser(username, "bar2");
         MailboxPath mailboxPath = MailboxPath.inbox(username);
@@ -537,7 +508,6 @@ public class POP3ServerTest {
             .appendMessage(MessageManager.AppendCommand.from(
                 new SharedByteArrayInputStream(content)), session);
 
-        // THEN retrieving it in POP3 times out
         finishSetUp(pop3Configuration);
         pop3Client = new POP3Client();
         InetSocketAddress bindedAddress = new ProtocolServerUtils(pop3Server).retrieveBindedAddress();
@@ -546,7 +516,6 @@ public class POP3ServerTest {
         POP3MessageInfo[] entries = pop3Client.listMessages();
         Reader r = pop3Client.retrieveMessage(entries[0].number);
 
-        // This do not time out
         Executors.newSingleThreadExecutor()
             .submit(() -> {
                 try {
@@ -601,22 +570,17 @@ public class POP3ServerTest {
         assertThat(r2).isNotNull();
         r2.close();
 
-        // existing message
         boolean deleted = pop3Client.deleteMessage(entries[0].number);
         assertThat(deleted).isTrue();
 
-        // already deleted message
         deleted = pop3Client.deleteMessage(entries[0].number);
 
-        // TODO: Understand why this fails...
         assertThat(deleted).isFalse();
 
-        // unexisting message
         deleted = pop3Client.deleteMessage(10);
         assertThat(deleted).isFalse();
 
         pop3Client.logout();
-        //m_pop3Protocol.disconnect();
 
         pop3Client.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
 
@@ -635,7 +599,6 @@ public class POP3ServerTest {
         assertThat(entries.length).isEqualTo(1);
         assertThat(pop3Client.getState()).isEqualTo(1);
 
-        // top without arguments
         pop3Client.sendCommand("top");
         assertThat(pop3Client.getReplyString().substring(0, 4)).isEqualTo("-ERR");
 
@@ -720,15 +683,11 @@ public class POP3ServerTest {
 
         Reader r = pop3Client.retrieveMessageTop(entries[0].number, 0);
 
-        assertThat(r).isNull(); // = message not found
+        assertThat(r).isNull();
 
-        // POP3 session must still be valid afterwards
         assertThatCode(() -> pop3Client.listMessages()).doesNotThrowAnyException();
     }
 
-    /**
-     * Test for JAMES-1202 -  Which shows that UIDL,STAT and LIST all show the same message numbers.
-     */
     @Test
     void testStatUidlList() throws Exception {
         finishSetUp(pop3Configuration);
@@ -835,8 +794,6 @@ public class POP3ServerTest {
         assertThat(uidlEntries.length).isEqualTo(msgCount - 1);
         assertThat(statInfo.number).isEqualTo(msgCount - 1);
 
-        // even after the message was deleted it should get displayed in the
-        // second connection
         listEntries2 = pop3Protocol2.listMessages();
         uidlEntries2 = pop3Protocol2.listUniqueIdentifiers();
         statInfo2 = pop3Protocol2.status();
@@ -847,8 +804,6 @@ public class POP3ServerTest {
         assertThat(pop3Client.logout()).isTrue();
         pop3Client.disconnect();
 
-        // even after the message was deleted and the session was quit it should
-        // get displayed in the second connection
         listEntries2 = pop3Protocol2.listMessages();
         uidlEntries2 = pop3Protocol2.listUniqueIdentifiers();
         statInfo2 = pop3Protocol2.status();
@@ -856,7 +811,6 @@ public class POP3ServerTest {
         assertThat(uidlEntries2.length).isEqualTo(msgCount);
         assertThat(statInfo2.number).isEqualTo(msgCount);
 
-        // This both should error and so return null
         assertThat(pop3Protocol2.retrieveMessageTop(1, 100)).isNull();
         assertThat(pop3Protocol2.retrieveMessage(1)).isNull();
 
@@ -867,41 +821,6 @@ public class POP3ServerTest {
 
     }
 
-    /*
-     * public void testTwoSimultaneousMails() throws Exception {
-     * finishSetUp(m_testConfiguration);
-     *
-     * // make two user/repositories, open both
-     * m_usersRepository.addUser("foo1", "bar1"); InMemorySpoolRepository
-     * mailRep1 = new InMemorySpoolRepository(); setupTestMails(mailRep1);
-     * m_mailServer.setUserInbox("foo1", mailRep1);
-     *
-     * m_usersRepository.addUser("foo2", "bar2"); InMemorySpoolRepository
-     * mailRep2 = new InMemorySpoolRepository(); //do not setupTestMails, this
-     * is done later m_mailServer.setUserInbox("foo2", mailRep2);
-     *
-     * POP3Client pop3Protocol2 = null; try { // open two connections
-     * m_pop3Protocol = new POP3Client(); m_pop3Protocol.connect("127.0.0.1",
-     * m_pop3ListenerPort); pop3Protocol2 = new POP3Client();
-     * pop3Protocol2.connect("127.0.0.1", m_pop3ListenerPort);
-     *
-     * assertEquals("first connection taken", 0, m_pop3Protocol.getState());
-     * assertEquals("second connection taken", 0, pop3Protocol2.getState());
-     *
-     * // open two accounts m_pop3Protocol.login("foo1", "bar1");
-     *
-     * pop3Protocol2.login("foo2", "bar2");
-     *
-     * POP3MessageInfo[] entries = m_pop3Protocol.listMessages();
-     * assertEquals("foo1 has mails", 2, entries.length);
-     *
-     * entries = pop3Protocol2.listMessages(); assertEquals("foo2 has no mails",
-     * 0, entries.length);
-     *
-     * } finally { // put both to rest, field var is handled by tearDown() if
-     * (pop3Protocol2 != null) { pop3Protocol2.sendCommand("quit");
-     * pop3Protocol2.disconnect(); } } }
-     */
 
     @Test
     void testIpStored() throws Exception {
@@ -1060,7 +979,7 @@ public class POP3ServerTest {
 
     @Test
     void clearTextPassAndAuthPlainShouldBeRejectedByDefault() throws Exception {
-        pop3Configuration.clearProperty("auth.requireSSL"); // absent "auth.requireSSL" defaults to true
+        pop3Configuration.clearProperty("auth.requireSSL");
         configureSaslMechanismsFromConfiguration();
         finishSetUp(pop3Configuration);
         usersRepository.addUser(Username.of("auth-user"), "secret");
@@ -1158,7 +1077,6 @@ public class POP3ServerTest {
 
             send(writer, "AUTH TEST");
             assertThat(reader.readLine()).isEqualTo("+ " + encoded("challenge"));
-            // RFC 5034 allows SASL continuations to exceed normal POP3 command line limits.
             send(writer, encoded("x".repeat(AbstractChannelPipelineFactory.MAX_LINE_LENGTH)));
             assertThat(reader.readLine()).isEqualTo("+ " + encoded("server-data"));
             send(writer, "");
@@ -1241,7 +1159,6 @@ public class POP3ServerTest {
             assertThat(reader.readLine()).isEqualTo("+ " + encoded("challenge"));
             socket.close();
 
-            // Disconnect cleanup closes the pending SASL exchange.
             Awaitility.await().atMost(Duration.ofSeconds(2))
                 .untilAsserted(() -> assertThat(closeCount.get()).isEqualTo(1));
         }
@@ -1268,7 +1185,6 @@ public class POP3ServerTest {
             send(writer, "AUTH TST " + maximumLengthInitialResponse + "A");
             assertThat(reader.readLine()).startsWith("-ERR");
 
-            // RFC 5034 applies the 255-octet limit to the original command, before parser whitespace normalization.
             send(writer, "AUTH TST" + " ".repeat(246));
             assertThat(reader.readLine()).startsWith("-ERR");
         }
@@ -1308,8 +1224,6 @@ public class POP3ServerTest {
             send(writer, "AUTH OAUTHBEARER");
             assertThat(reader.readLine()).isEqualTo("+ ");
 
-            // RFC 5034 permits SASL continuations to exceed regular POP3 command limits. A large token
-            // must therefore be sent after the empty challenge instead of as an initial AUTH response.
             String clientResponse = OIDCSASLHelper.generateEncodedOauthbearerInitialClientResponse(
                 username.asString(), "x".repeat(AbstractChannelPipelineFactory.MAX_LINE_LENGTH));
             assertThat(clientResponse.length()).isGreaterThan(AbstractChannelPipelineFactory.MAX_LINE_LENGTH);
@@ -1334,50 +1248,11 @@ public class POP3ServerTest {
             send(writer, "AUTH OAUTHBEARER " + initialResponse);
             assertThat(reader.readLine()).isEqualTo("+ " + Base64.getEncoder().encodeToString(INVALID_TOKEN_RESPONSE));
 
-            // RFC 7628 section 3.2.3 requires a dummy client response before the server completes the failure.
             send(writer, "AQ==");
             assertThat(reader.readLine()).startsWith("-ERR");
         }
     }
 
-    /*
-     * See JAMES-649 The same happens when using RETR
-     *
-     * Comment to not broke the builds!
-     *
-     * public void testOOMTop() throws Exception {
-     * finishSetUp(m_testConfiguration);
-     *
-     * int messageCount = 30000; m_pop3Protocol = new POP3Client();
-     * m_pop3Protocol.connect("127.0.0.1",m_pop3ListenerPort);
-     *
-     * m_usersRepository.addUser("foo", "bar"); InMemorySpoolRepository
-     * mockMailRepository = new InMemorySpoolRepository();
-     *
-     * Mail m = new MailImpl(); m.setMessage(Util.createMimeMessage("X-TEST",
-     * "test")); for (int i = 1; i < messageCount+1; i++ ) { m.setName("test" +
-     * i); mockMailRepository.store(m); }
-     *
-     * m_mailServer.setUserInbox("foo", mockMailRepository);
-     *
-     * // not authenticated POP3MessageInfo[] entries =
-     * m_pop3Protocol.listMessages(); assertNull(entries);
-     *
-     * m_pop3Protocol.login("foo", "bar");
-     * System.err.println(m_pop3Protocol.getState()); assertEquals(1,
-     * m_pop3Protocol.getState());
-     *
-     * entries = m_pop3Protocol.listMessages(); assertEquals(1,
-     * m_pop3Protocol.getState());
-     *
-     * assertNotNull(entries); assertEquals(entries.length, messageCount);
-     *
-     * for (int i = 1; i < messageCount+1; i++ ) { Reader r =
-     * m_pop3Protocol.retrieveMessageTop(i, 100); assertNotNull(r); r.close(); }
-     *
-     * ContainerUtil.dispose(mockMailRepository); }
-     */
-    // See JAMES-1136
     @Test
     void testDeadlockOnRetr() throws Exception {
         finishSetUp(pop3Configuration);

@@ -92,7 +92,6 @@ public class S3WithMinIOGenerationAwareBlobIdTest implements BlobStoreContract {
         blobIdFactory = new MinIOGenerationAwareBlobId.Factory(clock, GenerationAwareBlobId.Configuration.DEFAULT, new PlainBlobId.Factory());
         testee = createBlobStore(blobIdFactory);
 
-        // Why? https://github.com/apache/james-project/pull/1981#issuecomment-2380396460
         createBucket(testee.getDefaultBucketName().asString());
     }
 
@@ -127,15 +126,12 @@ public class S3WithMinIOGenerationAwareBlobIdTest implements BlobStoreContract {
     @ParameterizedTest
     @MethodSource("storagePolicies")
     void saveShouldReturnBlobIdOfString(BlobStore.StoragePolicy storagePolicy) {
-        // Given: A BlobStore and its default bucket
         BlobStore store = testee();
         BucketName defaultBucketName = store.getDefaultBucketName();
 
-        // When: Saving a blob
         BlobId blobId = Mono.from(store.save(defaultBucketName, "toto", storagePolicy)).block();
         String blobIdString = blobId.asString();
 
-        // Then: BlobId string and parsed BlobId should match expectations, at the default 128 bits of entropy
         assertThat(blobIdString).isEqualTo("1/628/M/f/emXjFVhqwZi9eYtmKc5A");
         assertThat(blobId).isEqualTo(blobIdFactory().parse(blobIdString));
     }
@@ -165,67 +161,53 @@ public class S3WithMinIOGenerationAwareBlobIdTest implements BlobStoreContract {
         @Test
         void readWithMinIOGenerationAwareShouldSuccessWhenBlobWasStoredByGenerationAware() {
             String originalData = "toto" + UUID.randomUUID();
-            // Given a blob stored with GenerationAwareBlobId
             BlobId blobId = Mono.from(withGenerationAwareBlobId.save(defaultBucketName, originalData, LOW_COST)).block();
 
             assertThat(blobId).isInstanceOf(GenerationAwareBlobId.class);
 
-            // When reading it with MinIOGenerationAwareBlobId
             byte[] readAsByte = Mono.from(withMinIOGenerationAwareBlobId.readBytes(defaultBucketName, blobId)).block();
 
-            // Then the data should be the same
             assertThat(new String(readAsByte, StandardCharsets.UTF_8)).isEqualTo(originalData);
         }
 
         @Test
         void listBlobsShouldReturnCorrectBlobIdWhenBlobWasStoredByGenerationAware() {
             String originalData = "toto" + UUID.randomUUID();
-            // Given a blob stored with GenerationAwareBlobId
             BlobId blobId = Mono.from(withGenerationAwareBlobId.save(defaultBucketName, originalData, LOW_COST)).block();
             assertThat(blobId).isInstanceOf(GenerationAwareBlobId.class);
 
-            // When listing blobs with MinIOGenerationAwareBlobId
             List<BlobId> blobIdList = Flux.from(withMinIOGenerationAwareBlobId.listBlobs(defaultBucketName)).collectList().block();
             assertThat(blobIdList).hasSize(1);
             assertThat(blobIdList.getFirst()).isInstanceOf(GenerationAwareBlobId.class);
 
-            // And using the returned BlobId to read the data
             byte[] readAsByte = Mono.from(withMinIOGenerationAwareBlobId.readBytes(defaultBucketName, blobIdList.getFirst())).block();
 
-            // Then the data should be the same as the original data
             assertThat(new String(readAsByte, StandardCharsets.UTF_8)).isEqualTo(originalData);
         }
 
         @Test
         void readWithGenerationAwareShouldSuccessWhenBlobWasStoredByMinIOGenerationAware() {
             String originalData = "toto" + UUID.randomUUID();
-            // Given a blob stored with MinIOGenerationAwareBlobId
             BlobId blobId = Mono.from(withMinIOGenerationAwareBlobId.save(defaultBucketName, originalData, LOW_COST)).block();
             assertThat(blobId).isInstanceOf(MinIOGenerationAwareBlobId.class);
 
-            // When reading it with GenerationAwareBlobId
             byte[] readAsByte = Mono.from(withGenerationAwareBlobId.readBytes(defaultBucketName, blobId)).block();
 
-            // Then the data should be the same
             assertThat(new String(readAsByte, StandardCharsets.UTF_8)).isEqualTo(originalData);
         }
 
         @Test
         void listBlobsShouldReturnCorrectBlobIdWhenBlobWasStoredByMinIOGenerationAware() {
             String originalData = "toto" + UUID.randomUUID();
-            // Given a blob stored with MinIOGenerationAwareBlobId
             BlobId blobId = Mono.from(withMinIOGenerationAwareBlobId.save(defaultBucketName, originalData, LOW_COST)).block();
             assertThat(blobId).isInstanceOf(MinIOGenerationAwareBlobId.class);
 
-            // When listing blobs with GenerationAwareBlobId
             List<BlobId> blobIdList = Flux.from(withGenerationAwareBlobId.listBlobs(defaultBucketName)).collectList().block();
             assertThat(blobIdList).hasSize(1);
             assertThat(blobIdList.getFirst()).isInstanceOf(GenerationAwareBlobId.class);
 
-            // And using the returned BlobId to read the data
             byte[] readAsByte = Mono.from(withGenerationAwareBlobId.readBytes(defaultBucketName, blobIdList.getFirst())).block();
 
-            // Then the data should be the same as the original data
             assertThat(new String(readAsByte, StandardCharsets.UTF_8)).isEqualTo(originalData);
         }
     }

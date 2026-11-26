@@ -43,8 +43,6 @@ public abstract class AbstractNettyImapRequestLineReader extends ImapRequestLine
 
     @Override
     protected void commandContinuationRequest() {
-        // only write the request out if this is not a retry to process the
-        // request..
 
         if (!retry) {
             ChannelImapResponseWriter.writeInOrder(channel, () -> channel.writeAndFlush(CONTINUATION_REQUEST.get()));

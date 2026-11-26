@@ -121,7 +121,6 @@ public class CompareNumericHeaderValue extends GenericMatcher {
     @Override
     public Collection<MailAddress> match(Mail mail) throws MessagingException {
         if (headerName == null) {
-            // should never get here
             throw new IllegalStateException("Null headerName");
         }
         
@@ -158,7 +157,6 @@ public class CompareNumericHeaderValue extends GenericMatcher {
                         }
                         break;
                     default:
-                        // should never get here
                         throw new IllegalStateException("Unknown comparisonOperator" + comparisonOperator);
                 }
             } catch (NumberFormatException nfe) {

@@ -105,7 +105,6 @@ class IMAPServerAppendNoLimitTest extends AbstractIMAPServerTest {
             mailboxManager.createSystemSession(USER2));
 
         testIMAPClient.connect("127.0.0.1", port)
-            // Injected by a man in the middle attacker
             .rawLogin(USER.asString(), USER_PASS);
 
         assertThatThrownBy(() -> testIMAPClient.rawLogin(USER2.asString(), USER_PASS))

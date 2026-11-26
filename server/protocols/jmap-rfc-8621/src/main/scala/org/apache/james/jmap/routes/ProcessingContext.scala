@@ -165,7 +165,6 @@ case class ProcessingContext(private val creationIds: ImmutableMap[ClientId, Ser
 
       BackReferenceDeserializer.deserializeBackReference(entry._2) match {
         case JsSuccess(backReference, _) => resolveBackReference(newEntry, backReference)
-        // If the JSON object is not a back-reference continue parsing (it could be a creationId)
         case _: JsError =>
           backReferenceResolver.reads(entry._2)
             .fold(e => Left(JsError(e)),

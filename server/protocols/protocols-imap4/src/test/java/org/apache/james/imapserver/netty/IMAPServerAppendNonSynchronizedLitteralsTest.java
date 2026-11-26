@@ -143,15 +143,11 @@ class IMAPServerAppendNonSynchronizedLitteralsTest extends AbstractIMAPServerTes
         String cmd1 = "A004 APPEND INBOX {" + msg1.getBytes(StandardCharsets.UTF_8).length + "+}\r\n" + msg1 + "\r\n";
         String cmd2 = "A005 APPEND INBOX {" + msg2.getBytes(StandardCharsets.UTF_8).length + "+}\r\n" + msg2 + "\r\n";
 
-        // Both APPENDs pipelined in a single write, as a client does when it doesn't want a
-        // round trip between two uploads (e.g. copying a just-sent message into Sent while also
-        // syncing a Draft).
         clientConnection.write(ByteBuffer.wrap((cmd1 + cmd2).getBytes(StandardCharsets.UTF_8)));
 
         assertThat(readStringUntil(clientConnection, s -> s.contains("A004 OK")))
             .anyMatch(s -> s.contains("APPEND completed"));
 
-        // Without the fix, this never arrives at all - bound the wait rather than block forever.
         assertTimeoutPreemptively(Duration.ofSeconds(5), () ->
             assertThat(readStringUntil(clientConnection, s -> s.contains("A005 OK")))
                 .anyMatch(s -> s.contains("APPEND completed")));
@@ -173,11 +169,11 @@ class IMAPServerAppendNonSynchronizedLitteralsTest extends AbstractIMAPServerTes
             "Hello Joe, could we change that to 4:00pm tomorrow?\r\n";
         clientConnection.write(ByteBuffer.wrap(("A004 APPEND INBOX {" + (msg.length() + 4) + "+}\r\nDATE").getBytes(StandardCharsets.UTF_8)));
 
-        Thread.sleep(100); // Forces separate TCP messages
+        Thread.sleep(100);
 
         clientConnection.write(ByteBuffer.wrap((msg).getBytes(StandardCharsets.UTF_8)));
 
-        Thread.sleep(100); // Forces separate TCP messages
+        Thread.sleep(100);
 
         clientConnection.write(ByteBuffer.wrap(("\r\n").getBytes(StandardCharsets.UTF_8)));
 

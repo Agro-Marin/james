@@ -21,15 +21,10 @@ package org.apache.james.imap.api.process;
 
 import org.apache.james.protocols.api.sasl.SaslExchange;
 
-/**
- * Owns the active SASL exchange for an IMAP session. Once closed on disconnect,
- * the tracker stays attached and rejects delayed asynchronous registrations.
- */
 public class ImapSaslExchangeTracker {
     private static final String ATTRIBUTE_KEY = ImapSaslExchangeTracker.class.getName();
 
     public static ImapSaslExchangeTracker forSession(ImapSession session) {
-        // Make tracker initialization atomic with disconnect sealing for this session.
         synchronized (session) {
             Object value = session.getAttribute(ATTRIBUTE_KEY);
             if (value instanceof ImapSaslExchangeTracker tracker) {

@@ -66,7 +66,6 @@ class MDCBuilderTest {
 
     @Test
     void buildContextMapShouldNotFailWhenDuplicateKeys() {
-        // keep the last value when duplicate keys
         assertThat(
             MDCBuilder.create()
                 .addToContext(KEY_1, VALUE_1)

@@ -32,9 +32,6 @@ import jakarta.persistence.UniqueConstraint;
 import org.apache.james.core.Username;
 import org.apache.james.mailbox.store.user.model.Subscription;
 
-/**
- * A subscription to a mailbox by a user.
- */
 @Entity(name = "Subscription")
 @Table(
     name = "JAMES_SUBSCRIPTION",
@@ -57,33 +54,24 @@ public class JPASubscription {
 
     private static final String TO_STRING_SEPARATOR = "  ";
 
-    /** Primary key */
     @GeneratedValue
     @Id 
     @Column(name = "SUBSCRIPTION_ID")
     private long id;
     
-    /** Name of the subscribed user */
     @Basic(optional = false)
     @Column(name = "USER_NAME", nullable = false, length = 100)
     private String username;
     
-    /** Subscribed mailbox */
     @Basic(optional = false) 
     @Column(name = "MAILBOX_NAME", nullable = false, length = 100)
     private String mailbox;
     
-    /**
-     * Used by JPA
-     */
     @Deprecated
     public JPASubscription() {
 
     }
     
-    /**
-     * Constructs a user subscription.
-     */
     public JPASubscription(Subscription subscription) {
         super();
         this.username = subscription.getUser().asString();

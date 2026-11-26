@@ -26,14 +26,8 @@ import org.apache.mailet.Attribute;
 import org.apache.mailet.AttributeValue;
 import org.apache.mailet.Mail;
 
-/**
- * This hook adds the default attributes to the just created Mail
- */
 public class AddDefaultAttributesMessageHook implements JamesMessageHook {
 
-    /**
-     * The mail attribute which get set if the client is allowed to relay
-     */
     public static final String SMTP_AUTH_NETWORK_NAME = "org.apache.james.SMTPIsAuthNetwork";
 
     @Override

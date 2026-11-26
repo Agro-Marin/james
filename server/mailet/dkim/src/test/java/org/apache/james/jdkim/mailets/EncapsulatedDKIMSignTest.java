@@ -156,7 +156,6 @@ class EncapsulatedDKIMSignTest {
             verify(rawMessage, mockPublicKeyRecordRetriever);
             fail("Expecting signature to be ignored");
         } catch (PermFailException e) {
-            // signature ignored, so fail for missing signatures.
         }
     }
 
@@ -203,10 +202,8 @@ class EncapsulatedDKIMSignTest {
 
         List<SignatureRecord> rs = verify(rawMessage, mockPublicKeyRecordRetriever);
 
-        // check we have a valued signatureTimestamp
         assertThat(rs.get(0).getSignatureTimestamp()).isNotNull();
         long ref = System.currentTimeMillis() / 1000;
-        // Chech that the signature timestamp is in the past 60 seconds.
         assertThat(rs.get(0).getSignatureTimestamp() <= ref).isTrue();
         assertThat(rs.get(0).getSignatureTimestamp() >= ref - 60).isTrue();
     }
@@ -339,7 +336,6 @@ class EncapsulatedDKIMSignTest {
 
         Mailet m7bit = new ConvertTo7Bit();
         m7bit.init(mci);
-        // m7bit.service(mail);
 
         mailet.service(mail);
 
@@ -355,7 +351,6 @@ class EncapsulatedDKIMSignTest {
             verify(rawMessage, mockPublicKeyRecordRetriever);
             fail("Expected PermFail");
         } catch (PermFailException e) {
-            // do nothing
         }
     }
 

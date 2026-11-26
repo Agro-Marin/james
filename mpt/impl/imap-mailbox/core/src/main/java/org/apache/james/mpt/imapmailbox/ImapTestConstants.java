@@ -21,9 +21,6 @@ package org.apache.james.mpt.imapmailbox;
 
 import org.apache.james.core.Username;
 
-/**
- * Some constants to use when running Imap tests.
- */
 public interface ImapTestConstants {
     int PORT = 143;
 

@@ -75,7 +75,7 @@ public class DockerOpenSearchExtension implements AfterEachCallback, BeforeEachC
                     int currentHits = client.search(searchRequest)
                         .map(response -> response.hits().hits())
                         .flatMapIterable(e -> e)
-                        .filter(hits -> !hits.index().equalsIgnoreCase(".plugins-ml-config")) // it was added by default from opensearch 2.9.0
+                        .filter(hits -> !hits.index().equalsIgnoreCase(".plugins-ml-config"))
                         .collectList()
                         .block().size();
 

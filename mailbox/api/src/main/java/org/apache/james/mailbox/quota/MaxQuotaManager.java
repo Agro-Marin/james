@@ -36,10 +36,6 @@ import org.reactivestreams.Publisher;
 
 import reactor.core.publisher.Mono;
 
-/**
- * This interface describe how to set the max quotas for users
- * Part of RFC 2087 implementation
- */
 public interface MaxQuotaManager {
 
     /**

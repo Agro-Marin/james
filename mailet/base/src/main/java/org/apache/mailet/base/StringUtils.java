@@ -25,31 +25,17 @@ import java.util.List;
 
 import com.google.common.collect.Iterables;
 
-/**
- * Collects useful string utility methods.
- */
 public final class StringUtils {
 
     private StringUtils() {
-        // make this class non instantiable
     }
     
-    /**
-     * Splits a string given a pattern (regex), considering escapes.
-     * <p> For example considering a pattern "," we have:
-     * one,two,three => {one},{two},{three}
-     * one\,two\\,three => {one,two\\},{three}
-     * <p>
-     * NOTE: Untested with pattern regex as pattern and untested for escape chars in text or pattern.
-     */
     public static String[] split(String text, String pattern) {
         String[] array = text.split(pattern, -1);
         ArrayList<String> list = new ArrayList<>();
         for (int i = 0; i < array.length; i++) {
             boolean escaped = false;
             if (i > 0 && array[i - 1].endsWith("\\")) {
-                // When the number of trailing "\" is odd then there was no separator and this pattern is part of
-                // the previous match.
                 int depth = 1;
                 while (depth < array[i - 1].length() && array[i - 1].charAt(array[i - 1].length() - 1 - depth) == '\\') {
                     depth++;

@@ -59,42 +59,33 @@ public abstract class AbstractSelectionCommandParser extends AbstractImapCommand
         char c = request.nextWordCharLenient()
             .orElse((char) Character.UNASSIGNED);
         
-        // Ok an option was found
         if (c == '(') {
             request.consume();
             
             int n = ImapRequestLineReader.cap(request.nextChar());
             switch (n) {
             case 'C':
-                // It starts with C so it should be CONDSTORE
                 request.consumeWord(StringMatcherCharacterValidator.ignoreCase(CONDSTORE), true);
                 condstore = true;
                 break;
             case 'Q':
-                // It starts with Q so it should be QRESYNC
                 request.consumeWord(StringMatcherCharacterValidator.ignoreCase(QRESYNC));
                 
-                // Consume the SP
                 request.consumeChar(' ');
                 
-                // Consume enclosing paren
                 request.consumeChar('(');
                 long uidValidityAsNumber = request.number();
                 lastKnownUidValidity = ClientSpecifiedUidValidity.of(uidValidityAsNumber);
 
-                // Consume the SP
                 request.consumeChar(' ');
                 knownModSeq = request.number(true);
                 
                 char nc = request.nextChar();
                 if (nc == ' ') {
-                    // All this stuff is now optional
                        
-                    // Consume the SP
                     request.consumeChar(' ');
                     if (NUMERIC.matches(request.nextChar())) {
                         uidSet = request.parseUidRange();
-                        // Check for *
                         checkUidRanges(uidSet, false);
                     }
                     
@@ -104,17 +95,14 @@ public abstract class AbstractSelectionCommandParser extends AbstractImapCommand
                     }
                     nc = request.nextChar();
                     if (nc == '(') {
-                        // This is enclosed in () so remove (
                         request.consumeChar('(');
                         knownSequenceSet = request.parseIdRange();
                         request.consumeChar(' ');
                         knownUidSet = request.parseUidRange();
                        
-                        // Check for * and check if its in ascending order
                         checkIdRanges(knownSequenceSet, true);
                         checkUidRanges(knownUidSet, true);
                         
-                        // This is enclosed in () so remove )
                         request.consumeChar(')');
                     }
                 }

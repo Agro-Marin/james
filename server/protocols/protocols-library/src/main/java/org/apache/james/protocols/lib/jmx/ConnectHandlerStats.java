@@ -51,9 +51,6 @@ public class ConnectHandlerStats extends StandardMBean implements HandlerStatsMB
     }
 
 
-    /**
-     * Increment the stats
-     */
     public void increment(Response response) {
         all.incrementAndGet();
         if (response.isEndSession()) {
@@ -81,7 +78,6 @@ public class ConnectHandlerStats extends StandardMBean implements HandlerStatsMB
         try {
             mbeanserver.unregisterMBean(new ObjectName(name));
         } catch (Exception e) {
-            // ignore here
         }
     }
 

@@ -57,14 +57,12 @@ public class UidMsnConverter {
     private void addAllUnSynchronized(Collection<MessageUid> addedUids) {
         if (usesInts) {
             if (uidsAsInts.isEmpty()) {
-                // Avoids intermediary tree structure
                 addAllToEmptyIntStructure(addedUids);
             } else {
                 addAllToNonEmptyIntStructure(addedUids);
             }
         } else {
             if (uids.isEmpty()) {
-                // Avoids intermediary tree structure
                 addAllToEmptyLongStructure(addedUids);
             } else {
                 addAllToNonEmptyLongStructure(addedUids);

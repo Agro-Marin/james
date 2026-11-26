@@ -24,34 +24,20 @@ import java.util.HashSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * A utility class that caches sets of multi-part top level domains (TLDs) for
- * quick lookup.
- */
 public class TLDLookup {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(TLDLookup.class);
 
-    /**
-     * Simple regular expression to match strings in the cache. Note: if the
-     * collection of known mult-part TLDs change to contain characters other
-     * than these, this string must be modified.
-     */
     private static final String TLD = "[A-Za-z0-9\\-]*";
 
-    /** Simple regular expression that matches a two-part TLD */
     private static final String TLD_2 = TLD + "\\." + TLD;
 
-    /** Simple regular expression that matches a three-part TLD */
     private static final String TLD_3 = TLD + "\\." + TLD + "\\." + TLD;
 
-    /** Array of all known multi-level TLDs */
     private static final String[] multiPartTLDs = initMultiPartTLDs();
 
-    /** A set of all known two-part TLDs */
     private static final HashSet<String> twoPartTLDs = initTwoPartTLDs();
 
-    /** A set of all known three-part TLDs */
     private static final HashSet<String> threePartTLDs = initThreePartTLDs();
 
     /**

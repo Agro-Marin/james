@@ -56,10 +56,6 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * WARNING: JAMES-3591 Cassandra is not made to store large binary content, its use will be suboptimal compared to
- * alternatives (namely S3 compatible BlobStores backed by for instance S3, MinIO or Ozone)
- */
 public class CassandraBlobStoreDAO implements BlobStoreDAO {
     public static final boolean LAZY = false;
 

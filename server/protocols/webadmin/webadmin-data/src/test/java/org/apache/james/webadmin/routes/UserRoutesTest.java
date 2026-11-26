@@ -179,7 +179,7 @@ class UserRoutesTest {
 
             RestAssured.requestSpecification = WebAdminUtils.buildRequestSpecification(server)
                 .setBasePath(UserRoutes.USERS)
-                .setUrlEncodingEnabled(false) // no further automatically encoding by Rest Assured client. rf: https://issues.apache.org/jira/projects/JAMES/issues/JAMES-3936
+                .setUrlEncodingEnabled(false)
                 .build();
 
             return server;
@@ -569,18 +569,15 @@ class UserRoutesTest {
 
             @Test
             default void deleteShouldRemoveAssociatedUser() {
-                // Given
                 with()
                     .body("{\"password\":\"password\"}")
                     .put(USERNAME_WITH_DOMAIN.asString());
 
-                // When
                 when()
                     .delete(USERNAME_WITH_DOMAIN.asString())
                 .then()
                     .statusCode(HttpStatus.NO_CONTENT_204);
 
-                // Then
                 List<Map<String, String>> users =
                     when()
                         .get()
@@ -807,12 +804,10 @@ class UserRoutesTest {
 
         @Test
         void puttingWithDomainPartInUsernameTwoTimesShouldNotBeAllowed() {
-            // Given
             with()
                 .body("{\"password\":\"password\"}")
                 .put(USERNAME_WITH_DOMAIN.asString());
 
-            // When
             given()
                 .body("{\"password\":\"password\"}")
             .when()
@@ -820,7 +815,6 @@ class UserRoutesTest {
             .then()
                 .statusCode(HttpStatus.CONFLICT_409);
 
-            // Then
             List<Map<String, String>> users =
                 when()
                     .get()
@@ -956,12 +950,10 @@ class UserRoutesTest {
 
         @Test
         void allowedFromHeadersShouldHaveUsersMailAddress() {
-            // Given
             with()
                 .body("{\"password\":\"password\"}")
                 .put(USERNAME_WITH_DOMAIN.asString());
 
-            // Then
             List<String> allowedFroms =
                 when()
                     .get(USERNAME_WITH_DOMAIN.asString() + SEPARATOR + "allowedFromHeaders")
@@ -978,7 +970,6 @@ class UserRoutesTest {
 
         @Test
         void allowedFromHeadersShouldHaveAllMailAddressesWhenAliasAdded(RecipientRewriteTable recipientRewriteTable) throws RecipientRewriteTableException {
-            // Given
             with()
                 .body("{\"password\":\"password\"}")
                 .put(USERNAME_WITH_DOMAIN.asString());
@@ -986,7 +977,6 @@ class UserRoutesTest {
             String aliasAddress = "alias@" + DOMAIN.asString();
             recipientRewriteTable.addAliasMapping(MappingSource.fromUser(Username.of(aliasAddress)), USERNAME_WITH_DOMAIN.asString());
 
-            // Then
             List<String> allowedFroms =
                 when()
                     .get(USERNAME_WITH_DOMAIN.asString() + SEPARATOR + "allowedFromHeaders")
@@ -1102,12 +1092,10 @@ class UserRoutesTest {
 
         @Test
         void puttingWithoutDomainPartInUsernameTwoTimesShouldNotBeAllowed() {
-            // Given
             with()
                 .body("{\"password\":\"password\"}")
                 .put(USERNAME_WITHOUT_DOMAIN.asString());
 
-            // When
             given()
                 .body("{\"password\":\"password\"}")
             .when()
@@ -1115,7 +1103,6 @@ class UserRoutesTest {
             .then()
                 .statusCode(HttpStatus.CONFLICT_409);
 
-            // Then
             List<Map<String, String>> users =
                 when()
                     .get()

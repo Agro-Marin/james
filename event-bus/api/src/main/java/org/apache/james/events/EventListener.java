@@ -30,9 +30,6 @@ import com.github.fge.lambdas.Throwing;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Listens to events.<br>
- */
 public interface EventListener {
 
     interface ReactiveEventListener extends EventListener {

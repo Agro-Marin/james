@@ -24,16 +24,10 @@ public class StorageException extends SieveRepositoryException {
 
     private static final long serialVersionUID = 7374111339714642386L;
 
-    /**
-     * Creates a new instance of StorageException.
-     */
     public StorageException(String message, Throwable cause) {
         super(message, cause);
     }
 
-    /**
-     * Creates a new instance of StorageException.
-     */
     public StorageException(Throwable cause) {
         super(cause);
     }

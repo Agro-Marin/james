@@ -83,7 +83,6 @@ class ReactorRabbitMQChannelPoolTest implements ChannelPoolContract {
         return reactorRabbitMQChannelPool;
     }
 
-    // Pool wait timeout is an expected exception
     @Test
     void concurrentRequestOnChannelMonoLeadToPoolWaitTimeoutException() {
         Mono<? extends Channel> channelMono = getChannelPool(99).getChannelMono();
@@ -106,7 +105,7 @@ class ReactorRabbitMQChannelPoolTest implements ChannelPoolContract {
         assertThat(channel.isOpen()).isTrue();
         channelPool.close();
 
-        Thread.sleep(100); // Release of channels is done asynchronously
+        Thread.sleep(100);
 
         assertThat(channel.isOpen()).isFalse();
     }
@@ -129,7 +128,6 @@ class ReactorRabbitMQChannelPoolTest implements ChannelPoolContract {
         Channel channel = channelPool.getChannelMono().block();
         returnToThePool(channelPool, channel);
 
-        // unexpected closing, connection timeout, rabbitmq temporary down...
         channel.close();
 
         assertThat(channelPool.getChannelMono()

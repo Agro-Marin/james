@@ -31,12 +31,8 @@ import org.apache.james.protocols.lib.POP3BeforeSMTPHelper;
 import org.apache.james.protocols.smtp.SMTPSession;
 import org.apache.james.util.DurationParser;
 
-/**
- * This ConnectHandler can be used to activate pop-before-smtp
- */
 public class POP3BeforeSMTPHandler implements ConnectHandler<SMTPSession>, Configurable {
 
-    /** The time after which ipAddresses should be handled as expired */
     private Duration expireTime = POP3BeforeSMTPHelper.EXPIRE_TIME;
 
     @Override
@@ -63,12 +59,10 @@ public class POP3BeforeSMTPHandler implements ConnectHandler<SMTPSession>, Confi
     @Override
     public Response onConnect(SMTPSession session) {
 
-        // some kind of random cleanup process
         if (Math.random() > 0.99) {
             POP3BeforeSMTPHelper.removeExpiredIP(expireTime);
         }
 
-        // Check if the ip is allowed to relay
         if (!session.isRelayingAllowed() && POP3BeforeSMTPHelper.isAuthorized(session.getRemoteAddress().getAddress().getHostAddress())) {
             session.setRelayingAllowed(true);
         }

@@ -90,7 +90,6 @@ class BlobStoreModulesChooserTest {
                 .passthrough()
                 .cryptoConfig(CryptoConfig.builder()
                     .password("myPass".toCharArray())
-                    // Hex.encode("salty".getBytes(StandardCharsets.UTF_8))
                     .salt("73616c7479")
                     .build())))
             .filteredOn(module -> module instanceof BlobStoreModulesChooser.EncryptionModule)

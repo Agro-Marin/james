@@ -71,8 +71,6 @@ public class BlobStoreCacheModulesChooser {
             bind(BlobStoreCache.class).to(CassandraBlobStoreCache.class);
             bind(CachedBlobStore.class).in(Scopes.SINGLETON);
 
-            // Lets writes performed through the BlobStoreDAO, which knows nothing of StoragePolicy,
-            // still populate the cache.
             OptionalBinder.newOptionalBinder(binder(), BlobStoreCacheCallback.class)
                 .setBinding().to(CachedBlobStore.class);
 

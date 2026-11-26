@@ -62,7 +62,7 @@ class JpaMailboxMapperTest extends MailboxMapperTest {
         EntityManager entityManager = JPA_TEST_CLUSTER.getEntityManagerFactory().createEntityManager();
 
         entityManager.getTransaction().begin();
-        JPAMailbox jpaMailbox = new JPAMailbox(benwaInboxPath, -1L);// set an invalid uid validity
+        JPAMailbox jpaMailbox = new JPAMailbox(benwaInboxPath, -1L);
         jpaMailbox.setUidValidity(-1L);
         entityManager.persist(jpaMailbox);
         entityManager.getTransaction().commit();
@@ -77,7 +77,7 @@ class JpaMailboxMapperTest extends MailboxMapperTest {
         EntityManager entityManager = JPA_TEST_CLUSTER.getEntityManagerFactory().createEntityManager();
 
         entityManager.getTransaction().begin();
-        JPAMailbox jpaMailbox = new JPAMailbox(benwaInboxPath, -1L);// set an invalid uid validity
+        JPAMailbox jpaMailbox = new JPAMailbox(benwaInboxPath, -1L);
         jpaMailbox.setUidValidity(-1L);
         entityManager.persist(jpaMailbox);
         entityManager.getTransaction().commit();

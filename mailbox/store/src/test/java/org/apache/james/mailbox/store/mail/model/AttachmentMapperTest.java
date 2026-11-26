@@ -146,7 +146,6 @@ public abstract class AttachmentMapperTest {
 
     @Test
     protected void getAttachmentsShouldReturnTheAttachmentsWhenSome() throws Exception {
-        //Given
         ContentType content1 = ContentType.of("content");
         byte[] bytes1 = "payload".getBytes(StandardCharsets.UTF_8);
         ContentType content2 = ContentType.of("content");

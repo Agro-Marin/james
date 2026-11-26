@@ -87,7 +87,6 @@ class POP3BeforeSMTPHandlerTest {
             assertThat(mockedSession.isRelayingAllowed()).isFalse();
 
         } catch (InterruptedException e) {
-            // ignore
         }
     }
 

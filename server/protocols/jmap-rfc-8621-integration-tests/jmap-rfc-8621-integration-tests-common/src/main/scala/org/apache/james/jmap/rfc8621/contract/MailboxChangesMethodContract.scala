@@ -229,7 +229,6 @@ trait MailboxChangesMethodContract {
     val accountId: AccountId = AccountId.fromUsername(bobUsername)
     val provisioningState: State = provisionSystemMailboxes(server)
 
-    // create mailbox with isSubscribed = false
     val mailboxId: String = `given`
       .header(ACCEPT.toString, ACCEPT_RFC8621_VERSION_HEADER)
     .body(
@@ -265,7 +264,6 @@ trait MailboxChangesMethodContract {
 
     val oldState: State = waitForNextState(server, accountId, provisioningState)
 
-    // change subscription
     JmapRequests.subscribe(mailboxId, bobUsername)
 
     awaitAtMostTenSeconds.untilAsserted { () =>
@@ -317,7 +315,6 @@ trait MailboxChangesMethodContract {
     val accountId: AccountId = AccountId.fromUsername(bobUsername)
     val provisioningState: State = provisionSystemMailboxes(server)
 
-    // create mailbox with isSubscribed = true
     val mailboxId: String = `given`
       .header(ACCEPT.toString, ACCEPT_RFC8621_VERSION_HEADER)
       .body(
@@ -353,7 +350,6 @@ trait MailboxChangesMethodContract {
 
     val oldState: State = waitForNextState(server, accountId, provisioningState)
 
-    // change subscription
     JmapRequests.unSubscribe(mailboxId, bobUsername)
 
     awaitAtMostTenSeconds.untilAsserted { () =>
@@ -1061,7 +1057,6 @@ trait MailboxChangesMethodContract {
       val oldStateBob: State = waitForNextState(server, accountId, provisioningState)
       val oldStateAndre: State = waitForNextStateWithDelegation(server, AccountId.fromUsername(andreUsername), State.INITIAL)
 
-      // change subscription
       JmapRequests.subscribe(mailboxId, bobUsername)
 
       awaitAtMostTenSeconds.untilAsserted { () =>
@@ -1172,7 +1167,6 @@ trait MailboxChangesMethodContract {
       val oldStateBob: State = waitForNextState(server, accountId, provisioningState)
       val oldStateAndre: State = waitForNextStateWithDelegation(server, AccountId.fromUsername(andreUsername), State.INITIAL)
 
-      // change subscription
       JmapRequests.unSubscribe(mailboxId, bobUsername)
 
       awaitAtMostTenSeconds.untilAsserted { () =>
@@ -2558,7 +2552,6 @@ trait MailboxChangesMethodContract {
       .statusCode(SC_OK)
       .contentType(JSON)
 
-    //Wait until all the system mailboxes are created
     val request2 =
       s"""{
          |  "using": ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail"],

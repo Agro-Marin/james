@@ -52,7 +52,6 @@ import com.datastax.oss.driver.api.core.CqlSession;
 import com.google.common.collect.ImmutableList;
 import com.google.common.io.Resources;
 
-// Counts the blobs of the whole server, so it does not share the WithCassandraPassThroughBlobStoreTest server
 class WithCassandraPassThroughBlobStoreStorageTest {
     private static final String JAMES_SERVER_HOST = "127.0.0.1";
     private static final String YET_ANOTHER_USER = "yet-another-user@" + DOMAIN;
@@ -78,7 +77,6 @@ class WithCassandraPassThroughBlobStoreStorageTest {
         Port smtpPort = server.getProbe(SmtpGuiceProbe.class).getSmtpPort();
         String message = Resources.toString(Resources.getResource("eml/htmlMail.eml"), StandardCharsets.UTF_8);
 
-        // Given a mail sent to two recipients
         try (SMTPMessageSender sender = new SMTPMessageSender(Domain.LOCALHOST.asString())) {
             sender.connect(JAMES_SERVER_HOST, smtpPort);
             sender.sendMessageWithHeaders("bob@apache.org", ImmutableList.of(JAMES_USER, OTHER_USER, YET_ANOTHER_USER),
@@ -86,7 +84,6 @@ class WithCassandraPassThroughBlobStoreStorageTest {
         }
         CALMLY_AWAIT.untilAsserted(() -> assertThat(server.getProbe(SpoolerProbe.class).processingFinished()).isTrue());
 
-        // When the mails are received
         try (TestIMAPClient reader = new TestIMAPClient()) {
             reader.connect(JAMES_SERVER_HOST, server.getProbe(ImapGuiceProbe.class).getImapPort())
                 .login(JAMES_USER, PASSWORD)
@@ -102,9 +99,6 @@ class WithCassandraPassThroughBlobStoreStorageTest {
                 .awaitMessageCount(CALMLY_AWAIT, 1);
         }
 
-        // Then the blobs are deduplicated
-        // (1 mail transiting in the mail queue that is deleted
-        // and 3 mailbox messages with headers and body) = 6 blobs
         CassandraProbe probe = server.getProbe(CassandraProbe.class);
         ClusterConfiguration cassandraConfiguration = probe.getConfiguration();
         try (CqlSession session = ClusterFactory.create(cassandraConfiguration, probe.getMainKeyspaceConfiguration())) {

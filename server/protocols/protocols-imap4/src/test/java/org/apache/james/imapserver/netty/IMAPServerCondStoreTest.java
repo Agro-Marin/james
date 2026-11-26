@@ -178,7 +178,6 @@ class IMAPServerCondStoreTest extends AbstractIMAPServerTest {
 
         clientConnection.write(ByteBuffer.wrap(String.format("a SEARCH MODSEQ \"/flags/\\\\draft\" all %d\r\n", highestModSeq.asLong()).getBytes(StandardCharsets.UTF_8)));
 
-        // Restrictions are not applied however
         assertThat(readStringUntil(clientConnection, s -> s.contains("a OK SEARCH completed.")))
             .filteredOn(s -> s.contains("* SEARCH 2 25 31 35 (MODSEQ 43)"))
             .hasSize(1);

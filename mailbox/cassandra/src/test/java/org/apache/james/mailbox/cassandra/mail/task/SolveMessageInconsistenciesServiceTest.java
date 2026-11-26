@@ -118,7 +118,6 @@ public class SolveMessageInconsistenciesServiceTest {
         .threadId(ThreadId.fromBaseMessageId(MESSAGE_ID_2))
         .build());
 
-    // No content is stored for this message within MessageV3
     private static final CassandraMessageMetadata MESSAGE_3 = metadata(ComposedMessageIdWithMetaData.builder()
         .composedMessageId(new ComposedMessageId(MAILBOX_ID, MESSAGE_ID_3, MESSAGE_UID_3))
         .modSeq(MOD_SEQ_1)
@@ -152,7 +151,6 @@ public class SolveMessageInconsistenciesServiceTest {
         PlainBlobId.Factory blobIdFactory = new PlainBlobId.Factory();
         imapUidDAO = new CassandraMessageIdToImapUidDAO(cassandra.getConf(), blobIdFactory, CassandraConfiguration.DEFAULT_CONFIGURATION);
         messageIdDAO = new CassandraMessageIdDAO(cassandra.getConf(), blobIdFactory);
-        // Only MessageV3 metadata is read: blobs are never accessed
         messageDAOV3 = new CassandraMessageDAOV3(cassandra.getConf(), cassandra.getTypesProvider(), mock(BlobStore.class),
             mock(BlobStoreDAO.class), blobIdFactory, CassandraConfiguration.DEFAULT_CONFIGURATION, BlobStoreCacheCallback.NOOP);
         testee = new SolveMessageInconsistenciesService(imapUidDAO, messageIdDAO, messageDAOV3, CassandraConfiguration.DEFAULT_CONFIGURATION);
@@ -240,7 +238,6 @@ public class SolveMessageInconsistenciesServiceTest {
 
             task.block();
 
-            // Verify that no inconsistency is fixed
             assertThat(context.snapshot())
                 .isEqualTo(Context.Snapshot.builder()
                     .processedImapUidEntries(1)
@@ -269,7 +266,6 @@ public class SolveMessageInconsistenciesServiceTest {
 
             task.block();
 
-            // Verify that no inconsistency is fixed
             assertThat(context.snapshot())
                 .isEqualTo(Context.Snapshot.builder()
                     .processedImapUidEntries(1)
@@ -462,7 +458,6 @@ public class SolveMessageInconsistenciesServiceTest {
 
             task.block();
 
-            // Verify that no inconsistency is fixed
             assertThat(context.snapshot())
                 .isEqualTo(Context.Snapshot.builder()
                     .processedImapUidEntries(0)
@@ -681,7 +676,6 @@ public class SolveMessageInconsistenciesServiceTest {
 
         @Test
         void cleanupShouldRemoveEntriesWithoutContent() {
-            // Resurrected in both tables: ImapUid and MessageId are consistent with each other
             imapUidDAO.insert(MESSAGE_3).block();
             messageIdDAO.insert(MESSAGE_3).block();
 
@@ -747,7 +741,6 @@ public class SolveMessageInconsistenciesServiceTest {
 
         @Test
         void cleanupShouldNotRemoveRecentEntries() {
-            // One hour after MESSAGE_ID_3 creation: within the grace period
             Clock clock = Clock.fixed(Instant.parse("2020-04-14T16:24:15Z"), ZoneOffset.UTC);
             testee = new SolveMessageInconsistenciesService(imapUidDAO, messageIdDAO, messageDAOV3, CassandraConfiguration.DEFAULT_CONFIGURATION, clock);
             Context context = new Context();
@@ -772,7 +765,6 @@ public class SolveMessageInconsistenciesServiceTest {
             imapUidDAO.insert(MESSAGE_3).block();
             messageIdDAO.insert(MESSAGE_3).block();
 
-            // The detection read is executed normally, the re-check read right before the removal is blocked
             Scenario.Barrier barrier = new Scenario.Barrier(1);
             cassandra.getConf()
                 .registerScenario(
@@ -901,14 +893,6 @@ public class SolveMessageInconsistenciesServiceTest {
                 .build());
     }
 
-    /*
-    Error
-    Cassandra timeout during SIMPLE write query at consistency QUORUM (1 replica were required but only 0 acknowledged the write)
-    Stacktrace
-    com.datastax.driver.core.exceptions.WriteTimeoutException: Cassandra timeout during SIMPLE write query at consistency QUORUM (1 replica were required but only 0 acknowledged the write)
-    Caused by: com.datastax.driver.core.exceptions.WriteTimeoutException: Cassandra timeout during SIMPLE write query at consistency QUORUM (1 replica were required but only 0 acknowledged the write)
-    https://builds.apache.org/blue/organizations/jenkins/james%2FApacheJames/detail/PR-268/39/tests
-    */
     @Test
     @Tag(Unstable.TAG)
     void fixMailboxInconsistenciesShouldUpdateContextWhenDeleteError(CassandraCluster cassandra) {

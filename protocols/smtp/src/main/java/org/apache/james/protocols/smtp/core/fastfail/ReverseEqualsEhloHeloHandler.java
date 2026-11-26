@@ -32,7 +32,6 @@ public class ReverseEqualsEhloHeloHandler extends ResolvableEhloHeloHandler {
                 return true;
             }
         } catch (UnknownHostException e) {
-            // ignore
         }
 
         return false;

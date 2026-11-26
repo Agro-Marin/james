@@ -66,18 +66,15 @@ public class JPAMailbox {
         return new JPAMailbox(mailbox);
     }
 
-    /** The value for the mailboxId field */
     @Id
     @GeneratedValue
     @Column(name = "MAILBOX_ID")
     private long mailboxId;
     
-    /** The value for the name field */
     @Basic(optional = false)
     @Column(name = "MAILBOX_NAME", nullable = false, length = 200)
     private String name;
 
-    /** The value for the uidValidity field */
     @Basic(optional = false)
     @Column(name = "MAILBOX_UID_VALIDITY", nullable = false)
     private long uidValidity;
@@ -98,9 +95,6 @@ public class JPAMailbox {
     @Column(name = "MAILBOX_HIGHEST_MODSEQ", nullable = true)
     private long highestModSeq;
 
-    /**
-     * JPA only
-     */
     @Deprecated
     public JPAMailbox() {
     }
@@ -143,7 +137,6 @@ public class JPAMailbox {
             return UidValidity.of(uidValidity);
         }
         UidValidity sanitizedUidValidity = UidValidity.generate();
-        // Update storage layer thanks to JPA magics!
         setUidValidity(sanitizedUidValidity.asLong());
         return sanitizedUidValidity;
     }

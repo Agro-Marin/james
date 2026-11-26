@@ -31,7 +31,6 @@ import com.google.inject.Scopes;
 import com.google.inject.TypeLiteral;
 import com.google.inject.multibindings.Multibinder;
 
-//FIXME - I don't see what this has to do with postgres when it pulls stuff from data-cassandra ...
 public class PostgresDLPConfigurationStoreModule extends AbstractModule {
 
     @Override

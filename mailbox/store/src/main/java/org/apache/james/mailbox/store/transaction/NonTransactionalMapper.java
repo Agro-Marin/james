@@ -18,12 +18,6 @@
  ****************************************************************/
 package org.apache.james.mailbox.store.transaction;
 
-/**
- * A Mapper which does no transaction handling. It just executes the execute() method
- * of the Transaction object without any special handling.
- *  
- * This class is mostly useful for Mapper implementations which do not support Transactions
- */
 public abstract class NonTransactionalMapper implements Mapper {
 
 }

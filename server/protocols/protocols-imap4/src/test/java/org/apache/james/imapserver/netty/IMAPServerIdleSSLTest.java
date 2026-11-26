@@ -133,7 +133,6 @@ class IMAPServerIdleSSLTest extends AbstractIMAPServerTest {
 
         clientConnection.getOutputStream().write("a3 IDLE\r\nDONE\r\n".getBytes(StandardCharsets.UTF_8));
 
-        // Assert continuation is sent before IDLE completion result
         Awaitility.await().atMost(Duration.ofSeconds(2)).untilAsserted(() ->
             assertThat(readStringUntil(clientConnection, s -> s.contains("a3 OK IDLE completed.")))
                 .filteredOn(s -> s.contains("+ Idling"))
@@ -155,7 +154,6 @@ class IMAPServerIdleSSLTest extends AbstractIMAPServerTest {
                 .isNotNull());
     }
 
-    // Repeated run to detect more reliably data races
     @RepeatedTest(50)
     void idleShouldReturnUpdates() throws Exception {
         clientConnection.getOutputStream().write(String.format("a0 LOGIN %s %s\r\n", USER.asString(), USER_PASS).getBytes(StandardCharsets.UTF_8));

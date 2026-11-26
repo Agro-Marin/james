@@ -20,9 +20,6 @@ package org.apache.james.domainlist.api;
 
 import java.util.List;
 
-/**
- * JMX MBean for DomainList
- */
 public interface DomainListManagementMBean {
 
     /**

@@ -25,9 +25,6 @@ import java.util.TimeZone;
 
 import org.apache.commons.lang3.time.FastDateFormat;
 
-/**
- * Utility methods for IMAP encoding.
- */
 public class EncoderUtils {
 
     /**

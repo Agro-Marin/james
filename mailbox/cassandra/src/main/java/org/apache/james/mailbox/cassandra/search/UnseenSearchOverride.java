@@ -65,7 +65,6 @@ public class UnseenSearchOverride implements ListeningMessageSearchIndex.SearchO
 
     private boolean allMessages(SearchQuery searchQuery) {
         if (searchQuery.getCriteria().size() == 1) {
-            // Only the unseen critrion
             return true;
         }
         if (searchQuery.getCriteria().size() == 2) {

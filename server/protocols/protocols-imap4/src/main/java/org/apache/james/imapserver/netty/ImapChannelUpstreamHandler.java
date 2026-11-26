@@ -247,7 +247,6 @@ public class ImapChannelUpstreamHandler extends ChannelInboundHandlerAdapter imp
 
             ChannelImapResponseWriter writer = new ChannelImapResponseWriter(ctx.channel(), imapsession);
             ImapResponseComposerImpl response = new ImapResponseComposerImpl(writer);
-            // write hello to client
             response.untagged().message("OK").message(hello).end();
             response.flush();
             super.channelActive(ctx);
@@ -285,8 +284,6 @@ public class ImapChannelUpstreamHandler extends ChannelInboundHandlerAdapter imp
 
     @Override
     public void channelInactive(ChannelHandlerContext ctx) throws Exception {
-        // remove the stored attribute for the channel to free up resources
-        // See JAMES-1195
         imapChannelGroup.remove(ctx.channel());
         ImapSession imapSession = ctx.channel().attr(IMAP_SESSION_ATTRIBUTE_KEY).getAndSet(null);
         try (Closeable closeable = mdc(imapSession).build()) {
@@ -334,20 +331,6 @@ public class ImapChannelUpstreamHandler extends ChannelInboundHandlerAdapter imp
 
             if (cause instanceof TooLongFrameException) {
 
-                // Max line length exceeded
-                // See RFC 2683 section 3.2.1
-                //
-                // "For its part, a server should allow for a command line of at
-                // least
-                // 8000 octets. This provides plenty of leeway for accepting
-                // reasonable
-                // length commands from clients. The server should send a BAD
-                // response
-                // to a command that does not end within the server's maximum
-                // accepted
-                // command length."
-                //
-                // See also JAMES-1190
                 ChannelImapResponseWriter writer = new ChannelImapResponseWriter(ctx.channel(), imapSession);
                 ImapResponseComposerImpl response = new ImapResponseComposerImpl(writer);
                 response.untaggedResponse(ImapConstants.BAD + " failed. Maximum command line length exceeded");
@@ -363,7 +346,6 @@ public class ImapChannelUpstreamHandler extends ChannelInboundHandlerAdapter imp
 
     private void closeSaslExchange(ImapSession imapSession) {
         try {
-            // Fallback when the connection terminates or encounters an unexpected transport exception during a pending exchange.
             Optional.ofNullable(imapSession).ifPresent(ImapSaslExchangeTracker::closeForSession);
         } catch (RuntimeException e) {
             LOGGER.warn("Failed to close the active IMAP SASL exchange", e);
@@ -404,7 +386,6 @@ public class ImapChannelUpstreamHandler extends ChannelInboundHandlerAdapter imp
     }
 
     private void manageUnknownError(ChannelHandlerContext ctx) {
-        // logout on error not sure if that is the best way to handle it
         ImapSession imapSession = ctx.channel().attr(IMAP_SESSION_ATTRIBUTE_KEY).get();
         Optional.ofNullable(imapSession).ifPresent(ImapSession::cancelOngoingProcessing);
 
@@ -412,7 +393,6 @@ public class ImapChannelUpstreamHandler extends ChannelInboundHandlerAdapter imp
             .map(ImapSession::logout)
             .orElse(Mono.empty())
             .doFinally(Throwing.consumer(signal -> {
-                // Make sure we close the channel after all the buffers were flushed out
                 Channel channel = ctx.channel();
                 if (channel.isActive()) {
                     ChannelImapResponseWriter.closeAfterWrites(channel);
@@ -458,12 +438,8 @@ public class ImapChannelUpstreamHandler extends ChannelInboundHandlerAdapter imp
         ResponseEncoder responseEncoder = new ResponseEncoder(encoder, response);
         Disposable disposable = reactiveThrottler.throttle(processor.processReactive(message, responseEncoder, session)
                 .doOnEach(Throwing.consumer(signal -> {
-                    // The composer still holds the end of the response, the tagged one included: write it before the
-                    // next command is let in, or that command's responses overtake it, e.g. an EXPUNGE ahead of the
-                    // tagged OK of the FETCH it must follow (RFC 3501 7.4.1).
                     response.flush();
                     if (session.getState() == ImapSessionState.LOGOUT) {
-                        // Make sure we close the channel after all the buffers were flushed out
                         Channel channel = ctx.channel();
                         if (channel.isActive()) {
                             ChannelImapResponseWriter.closeAfterWrites(channel);
@@ -500,8 +476,6 @@ public class ImapChannelUpstreamHandler extends ChannelInboundHandlerAdapter imp
                             ctx.channel().eventLoop().execute(
                                 () -> channelRead(ctx, waitingMessage));
                         } else {
-                            // The pipeline stops on the failed command: this one and the ones
-                            // behind it are never going to run, release what they hold.
                             closeQuietly(waitingMessage);
                             discardPendingRequests(ctx);
                         }
@@ -509,7 +483,6 @@ public class ImapChannelUpstreamHandler extends ChannelInboundHandlerAdapter imp
                 }))
                 .contextWrite(ReactorUtils.context("imap", mdc(session))), message,
                 runnable -> ctx.channel().eventLoop().execute(runnable))
-            // Manage throttling errors
             .doOnError(ctx::fireExceptionCaught)
             .doFinally(Throwing.consumer(any -> {
                 if (message instanceof Closeable) {

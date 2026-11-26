@@ -24,9 +24,6 @@ import org.apache.james.protocols.smtp.SMTPSession;
 import org.apache.james.protocols.smtp.hook.HookResult;
 import org.apache.james.protocols.smtp.hook.RcptHook;
 
-/**
- * This hook will stop the hook chain if relaying is allowed 
- */
 public class AcceptRecipientIfRelayingIsAllowed implements RcptHook {
 
     @Override

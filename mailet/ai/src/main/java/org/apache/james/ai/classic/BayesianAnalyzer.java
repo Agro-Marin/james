@@ -86,42 +86,22 @@ import java.util.TreeSet;
 
 public class BayesianAnalyzer {
 
-    /**
-     * Number of "interesting" tokens to use to compute overall spamminess
-     * probability.
-     */
     private static final int MAX_INTERESTING_TOKENS = 15;
 
-    /**
-     * Minimum probability distance from 0.5 to consider a token "interesting"
-     * to use to compute overall spamminess probability.
-     */
     private static final double INTERESTINGNESS_THRESHOLD = 0.46;
 
-    /**
-     * Default token probability to use when a token has not been encountered
-     * before.
-     */
     static final double DEFAULT_TOKEN_PROBABILITY = 0.4;
 
-    /** Map of ham tokens and their occurrences. */
     private Map<String, Integer> hamTokenCounts = new HashMap<>();
 
-    /** Map of spam tokens and their occurrences. */
     private Map<String, Integer> spamTokenCounts = new HashMap<>();
 
-    /** Number of ham messages analyzed. */
     private int hamMessageCount = 0;
 
-    /** Number of spam messages analyzed. */
     private int spamMessageCount = 0;
 
-    /** Final token/probability corpus. */
     private Map<String, Double> corpus = new HashMap<>();
 
-    /**
-     * Basic class constructor.
-     */
     public BayesianAnalyzer() {
     }
 
@@ -135,9 +115,6 @@ public class BayesianAnalyzer {
         this.hamTokenCounts = hamTokenCounts;
     }
 
-    /**
-     * Public getter for the hamTokenCounts Map.
-     */
     public Map<String, Integer> getHamTokenCounts() {
         return this.hamTokenCounts;
     }
@@ -152,9 +129,6 @@ public class BayesianAnalyzer {
         this.spamTokenCounts = spamTokenCounts;
     }
 
-    /**
-     * Public getter for the spamTokenCounts Map.
-     */
     public Map<String, Integer> getSpamTokenCounts() {
         return this.spamTokenCounts;
     }
@@ -169,9 +143,6 @@ public class BayesianAnalyzer {
         this.spamMessageCount = spamMessageCount;
     }
 
-    /**
-     * Public getter for spamMessageCount.
-     */
     public int getSpamMessageCount() {
         return this.spamMessageCount;
     }
@@ -186,16 +157,10 @@ public class BayesianAnalyzer {
         this.hamMessageCount = hamMessageCount;
     }
 
-    /**
-     * Public getter for hamMessageCount.
-     */
     public int getHamMessageCount() {
         return this.hamMessageCount;
     }
 
-    /**
-     * Clears all analysis repositories and counters.
-     */
     public void clear() {
         corpus.clear();
 
@@ -205,9 +170,6 @@ public class BayesianAnalyzer {
         spamMessageCount = 0;
     }
 
-    /**
-     * Clears token counters.
-     */
     public void tokenCountsClear() {
         hamTokenCounts.clear();
         spamTokenCounts.clear();
@@ -223,25 +185,16 @@ public class BayesianAnalyzer {
         this.corpus = corpus;
     }
 
-    /**
-     * Public getter for corpus.
-     */
     public Map<String, Double> getCorpus() {
         return this.corpus;
     }
 
-    /**
-     * Builds the corpus from the existing ham & spam counts.
-     */
     public void buildCorpus() {
-        // Combine the known ham & spam tokens.
         Set<String> set = new HashSet<>(hamTokenCounts.size() + spamTokenCounts.size());
         set.addAll(hamTokenCounts.keySet());
         set.addAll(spamTokenCounts.keySet());
         Map<String, Double> tempCorpus = new HashMap<>(set.size());
 
-        // Iterate through all the tokens and compute their new
-        // individual probabilities.
         for (String token : set) {
             tempCorpus.put(token, computeProbability(token));
         }
@@ -284,19 +237,12 @@ public class BayesianAnalyzer {
      *             If any error occurs
      */
     public double computeSpamProbability(Reader stream) throws java.io.IOException {
-        // Build a set of the tokens in the Stream.
         Set<String> tokens = parse(stream);
 
-        // Get the corpus to use in this run
-        // A new corpus may be being built in the meantime
         Map<String, Double> workCorpus = getCorpus();
 
-        // Assign their probabilities from the Corpus (using an additional
-        // calculation to determine spamminess).
         SortedSet<TokenProbabilityStrength> tokenProbabilityStrengths = getTokenProbabilityStrengths(tokens, workCorpus);
 
-        // Compute and return the overall probability that the
-        // stream is SPAM.
         return computeOverallProbability(tokenProbabilityStrengths, workCorpus);
     }
 
@@ -321,7 +267,6 @@ public class BayesianAnalyzer {
     private Set<String> parse(Reader stream) throws java.io.IOException {
         Set<String> tokens = new HashSet<>();
         new TokenCollector(tokens).collect(stream);
-        // Return the unique set of tokens encountered.
         return tokens;
     }
 
@@ -364,7 +309,6 @@ public class BayesianAnalyzer {
         }
 
         if ((hamFactor + spamFactor) < 5) {
-            // This token hasn't been seen enough.
             return 0.4;
         }
 
@@ -384,7 +328,6 @@ public class BayesianAnalyzer {
      * @return SortedSet of TokenProbabilityStrength objects.
      */
     private SortedSet<TokenProbabilityStrength> getTokenProbabilityStrengths(Set<String> tokens, Map<String, Double> workCorpus) {
-        // Convert to a SortedSet of token probability strengths.
         SortedSet<TokenProbabilityStrength> tokenProbabilityStrengths = new TreeSet<>();
 
         for (String token : tokens) {
@@ -395,8 +338,6 @@ public class BayesianAnalyzer {
             if (workCorpus.containsKey(tps.token)) {
                 tps.strength = Math.abs(0.5 - workCorpus.get(tps.token));
             } else {
-                // This token has never been seen before,
-                // we'll give it initially the default probability.
                 Double corpusProbability = DEFAULT_TOKEN_PROBABILITY;
                 tps.strength = Math.abs(0.5 - DEFAULT_TOKEN_PROBABILITY);
                 boolean isTokenDegeneratedFound = false;
@@ -417,8 +358,6 @@ public class BayesianAnalyzer {
                         }
                     }
                 }
-                // to reduce memory usage, put in the corpus only if the
-                // probability is different from (stronger than) the default
                 if (isTokenDegeneratedFound) {
                     synchronized (workCorpus) {
                         workCorpus.put(tps.token, corpusProbability);
@@ -438,7 +377,6 @@ public class BayesianAnalyzer {
         String token;
         String tokenLower;
 
-        // look for a header string termination
         int headerEnd = fullToken.indexOf(':');
         if (headerEnd >= 0) {
             header = fullToken.substring(0, headerEnd);
@@ -448,8 +386,6 @@ public class BayesianAnalyzer {
             token = fullToken;
         }
 
-        // prepare a version of the token containing all lower case (for
-        // performance reasons)
         tokenLower = token.toLowerCase(Locale.US);
 
         int end = token.length();
@@ -500,19 +436,14 @@ public class BayesianAnalyzer {
             TokenProbabilityStrength tps = iterator.next();
             tempStrength = tps.strength;
 
-            // System.out.println(tps);
 
-            double theDoubleValue = DEFAULT_TOKEN_PROBABILITY; // initialize it to the default
+            double theDoubleValue = DEFAULT_TOKEN_PROBABILITY;
             Double theDoubleObject = workCorpus.get(tps.token);
-            // if either the original token or a degeneration was found use the
-            // double value, otherwise use the default
             if (theDoubleObject != null) {
                 theDoubleValue = theDoubleObject;
             }
             p *= theDoubleValue;
             np *= (1.0 - theDoubleValue);
-            // System.out.println("Token " + tps + ", p=" + theDoubleValue +
-            // ", overall p=" + p / (p + np));
         }
 
         return (p / (p + np));

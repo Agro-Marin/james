@@ -156,28 +156,21 @@ public class RspamdHttpClient {
         return reportMail(content, LEARN_HAM_ENDPOINT, options);
     }
 
-    // CF https://rspamd.com/doc/architecture/protocol.html#http-headers
-    // Adding SMTP transport information improves Rspamd accuracy
     private void transportInformationToHeaders(Mail mail, io.netty.handler.codec.http.HttpHeaders headers) {
-        // IP: Defines IP from which this message is received.
         Optional.ofNullable(mail.getRemoteAddr()).ifPresent(ip -> headers.add("IP", ip));
         Optional.ofNullable(mail.getRemoteHost()).ifPresent(host -> headers.add("Hostname", host));
 
-        // HELO: Defines SMTP helo
         mail.getAttribute(Mail.SMTP_HELO)
             .map(attr -> attr.getValue().value())
             .filter(String.class::isInstance)
             .map(String.class::cast)
             .ifPresent(helo -> headers.add("HELO", helo));
 
-        // From: Defines SMTP mail from command data
         mail.getMaybeSender().asOptional().ifPresent(from -> headers.add("From", from.asString()));
 
-        // Rcpt: Defines SMTP recipient (there may be several Rcpt headers)
         Optional.ofNullable(mail.getRecipients()).orElse(ImmutableList.of())
             .forEach(rcpt -> headers.add("Rcpt", rcpt.asString()));
 
-        // User: Defines username for authenticated SMTP client.
         mail.getAttribute(Mail.SMTP_AUTH_USER)
             .or(() -> mail.getAttribute(AttributeName.of("org.apache.james.jmap.send.MailMetaData.username")))
             .map(attr -> attr.getValue().value())
@@ -185,7 +178,6 @@ public class RspamdHttpClient {
             .map(String.class::cast)
             .ifPresent(user -> headers.add("User", user));
 
-        // SSL details
         mail.getAttribute(Mail.SSL_PROTOCOL)
             .map(attr -> attr.getValue().value())
             .filter(String.class::isInstance)

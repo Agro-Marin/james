@@ -163,7 +163,6 @@ public class SMTPTestConfiguration extends BaseHierarchicalConfiguration {
         addProperty("verifyIdentity", verifyIdentity);
         addProperty("gracefulShutdown", false);
 
-        // add the rbl handler
         if (useRBL) {
 
             addProperty("handlerchain.handler.[@class]", DNSRBLHandler.class.getName());

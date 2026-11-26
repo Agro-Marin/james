@@ -30,20 +30,12 @@ import org.apache.james.mailbox.MessageUid;
 
 import com.google.common.base.Objects;
 
-/**
- * Used to define a range of messages by uid.<br>
- * The type of the set should be defined by using an appropriate constructor.
- */
 public class MessageRange implements Iterable<MessageUid> {
 
     public enum Type {
-        /** All messages */
         ALL,
-        /** A sigle message */
         ONE,
-        /** All messages with a uid equal or higher than */
         FROM,
-        /** All messages within the given range of uids (inclusive) */
         RANGE
     }
 
@@ -57,9 +49,6 @@ public class MessageRange implements Iterable<MessageUid> {
         return new MessageRange(Type.ONE, uid, uid);
     }
 
-    /**
-     * Constructs a range consisting of all messages.
-     */
     public static MessageRange all() {
         return new MessageRange(Type.ALL, MessageUid.MIN_VALUE, MessageUid.MAX_VALUE);
     }
@@ -77,7 +66,6 @@ public class MessageRange implements Iterable<MessageUid> {
         if (to.equals(MessageUid.MAX_VALUE) || to.compareTo(from) < 0) {
             return from(from);
         } else if (from.equals(to)) {
-            // from and to is the same so no need to construct a real range
             return one(from);
         } else {
             return new MessageRange(Type.RANGE, from, to);
@@ -120,9 +108,6 @@ public class MessageRange implements Iterable<MessageUid> {
     }
 
 
-    /**
-     * Return true if the uid is within the range
-     */
     public boolean includes(MessageUid uid) {
         switch (type) {
             case ALL:
@@ -168,7 +153,6 @@ public class MessageRange implements Iterable<MessageUid> {
                 if ((firstUid + a + 1) != u) {
                     ranges.add(MessageRange.range(MessageUid.of(firstUid), MessageUid.of(firstUid + a)));
                     
-                    // set the next first uid and reset the counter
                     firstUid = u;
                     a = 0;
                     if (uids.size() <= i + 1) {
@@ -176,7 +160,6 @@ public class MessageRange implements Iterable<MessageUid> {
                     }
                 } else {
                     a++;
-                    // Handle uids which are in sequence. See MAILBOX-56
                     if (uids.size() <= i + 1) {
                         ranges.add(MessageRange.range(MessageUid.of(firstUid), MessageUid.of(firstUid + a)));
                         break;

@@ -207,10 +207,6 @@ public class StoreMessageManager implements MessageManager {
      */
     public Flags getPermanentFlags(MailboxSession session) {
 
-        // Return a new flags instance to make sure the static declared flags
-        // instance will not get modified later.
-        //
-        // See MAILBOX-109
         return new Flags(MINIMAL_PERMANET_FLAGS);
     }
 
@@ -344,9 +340,6 @@ public class StoreMessageManager implements MessageManager {
         }
 
         try {
-            // Create a temporary file and copy the message to it. We will work
-            // with the file as
-            // source for the InputStream
             file = Files.createTempFile("imap", ".msg").toFile();
             try (FileOutputStream out = new FileOutputStream(file);
                  BufferedOutputStream bufferedOut = new BufferedOutputStream(out);
@@ -378,12 +371,8 @@ public class StoreMessageManager implements MessageManager {
         } catch (IOException | MimeException e) {
             throw new MailboxException("Unable to parse message", e);
         } finally {
-            // delete the temporary file if one was specified
             if (file != null) {
                 if (!file.delete()) {
-                    // Don't throw an IOException. The message could be appended
-                    // and the temporary file
-                    // will be deleted hopefully some day
                 }
             }
         }
@@ -418,9 +407,6 @@ public class StoreMessageManager implements MessageManager {
     }
 
     private HeaderImpl parseHeaders(BodyOffsetInputStream bIn) throws IOException, MimeException {
-        // Disable line length... This should be handled by the smtp server
-        // component and not the parser itself
-        // https://issues.apache.org/jira/browse/IMAP-122
         MimeTokenStream parser = getParser(bIn);
         return readHeader(parser);
     }
@@ -458,7 +444,6 @@ public class StoreMessageManager implements MessageManager {
         } else {
             flags = flagsToBeSet;
 
-            // Check if we need to trim the flags
             trimFlags(flags, mailboxSession);
 
         }
@@ -590,8 +575,6 @@ public class StoreMessageManager implements MessageManager {
                 flags.remove(f);
             }
         }
-        // if the permFlags contains the special USER flag we can skip this as
-        // all user flags are allowed
         if (permFlags.contains(Flags.Flag.USER) == false) {
             String[] uFlags = flags.getUserFlags();
             for (String uFlag : uFlags) {
@@ -698,9 +681,6 @@ public class StoreMessageManager implements MessageManager {
                     .concatMap(set -> messageMapper.executeReactive(messageMapper.updateFlagsReactive(getMailboxEntity(), calculator, set)))
                     .collectList()
                     .flatMap(allUpdatedFlagsPerRange -> {
-                        // Ranges supplied by the client may overlap (eg. STORE 1:5,3:7), in which case the same
-                        // UID is updated several times. Deduplicate by UID (keeping the first, meaningful update)
-                        // so that neither the dispatched event nor the returned map contain conflicting entries.
                         ImmutableList<UpdatedFlags> allUpdatedFlags = allUpdatedFlagsPerRange.stream()
                             .flatMap(List::stream)
                             .collect(ImmutableMap.toImmutableMap(
@@ -733,7 +713,6 @@ public class StoreMessageManager implements MessageManager {
         if (!storeRightManager.myRights(toMailbox.mailbox, session).contains(MailboxACL.Right.Insert)) {
             return Flux.error(new InsufficientRightsException("Append messages requires 'i' right"));
         }
-        //TODO lock the from mailbox too, in a non-deadlocking manner - how?
         return Flux.from(locker.executeReactiveWithLockReactive(toMailbox.getMailboxPath(),
             copy(set, toMailbox, session)
                 .flatMapIterable(map -> MessageRange.toRanges(new ArrayList<>(map.keySet()))),
@@ -814,7 +793,6 @@ public class StoreMessageManager implements MessageManager {
         if (!storeRightManager.myRights(toMailbox.mailbox, session).contains(MailboxACL.Right.Insert)) {
             return Flux.error(new InsufficientRightsException("Append messages requires 'i' right"));
         }
-        //TODO lock the from mailbox too, in a non-deadlocking manner - how?
         return Flux.from(locker.executeReactiveWithLockReactive(toMailbox.getMailboxPath(),
             move(set, toMailbox, session)
                 .flatMapIterable(map -> MessageRange.toRanges(new ArrayList<>(map.keySet()))),
@@ -928,10 +906,6 @@ public class StoreMessageManager implements MessageManager {
         return messageMapper.listMessagesMetadata(mailbox, set);
     }
 
-    /**
-     * Return a List which holds all uids of recent messages and optional reset
-     * the recent flag on the messages for the uids
-     */
     protected Mono<List<MessageUid>> recent(RecentMode recentMode, MailboxSession mailboxSession) throws MailboxException {
         MessageMapper messageMapper = mapperFactory.getMessageMapper(mailboxSession);
 

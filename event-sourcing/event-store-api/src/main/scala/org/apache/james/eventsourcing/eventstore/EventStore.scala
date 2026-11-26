@@ -29,10 +29,6 @@ trait EventStore {
   @varargs
   def appendAll(events: Event*): Publisher[Void] = appendAll(events.toList)
 
-  /**
-   * This method should check that no input event has an id already stored and throw otherwise
-   * It should also check that all events belong to the same aggregate
-   */
   def appendAll(events: Iterable[Event]): Publisher[Void]
 
   def getEventsOfAggregate(aggregateId: AggregateId): Publisher[History]

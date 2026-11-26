@@ -26,9 +26,6 @@ import java.util.StringTokenizer;
 
 import org.apache.james.core.Domain;
 
-/**
- * This helper class contains methods for the RecipientRewriteTable implementations
- */
 public class RecipientRewriteTableUtil {
 
     private RecipientRewriteTableUtil() {

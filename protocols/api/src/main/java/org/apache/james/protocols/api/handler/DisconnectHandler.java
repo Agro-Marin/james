@@ -31,9 +31,6 @@ import org.apache.james.protocols.api.ProtocolSession;
  */
 public interface DisconnectHandler<S extends ProtocolSession> extends ProtocolHandler {
     
-    /**
-     * Get called on disconnect
-    **/
     void onDisconnect(S session);
 
 }

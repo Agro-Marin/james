@@ -43,9 +43,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * Test the subject folding issue.
- */
 public class MimeMessageWrapperTest extends MimeMessageFromStreamTest {
 
     private final class TestableMimeMessageWrapper extends MimeMessageWrapper {
@@ -142,17 +139,6 @@ public class MimeMessageWrapperTest extends MimeMessageFromStreamTest {
         assertThat(mw.isModified()).isFalse();
     }
 
-    /**
-     * this is commented out due optimisation reverts (JAMES-559) public void
-     * testDeferredMessageLoadingWhileWriting() throws MessagingException,
-     * IOException { mw.setMessageLoadable(false);
-     * assertEquals("foo",mw.getSubject()); assertFalse(mw.isModified());
-     * mw.setSubject("newSubject"); assertEquals("newSubject",mw.getSubject());
-     * assertFalse(mw.messageParsed()); assertTrue(mw.isModified());
-     * mw.setMessageLoadable(true);
-     * 
-     * }
-     */
     @Test
     public void testDeferredHeaderLoading() throws MessagingException, IOException {
         mw.setHeadersLoadable(false);
@@ -160,10 +146,6 @@ public class MimeMessageWrapperTest extends MimeMessageFromStreamTest {
         assertThatThrownBy(() -> mw.getSubject()).isInstanceOf(IllegalStateException.class);
     }
 
-    /**
-     * See JAMES-474 MimeMessageWrapper(MimeMessage) should clone the original
-     * message.
-     */
     @Test
     public void testMessageCloned() throws MessagingException, IOException, InterruptedException {
         MimeMessageWrapper mmw = new MimeMessageWrapper(mw);
@@ -223,19 +205,14 @@ public class MimeMessageWrapperTest extends MimeMessageFromStreamTest {
     public void testAddReturnPathOnBadMessage() throws Exception {
         MimeMessage message = getMessageWithBadReturnPath();
         message.addHeader(RFC2822Headers.RETURN_PATH, "<test@test.de>");
-        // test that we have now 2 return-paths
         Enumeration<String> e = message.getMatchingHeaderLines(new String[]{"Return-Path"});
         assertThat(e.nextElement()).isEqualTo("Return-Path: <test@test.de>");
         assertThat(e.nextElement()).isEqualTo("Return-Path: <mybadreturn@example.com>");
-        // test that return-path is the first line
         Enumeration<String> h = message.getAllHeaderLines();
         assertThat(h.nextElement()).isEqualTo("Return-Path: <test@test.de>");
         LifecycleUtil.dispose(message);
     }
 
-    /**
-     * Test for JAMES-1154
-     */
     @Test
     public void testMessageStreamWithUpdatedHeaders() throws MessagingException, IOException {
         mw.addHeader("X-Test", "X-Value");
@@ -252,9 +229,6 @@ public class MimeMessageWrapperTest extends MimeMessageFromStreamTest {
         assertThat(headerUpdated).isTrue();
     }
 
-    /**
-     * Test for JAMES-1154
-     */
     @Test
     public void testMessageStreamWithUpatedContent() throws MessagingException, IOException {
         String newContent = "This is the new message content!";
@@ -407,8 +381,6 @@ public class MimeMessageWrapperTest extends MimeMessageFromStreamTest {
 
     @Test
     void writeToShouldNotThrowOnMalformedMimeWhenHeadersModified() throws Exception {
-        // A multipart message with an unbalanced quoted string in a body part's Content-Type
-        // name parameter — the kind of malformed MIME that causes ParseException in saveChanges().
         String malformedMime = "MIME-Version: 1.0\r\n" +
             "From: sender@example.com\r\n" +
             "To: recipient@example.com\r\n" +
@@ -428,12 +400,8 @@ public class MimeMessageWrapperTest extends MimeMessageFromStreamTest {
         MimeMessageWrapper wrapper = new MimeMessageWrapper(
             MimeMessageInputStreamSource.create("test", new SharedByteArrayInputStream(malformedMime.getBytes())));
 
-        // Simulate what James does: add a Received header before duplicating the mail.
-        // This sets headersModified = true, causing writeTo() to previously call saveChanges()
-        // which would fail with ParseException on the malformed Content-Type.
         wrapper.addHeader("Received", "from mx.example.com");
 
-        // writeTo() must not throw even though the MIME body part has a malformed Content-Type
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         wrapper.writeTo(out);
 
@@ -453,7 +421,6 @@ public class MimeMessageWrapperTest extends MimeMessageFromStreamTest {
 
     @Test
     void writeToFastPathShouldReflectSetHeader() throws Exception {
-        // Subject is already set in setUp() as "foo"; replace it
         mw.setHeader("Subject", "replaced-subject");
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -466,7 +433,6 @@ public class MimeMessageWrapperTest extends MimeMessageFromStreamTest {
 
     @Test
     void writeToFastPathShouldReflectRemovedHeader() throws Exception {
-        // Subject header is present in the original message
         assertThat(mw.getHeader("Subject")).isNotNull();
 
         mw.removeHeader("Subject");
@@ -484,13 +450,11 @@ public class MimeMessageWrapperTest extends MimeMessageFromStreamTest {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         mw.writeTo(out);
 
-        // Body must be preserved exactly
         assertThat(out.toString()).endsWith(body);
     }
 
     @Test
     void writeToFastPathShouldPreserveUnmodifiedHeaders() throws Exception {
-        // Only add a new header; the original "Subject: foo" must survive
         mw.addHeader("X-James-Extra", "extra");
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();

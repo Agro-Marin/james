@@ -53,7 +53,6 @@ case object High extends PushUrgency {
 
 object PushTopic {
   type PushTopic = String Refined PushTopicConstraint
-  // Base 64 URL safe alphabet definition: https://datatracker.ietf.org/doc/html/rfc4648#section-5
   private val charMatcher: CharMatcher = CharMatcher.inRange('a', 'z')
     .or(CharMatcher.inRange('A', 'Z'))
     .or(CharMatcher.inRange('0', '9'))
@@ -88,7 +87,6 @@ object PushTTL {
       .map(new IllegalArgumentException(_))
 
   val MAX: PushTTL = validate(MAX_INT).toOption.get
-  // A push that could not be delivered for a week is not worth delivering any more
   val ONE_WEEK: PushTTL = validate(Duration.ofDays(7).getSeconds).toOption.get
 }
 
@@ -96,8 +94,6 @@ case class PushTopicConstraint()
 
 case class PushTTLConstraint()
 
-// Follows https://datatracker.ietf.org/doc/html/rfc8188
-// Encrypted Content-Encoding for HTTP
 trait ContentCodingType {
   def value: String
 }

@@ -242,8 +242,6 @@ public class JpaToPgCoreDataMigration {
                                         if (!(e.getCause() instanceof AlreadyExistInUsersRepositoryException)) {
                                             throw e;
                                         }
-                                        // Idempotent behavior, if the user already exists, we
-                                        // only update it.
                                     }
                                     Throwing.runnable(() ->
                                             postgresUsersDAO.updateUser(pgUser)

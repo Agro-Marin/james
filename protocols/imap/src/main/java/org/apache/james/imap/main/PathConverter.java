@@ -125,17 +125,12 @@ public interface PathConverter {
         }
 
         private String sanitizeMailboxName(String mailboxName) {
-            // use uppercase for INBOX
-            // See IMAP-349
             if (mailboxName.equalsIgnoreCase(MailboxConstants.INBOX)) {
                 return MailboxConstants.INBOX;
             }
             return mailboxName;
         }
 
-        /**
-         * Joins the elements of a mailboxPath together and returns them as a string
-         */
         private String joinMailboxPath(MailboxPath mailboxPath, MailboxSession session) {
             StringBuilder sb = new StringBuilder();
             if (mailboxPath.getNamespace() != null && !mailboxPath.getNamespace().isEmpty()) {
@@ -201,7 +196,6 @@ public interface PathConverter {
 
                 int separatorPosition = decodedMailboxName.indexOf(mailboxSession.getPathDelimiter());
                 if (separatorPosition >= 0) {
-                    // interpret first part as the user
                     Username username = Username.of(decodedMailboxName.substring(0, separatorPosition));
                     return MailboxQuery.builder()
                         .namespace(MailboxConstants.USER_NAMESPACE)

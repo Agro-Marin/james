@@ -91,10 +91,6 @@ public record RecoveryConfiguration(Optional<Instant> restoreAfter, Optional<Int
             option(args, CONCURRENCY_ARG, CONCURRENCY_ENV, CONCURRENCY_PROPERTY).map(RecoveryConfiguration::parseConcurrency).orElse(DEFAULT_CONCURRENCY));
     }
 
-    /**
-     * The listing prefix restricting the walk to the requested family and generation, empty when the
-     * whole bucket is to be walked.
-     */
     public String headerBlobPrefix() {
         String separator = minioSeparator ? MINIO_SEPARATOR : GENERATION_AWARE_SEPARATOR;
         return family

@@ -30,14 +30,12 @@ class MailRepositoryBlobIdFactory(
                                    blobIdFactory: BlobId.Factory,
                                    url: MailRepositoryUrl
                                  ) extends BlobId.Factory {
-  // Must wrap the default BlobId factory but inject a MailRepositoryUrl dependant prefix
   override def parse(id: String): BlobId =
     blobIdFactory.parse(id)
 
   override def of(id: String): BlobId =
     blobIdFactory.of(url.getPath.subPath(id).asString())
 
-  // Random and content addressed ids go through `of`, hence through the url prefix, on their own.
   override def encoding(): BlobIdEncoding =
     blobIdFactory.encoding()
 

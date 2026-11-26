@@ -67,8 +67,6 @@ public interface MimeMessageSource  {
                 size += read;
             }
         }
-        // Exception ignored because logging is
-        // unavailable
         return size;
     }
 

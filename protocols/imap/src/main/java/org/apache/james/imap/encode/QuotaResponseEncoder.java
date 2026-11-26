@@ -26,9 +26,6 @@ import org.apache.james.imap.api.ImapConstants;
 import org.apache.james.imap.message.response.QuotaResponse;
 import org.apache.james.mailbox.model.Quota;
 
-/**
- * Quota response encoder
- */
 public class QuotaResponseEncoder implements ImapResponseEncoder<QuotaResponse> {
     @Override
     public Class<QuotaResponse> acceptableMessages() {
@@ -45,7 +42,6 @@ public class QuotaResponseEncoder implements ImapResponseEncoder<QuotaResponse> 
         composer.message(quotaRoot == null ? "" : quotaRoot);
         composer.openParen();
         composer.message(quotaResponse.getResourceName());
-        // See RFC 2087 : response for STORAGE should be in KB. For more accuracy, we stores B, so conversion should be made
         switch (quotaResponse.getResourceName().toUpperCase(Locale.US)) {
             case ImapConstants.STORAGE_QUOTA_RESOURCE:
                 writeMessagesSize(composer, quota);

@@ -164,7 +164,6 @@ public abstract class DeletedMessageVaultIntegrationTest {
     @BeforeEach
     void setup(GuiceJamesServer jmapServer, UpdatableTickingClock clock) throws Throwable {
         this.jmapServer = jmapServer;
-        // Servers may be shared across tests: each test gets its own users and starts at NOW
         clock.setInstant(NOW.toInstant());
         String userSuffix = UUID.randomUUID().toString();
         homer = "homer-" + userSuffix + "@" + DOMAIN;
@@ -361,7 +360,6 @@ public abstract class DeletedMessageVaultIntegrationTest {
 
         Thread.sleep(Duration.ofSeconds(2).toMillis());
 
-        // No additional had been restored for Bart as the vault is empty
         assertThat(listMessageIdsForAccount(homerCredential).size())
             .isEqualTo(0);
     }
@@ -405,12 +403,10 @@ public abstract class DeletedMessageVaultIntegrationTest {
 
         testIMAPClient.moveFirstMessage(MAILBOX_NAME);
 
-        //Moved messages should not be moved to the vault
         restoreAllMessagesOfHomer();
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(1));
 
 
-        // No messages restored for bart
         assertThat(listMessageIdsForAccount(homerCredential).size()).isEqualTo(1);
     }
 
@@ -422,12 +418,10 @@ public abstract class DeletedMessageVaultIntegrationTest {
 
         homerMovesTheMailInAnotherMailbox(messageId);
 
-        //Moved messages should not be moved to the vault
         restoreAllMessagesOfHomer();
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(1));
 
 
-        // No messages restored for bart
         assertThat(listMessageIdsForAccount(homerCredential).size()).isEqualTo(1);
     }
 
@@ -449,7 +443,6 @@ public abstract class DeletedMessageVaultIntegrationTest {
         restoreAllMessagesOfHomer();
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(1));
 
-        // No messages restored for bart
         assertThat(listMessageIdsForAccount(bartCredential).size()).isEqualTo(0);
     }
 
@@ -478,14 +471,12 @@ public abstract class DeletedMessageVaultIntegrationTest {
         restoreAllMessagesOfHomer();
         awaitSearchUpToDate();
 
-        // No additional had been restored as the vault is empty
         assertThat(listMessageIdsForAccount(homerCredential).size())
             .isEqualTo(1);
     }
 
     @Test
     void vaultEndpointShouldNotRestoreMessageForSharee(GuiceJamesServer jmapServer) {
-        // GIVEN a message in Homer's mailbox shared with Bart
         bartSendMessageToHomer();
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(1));
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(bartCredential)).hasSize(1));
@@ -495,26 +486,21 @@ public abstract class DeletedMessageVaultIntegrationTest {
 
         homerSharesHisMailboxWithBart();
 
-        // WHEN Bart deletes the shared message
         bartDeletesMessages(ImmutableList.of(messageId));
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(0));
 
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessagesOfHomerFromVault(jmapServer)).hasSize(1));
 
-        // The deletion was attributed to Homer, not to Bart: Bart's own vault stays empty
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessagesOfUserFromVault(jmapServer, Username.of(bart))).isEmpty());
 
-        // THEN Bart should not restore anything from his own DMV
         restoreMessagesFor(bart);
         awaitSearchUpToDate();
 
-        // No message had been restored for Bart as his vault is empty
         assertThat(restoredMessagesCount(bartCredential)).isEqualTo(0);
     }
 
     @Test
     void vaultEndpointShouldRestoreMessageForSharer(GuiceJamesServer jmapServer) {
-        // GIVEN a message in Homer's mailbox shared with Bart
         bartSendMessageToHomer();
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(1));
 
@@ -523,13 +509,11 @@ public abstract class DeletedMessageVaultIntegrationTest {
 
         homerSharesHisMailboxWithBart();
 
-        // WHEN Bart deletes the shared message
         bartDeletesMessages(ImmutableList.of(messageId));
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(0));
 
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessagesOfHomerFromVault(jmapServer)).hasSize(1));
 
-        // THEN Homer should be able to restore it from his DMV
         restoreAllMessagesOfHomer();
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(1));
 
@@ -541,7 +525,6 @@ public abstract class DeletedMessageVaultIntegrationTest {
 
     @Test
     void vaultEndpointShouldRestoreMessageForOwnerWhenShareeCopiedSharedMessageToOwnMailbox(GuiceJamesServer jmapServer) {
-        // GIVEN a message in Homer's mailbox shared with Bart
         bartSendMessageToHomer();
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(1));
 
@@ -551,13 +534,11 @@ public abstract class DeletedMessageVaultIntegrationTest {
 
         bartCopiesSharedMessageToOwnInbox();
 
-        // WHEN Homer deletes the original shared-mailbox reference
         homerDeletesMessages(ImmutableList.of(messageId));
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(0));
 
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessagesOfHomerFromVault(jmapServer)).hasSize(1));
 
-        // THEN Homer should still get a DMV entry for the message he lost access to
         restoreAllMessagesOfHomer();
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(1));
 
@@ -568,7 +549,6 @@ public abstract class DeletedMessageVaultIntegrationTest {
 
     @Test
     void vaultEndpointShouldNotRestoreMessageForOwnerWhenOwnerStillHasAnotherReference() {
-        // GIVEN a message in Homer's mailbox shared with Bart
         bartSendMessageToHomer();
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(1));
 
@@ -576,14 +556,11 @@ public abstract class DeletedMessageVaultIntegrationTest {
         homerMovesTheMailInAnotherMailbox(messageId);
         homerSharesHisMailboxWithBart();
 
-        // Homer copies the shared message to his own mailbox
         homerCopiesSharedMessageToOwnerOnlyMailbox();
 
-        // WHEN Bart deletes the shared message
         bartDeletesMessages(ImmutableList.of(messageId));
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsInMailbox(homerCredential, ownerOnlyMailboxId.serialize())).hasSize(1));
 
-        // THEN neither Homer nor Bart should restore anything from DMV
         restoreAllMessagesOfHomer();
         restoreMessagesFor(bart);
         awaitSearchUpToDate();
@@ -594,7 +571,6 @@ public abstract class DeletedMessageVaultIntegrationTest {
 
     @Test
     void vaultEndpointShouldRestoreMailboxDeletionMessagesForOwnerAndNotForSharee(GuiceJamesServer jmapServer) throws Exception {
-        // GIVEN a message in Homer's mailbox shared with Bart
         bartSendMessageToHomer();
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(1));
 
@@ -602,13 +578,11 @@ public abstract class DeletedMessageVaultIntegrationTest {
         homerMovesTheMailInAnotherMailbox(messageId);
         homerSharesHisMailboxWithBart();
 
-        // WHEN Homer deletes the shared mailbox
         homerDeletesMailbox(jmapServer);
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(0));
 
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessagesOfHomerFromVault(jmapServer)).hasSize(1));
 
-        // THEN Homer should be able to restore the message, but Bart should not
         restoreAllMessagesOfHomer();
         restoreMessagesFor(bart);
         awaitSearchUpToDate();
@@ -623,7 +597,6 @@ public abstract class DeletedMessageVaultIntegrationTest {
 
     @Test
     void vaultEndpointShouldRestoreMailboxDeletionMessageForOwnerWhenShareeStillHasAnotherReference(GuiceJamesServer jmapServer) throws Exception {
-        // GIVEN a message in Homer's mailbox shared with Bart
         bartSendMessageToHomer();
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(1));
 
@@ -632,13 +605,11 @@ public abstract class DeletedMessageVaultIntegrationTest {
         homerSharesHisMailboxWithBart();
         bartCopiesSharedMessageToOwnInbox();
 
-        // WHEN Homer deletes the shared mailbox
         homerDeletesMailbox(jmapServer);
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(homerCredential)).hasSize(0));
 
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessagesOfHomerFromVault(jmapServer)).hasSize(1));
 
-        // THEN Homer should be able to restore the message, but Bart should not
         restoreAllMessagesOfHomer();
         restoreMessagesFor(bart);
         awaitSearchUpToDate();
@@ -982,14 +953,12 @@ public abstract class DeletedMessageVaultIntegrationTest {
 
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessagesOfHomerFromVault(jmapServer)).hasSize(1));
 
-        // the message same with homer's one in inbox
         String jackInboxMessageId = listMessageIdsForAccount(jackCredential).get(0);
         jackDeletesMessages(ImmutableList.of(jackInboxMessageId));
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(jackCredential)).hasSize(0));
 
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessagesOfUserFromVault(jmapServer, Username.of(jack))).hasSize(1));
 
-        // delete from homer's vault, expecting the message contains the same blob in jack's vault will be deleted
         deleteFromVault(webAdminApi, homer, homerInboxMessageId);
 
         String fileLocationOfBartMessages = exportAndGetFileLocationFromLastMail(exportAllJackMessagesToHomer, homerCredential);
@@ -1009,16 +978,13 @@ public abstract class DeletedMessageVaultIntegrationTest {
 
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessagesOfHomerFromVault(jmapServer)).hasSize(1));
 
-        // one year later, delete jack's message
         clock.setInstant(NOW.plusYears(1).toInstant());
-        // the message same with homer's one in inbox
         String jackInboxMessageId = listMessageIdsForAccount(jackCredential).get(0);
         jackDeletesMessages(ImmutableList.of(jackInboxMessageId));
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessageIdsForAccount(jackCredential)).hasSize(0));
 
         WAIT_TWO_MINUTES.untilAsserted(() -> assertThat(listMessagesOfUserFromVault(jmapServer, Username.of(jack))).hasSize(1));
 
-        // delete from homer's vault, expecting jack's vault still be intact
         deleteFromVault(webAdminApi, homer, homerInboxMessageId);
 
         String fileLocationOfBartMessages = exportAndGetFileLocationFromLastMail(exportAllJackMessagesToHomer, homerCredential);
@@ -1228,11 +1194,9 @@ public abstract class DeletedMessageVaultIntegrationTest {
     private void homerDeletesMessages(List<String> idsToDestroy) {
         int vaultSizeBefore = listMessagesOfHomerFromVault(jmapServer).size();
         deleteMessages(homerCredential, idsToDestroy);
-        // Grace period for the vault
         try {
             VAULT_GRACE_PERIOD.until(() -> listMessagesOfHomerFromVault(jmapServer).size() >= vaultSizeBefore + idsToDestroy.size());
         } catch (ConditionTimeoutException e) {
-            // Grace period elapsed, callers assert the expected vault content
         }
     }
 

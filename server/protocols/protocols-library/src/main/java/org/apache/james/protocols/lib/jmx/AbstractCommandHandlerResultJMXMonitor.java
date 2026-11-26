@@ -64,7 +64,6 @@ public abstract class AbstractCommandHandlerResultJMXMonitor<S extends ProtocolS
     @SuppressWarnings({ "unchecked", "rawtypes", "unlikely-arg-type" })
     public void wireExtensions(Class<?> interfaceName, List<?> extension) throws WiringException {
         if (interfaceName.equals(CommandHandler.class)) {
-            // add stats for all hooks
             for (Object anExtension : extension) {
                 CommandHandler c = (CommandHandler) anExtension;
                 if (!equals(c)) {

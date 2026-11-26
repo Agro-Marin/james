@@ -26,10 +26,6 @@ import jakarta.mail.Store;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Class <code>StoreProcessor</code> connects to a message store, gets the
- * target Folder and delegates its processing to <code>FolderProcessor</code>.
- */
 public class StoreProcessor extends ProcessorAbstract {
     private static final Logger LOGGER = LoggerFactory.getLogger(StoreProcessor.class);
 
@@ -42,11 +38,6 @@ public class StoreProcessor extends ProcessorAbstract {
         super(account);
     }
 
-    /**
-     * Method process connects to a Folder in a Message Store, creates a
-     * <code>FolderProcessor</code> and runs it to process the messages in the
-     * Folder.
-     */
     @Override
     public void process() throws MessagingException {
         Store store = null;
@@ -55,23 +46,19 @@ public class StoreProcessor extends ProcessorAbstract {
         LOGGER.info("Starting fetching mail from server '{}' for user '{}' in folder '{}'", getHost(), getUser(), getJavaMailFolderName());
 
         try {
-            // Get a Store object
             store = getSession().getStore(getJavaMailProviderName());
 
-            // Connect
             if (getHost() != null || getUser() != null || getPassword() != null) {
                 store.connect(getHost(), getUser(), getPassword());
             } else {
                 store.connect();
             }
 
-            // Get the Folder
             folder = store.getFolder(getJavaMailFolderName());
             if (folder == null) {
                 LOGGER.error("{} No default folder", getFetchTaskName());
             }
 
-            // Process the Folder
             new FolderProcessor(folder, getAccount()).process();
 
         } catch (MessagingException ex) {

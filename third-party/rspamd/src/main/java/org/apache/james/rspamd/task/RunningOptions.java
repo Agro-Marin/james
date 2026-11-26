@@ -52,7 +52,6 @@ public class RunningOptions {
                         .filter(header -> header.getName().equalsIgnoreCase(RspamdScanner.FLAG_MAIL.asString()))
                         .findFirst()
                         .map(header -> header.getValue().equalsIgnoreCase(value))
-                        // Message was not classified by Rspamd, include it
                         .orElse(true);
                 } catch (MailboxException e) {
                     throw new RuntimeException(e);

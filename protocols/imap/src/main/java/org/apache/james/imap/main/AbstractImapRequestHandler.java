@@ -79,14 +79,10 @@ public abstract class AbstractImapRequestHandler {
         return selectedMailboxIsDeleted;
     }
 
-    /**
-     * Silents swallows all responses.
-     */
     public static final class SilentResponder implements Responder {
 
         @Override
         public void respond(ImapResponseMessage message) {
-            // Swallow
         }
 
         @Override

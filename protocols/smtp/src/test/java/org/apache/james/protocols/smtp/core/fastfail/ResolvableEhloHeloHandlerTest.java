@@ -149,19 +149,15 @@ public class ResolvableEhloHeloHandlerTest {
         SMTPSession session = setupMockSession(INVALID_HOST, false, false, null);
         ResolvableEhloHeloHandler handler = createHandler();
 
-        // 1. Initial bad HELO
         handler.doHelo(session, INVALID_HOST);
         assertThat(session.getAttachment(BAD_EHLO_HELO, Connection)).isPresent();
         assertThat(handler.doMail(session, MaybeSender.nullSender()).getResult()).isEqualTo(HookReturnCode.deny());
 
-        // 2. Transaction reset occurs (e.g. RSET or transaction completion)
         session.resetState();
 
-        // Transaction is cleared, but bad HELO must still persist in Connection scope
         assertThat(session.getAttachment(BAD_EHLO_HELO, Connection)).isPresent();
         assertThat(handler.doMail(session, MaybeSender.nullSender()).getResult()).isEqualTo(HookReturnCode.deny());
 
-        // 3. Client issues a new valid HELO/EHLO on the same connection
         handler.doHelo(session, VALID_HOST);
         assertThat(session.getAttachment(BAD_EHLO_HELO, Connection)).isEmpty();
         assertThat(handler.doMail(session, MaybeSender.nullSender()).getResult()).isEqualTo(HookReturnCode.declined());

@@ -22,11 +22,6 @@ import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.Collection;
 
-/**
- * Provides abstraction for DNS resolutions. The interface is Mail specific. It
- * may be a good idea to make the interface more generic or expose commonly
- * needed DNS methods.
- */
 public interface DNSService {
 
     /**

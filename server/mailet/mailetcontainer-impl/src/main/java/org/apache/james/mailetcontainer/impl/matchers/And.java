@@ -32,9 +32,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
 
-/**
- * This matcher performs And conjunction between the two recipients
- */
 public class And extends GenericCompositeMatcher {
 
     /**

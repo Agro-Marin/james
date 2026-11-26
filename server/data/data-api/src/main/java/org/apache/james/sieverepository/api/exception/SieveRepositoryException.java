@@ -21,30 +21,18 @@
 package org.apache.james.sieverepository.api.exception;
 
 public class SieveRepositoryException extends Exception {
-    /**
-     * Creates a new instance of SieveRepositoryException.
-     */
     public SieveRepositoryException() {
         super();
     }
 
-    /**
-     * Creates a new instance of SieveRepositoryException.
-     */
     public SieveRepositoryException(String message, Throwable cause) {
         super(message, cause);
     }
 
-    /**
-     * Creates a new instance of SieveRepositoryException.
-     */
     public SieveRepositoryException(String message) {
         super(message);
     }
 
-    /**
-     * Creates a new instance of SieveRepositoryException.
-     */
     public SieveRepositoryException(Throwable cause) {
         super(cause);
     }

@@ -22,31 +22,20 @@
      versa, so either Anakia or XSLT can be used for document generation.   -->
 
 
-<!-- Outstanding Compatibility Issues (with Anakia-based stylesheets):
-
-* Handling of the <image> element to insert relative path prefixes
-
-* Functional equivalent of "site_printable.vsl" not yet started.
-
--->
 
 
-<!-- $Id: site.xsl,v 1.5 2003/02/03 19:01:48 noel Exp $ -->
 
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   version="1.0">
 
 
-  <!-- Output method -->
   <xsl:output method="html"
             encoding="iso-8859-1"
               indent="yes"/>
 
 
-  <!-- Defined parameters (overrideable) -->
   <xsl:param    name="relative-path" select="'.'"/>
 
-  <!-- Defined variables (non-overrideable) -->
   <xsl:variable name="body-bg"       select="'#ffffff'"/>
   <xsl:variable name="body-fg"       select="'#000000'"/>
   <xsl:variable name="body-link"     select="'#525D76'"/>
@@ -59,7 +48,6 @@
   <xsl:variable name="source-color"  select="'#023264'"/>
 
 
-  <!-- Process an entire document into an HTML page -->
   <xsl:template match="document">
     <xsl:variable name="project"
                 select="document('project.xml')/project"/>
@@ -159,7 +147,6 @@
   </xsl:template>
 
 
-  <!-- Process a menu for the navigation bar -->
   <xsl:template match="menu">
     <p><strong><xsl:value-of select="@name"/></strong></p>
     <ul>
@@ -168,7 +155,6 @@
   </xsl:template>
 
 
-  <!-- Process a menu item for the navigation bar -->
   <xsl:template match="item">
     <xsl:variable name="href">
       <xsl:choose>
@@ -187,19 +173,16 @@
   </xsl:template>
 
 
-  <!-- Process a documentation section -->
   <xsl:template match="section">
     <xsl:variable name="name">
       <xsl:value-of select="@name"/>
     </xsl:variable>
     <table border="0" cellspacing="0" cellpadding="2" width="100%">
-      <!-- Section heading -->
       <tr><td bgcolor="{$banner-bg}">
           <font color="{$banner-fg}" face="arial,helvetica.sanserif">
           <a name="{$name}">
           <strong><xsl:value-of select="@name"/></strong></a></font>
       </td></tr>
-      <!-- Section body -->
       <tr><td><blockquote>
         <xsl:apply-templates/>
       </blockquote></td></tr>
@@ -207,19 +190,16 @@
   </xsl:template>
 
 
-  <!-- Process a documentation subsection -->
   <xsl:template match="subsection">
     <xsl:variable name="name">
       <xsl:value-of select="@name"/>
     </xsl:variable>
     <table border="0" cellspacing="0" cellpadding="2" width="100%">
-      <!-- Subsection heading -->
       <tr><td bgcolor="{$sub-banner-bg}">
           <font color="{$sub-banner-fg}" face="arial,helvetica.sanserif">
           <a name="{$name}">
           <strong><xsl:value-of select="@name"/></strong></a></font>
       </td></tr>
-      <!-- Subsection body -->
       <tr><td><blockquote>
         <xsl:apply-templates/>
       </blockquote></td></tr>
@@ -227,7 +207,6 @@
   </xsl:template>
 
 
-  <!-- Process a source code example -->
   <xsl:template match="source">
     <div align="left">
       <table cellspacing="4" cellpadding="0" border="0">
@@ -268,7 +247,6 @@
     </div>
   </xsl:template>
 
-  <!-- specially process td tags ala site.vsl -->
   <xsl:template match="td">
     <td bgcolor="{$table-td-bg}" valign="top" align="left">
         <xsl:if test="@colspan"><xsl:attribute name="colspan"><xsl:value-of select="@colspan"/></xsl:attribute></xsl:if>
@@ -279,7 +257,6 @@
     </td>
   </xsl:template>
   
-  <!-- handle th ala site.vsl -->
   <xsl:template match="th">
     <td bgcolor="{$table-th-bg}" valign="top">
         <xsl:if test="@colspan"><xsl:attribute name="colspan"><xsl:value-of select="@colspan"/></xsl:attribute></xsl:if>
@@ -290,7 +267,6 @@
     </td>
   </xsl:template>
   
-  <!-- Process everything else by just passing it through -->
   <xsl:template match="*|@*">
     <xsl:copy>
       <xsl:apply-templates select="@*|*|text()"/>

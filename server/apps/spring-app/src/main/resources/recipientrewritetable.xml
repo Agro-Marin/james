@@ -18,17 +18,8 @@
   under the License.                                           
  -->
     
-<!--
-   This template file can be used as example for James Server configuration
-   DO NOT USE IT AS SUCH AND ADAPT IT TO YOUR NEEDS
--->
  
-<!-- See http://james.apache.org/server/3/config.html for usage -->
 
-<!-- If set recursiveMapping false only the first mapping will get processed. -->
-<!-- Default true. -->
-<!-- By setting the mappingLimit you can specify how much mapping will get processed -->
-<!-- before a bounce will send. This avoid infinity loops. Default 10.  -->
 <!--
 <recipientrewritetable class="org.apache.james.rrt.file.XMLRecipientRewriteTable">
    <recursiveMapping>true</recursiveMapping>
@@ -38,7 +29,6 @@
 </recipientrewritetable>
 -->
     
-<!-- The default table for storing James' RecipientRewriteTable mappings. -->
 <recipientrewritetable class="org.apache.james.rrt.jpa.JPARecipientRewriteTable">
    <recursiveMapping>true</recursiveMapping>
    <mappingLimit>10</mappingLimit>

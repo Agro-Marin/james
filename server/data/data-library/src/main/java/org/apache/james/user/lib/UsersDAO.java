@@ -76,7 +76,6 @@ public interface UsersDAO {
     }
 
     default Publisher<Username> searchPaginated(List<UsernamePredicate> predicates, Optional<Username> anchor, Optional<Integer> limit) {
-        // DomainPredicate only matches usernames having a domain part, hence virtual hosting can be assumed
         Publisher<Username> candidates = UsersPaginationHelpers.domain(predicates)
             .map(domain -> listUsersOfADomainReactive(domain, true))
             .orElseGet(this::listReactive);

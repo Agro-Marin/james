@@ -33,9 +33,6 @@ import org.apache.james.imap.message.MailboxName;
 import org.apache.james.imap.message.request.ListRightsRequest;
 import org.apache.james.mailbox.model.MailboxACL;
 
-/**
- * LISTRIGHTS Parser
- */
 public class ListRightsCommandParser extends AbstractImapCommandParser {
 
     @Inject

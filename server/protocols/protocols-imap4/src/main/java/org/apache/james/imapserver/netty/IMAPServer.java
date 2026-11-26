@@ -81,9 +81,6 @@ import io.netty.util.AttributeKey;
 import io.netty.util.concurrent.GlobalEventExecutor;
 
 
-/**
- * NIO IMAP Server which use Netty.
- */
 public class IMAPServer extends AbstractConfigurableAsyncServer implements ImapConstants, IMAPServerMBean, NettyConstants,
     Disconnector, ConnectionDescriptionSupplier {
     private static final Logger LOG = LoggerFactory.getLogger(IMAPServer.class);
@@ -92,9 +89,9 @@ public class IMAPServer extends AbstractConfigurableAsyncServer implements ImapC
     private static final String SOFTWARE_TYPE = "JAMES " + VERSION + " Server ";
     private static final String DEFAULT_TIME_UNIT = "SECONDS";
     private static final String CAPABILITY_SEPARATOR = "|";
-    public static final int DEFAULT_MAX_LINE_LENGTH = 65536; // Use a big default
-    public static final Size DEFAULT_IN_MEMORY_SIZE_LIMIT = Size.of(10L, Size.Unit.M); // Use 10MiB as default
-    public static final int DEFAULT_TIMEOUT = 30 * 60; // default timeout is 30 minutes
+    public static final int DEFAULT_MAX_LINE_LENGTH = 65536;
+    public static final Size DEFAULT_IN_MEMORY_SIZE_LIMIT = Size.of(10L, Size.Unit.M);
+    public static final int DEFAULT_TIMEOUT = 30 * 60;
     public static final int DEFAULT_LITERAL_SIZE_LIMIT = 0;
 
     private final ImapProcessor processor;
@@ -259,9 +256,6 @@ public class IMAPServer extends AbstractConfigurableAsyncServer implements ImapC
                     pipeline.addLast("proxyInformationHandler", new HAProxyMessageHandler(connectionChecks));
                 }
 
-                // Add the text line decoder which limit the max line length,
-                // don't strip the delimiter and use CRLF as delimiter
-                // Use a SwitchableDelimiterBasedFrameDecoder, see JAMES-1436
                 pipeline.addLast(FRAMER, getFrameHandlerFactory().create(pipeline));
                
                 Encryption secure = getEncryption();

@@ -266,7 +266,6 @@ class ProtocolServerRoutesChannelsTest {
 
         awaitChannelCount(2);
 
-        // cumulativeWrittenBytes is a numeric field in protocolSpecificInformation
         given(spec).get("/servers/channels?sortBy=protocolSpecificInformation.cumulativeWrittenBytes&sortType=numerical&sortDirection=asc")
             .then().statusCode(200).body("", hasSize(2));
     }

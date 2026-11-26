@@ -19,9 +19,6 @@
 
 package org.apache.james.fetchmail;
 
-/**
- * An interface to expose James management functionality through JMX.
- */
 public interface FetchSchedulerMBean {
     /**
      * 

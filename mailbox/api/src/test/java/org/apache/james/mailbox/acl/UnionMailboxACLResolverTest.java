@@ -89,21 +89,18 @@ class UnionMailboxACLResolverTest {
 
     @Test
     void testAppliesUser() throws UnsupportedRightException {
-        /* requester is the resource owner */
         assertThat(UnionMailboxACLResolver.applies(user1Key, user1Key, USER_1)).isTrue();
         assertThat(UnionMailboxACLResolver.applies(user2Key, user1Key, USER_1)).isFalse();
         assertThat(UnionMailboxACLResolver.applies(MailboxACL.ANYONE_KEY, user1Key, USER_1)).isTrue();
         assertThat(UnionMailboxACLResolver.applies(MailboxACL.AUTHENTICATED_KEY, user1Key, USER_1)).isTrue();
         assertThat(UnionMailboxACLResolver.applies(MailboxACL.OWNER_KEY, user1Key, USER_1)).isTrue();
 
-        /* requester is not the resource user */
         assertThat(UnionMailboxACLResolver.applies(user1Key, user1Key, USER_2)).isTrue();
         assertThat(UnionMailboxACLResolver.applies(user2Key, user1Key, USER_2)).isFalse();
         assertThat(UnionMailboxACLResolver.applies(MailboxACL.ANYONE_KEY, user1Key, USER_2)).isTrue();
         assertThat(UnionMailboxACLResolver.applies(MailboxACL.AUTHENTICATED_KEY, user1Key, USER_2)).isTrue();
         assertThat(UnionMailboxACLResolver.applies(MailboxACL.OWNER_KEY, user1Key, USER_2)).isFalse();
 
-        /* owner query */
         assertThat(UnionMailboxACLResolver.applies(user1Key, MailboxACL.OWNER_KEY, USER_1)).isFalse();
         assertThat(UnionMailboxACLResolver.applies(user2Key, MailboxACL.OWNER_KEY, USER_1)).isFalse();
         assertThat(UnionMailboxACLResolver.applies(MailboxACL.ANYONE_KEY, MailboxACL.OWNER_KEY, USER_1)).isTrue();

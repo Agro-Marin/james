@@ -46,7 +46,6 @@ public class MaybeSender {
         try {
             return MaybeSender.of(new MailAddress(sender));
         } catch (AddressException e) {
-            // Should never happen as long as the user does not modify the header by himself
             LOGGER.info("Unable to parse the sender address {}, so we fallback to a null sender: {}", sender, e.getMessage());
             return MaybeSender.nullSender();
         }

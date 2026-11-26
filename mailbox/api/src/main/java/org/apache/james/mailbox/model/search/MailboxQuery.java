@@ -33,9 +33,6 @@ import com.google.common.base.MoreObjects;
 import com.google.common.base.Preconditions;
 
 
-/**
- * Expresses select criteria for mailboxes.
- */
 public class MailboxQuery {
 
     public static Builder builder() {
@@ -132,9 +129,6 @@ public class MailboxQuery {
     protected final Optional<Username> user;
     private final MailboxNameExpression mailboxNameExpression;
 
-    /**
-     * Constructs an expression determining a set of mailbox names.
-     */
     private MailboxQuery(Optional<String> namespace, Optional<Username> user, MailboxNameExpression mailboxNameExpression) {
         this.namespace = namespace;
         this.user = user;

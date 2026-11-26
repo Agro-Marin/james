@@ -108,7 +108,6 @@ public class MailProtocolTest implements Monitor {
                 final ScriptedUserAdder adder = new ScriptedUserAdder(addUser.getHost(), addUser.getPort().orElseThrow(() -> new RuntimeException("Port should be set")), this);
                 adder.addUser(addUser.getUser(), addUser.getPasswd(), reader);
             } catch (Exception e) {
-                //getLog().error("Unable to add user", e);
                 throw new MojoFailureException("User addition failed: \n" + e.getMessage());
             }
         }
@@ -165,20 +164,15 @@ public class MailProtocolTest implements Monitor {
 
     @Override
     public void debug(char character) {
-        //getLog().debug("'" + character + "'");
-        // do nothing by default
     }
 
     @Override
     public void debug(String message) {
-        //getLog().debug(message);
-        // do nothing by default
 
     }
 
     @Override
     public void note(String message) {
-        //getLog().debug(message);
         System.out.println(message);
     }
 }

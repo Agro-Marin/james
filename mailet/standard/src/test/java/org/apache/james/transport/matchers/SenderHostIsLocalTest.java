@@ -63,56 +63,44 @@ public class SenderHostIsLocalTest {
 
     @Test
     public void shouldMatchWhenSenderHostIsLocal() throws MessagingException {
-        //Given
         Mail mail = FakeMail.builder()
             .name("mail")
             .sender(ANY_AT_JAMES)
             .recipient(ANY_AT_JAMES2)
             .build();
-        //When
         Collection<MailAddress> actual = matcher.match(mail);
-        //Then
         assertThat(actual).containsExactly(ANY_AT_JAMES2);
     }
     
     @Test
     public void shouldNotMatchWhenSenderHostIsNotLocal() throws MessagingException {
-        //Given
         Mail mail = FakeMail.builder()
             .name("mail")
             .sender(ANY_AT_JAMES2)
             .recipient(ANY_AT_JAMES)
             .build();
-        //When
         Collection<MailAddress> actual = matcher.match(mail);
-        //Then
         assertThat(actual).isNull();
     }
 
     @Test
     public void shouldNotMatchWhenNullSender() throws MessagingException {
-        //Given
         Mail mail = FakeMail.builder()
             .name("mail")
             .sender(MailAddress.nullSender())
             .recipient(ANY_AT_JAMES)
             .build();
-        //When
         Collection<MailAddress> actual = matcher.match(mail);
-        //Then
         assertThat(actual).isNull();
     }
 
     @Test
     public void shouldNotMatchWhenNoSender() throws MessagingException {
-        //Given
         Mail mail = FakeMail.builder()
             .name("mail")
             .recipient(ANY_AT_JAMES)
             .build();
-        //When
         Collection<MailAddress> actual = matcher.match(mail);
-        //Then
         assertThat(actual).isNull();
     }
 

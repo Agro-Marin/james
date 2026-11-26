@@ -68,24 +68,13 @@ import com.google.common.annotations.VisibleForTesting;
 public class AttachmentFileNameIs extends GenericMatcher {
     private static final Logger LOGGER = LoggerFactory.getLogger(AttachmentFileNameIs.class);
 
-    /**
-     * Transforms <I>fileName<I> in a trimmed lowercase string usable for matching agains the masks.
-     * Also decode encoded words.
-     */
     public static String cleanFileName(String fileName) {
         return DecoderUtil.decodeEncodedWords(fileName.toLowerCase(Locale.US).trim(), DecodeMonitor.SILENT);
     }
     
-    /** Match string for zip files. */
     protected static final String ZIP_SUFFIX = ".zip";
     
-    /**
-     * represents a single parsed file name mask.
-     */
     
-    /**
-     * Controls certain log messages.
-     */
     @VisibleForTesting
     MimeWalk.Configuration configuration = MimeWalk.Configuration.DEFAULT;
     
@@ -189,7 +178,7 @@ public class AttachmentFileNameIs extends GenericMatcher {
     protected boolean matchFound(String fileName) {
         for (MimeWalk.Mask mask1 : configuration.masks()) {
             if (mask1.match(fileName)) {
-                return true; // matching file found
+                return true;
             }
         }
         return false;

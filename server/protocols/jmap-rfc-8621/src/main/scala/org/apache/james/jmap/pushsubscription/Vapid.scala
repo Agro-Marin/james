@@ -36,10 +36,6 @@ import org.slf4j.{Logger, LoggerFactory}
 
 import scala.util.Try
 
-/**
- * Voluntary Application Server Identification (VAPID, RFC 8292) of the Web Push requests,
- * as JMAP servers advertise it (RFC 9749).
- */
 object VapidConfiguration {
   private val LOGGER: Logger = LoggerFactory.getLogger(classOf[VapidConfiguration])
   private val UNCOMPRESSED_POINT_LENGTH: Int = 65
@@ -71,7 +67,6 @@ object VapidConfiguration {
       LOGGER.warn("VAPID is configured without a subject (`webpush.vapid.subject`): some push services, as the one of Apple, refuse such requests")
     }
 
-    // Checks that the point is on the curve, which the JDK key factory does not
     val ecPublicKey: ECPublicKey = Try(EllipticCurves.getEcPublicKey(CurveType.NIST_P256, PointFormatType.UNCOMPRESSED, point))
       .getOrElse(throw new IllegalArgumentException("The VAPID public key is not a point of the P-256 curve"))
     val ecPrivateKey: ECPrivateKey = KeyFactory.getInstance("EC")
@@ -107,23 +102,17 @@ object VapidConfiguration {
 case class VapidConfiguration(applicationServerKey: String,
                               privateKey: ECPrivateKey,
                               subject: Option[String]) {
-  // The private key never reaches the logs
   override def toString: String = s"VapidConfiguration($applicationServerKey, $subject)"
 }
 
 object VapidSigner {
-  // RFC 8292 section 2: a token is valid for 24 hours at most
   val TOKEN_VALIDITY: Duration = Duration.ofHours(12)
 }
 
 class VapidSigner(configuration: VapidConfiguration, clock: Clock) {
-  /**
-   * The `Authorization` header of a request to a push resource: a token signed for the origin of the push service.
-   */
   def authorization(pushResource: URL): String = {
     val token: String = Jwts.builder()
       .header().`type`("JWT").and()
-      // A single string, not an array: what push services expect
       .audience().single(origin(pushResource))
       .expiration(Date.from(clock.instant().plus(VapidSigner.TOKEN_VALIDITY)))
       .subject(configuration.subject.orNull)
@@ -132,7 +121,6 @@ class VapidSigner(configuration: VapidConfiguration, clock: Clock) {
     s"vapid t=$token, k=${configuration.applicationServerKey}"
   }
 
-  // RFC 6454: scheme and host in lower case, the port unless it is the default one
   private def origin(url: URL): String = {
     val host: String = url.getHost.toLowerCase(Locale.ROOT)
     if (url.getPort == -1 || url.getPort == url.getDefaultPort) {

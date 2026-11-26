@@ -64,8 +64,6 @@ class CassandraEventStoreTest extends EventStoreContract {
 
     SMono(testee.append(event1)).block()
 
-    // The snapshot is a static column written by a blind update, outside of the LWT appending the events:
-    // it can thus end up referencing events that are no longer part of the partition.
     session.execute(update(CassandraEventStoreTable.EVENTS_TABLE)
       .setColumn(CassandraEventStoreTable.SNAPSHOT, literal(5))
       .whereColumn(CassandraEventStoreTable.AGGREGATE_ID).isEqualTo(literal(EventStoreContract.AGGREGATE_1.asAggregateKey))

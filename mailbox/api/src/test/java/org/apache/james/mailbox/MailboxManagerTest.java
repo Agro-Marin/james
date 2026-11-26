@@ -368,11 +368,9 @@ public abstract class MailboxManagerTest<T extends MailboxManager> {
         void createMailboxShouldNotPropagateParentLookupOnlyRightsToSibling() throws Exception {
             assumeTrue(mailboxManager.hasCapability(MailboxCapabilities.ACL));
             session = mailboxManager.createSystemSession(USER_1);
-            // Create a.b - this also creates intermediate "a"
             MailboxPath childPath1 = MailboxPath.forUser(USER_1, "a.b");
             mailboxManager.createMailbox(childPath1, session);
 
-            // Give USER_2 only Lookup right on "a" (simulating the right derived from PropagateLookupRightListener)
             MailboxPath parentPath = MailboxPath.forUser(USER_1, "a");
             mailboxManager.applyRightsCommand(parentPath,
                 MailboxACL.command()
@@ -380,11 +378,9 @@ public abstract class MailboxManagerTest<T extends MailboxManager> {
                     .rights(MailboxACL.Right.Lookup)
                     .asAddition(), session);
 
-            // Create a.c (sibling of a.b)
             MailboxPath childPath2 = MailboxPath.forUser(USER_1, "a.c");
             mailboxManager.createMailbox(childPath2, session);
 
-            // USER_2 should NOT have rights on a.c - Lookup-only from parent should not propagate to siblings
             assertThat(mailboxManager.getMailbox(childPath2, session)
                 .getMailboxEntity().getACL().getEntries().get(MailboxACL.EntryKey.createUserEntryKey(USER_2)))
                 .isNull();
@@ -394,11 +390,9 @@ public abstract class MailboxManagerTest<T extends MailboxManager> {
         void createMailboxShouldPropagateParentNonLookupOnlyRightsToSibling() throws Exception {
             assumeTrue(mailboxManager.hasCapability(MailboxCapabilities.ACL));
             session = mailboxManager.createSystemSession(USER_1);
-            // Create a.b - this also creates intermediate "a"
             MailboxPath childPath1 = MailboxPath.forUser(USER_1, "a.b");
             mailboxManager.createMailbox(childPath1, session);
 
-            // Give USER_2 Read+Lookup rights on "a" (substantive rights, not just derived lookup)
             MailboxPath parentPath = MailboxPath.forUser(USER_1, "a");
             mailboxManager.applyRightsCommand(parentPath,
                 MailboxACL.command()
@@ -406,11 +400,9 @@ public abstract class MailboxManagerTest<T extends MailboxManager> {
                     .rights(MailboxACL.Right.Lookup, MailboxACL.Right.Read)
                     .asAddition(), session);
 
-            // Create a.c (sibling of a.b)
             MailboxPath childPath2 = MailboxPath.forUser(USER_1, "a.c");
             mailboxManager.createMailbox(childPath2, session);
 
-            // USER_2 SHOULD have rights on a.c (non-lookup-only rights from parent should still propagate)
             assertThat(mailboxManager.getMailbox(childPath2, session)
                 .getMailboxEntity().getACL().getEntries().get(MailboxACL.EntryKey.createUserEntryKey(USER_2)))
                 .isEqualTo(MailboxACL.Rfc4314Rights.fromSerializedRfc4314Rights("lr"));
@@ -1094,8 +1086,6 @@ public abstract class MailboxManagerTest<T extends MailboxManager> {
 
             Mono.from(retrieveEventBus(mailboxManager).register(listener, new MailboxIdRegistrationKey(inboxId))).block();
 
-            // Clients may supply overlapping ranges (eg. STORE 1:5,3:7), in which case the same UID
-            // is updated several times. This must not fail nor produce duplicated entries. See JAMES issue #5570.
             Map<MessageUid, Flags> result = Mono.from(inboxManager.setFlagsReactive(
                 new Flags(Flags.Flag.SEEN), MessageManager.FlagsUpdateMode.ADD,
                 List.of(MessageRange.all(), MessageRange.all()), session)).block();
@@ -2252,7 +2242,6 @@ public abstract class MailboxManagerTest<T extends MailboxManager> {
             Optional<MailboxId> mailboxId = mailboxManager.createMailbox(originalMailboxPath, session);
             Optional<MailboxId> sharedMailboxId = mailboxManager.createMailbox(sharedMailboxPath, user2Session);
 
-            // Given right on shared mailbox
             mailboxManager.setRights(sharedMailboxPath, MailboxACL.EMPTY.apply(MailboxACL.command()
                     .forUser(USER_1)
                     .rights(MailboxACL.Right.CreateMailbox)
@@ -2278,7 +2267,6 @@ public abstract class MailboxManagerTest<T extends MailboxManager> {
             MailboxPath sharedMailboxPath = MailboxPath.forUser(USER_2, "shared");
             Optional<MailboxId> sharedMailboxId = mailboxManager.createMailbox(sharedMailboxPath, user2Session);
 
-            // Given right on shared mailbox
             mailboxManager.setRights(sharedMailboxPath, MailboxACL.EMPTY.apply(MailboxACL.command()
                     .forUser(USER_1)
                     .rights(MailboxACL.Right.DeleteMailbox)
@@ -2306,7 +2294,6 @@ public abstract class MailboxManagerTest<T extends MailboxManager> {
 
             MailboxPath destinationMailboxPath = sharedMailboxPath.child("child1New", user2Session.getPathDelimiter());
 
-            // Given right on shared mailbox
             mailboxManager.setRights(sharedMailboxPath, MailboxACL.EMPTY.apply(MailboxACL.command()
                     .forUser(USER_1)
                     .rights(MailboxACL.Right.CreateMailbox)

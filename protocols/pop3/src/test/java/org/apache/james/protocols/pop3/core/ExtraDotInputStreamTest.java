@@ -69,7 +69,6 @@ public class ExtraDotInputStreamTest extends AbstractInputStreamTest {
         checkReadViaArray(new ExtraDotInputStream(new ByteArrayInputStream(data.getBytes())), data);
     }
 
-    // Proof of BUG JAMES-1152
     @Test
     void testNoDotHeaderBody() throws IOException {
         String data = "Subject: test\r\n\r\nABCD\r\n";

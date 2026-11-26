@@ -29,9 +29,6 @@ import org.apache.james.imap.message.request.AbstractMailboxSelectionRequest;
 import org.apache.james.imap.message.request.AbstractMailboxSelectionRequest.ClientSpecifiedUidValidity;
 import org.apache.james.imap.message.request.ExamineRequest;
 
-/**
- * Parse EXAMINE commands
- */
 public class ExamineCommandParser extends AbstractSelectionCommandParser {
 
     @Inject

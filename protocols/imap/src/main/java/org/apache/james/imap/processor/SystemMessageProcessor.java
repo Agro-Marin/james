@@ -31,9 +31,6 @@ import org.slf4j.LoggerFactory;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Processes system messages unrelated to IMAP.
- */
 public class SystemMessageProcessor extends AbstractProcessor<SystemMessage> {
     private static final Logger LOGGER = LoggerFactory.getLogger(SystemMessageProcessor.class);
 

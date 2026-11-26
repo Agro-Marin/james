@@ -345,7 +345,6 @@ trait EventSourceContract {
       .subscribeOn(Schedulers.boundedElastic())
       .subscribe()
 
-    // Bob receives a mail
     Thread.sleep(500)
     sendEmailTo(server, bobUsername)
 
@@ -380,7 +379,6 @@ trait EventSourceContract {
       .subscribeOn(Schedulers.boundedElastic())
       .subscribe()
 
-    // Bob creates a draft mail
     Thread.sleep(500)
     val request =
       s"""{
@@ -441,7 +439,6 @@ trait EventSourceContract {
       .subscribeOn(Schedulers.boundedElastic())
       .subscribe()
 
-    // WHEN Bob sends an email to Andre
     Thread.sleep(500)
     val requestBob =
       s"""{
@@ -605,7 +602,6 @@ trait EventSourceContract {
     val davidPath = MailboxPath.inbox(davidUsername)
     server.getProbe(classOf[MailboxProbeImpl]).createMailbox(davidPath)
 
-    // davidUsername delegates bobUsername to access his account
     server.getProbe(classOf[DelegationProbe]).addAuthorizedUser(davidUsername, bobUsername)
 
     val seq = new ListBuffer[String]()
@@ -627,10 +623,8 @@ trait EventSourceContract {
       .subscribe()
 
     Thread.sleep(500)
-    // davidUsername has a new mail therefore EmailDelivery change
     sendEmailTo(server, davidUsername)
 
-    // Bob should receive davidUsername's EmailDelivery state change
     awaitAtMostTenSeconds.untilAsserted(() => {
       SoftAssertions.assertSoftly(softly => {
         softly.assertThat(seq.asJava)
@@ -647,7 +641,6 @@ trait EventSourceContract {
     val bobPath = MailboxPath.inbox(bobUsername)
     server.getProbe(classOf[MailboxProbeImpl]).createMailbox(bobPath)
 
-    // bobUsername delegates davidUsername to access his account
     server.getProbe(classOf[DelegationProbe]).addAuthorizedUser(bobUsername, davidUsername)
 
     val seq = new ListBuffer[String]()
@@ -669,10 +662,8 @@ trait EventSourceContract {
       .subscribe()
 
     Thread.sleep(500)
-    // bobUsername has a new mail therefore EmailDelivery change
     sendEmailTo(server, bobUsername)
 
-    // Bob should receive his EmailDelivery state change
     awaitAtMostTenSeconds.untilAsserted(() => {
       SoftAssertions.assertSoftly(softly => {
         softly.assertThat(seq.asJava)
@@ -689,7 +680,6 @@ trait EventSourceContract {
     val davidPath = MailboxPath.inbox(davidUsername)
     server.getProbe(classOf[MailboxProbeImpl]).createMailbox(davidPath)
 
-    // davidUsername delegates bobUsername to access his account
     server.getProbe(classOf[DelegationProbe]).addAuthorizedUser(davidUsername, bobUsername)
 
     val seq = new ListBuffer[String]()
@@ -716,7 +706,6 @@ trait EventSourceContract {
     sendEmailTo(server, davidUsername)
     sendEmailTo(server, bobUsername)
 
-    // Bob should receive David's change and his changes
     awaitAtMostTenSeconds.untilAsserted(() => {
       SoftAssertions.assertSoftly(softly => {
         softly.assertThat(seq.asJava)

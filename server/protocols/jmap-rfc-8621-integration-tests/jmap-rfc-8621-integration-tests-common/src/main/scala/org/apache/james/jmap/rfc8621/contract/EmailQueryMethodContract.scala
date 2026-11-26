@@ -3821,10 +3821,8 @@ trait EmailQueryMethodContract {
   def minSizeShouldBeInclusive(server: GuiceJamesServer): Unit = {
     val message1: Message = simpleMessage("short")
     computeSize(message1)
-    // One char more than message1
     val message2: Message = simpleMessage("short!")
     val size2: Int = computeSize(message2)
-    // One char more than message2
     val message3: Message = simpleMessage("short!!")
     computeSize(message3)
 
@@ -3878,10 +3876,8 @@ trait EmailQueryMethodContract {
   def maxSizeShouldBeExclusive(server: GuiceJamesServer): Unit = {
     val message1: Message = simpleMessage("looooooooooooooong")
     computeSize(message1)
-    // One char more than message3
     val message2: Message = simpleMessage("looooooooooooooong!")
     val size2: Int = computeSize(message2)
-    // One char more than message4
     val message3: Message = simpleMessage("looooooooooooooong!!")
     computeSize(message3)
 
@@ -7984,8 +7980,6 @@ trait EmailQueryMethodContract {
     val oneDayBefore = Date.from(ZonedDateTime.now().minusDays(1).toInstant)
     val mailboxId = server.getProbe(classOf[MailboxProbeImpl]).createMailbox(MailboxPath.inbox(bobUsername))
 
-    // Thread 1: message 1 (oldest), message 3 (newest)
-    // Thread 2: message 2
     val messageId1: MessageId = sendMessageToBobInbox(server, thread1Message, threeDaysBefore)
     val messageId2: MessageId = sendMessageToBobInbox(server, thread2Message, twoDaysBefore)
     val messageId3: MessageId = sendMessageToBobInbox(server, thread1Message, oneDayBefore)
@@ -8057,9 +8051,6 @@ trait EmailQueryMethodContract {
     val oneDayBefore = Date.from(ZonedDateTime.now().minusDays(1).toInstant)
     val mailboxId = server.getProbe(classOf[MailboxProbeImpl]).createMailbox(MailboxPath.inbox(bobUsername))
 
-    // Thread 1: message 1 (oldest), message 2 (newest)
-    // Thread 2: message 3
-    // Thread 3: message 4
     val messageId1: MessageId = sendMessageToBobInbox(server, thread1Message, twoDaysBefore)
     val messageId2: MessageId = sendMessageToBobInbox(server, thread1Message, oneDayBefore)
     val messageId3: MessageId = sendMessageToBobInbox(server, thread2Message, threeDaysBefore)

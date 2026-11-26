@@ -23,7 +23,6 @@ SCRIPTED_SUMMARY = {
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 LOG_LINE = re.compile(r"\[(ERROR|WARN) ?\] (\S+) - (.*)")
-# A usage below zero means a message was counted out twice; a negative quota lets a mailbox grow past it.
 GATED_WARNINGS = ("Invalid quota usage",)
 
 

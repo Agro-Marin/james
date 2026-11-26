@@ -26,7 +26,7 @@ import org.apache.james.sieve.cassandra.tables.CassandraSieveSpaceTable;
 
 import com.datastax.oss.driver.api.core.type.DataTypes;
 
-@Deprecated() // To be removed after release 3.9.0
+@Deprecated()
 public interface CassandraSieveQuotaDataDefinition {
     CassandraDataDefinition MODULE = CassandraDataDefinition.builder()
 

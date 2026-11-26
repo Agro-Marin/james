@@ -127,9 +127,7 @@ class IMAPServerSequentialExecutionTest extends AbstractIMAPServerTest {
 
         clientConnection.write(ByteBuffer.wrap(("A1 SELECT INBOX\r\nA2 UID FETCH 1:100 (FLAGS)\r\n").getBytes(StandardCharsets.UTF_8)));
 
-        // Select completes first
         readStringUntil(clientConnection, s -> s.contains("A1 OK [READ-WRITE] SELECT completed."));
-        // Then the FETCH
         readStringUntil(clientConnection, s -> s.contains("A2 OK FETCH completed."));
     }
 
@@ -150,7 +148,6 @@ class IMAPServerSequentialExecutionTest extends AbstractIMAPServerTest {
         readBytes(clientConnection);
 
         clientConnection.write(ByteBuffer.wrap(("A1 SELECT INBOX\r\n").getBytes(StandardCharsets.UTF_8)));
-        // Select completes first
         readStringUntil(clientConnection, s -> s.contains("A1 OK [READ-WRITE] SELECT completed."));
         clientConnection.write(ByteBuffer.wrap(("A2 UID FETCH 1:500 (BODY[])\r\n").getBytes(StandardCharsets.UTF_8)));
 

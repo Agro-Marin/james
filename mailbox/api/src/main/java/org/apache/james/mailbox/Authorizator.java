@@ -26,9 +26,6 @@ import org.apache.james.mailbox.exception.MailboxException;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * Authenticates user credentials.
- */
 public interface Authorizator {
 
     interface FluentAuthorizator {

@@ -173,48 +173,38 @@ class AuthenticateProcessorTest {
 
     @Test
     void processRequestShouldCloseExchangeWhenFirstStepThrows() {
-        // GIVEN a mechanism whose exchange fails while computing the first SASL step
         ThrowingFirstStepExchange exchange = new ThrowingFirstStepExchange();
         testee.configureSaslMechanisms(ImmutableList.of(new TestSaslMechanism(exchange)));
 
-        // WHEN the processor handles the malformed exchange
         testee.processRequest(new AuthenticateRequest(BROKEN_MECHANISM, TAG), new FakeImapSession(), mock(ImapProcessor.Responder.class));
 
-        // THEN it closes the exchange even though the terminal step handling was not reached
         assertThat(exchange.closed).isTrue();
     }
 
     @Test
     void processRequestShouldCloseExchangeWhenInitialChallengeWriteThrows() {
-        // GIVEN a first challenge that fails while being written to the client
         ThrowingContinuationExchange exchange = new ThrowingContinuationExchange();
         testee.configureSaslMechanisms(ImmutableList.of(new TestSaslMechanism(exchange)));
 
-        // WHEN the processor handles the initial challenge
         assertThatThrownBy(() -> testee.processRequest(new AuthenticateRequest(BROKEN_MECHANISM, TAG), new FakeImapSession(), new ThrowingResponder()))
             .isInstanceOf(IllegalStateException.class);
 
-        // THEN it closes the exchange even though no continuation handler was installed
         assertThat(exchange.closed).isTrue();
     }
 
     @Test
     void processRequestShouldCloseExchangeWhenInitialSuccessDataWriteThrows() {
-        // GIVEN a first successful SASL step with final server data that fails while being written to the client
         SuccessDataExchange exchange = new SuccessDataExchange();
         testee.configureSaslMechanisms(ImmutableList.of(new TestSaslMechanism(exchange)));
 
-        // WHEN the processor handles the initial success data
         assertThatThrownBy(() -> testee.processRequest(new AuthenticateRequest(BROKEN_MECHANISM, TAG), new FakeImapSession(), new ThrowingResponder()))
             .isInstanceOf(IllegalStateException.class);
 
-        // THEN it closes the exchange because terminal handling did not own it yet
         assertThat(exchange.closed).isTrue();
     }
 
     @Test
     void continuationShouldCloseExchangeWhenOnResponseThrows() {
-        // GIVEN an active continuation whose mechanism fails unexpectedly while processing the client response
         ThrowingContinuationExchange exchange = new ThrowingContinuationExchange();
         RecordingLineHandlerImapSession session = new RecordingLineHandlerImapSession();
         testee.configureSaslMechanisms(ImmutableList.of(new TestSaslMechanism(exchange)));
@@ -222,18 +212,15 @@ class AuthenticateProcessorTest {
         ImapLineHandler lineHandler = session.lineHandler;
         assertThat(lineHandler).isNotNull();
 
-        // WHEN the continuation line is processed
         assertThatThrownBy(() -> Mono.from(lineHandler.onLine(session, imapLine("response"))).block())
             .isInstanceOf(IllegalStateException.class);
 
-        // THEN the active line handler is removed and the exchange is closed before rethrowing
         assertThat(session.popCount).isEqualTo(1);
         assertThat(exchange.closed).isTrue();
     }
 
     @Test
     void successDataAcknowledgementShouldCloseExchangeWhenPopLineHandlerThrows() {
-        // GIVEN an active final server-data acknowledgement handler
         SuccessDataExchange exchange = new SuccessDataExchange();
         RecordingLineHandlerImapSession session = new RecordingLineHandlerImapSession();
         testee.configureSaslMechanisms(ImmutableList.of(new TestSaslMechanism(exchange)));
@@ -242,11 +229,9 @@ class AuthenticateProcessorTest {
         assertThat(lineHandler).isNotNull();
         session.throwOnPop = true;
 
-        // WHEN the acknowledgement line reaches a failing line-handler cleanup
         assertThatThrownBy(() -> Mono.from(lineHandler.onLine(session, emptyLine())).block())
             .isInstanceOf(IllegalStateException.class);
 
-        // THEN the exchange is still closed before the failure is rethrown
         assertThat(session.popCount).isEqualTo(1);
         assertThat(exchange.closed).isTrue();
     }

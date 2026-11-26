@@ -65,9 +65,6 @@ public class MailboxACL {
         return EnumSet.copyOf(collection);
     }
 
-    /**
-     * SETACL command mode.
-     */
     public enum EditMode {
         ADD, REMOVE, REPLACE;
 
@@ -82,16 +79,10 @@ public class MailboxACL {
         group, special, user
     }
 
-    /**
-     * Special name literals.
-     */
     public enum SpecialName {
         anyone, authenticated, owner
     }
 
-    /**
-     * SETACL third argument prefix
-     */
     public static final char ADD_RIGHTS_MARKER = '+';
 
     /**
@@ -108,39 +99,20 @@ public class MailboxACL {
      */
     public static final char DEFAULT_NEGATIVE_MARKER = '-';
 
-    /**
-     * SETACL third argument prefix
-     */
     public static final char REMOVE_RIGHTS_MARKER = '-';
 
-    /**
-     * Single right applicable to a mailbox.
-     */
     public enum Right {
-        Administer('a'), // (perform SETACL/DELETEACL/GETACL/LISTRIGHTS)
-        PerformExpunge('e'), //perform EXPUNGE and expunge as a part of CLOSE
-        Insert('i'), //insert (perform APPEND, COPY into mailbox)
-        /*
-        * create mailboxes (CREATE new sub-mailboxes in any
-        * implementation-defined hierarchy, parent mailbox for the new mailbox
-        * name in RENAME)
-        * */
+        Administer('a'),
+        PerformExpunge('e'),
+        Insert('i'),
         CreateMailbox('k'),
-        Lookup('l'), //lookup (mailbox is visible to LIST/LSUB commands, SUBSCRIBE mailbox)
-        Post('p'), //post (send mail to submission address for mailbox, not enforced by IMAP4 itself)
-        Read('r'), //read (SELECT the mailbox, perform STATUS)
-        /**
-         * keep seen/unseen information across sessions (set or clear \SEEN
-         * flag via STORE, also set \SEEN during APPEND/COPY/ FETCH BODY[...])
-         */
+        Lookup('l'),
+        Post('p'),
+        Read('r'),
         WriteSeenFlag('s'),
-        DeleteMessages('t'), //delete messages (set or clear \DELETED flag via STORE, set \DELETED flag during APPEND/COPY)
-        /**
-         * write (set or clear flags other than \SEEN and \DELETED via
-         * STORE, also set them during APPEND/COPY)
-         */
+        DeleteMessages('t'),
         Write('w'),
-        DeleteMailbox('x'); //delete mailbox (DELETE mailbox, old mailbox name in RENAME)
+        DeleteMailbox('x');
 
         private final char rightCharacter;
 
@@ -204,7 +176,6 @@ public class MailboxACL {
             this(copyOf(Arrays.asList(rights)));
         }
 
-        // JSON Deserialization
         private Rfc4314Rights(String serializedRfc4314Rights) throws UnsupportedRightException {
             this(rightListFromSerializedRfc4314Rights(serializedRfc4314Rights));
         }
@@ -686,18 +657,10 @@ public class MailboxACL {
     
     private final Map<EntryKey, Rfc4314Rights> entries;
 
-    /**
-     * Creates a new instance of SimpleMailboxACL containing no entries.
-     * 
-     */
     public MailboxACL() {
         this(ImmutableMap.of());
     }
 
-    /**
-     * Creates a new instance of SimpleMailboxACL from the given array of
-     * entries.
-     */
     @SafeVarargs
     public MailboxACL(Map.Entry<EntryKey, Rfc4314Rights>... entries) {
         this(Optional.ofNullable(entries)

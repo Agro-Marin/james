@@ -8,7 +8,6 @@
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 */
 
-/* Reset */
 
 	html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td, article, aside, canvas, details, embed, figure, figcaption, footer, header, hgroup, menu, nav, output, ruby, section, summary, time, mark, audio, video {
 		margin: 0;
@@ -49,7 +48,6 @@
 		-webkit-text-size-adjust: none;
 	}
 
-/* Box Model */
 
 	*, *:before, *:after {
 		-moz-box-sizing: border-box;
@@ -57,7 +55,6 @@
 		box-sizing: border-box;
 	}
 
-/* Grid */
 
 	.row {
 		border-bottom: solid 1px transparent;
@@ -1605,7 +1602,6 @@
 
 	}
 
-/* Basic */
 
 	@-ms-viewport {
 		width: device-width;
@@ -1638,7 +1634,6 @@
 			transition: none !important;
 		}
 
-/* Type */
 
 	body {
 		background: url("images/background.jpg") no-repeat center top #2A0D07;
@@ -1850,7 +1845,6 @@
 		border-bottom-color: rgba(255, 255, 255, 0.35);
 	}
 
-/* Box */
 
 	.box {
 		border-radius: 8px;
@@ -1879,7 +1873,6 @@
 		display: none;
 	}
 
-/* Button */
 
 	input[type="submit"],
 	input[type="reset"],
@@ -2046,7 +2039,6 @@
 				color: #ffffff !important;
 			}
 
-/* Form */
 
 	form {
 		margin: 0 0 2em 0;
@@ -2283,7 +2275,6 @@
 		color: rgba(255, 255, 255, 0.5) !important;
 	}
 
-/* Icon */
 
 	.icon {
 		text-decoration: none;
@@ -2413,7 +2404,6 @@
 			background-color: rgba(255, 255, 255, 0.2);
 		}
 
-/* Image */
 
 	.image {
 		border-radius: 8px;
@@ -2467,7 +2457,6 @@
 				width: 100%;
 			}
 
-/* List */
 
 	ol {
 		list-style: decimal;
@@ -2658,7 +2647,6 @@
 		color: #ffffff;
 	}
 
-/* Section/Article */
 
 	section.special, article.special {
 		text-align: center;
@@ -2711,7 +2699,6 @@
 		background-color: rgba(255, 255, 255, 0.35);
 	}
 
-/* Table */
 
 	.table-wrapper {
 		-webkit-overflow-scrolling: touch;
@@ -2798,7 +2785,6 @@
 		border-color: rgba(255, 255, 255, 0.35);
 	}
 
-/* Features */
 
 	.features {
 		display: -moz-flex;
@@ -2865,7 +2851,6 @@
 
 		}
 
-/* Statistics */
 
 	.statistics {
 		display: -moz-flex;
@@ -2976,7 +2961,6 @@
 
 		}
 
-/* Spotlight */
 
 	.spotlight {
 		display: -moz-flex;
@@ -3069,7 +3053,6 @@
 		border-color: rgba(255, 255, 255, 0.35);
 	}
 
-/* Header */
 
 	#wrapper .apache_ref {
 		position: absolute;
@@ -3318,7 +3301,6 @@
 			transform: scale(0.8) rotate(-30deg);
 		}
 
-/* Nav */
 
 	#nav {
 		-moz-transition: background-color 0.2s ease, border-top-left-radius 0.2s ease, border-top-right-radius 0.2s ease, padding 0.2s ease;
@@ -3467,7 +3449,6 @@
 
 		}
 
-/* Main */
 
 	#main {
 		background-color: #ffffff;
@@ -4033,7 +4014,6 @@
 
 		}
 
-/* Footer */
 
 	#footer {
 		display: -moz-flex;
@@ -4211,7 +4191,6 @@
 
 		}
 
-/* Wrapper */
 
 	#wrapper {
 		width: 64em;

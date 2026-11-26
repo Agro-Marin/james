@@ -48,11 +48,6 @@ import org.slf4j.LoggerFactory;
 import com.github.fge.lambdas.Throwing;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Performs the rejection of a mail, with a reply to the sender. 
- * <h4>Thread Safety</h4>
- * <p>An instance maybe safe accessed concurrently by multiple threads.</p>
- */
 public class RejectAction implements MailAction {
     private static final Logger LOGGER = LoggerFactory.getLogger(RejectAction.class);
 
@@ -83,7 +78,6 @@ public class RejectAction implements MailAction {
     public void execute(ActionReject anAction, Mail aMail, ActionContext context) throws MessagingException {
         ActionUtils.detectAndHandleLocalLooping(aMail, context, "reject");
 
-        // Create the MDN part
         StringBuilder humanText = new StringBuilder(128);
         humanText.append("This message was refused by the recipient's mail filtering program.");
         humanText.append("\r\n");
@@ -130,7 +124,6 @@ public class RejectAction implements MailAction {
             .build()
             .asMultipart();
 
-        // Send the message
         MimeMessage reply = (MimeMessage) aMail.getMessage().reply(false);
         context.getRecipient().toInternetAddress()
             .ifPresent(Throwing.<Address>consumer(reply::setFrom).sneakyThrow());

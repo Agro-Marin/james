@@ -138,7 +138,6 @@ class SolveMailboxFlagInconsistenciesServiceTest {
 
     @Test
     void fixMessageInconsistenciesShouldFixInconsistency() {
-        // Given inconsistent data
         mailboxDAO.save(MAILBOX).block();
         messageIdDAO.insert(CassandraMessageMetadata.builder()
                 .ids(ComposedMessageIdWithMetaData.builder()
@@ -156,13 +155,9 @@ class SolveMailboxFlagInconsistenciesServiceTest {
 
         deletedMessageDAO.addDeleted(CASSANDRA_ID_1, MESSAGE_UID_2).block();
 
-        // When fixing inconsistencies
         assertThat(testee.fixInconsistencies(new Context(), TargetFlag.DELETED).block())
             .isEqualTo(Task.Result.COMPLETED);
 
-        // Then the inconsistency should be fixed
-        // CASSANDRA_ID_1 - MESSAGE_UID_2 should be removed
-        // CASSANDRA_ID_1 - MESSAGE_UID_1 should be added
         assertThat(deletedMessageDAO.retrieveDeletedMessage(CASSANDRA_ID_1, MessageRange.all()).collectList().block())
             .contains(MESSAGE_UID_1);
     }
@@ -204,14 +199,9 @@ class SolveMailboxFlagInconsistenciesServiceTest {
         deletedMessageDAO.addDeleted(CASSANDRA_ID_1, messageUid3).block();
         deletedMessageDAO.addDeleted(CASSANDRA_ID_2, MESSAGE_UID_2).block();
 
-        // When fixing inconsistencies
         assertThat(testee.fixInconsistencies(new Context(), TargetFlag.DELETED).block())
             .isEqualTo(Task.Result.COMPLETED);
 
-        // Then the inconsistency should be fixed
-        // CASSANDRA_ID_1 - messageUid3 should be removed
-        // CASSANDRA_ID_1 - messageUid1 should be added
-        // CASSANDRA_ID_2 - messageUid2 should be kept
         assertThat(deletedMessageDAO.retrieveDeletedMessage(CASSANDRA_ID_1, MessageRange.all()).collectList().block())
             .contains(MESSAGE_UID_1);
         assertThat(deletedMessageDAO.retrieveDeletedMessage(CASSANDRA_ID_2, MessageRange.all()).collectList().block())

@@ -30,26 +30,16 @@ import org.apache.commons.configuration2.convert.DisabledListDelimiterHandler;
 import org.apache.mailet.MailetConfig;
 import org.apache.mailet.MailetContext;
 
-/**
- * Implements the configuration object for a Mailet.
- */
 public class MailetConfigImpl implements MailetConfig {
     
-    // A Pattern used to locate attributes
     private static final Pattern ATTRIBUTE_REGEX = Pattern.compile(Pattern.quote("[@") + ".+" + Pattern.quote("]"));
 
-    /** The mailet MailetContext */
     private MailetContext mailetContext;
 
-    /** The mailet name */
     private String name;
 
-    /** The mailet Configuration */
     private Configuration configuration;
 
-    /**
-     * No argument constructor for this object.
-     */
     public MailetConfigImpl() {
     }
 
@@ -76,9 +66,7 @@ public class MailetConfigImpl implements MailetConfig {
         List<String> params = new ArrayList<>();
         while (it.hasNext()) {
             String param = it.next();
-            // Remove all attributes
             param = (ATTRIBUTE_REGEX.matcher(param).replaceAll("")).trim();
-            // Store each parameter name just once with a guard that we have not reduced the parameter name to nothing
             if (!params.contains(param) && !param.isEmpty()) {
                 params.add(param);
             }
@@ -110,20 +98,13 @@ public class MailetConfigImpl implements MailetConfig {
     public void setConfiguration(Configuration newConfiguration) {
         BaseHierarchicalConfiguration builder = new BaseHierarchicalConfiguration();
         
-        // Disable the delimiter parsing. See JAMES-1232
         builder.setListDelimiterHandler(new DisabledListDelimiterHandler());
         Iterator<String> keys = newConfiguration.getKeys();
         while (keys.hasNext()) {
             String key = keys.next();
             String[] values = newConfiguration.getStringArray(key);
-            // See JAMES-1177
-            // Need to replace ".." with "."
-            // See
-            // http://commons.apache.org/configuration/userguide-1.2/howto_xml.html
-            // Escaping dot characters in XML tags
             key = key.replaceAll("\\.\\.", "\\.");
             
-            // Convert array values to a "," delimited string value
             StringBuilder valueBuilder = new StringBuilder();
             for (int i = 0; i < values.length; i++) {
                 valueBuilder.append(values[i]);

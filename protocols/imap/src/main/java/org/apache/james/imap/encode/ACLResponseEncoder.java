@@ -31,9 +31,6 @@ import org.apache.james.mailbox.model.MailboxACL.Rfc4314Rights;
 
 import com.github.fge.lambdas.Throwing;
 
-/**
- * ACL Response Encoder.
- */
 public class ACLResponseEncoder implements ImapResponseEncoder<ACLResponse> {
     @Override
     public void encode(ACLResponse aclResponse, ImapResponseComposer composer) throws IOException {

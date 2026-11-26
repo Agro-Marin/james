@@ -39,12 +39,6 @@ class DefaultStagerTestCase {
         assertThat(staged.get()).isTrue();
     }
 
-    /*
-     * Deadlock scenario:
-     * 1. DefaultStager holds lock while calling Stageable.stage();
-     * 2. Stageable.stage() blocks on some thread
-     * 3. the thread blocks on the lock in DefaultStager.register()
-     */
     @Test
     void stagerShouldNotDeadlockWhileStagingObjectChains() {
         final AtomicBoolean staged = new AtomicBoolean();

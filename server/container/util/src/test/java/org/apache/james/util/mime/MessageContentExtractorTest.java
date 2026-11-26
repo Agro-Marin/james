@@ -285,7 +285,6 @@ class MessageContentExtractorTest {
 
     @Test
     void extractShouldRetrieveHtmlBodyWithOneInlinedHTMLAttachmentWithoutCid() throws IOException {
-        //Given
         BodyPart inlinedHTMLPart = BodyPartBuilder.create()
             .setBody(HTML_CONTENT, "html", StandardCharsets.UTF_8)
             .build();
@@ -300,16 +299,13 @@ class MessageContentExtractorTest {
             .setBody(multipartAlternative)
             .build();
 
-        //When
         MessageContent actual = testee.extract(message);
 
-        //Then
         assertThat(actual.getHtmlBody()).contains(HTML_CONTENT);
     }
 
     @Test
     void extractShouldNotRetrieveHtmlBodyWithOneInlinedHTMLAttachmentWithCid() throws IOException {
-        //Given
         BodyPart inlinedHTMLPart = BodyPartBuilder.create()
             .setBody(HTML_CONTENT, "html", StandardCharsets.UTF_8)
             .build();
@@ -325,17 +321,14 @@ class MessageContentExtractorTest {
             .setBody(multipartAlternative)
             .build();
 
-        //When
         MessageContent actual = testee.extract(message);
 
-        //Then
         assertThat(actual.getHtmlBody()).isEmpty();
     }
 
 
     @Test
     void extractShouldRetrieveTextBodyWithOneInlinedTextAttachmentWithoutCid() throws IOException {
-        //Given
         BodyPart inlinedTextPart = BodyPartBuilder.create()
             .setBody(TEXT_CONTENT, "text", StandardCharsets.UTF_8)
             .build();
@@ -350,16 +343,13 @@ class MessageContentExtractorTest {
             .setBody(multipartAlternative)
             .build();
 
-        //When
         MessageContent actual = testee.extract(message);
 
-        //Then
         assertThat(actual.getTextBody()).contains(TEXT_CONTENT);
     }
 
     @Test
     void extractShouldNotRetrieveTextBodyWithOneInlinedTextAttachmentWithCid() throws IOException {
-        //Given
         BodyPart inlinedTextPart = BodyPartBuilder.create()
             .setBody(TEXT_CONTENT, "text", StandardCharsets.UTF_8)
             .build();
@@ -375,10 +365,8 @@ class MessageContentExtractorTest {
             .setBody(multipartAlternative)
             .build();
 
-        //When
         MessageContent actual = testee.extract(message);
 
-        //Then
         assertThat(actual.getTextBody()).isEmpty();
     }
 

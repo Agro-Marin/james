@@ -60,9 +60,6 @@ public class JamesBodyDescriptorBuilder implements BodyDescriptorBuilder {
     private final Map<String, ParsedField> fields;
     private Charset defaultCharset = Email.defaultCharset();
 
-    /**
-     * Creates a new root <code>BodyDescriptor</code> instance.
-     */
     public JamesBodyDescriptorBuilder() {
         this(null);
     }
@@ -71,9 +68,6 @@ public class JamesBodyDescriptorBuilder implements BodyDescriptorBuilder {
         this(parentMimeType, null, null);
     }
 
-    /**
-     * Creates a new <code>BodyDescriptor</code> instance.
-     */
     public JamesBodyDescriptorBuilder(
             final String parentMimeType,
             final FieldParser<? extends ParsedField> fieldParser,

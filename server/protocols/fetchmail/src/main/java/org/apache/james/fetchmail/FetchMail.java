@@ -44,68 +44,18 @@ import org.apache.james.user.api.UsersRepositoryException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * <p>
- * Class <code>FetchMail</code> is an Avalon task that is periodically triggered
- * to fetch mail from a JavaMail Message Store.
- * </p>
- * <p/>
- * <p>
- * The lifecycle of an instance of <code>FetchMail</code> is managed by Avalon.
- * The <code>configure(Configuration)</code> method is invoked to parse and
- * validate Configuration properties. The targetTriggered(String) method is
- * invoked to execute the task.
- * </p>
- * <p/>
- * <p>
- * When triggered, a sorted list of Message Store Accounts to be processed is
- * built. Each Message Store Account is processed by delegating to
- * <code>StoreProcessor</code>.
- * </p>
- * <p/>
- * <p>
- * There are two kinds of Message Store Accounts, static and dynamic. Static
- * accounts are explicitly declared in the Configuration. Dynamic accounts are
- * built each time the task is executed, one per each user defined to James,
- * using the James user name with a configurable prefix and suffix to define the
- * host user identity and recipient identity for each Account. Dynamic accounts
- * allow <code>FetchMail</code> to fetch mail for all James users without
- * modifying the Configuration parameters or restarting the Avalon server.
- * </p>
- * <p/>
- * <p>
- * To fully understand the operations supported by this task, read the Class
- * documentation for each Class in the delegation chain starting with this class'
- * delegate, <code>StoreProcessor</code>.
- * </p>
- */
 public class FetchMail implements Runnable, Configurable {
     private static final Logger LOGGER = LoggerFactory.getLogger(FetchMail.class);
 
-    /**
-     * Key fields for DynamicAccounts.
-     */
     private static final class DynamicAccountKey {
-        /**
-         * The base user name without prfix or suffix
-         */
         private String fieldUserName;
 
-        /**
-         * The sequence number of the parameters used to construct the Account
-         */
         private int fieldSequenceNumber;
 
-        /**
-         * Constructor for DynamicAccountKey.
-         */
         private DynamicAccountKey() {
             super();
         }
 
-        /**
-         * Constructor for DynamicAccountKey.
-         */
         public DynamicAccountKey(String userName, int sequenceNumber) {
             this();
             setUserName(userName);
@@ -173,16 +123,10 @@ public class FetchMail implements Runnable, Configurable {
         private String fieldRecipientSuffix;
         private String customRecipientHeader;
 
-        /**
-         * Constructor for ParsedDynamicAccountParameters.
-         */
         private ParsedDynamicAccountParameters() {
             super();
         }
 
-        /**
-         * Constructor for ParsedDynamicAccountParameters.
-         */
         public ParsedDynamicAccountParameters(int sequenceNumber, Configuration configuration) {
             this();
             setSequenceNumber(sequenceNumber);
@@ -343,73 +287,37 @@ public class FetchMail implements Runnable, Configurable {
 
     private boolean fieldFetching = false;
 
-    /**
-     * The Configuration for this task
-     */
     private ParsedConfiguration fieldConfiguration;
 
-    /**
-     * A List of ParsedDynamicAccountParameters, one for every <alllocal> entry
-     * in the configuration.
-     */
     private List<ParsedDynamicAccountParameters> fieldParsedDynamicAccountParameters;
 
-    /**
-     * The Static Accounts for this task. These are setup when the task is
-     * configured.
-     */
     private List<Account> fieldStaticAccounts;
 
-    /**
-     * The JavaMail Session for this fetch task.
-     */
 
     private Session fieldSession;
 
-    /**
-     * The Dynamic Accounts for this task. These are setup each time the
-     * fetchtask is run.
-     */
     private Map<DynamicAccountKey, DynamicAccount> fieldDynamicAccounts;
 
-    /**
-     * The Local Users repository
-     */
     private UsersRepository fieldLocalUsers;
 
-    /**
-     * The DNSService
-     */
     private DNSService dnsServer;
 
     private MailQueue queue;
 
     private DomainList domainList;
 
-    /**
-     * Constructor for POP3mail.
-     */
     public FetchMail() {
         super();
     }
 
-    /**
-     * Method configure parses and validates the Configuration data and creates
-     * a new <code>ParsedConfiguration</code>, an <code>Account</code> for each
-     * configured static account and a
-     * <code>ParsedDynamicAccountParameters</code> for each dynamic account.
-     */
     @Override
     public void configure(HierarchicalConfiguration<ImmutableNode> configuration) throws ConfigurationException {
-        // Set any Session parameters passed in the Configuration
         setSessionParameters(configuration);
 
-        // Create the ParsedConfiguration used in the delegation chain
         ParsedConfiguration parsedConfiguration = new ParsedConfiguration(configuration, getLocalUsers(), getDNSService(), getDomainList(), getMailQueue());
 
         setParsedConfiguration(parsedConfiguration);
 
-        // Set up the Accounts
         List<HierarchicalConfiguration<ImmutableNode>> allAccounts = configuration.configurationsAt("accounts");
         if (allAccounts.size() < 1) {
             throw new ConfigurationException("Missing <accounts> section.");
@@ -424,22 +332,17 @@ public class FetchMail implements Runnable, Configurable {
         }
 
         int i = 0;
-        // Create an Account for every configured account
         for (HierarchicalConfiguration<ImmutableNode> conf : configuration.childConfigurationsAt("accounts")) {
 
             String accountsChildName = conf.getRootElementName();
 
             if ("alllocal".equals(accountsChildName)) {
-                // <allLocal> is dynamic, save the parameters for accounts to
-                // be created when the task is triggered
                 getParsedDynamicAccountParameters().add(new ParsedDynamicAccountParameters(i, conf));
                 i++;
                 continue;
             }
 
             if ("account".equals(accountsChildName)) {
-                // Create an Account for the named user and
-                // add it to the list of static accounts
                 getStaticAccounts().add(new Account(i, parsedConfiguration, conf.getString("[@user]"), conf.getString("[@password]"), conf.getString("[@recipient]"), conf.getBoolean("[@ignorercpt-header]"), conf.getString("[@customrcpt-header]", ""), getSession()));
                 i++;
                 continue;
@@ -449,28 +352,19 @@ public class FetchMail implements Runnable, Configurable {
         }
     }
 
-    /**
-     * Method target triggered fetches mail for each configured account.
-     */
     @Override
     public void run() {
-        // if we are already fetching then just return
         if (isFetching()) {
             LOGGER.info("Triggered fetch cancelled. A fetch is already in progress.");
             return;
         }
 
-        // Enter Fetching State
         try {
             setFetching(true);
             LOGGER.info("Fetcher starting fetches");
 
             logJavaMailProperties();
 
-            // Update the dynamic accounts,
-            // merge with the static accounts and
-            // sort the accounts so they are in the order
-            // they were entered in config.xml
             updateDynamicAccounts();
             ArrayList<Account> mergedAccounts = new ArrayList<>(getDynamicAccounts().size() + getStaticAccounts().size());
             mergedAccounts.addAll(getDynamicAccounts().values());
@@ -479,7 +373,6 @@ public class FetchMail implements Runnable, Configurable {
 
             LOGGER.info("Processing {} static accounts and {} dynamic accounts.", getStaticAccounts().size(), getDynamicAccounts().size());
 
-            // Fetch each account
             for (Account mergedAccount : mergedAccounts) {
                 try {
                     new StoreProcessor(mergedAccount).process();
@@ -492,14 +385,11 @@ public class FetchMail implements Runnable, Configurable {
         } finally {
             LOGGER.info("Fetcher completed fetches");
 
-            // Exit Fetching State
             setFetching(false);
         }
     }
 
     private void logJavaMailProperties() {
-        // if debugging, list the JavaMail property key/value pairs
-        // for this Session
         if (LOGGER.isDebugEnabled()) {
             LOGGER.debug("Session properties:");
             Properties properties = getSession().getProperties();
@@ -608,44 +498,26 @@ public class FetchMail implements Runnable, Configurable {
         fieldStaticAccounts = accounts;
     }
 
-    /**
-     * Updates the staticAccounts.
-     */
     protected void updateStaticAccounts() {
         setStaticAccounts(computeStaticAccounts());
     }
 
-    /**
-     * Updates the ParsedDynamicAccountParameters.
-     */
     protected void updateParsedDynamicAccountParameters() {
         setParsedDynamicAccountParameters(computeParsedDynamicAccountParameters());
     }
 
-    /**
-     * Updates the dynamicAccounts.
-     */
     protected void updateDynamicAccounts() throws ConfigurationException {
         setDynamicAccounts(computeDynamicAccounts());
     }
 
-    /**
-     * Computes the staticAccounts.
-     */
     protected List<Account> computeStaticAccounts() {
         return new ArrayList<>();
     }
 
-    /**
-     * Computes the ParsedDynamicAccountParameters.
-     */
     protected List<ParsedDynamicAccountParameters> computeParsedDynamicAccountParameters() {
         return new ArrayList<>();
     }
 
-    /**
-     * Computes the dynamicAccounts.
-     */
     protected Map<DynamicAccountKey, DynamicAccount> computeDynamicAccounts() throws ConfigurationException {
         Map<DynamicAccountKey, DynamicAccount> newAccounts;
         try {
@@ -658,19 +530,14 @@ public class FetchMail implements Runnable, Configurable {
             oldAccounts = new HashMap<>(0);
         }
 
-        // Process each ParsedDynamicParameters
         for (ParsedDynamicAccountParameters parsedDynamicAccountParameters : getParsedDynamicAccountParameters()) {
             Map<DynamicAccountKey, DynamicAccount> accounts = computeDynamicAccounts(oldAccounts, parsedDynamicAccountParameters);
-            // Remove accounts from oldAccounts.
-            // This avoids an average 2*N increase in heapspace used as the
-            // newAccounts are created.
             Iterator<DynamicAccountKey> oldAccountsIterator = oldAccounts.keySet().iterator();
             while (oldAccountsIterator.hasNext()) {
                 if (accounts.containsKey(oldAccountsIterator.next())) {
                     oldAccountsIterator.remove();
                 }
             }
-            // Add this parameter's accounts to newAccounts
             newAccounts.putAll(accounts);
         }
         return newAccounts;
@@ -732,7 +599,6 @@ public class FetchMail implements Runnable, Configurable {
             DynamicAccountKey key = new DynamicAccountKey(userName, parameters.getSequenceNumber());
             DynamicAccount account = oldAccounts.get(key);
             if (null == account) {
-                // Create a new DynamicAccount
                 account = new DynamicAccount(parameters.getSequenceNumber(), getConfiguration(), userName, parameters.getUserPrefix(), parameters.getUserSuffix(), parameters.getPassword(), parameters.getRecipientPrefix(), parameters.getRecipientSuffix(), parameters.isIgnoreRecipientHeader(),
                         parameters.getCustomRecipientHeader(), getSession());
             }
@@ -741,9 +607,6 @@ public class FetchMail implements Runnable, Configurable {
         return accounts;
     }
 
-    /**
-     * Resets the dynamicAccounts.
-     */
     protected void resetDynamicAccounts() {
         setDynamicAccounts(null);
     }
@@ -808,15 +671,9 @@ public class FetchMail implements Runnable, Configurable {
      * @return Session
      */
     protected Session computeSession() {
-        // Make separate properties instance so the
-        // fetchmail.xml <javaMailProperties> can override the
-        // property values without interfering with other fetchmail instances
         return Session.getInstance(new Properties(System.getProperties()));
     }
 
-    /**
-     * Updates the current Session.
-     */
     protected void updateSession() {
         setSession(computeSession());
     }

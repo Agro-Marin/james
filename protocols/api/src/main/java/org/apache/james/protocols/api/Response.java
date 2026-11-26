@@ -22,9 +22,6 @@ package org.apache.james.protocols.api;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Protocol response to send to the client
- */
 public interface Response {
     
     /**

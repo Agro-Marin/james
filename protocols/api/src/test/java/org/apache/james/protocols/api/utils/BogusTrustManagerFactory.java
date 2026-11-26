@@ -31,14 +31,6 @@ import javax.net.ssl.TrustManager;
 import javax.net.ssl.TrustManagerFactorySpi;
 import javax.net.ssl.X509TrustManager;
 
-/**
- * This class is a fork of SecureChatTrustManagerFactory which was just renamed. The original can be found in netty's examples.
- * 
- * See: https://github.com/netty/netty/blob/master/src/main/java/org/jboss/netty/example/securechat/SecureChatTrustManagerFactory.java
- * 
- * 
- *
- */
 public class BogusTrustManagerFactory extends TrustManagerFactorySpi {
 
     private static final TrustManager DUMMY_TRUST_MANAGER = new X509TrustManager() {
@@ -50,17 +42,11 @@ public class BogusTrustManagerFactory extends TrustManagerFactorySpi {
         @Override
         public void checkClientTrusted(
                 X509Certificate[] chain, String authType) throws CertificateException {
-            // Always trust - it is an example.
-            // You should do something in the real world.
-            // You will reach here only if you enabled client certificate auth,
-            // as described in SecureChatSslContextFactory.
         }
 
         @Override
         public void checkServerTrusted(
                 X509Certificate[] chain, String authType) throws CertificateException {
-            // Always trust - it is an example.
-            // You should do something in the real world.
         }
     };
 
@@ -75,13 +61,11 @@ public class BogusTrustManagerFactory extends TrustManagerFactorySpi {
 
     @Override
     protected void engineInit(KeyStore keystore) throws KeyStoreException {
-        // Unused
     }
 
     @Override
     protected void engineInit(ManagerFactoryParameters managerFactoryParameters)
             throws InvalidAlgorithmParameterException {
-        // Unused
     }
 }
 

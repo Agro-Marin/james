@@ -26,11 +26,6 @@ import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMailet;
 
 
-/**
- * Mailet introduced for testing purposes.
- *
- * Does nothing.
- */
 
 @ExcludeFromDocumentation
 public class CustomMailet extends GenericMailet {

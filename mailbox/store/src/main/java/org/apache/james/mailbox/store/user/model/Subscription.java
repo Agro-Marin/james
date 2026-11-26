@@ -23,16 +23,8 @@ import org.apache.james.core.Username;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Objects;
 
-/**
- * 
- * Subscription of a mailbox to a user
- */
 public class Subscription {
     private final Username user;
-    /**
-     * Mailbox needs to be a mailbox path in its escaped form.
-     * Legacy versions might only include mailbox name.
-     */
     private final String mailbox;
 
     public Subscription(Username user, String mailbox) {

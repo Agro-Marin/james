@@ -28,9 +28,6 @@ public abstract class AbstractMailboxSessionIdGenerator implements MailboxSessio
     public long nextId() {
         long id;
         while ((id = generateNextId()) == MailboxSession.SYSTEM_SESSION_ID) {
-            // loop till the id is not 0L
-            //
-            // See also MAILBOX-149
         }
         return id;
     }

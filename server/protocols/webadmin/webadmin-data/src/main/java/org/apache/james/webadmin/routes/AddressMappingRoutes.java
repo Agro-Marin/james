@@ -76,7 +76,6 @@ public class AddressMappingRoutes implements Routes {
         try {
             recipientRewriteTable.addAddressMapping(source, destination.asString());
         } catch (MappingAlreadyExistsException e) {
-            // ignore
         } catch (SameSourceAndDestinationException | SourceDomainIsNotInDomainListException e) {
             throw ErrorResponder.builder()
                 .statusCode(HttpStatus.BAD_REQUEST_400)

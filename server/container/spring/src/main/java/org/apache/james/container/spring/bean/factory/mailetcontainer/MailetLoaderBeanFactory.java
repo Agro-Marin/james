@@ -41,7 +41,6 @@ public class MailetLoaderBeanFactory extends AbstractLoaderBeanFactory<Mailet> i
 
             final Mailet mailet = load(mailetName);
 
-            // init the mailet
             mailet.init(config);
 
             return mailet;

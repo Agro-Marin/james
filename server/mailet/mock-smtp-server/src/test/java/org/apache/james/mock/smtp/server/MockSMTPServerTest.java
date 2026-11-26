@@ -606,7 +606,6 @@ class MockSMTPServerTest {
         try {
             smtpClient.sendMessage(mail);
         } catch (MessagingException | IOException e) {
-            // ignore error
         }
     }
 

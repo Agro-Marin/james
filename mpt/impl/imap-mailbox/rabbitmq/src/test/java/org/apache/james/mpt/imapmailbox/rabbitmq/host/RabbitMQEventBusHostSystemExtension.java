@@ -56,7 +56,6 @@ public class RabbitMQEventBusHostSystemExtension implements BeforeEachCallback, 
         try {
             runnable.run();
         } catch (Exception e) {
-            // ignore
         }
     }
 

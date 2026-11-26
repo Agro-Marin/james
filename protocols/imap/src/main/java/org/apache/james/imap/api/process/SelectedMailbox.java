@@ -34,16 +34,10 @@ import org.apache.james.mailbox.model.MailboxPath;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Interface which represent a selected Mailbox during the selected state
- */
 public interface SelectedMailbox {
 
     int NO_SUCH_MESSAGE = -1;
 
-    /**
-     * Deselect the Mailbox
-     */
     Mono<Void> deselect();
 
     void registerIdle(EventListener.ReactiveEventListener idle);
@@ -70,9 +64,6 @@ public interface SelectedMailbox {
      */
     NullableMessageSequenceNumber msn(MessageUid uid);
 
-    /**
-     * Return the uid of the message for the given index or empty if no message with the given index was found
-     */
     Optional<MessageUid> uid(int index);
 
     /**
@@ -89,28 +80,14 @@ public interface SelectedMailbox {
      */
     boolean removeRecent(MessageUid uid);
 
-    /**
-     * Return a Collection of all recent uids
-     */
     Collection<MessageUid> getRecent();
 
-    /**
-     * Return the count of all recent uids
-     */
     int recentCount();
 
-    /**
-     * Return the count of all existing uids
-     */
     long existsCount();
 
     Mono<MailboxPath> getPathReactive();
 
-    /**
-     * Return the mailboxId of the selected Mailbox.
-     *
-     * This is beneficial as the MailboxId is immutable.
-     */
     MailboxId getMailboxId();
 
     MessageManager getMessageManager();
@@ -138,10 +115,6 @@ public interface SelectedMailbox {
      */
     boolean applyAddedUids();
 
-    /**
-     * Claim the messages of the mailbox no session has seen as \Recent yet, once added uids were applied: they are
-     * \Recent in this session only. A read-only session claims none.
-     */
     Mono<Void> claimRecent();
 
     /**
@@ -154,19 +127,10 @@ public interface SelectedMailbox {
     void resetRecentUidRemoved();
 
 
-    /**
-     * Reset all events
-     */
     void resetEvents();
 
-    /**
-     * Return a Collection which holds all uids which were expunged
-     */
     Collection<MessageUid> expungedUids();
 
-    /**
-     * Forget the given expunged uids, once their EXPUNGE or VANISHED responses were sent
-     */
     void resetExpungedUids(Collection<MessageUid> sentUids);
     
     /**
@@ -180,21 +144,10 @@ public interface SelectedMailbox {
      */
     NullableMessageSequenceNumber remove(MessageUid uid);
 
-    /**
-     * Remove and return the uids of the Messages which flags were updated since the last call
-     */
     Collection<MessageUid> takeFlagUpdateUids();
 
-    /**
-     * Return the uid of the first message in the mailbox or empty if the mailbox
-     * is empty
-     */
     Optional<MessageUid> getFirstUid();
 
-    /**
-     * Return the uid of the last message in the mailbox or empty if the mailbox is
-     * empty
-     */
     Optional<MessageUid> getLastUid();
 
     List<MessageUid> allUids();
@@ -211,31 +164,14 @@ public interface SelectedMailbox {
      */
     boolean isReadOnly();
 
-    /**
-     * Set whether this mailbox is selected read-only. A mailbox already selected by SELECT can be
-     * re-selected by EXAMINE - and the other way around - within the same session.
-     */
     void setReadOnly(boolean readOnly);
 
-    /**
-     * Return all applicable Flags for the selected mailbox
-     */
     Flags getApplicableFlags();
 
-    /**
-     * Return the applicable Flags last sent to the client in a FLAGS response
-     */
     Flags getAnnouncedFlags();
 
-    /**
-     * Records every applicable flag as sent to the client in a FLAGS response, and returns them
-     */
     Flags announceApplicableFlags();
 
-    /**
-     * Adds a message's flags to the applicable flags. When the client was not yet sent all of them in a FLAGS
-     * response, records them as sent and returns them: the FLAGS response must precede any naming them.
-     */
     Optional<Flags> announceApplicableFlags(Flags messageFlags);
 
 }

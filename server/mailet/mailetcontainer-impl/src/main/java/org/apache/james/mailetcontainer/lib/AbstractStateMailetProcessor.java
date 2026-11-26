@@ -110,9 +110,6 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
 
     }
 
-    /**
-     * Init the container
-     */
     @PostConstruct
     public void init() throws Exception {
         parseConfiguration();
@@ -124,9 +121,6 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
         }
     }
 
-    /**
-     * Destroy the container
-     */
     @PreDestroy
     public void destroy() {
         listeners.clear();
@@ -146,9 +140,6 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
         }
     }
 
-    /**
-     * Hand the mail over to another processor
-     */
     protected void toProcessor(Mail mail) throws MessagingException {
         rootMailProcessor.service(mail);
     }
@@ -231,7 +222,6 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
 
             Matcher matcher = null;
             if (matcherName != null && invertedMatcherName != null) {
-                // if no matcher is configured throw an Exception
                 throw new ConfigurationException("Please configure only match or nomatch per mailet");
             } else if (matcherName != null) {
                 matcher = loadMatcher(compMap, matcherName);
@@ -260,8 +250,6 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
             }
             matchers.add(matcher);
             if (compName != null) {
-                // check if there is already a composite Matcher with the name
-                // registered in the processor
                 if (compMap.containsKey(compName)) {
                     throw new ConfigurationException("CompositeMatcher with name " + compName + " is already defined in processor " + state);
                 }
@@ -273,17 +261,12 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
 
     private void parseConfiguration() throws MessagingException, ConfigurationException {
 
-        // load composite matchers if there are any
         Map<String, Matcher> compositeMatchers = new HashMap<>();
         loadCompositeMatchers(getState(), compositeMatchers, config.configurationsAt("matcher"));
 
         final List<HierarchicalConfiguration<ImmutableNode>> mailetConfs = config.configurationsAt("mailet");
 
-        // Loop through the mailet configuration, load
-        // all of the matcher and mailets, and add
-        // them to the processor.
         for (HierarchicalConfiguration<ImmutableNode> c : mailetConfs) {
-            // We need to set this because of correctly parsing comma
             String mailetClassName = c.getString("[@class]");
             String matcherName = c.getString("[@match]", null);
             String invertedMatcherName = c.getString("[@notmatch]", null);
@@ -294,7 +277,6 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
             try {
 
                 if (matcherName != null && invertedMatcherName != null) {
-                    // if no matcher is configured throw an Exception
                     throw new ConfigurationException("Please configure only match or nomatch per mailet");
                 } else if (matcherName != null) {
                     matcher = loadMatcher(compositeMatchers, matcherName);
@@ -303,15 +285,12 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
                     matcher = new MatcherInverter(matcher);
 
                 } else {
-                    // default matcher is All
                     matcher = matcherLoader.getMatcher(createMatcherConfig("All"));
                     LOGGER.debug("Mailet {} has no 'match' attribute. Defaulting to match all mails.", mailetClassName);
                 }
 
-                // The matcher itself should log that it's been inited.
                 LOGGER.info("Matcher {} instantiated.", matcherName);
             } catch (MessagingException ex) {
-                // **** Do better job printing out exception
                 LOGGER.error("Unable to init matcher {}", matcherName, ex);
                 if (ex.getNextException() != null) {
                     LOGGER.error("Caused by nested exception: ", ex.getNextException());
@@ -323,7 +302,6 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
                 mailet = mailetLoader.getMailet(mailetConfig);
                 LOGGER.info("Mailet {} instantiated.", mailetClassName);
             } catch (MessagingException ex) {
-                // **** Do better job printing out exception
                 LOGGER.error("Unable to init mailet {}", mailetClassName, ex);
                 if (ex.getNextException() != null) {
                     LOGGER.error("Caused by nested exception: ", ex.getNextException());

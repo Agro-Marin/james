@@ -30,10 +30,6 @@ import com.google.inject.Scopes;
 import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.OptionalBinder;
 
-/**
- * The scanning search over PostgreSQL, narrowed by the text index: each added message's text goes to
- * message_search_text, and a text criterion reads only the messages whose text holds it.
- */
 public class PostgresSearchTextModule extends AbstractModule {
     @Override
     protected void configure() {

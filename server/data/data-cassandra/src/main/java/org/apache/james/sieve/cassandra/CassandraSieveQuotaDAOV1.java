@@ -41,7 +41,7 @@ import com.datastax.oss.driver.api.core.cql.PreparedStatement;
 
 import reactor.core.publisher.Mono;
 
-@Deprecated() // To be removed after release 3.9.0
+@Deprecated()
 public class CassandraSieveQuotaDAOV1 implements CassandraSieveQuotaDAO {
 
     private final CassandraAsyncExecutor cassandraAsyncExecutor;

@@ -34,12 +34,8 @@ public class ReceivedDataLineFilter extends org.apache.james.protocols.smtp.core
     public ReceivedDataLineFilter() {
         super(new ReceivedHeaderGenerator() {
 
-            /**
-             * Always returns <code>LMTP</code>
-             */
             @Override
             protected String getServiceType(SMTPSession session, String heloMode) {
-                // Not successful auth
                 if (session.getUsername() == null) {
                     if (session.isTLSStarted()) {
                         return SERVICE_TYPE_SSL;
@@ -47,9 +43,6 @@ public class ReceivedDataLineFilter extends org.apache.james.protocols.smtp.core
                         return SERVICE_TYPE;
                     }
                 } else {
-                    // See RFC3848:
-                    // The new keyword "ESMTPA" indicates the use of ESMTP when the SMTP
-                    // AUTH [3] extension is also used and authentication is successfully achieved.
                     if (session.isTLSStarted()) {
                         return SERVICE_TYPE_SSL_AUTH;
                     } else {

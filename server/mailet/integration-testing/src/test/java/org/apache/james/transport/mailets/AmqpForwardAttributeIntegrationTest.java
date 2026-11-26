@@ -93,7 +93,6 @@ class AmqpForwardAttributeIntegrationTest {
             try {
                 rabbitMQConnection.close();
             } catch (Exception ignored) {
-                // Ignored
             }
         }
     }
@@ -131,7 +130,6 @@ class AmqpForwardAttributeIntegrationTest {
 
     @Test
     void recipientsShouldBePublishedToAmqpWhenSendingEmailWithExchangeTypeFanoutConfiguration(@TempDir File temporaryFolder) throws Exception {
-        // Given AmqpForwardAttribute mailet configured with exchange type fanout
         String exchangeName = "collector:email" + UUID.randomUUID();
         String routingKey = "routing1" + UUID.randomUUID();
 
@@ -150,7 +148,6 @@ class AmqpForwardAttributeIntegrationTest {
         String queueName = channel.queueDeclare().getQueue();
         channel.queueBind(queueName, exchangeName, routingKey);
 
-        // when sending an email
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -163,7 +160,6 @@ class AmqpForwardAttributeIntegrationTest {
                 .sender(SENDER)
                 .recipients(TO));
 
-        // then the mailet should be published to AMQP
         testIMAPClient.connect(LOCALHOST_IP, jamesServer.getProbe(ImapGuiceProbe.class).getImapPort())
             .login(TO, PASSWORD)
             .select(TestIMAPClient.INBOX)
@@ -179,7 +175,6 @@ class AmqpForwardAttributeIntegrationTest {
 
     @Test
     void mailetShouldWorkNormalWhenExchangeAlreadyExistsWithDifferentConfiguration(@TempDir File temporaryFolder) throws Exception {
-        // Given an exchange already exists with different configuration
         String exchangeName = "collector:email" + UUID.randomUUID();
         String routingKey = "routing1" + UUID.randomUUID();
 
@@ -200,7 +195,6 @@ class AmqpForwardAttributeIntegrationTest {
         assertThatCode(() -> buildJameServer(temporaryFolder, amqpForwardAttributeMailet))
             .doesNotThrowAnyException();
 
-        // When sending an email
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -213,7 +207,6 @@ class AmqpForwardAttributeIntegrationTest {
                 .sender(SENDER)
                 .recipients(TO));
 
-        // Then the mailet should publish AQMP message
         testIMAPClient.connect(LOCALHOST_IP, jamesServer.getProbe(ImapGuiceProbe.class).getImapPort())
             .login(TO, PASSWORD)
             .select(TestIMAPClient.INBOX)

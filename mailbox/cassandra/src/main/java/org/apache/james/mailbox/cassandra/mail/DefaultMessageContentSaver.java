@@ -32,9 +32,6 @@ import com.google.common.io.ByteSource;
 import reactor.core.publisher.Mono;
 import reactor.util.function.Tuple2;
 
-/**
- * Writes the headers and the body as two distinct blobs, without any recovery information.
- */
 public class DefaultMessageContentSaver implements MessageContentSaver {
     private final BlobStore blobStore;
 

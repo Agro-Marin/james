@@ -50,9 +50,6 @@ import com.google.common.collect.ImmutableSet;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Process messages and randomly assign them to 4 to 8 mailboxes.
- */
 public class RandomStoring extends GenericMailet {
 
     private static final int MIN_NUMBER_OF_RECIPIENTS = 4;
@@ -101,7 +98,6 @@ public class RandomStoring extends GenericMailet {
     private Collection<ReroutingInfos> generateRandomMailboxes() {
         List<ReroutingInfos> reroutingInfos = this.reroutingInfos.block();
 
-        // Replaces Collections.shuffle() which has a too poor statistical distribution
         return ThreadLocalRandom
             .current()
             .ints(0, reroutingInfos.size())

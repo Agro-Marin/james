@@ -56,7 +56,6 @@ public class DurationParser {
 
     }
 
-    // Get sure it can not be instantiated
     private DurationParser() {
     }
 

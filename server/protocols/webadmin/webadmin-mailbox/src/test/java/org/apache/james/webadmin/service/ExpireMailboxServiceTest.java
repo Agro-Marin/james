@@ -177,7 +177,6 @@ class ExpireMailboxServiceTest {
     void testIgnoresMissingMailbox() {
         when(usersRepository.listReactive()).thenReturn(Flux.just(alice));
         
-        // intentionally no mailbox creation
         
         ExpireMailboxService.Context context = new ExpireMailboxService.Context();
         Task.Result result = testee.expireMailboxes(context, OLDER_THAN_1S).block();
@@ -185,7 +184,7 @@ class ExpireMailboxServiceTest {
         assertThat(result).isEqualTo(Task.Result.COMPLETED);
         assertThat(context.getInboxesExpired()).isEqualTo(0);
         assertThat(context.getInboxesFailed()).isEqualTo(0);
-        assertThat(context.getInboxesProcessed()).isEqualTo(0); // skipped
+        assertThat(context.getInboxesProcessed()).isEqualTo(0);
         assertThat(context.getMessagesDeleted()).isEqualTo(0);
     }
     

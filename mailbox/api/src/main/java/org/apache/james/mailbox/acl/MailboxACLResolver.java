@@ -26,22 +26,6 @@ import org.apache.james.core.Username;
 import org.apache.james.mailbox.exception.UnsupportedRightException;
 import org.apache.james.mailbox.model.MailboxACL;
 
-/**
- * Implements the interpretation of ACLs.
- * 
- * From RFC4314: <cite>It is possible for multiple identifiers in an access
- * control list to apply to a given user. For example, an ACL may include rights
- * to be granted to the identifier matching the user, one or more
- * implementation-defined identifiers matching groups that include the user,
- * and/or the identifier "anyone". How these rights are combined to determine
- * the users access is implementation defined. An implementation may choose, for
- * example, to use the union of the rights granted to the applicable
- * identifiers. An implementation may instead choose, for example, to use only
- * those rights granted to the most specific identifier present in the ACL. A
- * client can determine the set of rights granted to the logged-in user for a
- * given mailbox name by using the MYRIGHTS command. </cite>
- * 
- */
 public interface MailboxACLResolver {
 
     /**

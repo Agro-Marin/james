@@ -24,16 +24,8 @@ import java.util.List;
 
 
 
-/**
- * Handlers implement this interface to be notified of available
- * extensions of the given type.
- */
 public interface ExtensibleHandler {
      
-    /**
-     * Return a List of interfaces of plugins that will
-     * extend this.
-     */
     List<Class<?>> getMarkerInterfaces();
     
     /**

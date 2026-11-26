@@ -1999,11 +1999,9 @@ trait IdentitySetContract {
 
   @Test
   def givenUpdatedServerSetIdentityWhenAdminRemoveThatIdentityThenDestroyThatIdentityShouldSucceed(server: GuiceJamesServer): Unit = {
-    // server create a alias for Bob
     server.getProbe(classOf[DataProbeImpl]).addUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
     val serverIdentityId = UUID.nameUUIDFromBytes(bobAliasAddress.getBytes(StandardCharsets.UTF_8))
 
-    // Bob update serverIdentity
     `given`
       .body(
         s"""{
@@ -2038,10 +2036,8 @@ trait IdentitySetContract {
     .`then`
       .statusCode(SC_OK)
 
-    // server delete provided alias
     server.getProbe(classOf[DataProbeImpl]).removeUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
 
-    // Bob delete that serverIdentity
     val request: String =
       s"""{
          |	"using": ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:submission"],
@@ -2068,7 +2064,6 @@ trait IdentitySetContract {
       .body
       .asString
 
-    // serverIdentity should be destroyed
     assertThatJson(response)
       .inPath("methodResponses[0][1]")
       .isEqualTo(
@@ -2090,7 +2085,6 @@ trait IdentitySetContract {
     // WHEN an admin delete bob-alias@domain.tld
     server.getProbe(classOf[DataProbeImpl]).removeUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
 
-    // THEN Identity/get no longer returns the identity
     val request: String =
       s"""{
          |	"using": ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:submission"],
@@ -2141,7 +2135,6 @@ trait IdentitySetContract {
     // WHEN an admin delete bob-alias@domain.tld
     server.getProbe(classOf[DataProbeImpl]).removeUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
 
-    // THEN Identity/set update of that identity fails
     val request: String =
       s"""{
          |	"using": [
@@ -2247,7 +2240,6 @@ trait IdentitySetContract {
     // WHEN an admin delete bob-alias@domain.tld
     server.getProbe(classOf[DataProbeImpl]).removeUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
 
-    // THEN Identity/get that identity should no longer return
     val request: String =
       s"""{
          |	"using": ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:submission"],
@@ -2333,7 +2325,6 @@ trait IdentitySetContract {
     // WHEN an admin delete bob-alias@domain.tld
     server.getProbe(classOf[DataProbeImpl]).removeUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
 
-    // THEN Identity/set update of that identity fails
     val request: String =
       s"""{
          |	"using": [

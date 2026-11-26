@@ -82,26 +82,22 @@ class IMAPServerProxyProtocolTest extends AbstractIMAPServerTest {
     void shouldDetectAndBanByClientIP() throws IOException {
         addBannedIps(CLIENT_IP);
 
-        // WHEN connect as CLIENT_IP to PROXY_DESTINATION via PROXY_IP
         clientConnection.write(ByteBuffer.wrap(String.format("PROXY %s %s %s %d %d\r\na0 LOGIN %s %s\r\n",
             "TCP4", CLIENT_IP, PROXY_IP, 65535, 65535,
             USER.asString(), USER_PASS).getBytes(StandardCharsets.UTF_8)));
 
-        // THEN LOGIN should be rejected
         assertThat(new String(readBytes(clientConnection), StandardCharsets.US_ASCII))
             .doesNotStartWith("a0 OK");
     }
 
     @Test
     void shouldNotBanByProxyIP() throws IOException {
-        // GIVEN somehow PROXY_IP has been banned by mistake
         addBannedIps(PROXY_IP);
 
         clientConnection.write(ByteBuffer.wrap(String.format("PROXY %s %s %s %d %d\r\na0 LOGIN %s %s\r\n",
             "TCP4", CLIENT_IP, PROXY_IP, 65535, 65535,
             USER.asString(), USER_PASS).getBytes(StandardCharsets.UTF_8)));
 
-        // THEN CLIENT_IP still can connect
         assertThat(new String(readBytes(clientConnection), StandardCharsets.US_ASCII))
             .startsWith("a0 OK");
     }

@@ -3183,8 +3183,6 @@ trait EmailGetMethodContract {
 
   @Test
   def getShouldReturnNotFoundWhenReadRightIsRemovedByANegativeAclEntry(server: GuiceJamesServer): Unit = {
-    // Regression guard: Email/get gates on EFFECTIVE rights. Bob holds a raw positive Read right
-    // negated by an IMAP-style negative ACL entry, so the message must not be readable.
     val andreMailbox: String = "andrecustom"
     val path = MailboxPath.forUser(andreUsername, andreMailbox)
     server.getProbe(classOf[MailboxProbeImpl]).createMailbox(path)

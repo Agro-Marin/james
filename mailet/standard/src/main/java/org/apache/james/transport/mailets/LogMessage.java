@@ -47,10 +47,6 @@ import com.google.common.io.ByteStreams;
 public class LogMessage extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(LogMessage.class);
 
-    /**
-     * Whether this mailet should allow mails to be processed by additional mailets
-     * or mark it as finished.
-     */
     private final Logger logger;
     private boolean passThrough = true;
     private boolean headers = true;

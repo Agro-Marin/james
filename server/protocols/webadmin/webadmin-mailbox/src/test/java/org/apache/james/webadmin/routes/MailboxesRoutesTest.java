@@ -375,7 +375,6 @@ class MailboxesRoutesTest {
                     .newFlags(newFlags)
                     .build();
 
-                // We update on the searchIndex level to try to create inconsistencies
                 searchIndex.update(systemSession, mailbox.getMailboxId(), ImmutableList.of(updatedFlags)).block();
 
                 String taskId = with()
@@ -426,7 +425,6 @@ class MailboxesRoutesTest {
                     .newFlags(newFlags)
                     .build();
 
-                // We update on the searchIndex level to try to create inconsistencies
                 searchIndex.update(systemSession, mailbox.getMailboxId(), ImmutableList.of(updatedFlags)).block();
 
                 String taskId = with()
@@ -450,7 +448,6 @@ class MailboxesRoutesTest {
                     .body("submitDate", is(notNullValue()))
                     .body("completedDate", is(notNullValue()));
 
-                // verify that deleteAll on index never got called with rebuildAllNoCleanup mode
                 verify(searchIndex, never()).deleteAll(any(MailboxSession.class), any(MailboxId.class));
             }
 
@@ -479,7 +476,6 @@ class MailboxesRoutesTest {
                     .newFlags(newFlags)
                     .build();
 
-                // We update on the searchIndex level to try to create inconsistencies
                 searchIndex.update(systemSession, mailbox.getMailboxId(), ImmutableList.of(updatedFlags)).block();
                 searchIndex.postReindexing();
 
@@ -542,7 +538,6 @@ class MailboxesRoutesTest {
 
                 List<MessageResult> messages = messageIdManager.getMessages(ImmutableList.of(result.getMessageId()), FetchGroup.MINIMAL, systemSession);
 
-                // We update on the searchIndex level to try to create inconsistencies
                 searchIndex.delete(systemSession, mailbox.getMailboxId(),
                     messages.stream()
                         .map(MessageResult::getUid)
@@ -910,7 +905,6 @@ class MailboxesRoutesTest {
                     .newFlags(newFlags)
                     .build();
 
-                // We update on the searchIndex level to try to create inconsistencies
                 searchIndex.update(systemSession, mailbox.getMailboxId(), ImmutableList.of(updatedFlags)).block();
 
                 String taskId = with()
@@ -962,7 +956,6 @@ class MailboxesRoutesTest {
                     .newFlags(newFlags)
                     .build();
 
-                // We update on the searchIndex level to try to create inconsistencies
                 searchIndex.update(systemSession, mailbox.getMailboxId(), ImmutableList.of(updatedFlags)).block();
                 searchIndex.postReindexing();
 

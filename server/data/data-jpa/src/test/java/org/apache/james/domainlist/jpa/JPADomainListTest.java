@@ -27,9 +27,6 @@ import org.apache.james.domainlist.lib.DomainListContract;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
-/**
- * Test the JPA implementation of the DomainList.
- */
 class JPADomainListTest implements DomainListContract {
 
     static final JpaTestCluster JPA_TEST_CLUSTER = JpaTestCluster.create(JPADomain.class);
@@ -48,7 +45,6 @@ class JPADomainListTest implements DomainListContract {
             try {
                 domainList.removeDomain(domain);
             } catch (Exception e) {
-                // silent: exception arise where clearing auto detected domains
             }
         }
     }

@@ -19,10 +19,6 @@
 
 package org.apache.james.junit.categories;
 
-/**
- * Category marker for Junit 4 conditional execution
- * Marks tests that should be run on every product
- */
 public interface BasicFeature {
 
     String TAG = "BasicFeature";

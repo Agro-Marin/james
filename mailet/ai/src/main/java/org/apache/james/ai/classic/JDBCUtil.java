@@ -29,16 +29,6 @@ import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * <p>
- * Helper class for managing common JDBC tasks.
- * </p>
- * 
- * <p>
- * This class is abstract to allow implementations to take advantage of
- * different logging capabilities/interfaces in different parts of the code.
- * </p>
- */
 final class JDBCUtil {
     private static final Logger LOGGER = LoggerFactory.getLogger(JDBCUtil.class);
 
@@ -141,7 +131,6 @@ final class JDBCUtil {
                 conn.close();
             }
         } catch (SQLException sqle) {
-            // Log exception and continue
             LOGGER.error("Unexpected exception while closing database connection.", sqle);
         }
     }
@@ -158,7 +147,6 @@ final class JDBCUtil {
                 stmt.close();
             }
         } catch (SQLException sqle) {
-            // Log exception and continue
             LOGGER.error("Unexpected exception while closing database statement.", sqle);
         }
     }
@@ -175,7 +163,6 @@ final class JDBCUtil {
                 aResultSet.close();
             }
         } catch (SQLException sqle) {
-            // Log exception and continue
             LOGGER.error("Unexpected exception while closing database result set.", sqle);
         }
     }

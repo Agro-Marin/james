@@ -46,9 +46,6 @@ import org.apache.james.util.SizeFormat;
  * This class is not thread safe!
  */
 public class MimeMessageInputStreamSource extends Disposable.LeakAware<MimeMessageInputStreamSource.Resource> implements MimeMessageSource {
-    /**
-     * 100kb threshold for the stream.
-     */
     private static final int DEFAULT_THRESHOLD = 1024 * 100;
 
     private static int threshold() {
@@ -59,9 +56,6 @@ public class MimeMessageInputStreamSource extends Disposable.LeakAware<MimeMessa
     }
 
     private static final int THRESHOLD = threshold();
-    /**
-     * The full path of the temporary file
-     */
     private final String sourceId;
 
     static class Resource extends LeakAware.Resource {
@@ -70,12 +64,10 @@ public class MimeMessageInputStreamSource extends Disposable.LeakAware<MimeMessa
 
         Resource(BufferedDeferredFileOutputStream out, Set<InputStream> streams) {
             super("MimeMessageInputStreamSource", () -> {
-                // explicit close all streams
                 for (InputStream stream : streams) {
                     try {
                         stream.close();
                     } catch (IOException e) {
-                        //ignore exception during close
                     }
                 }
 
@@ -83,7 +75,6 @@ public class MimeMessageInputStreamSource extends Disposable.LeakAware<MimeMessa
                     try {
                         out.close();
                     } catch (IOException e) {
-                        //ignore exception during close
                     }
                     File file = out.getFile();
                     if (file != null) {
@@ -130,8 +121,6 @@ public class MimeMessageInputStreamSource extends Disposable.LeakAware<MimeMessa
      */
     private MimeMessageInputStreamSource(Resource resource, String key, InputStream in) throws MessagingException {
         super(resource);
-        // We want to immediately read this into a temporary file
-        // Create a temp file and channel the input stream into it
         try {
             IOUtils.copy(in, resource.out);
             sourceId = key;
@@ -147,7 +136,6 @@ public class MimeMessageInputStreamSource extends Disposable.LeakAware<MimeMessa
                     resource.out.close();
                 }
             } catch (IOException ioe) {
-                // Ignored - logging unavailable to log this non-fatal error.
             }
 
             try {
@@ -155,7 +143,6 @@ public class MimeMessageInputStreamSource extends Disposable.LeakAware<MimeMessa
                     in.close();
                 }
             } catch (IOException ioe) {
-                // Ignored - logging unavailable to log this non-fatal error.
             }
 
         }

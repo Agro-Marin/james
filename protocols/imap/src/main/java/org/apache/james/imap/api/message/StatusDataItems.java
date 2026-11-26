@@ -27,21 +27,16 @@ public class StatusDataItems {
     public static final String SIMPLE_NAME = StatusDataItems.class.getSimpleName();
 
     public enum StatusItem {
-        // See https://www.rfc-editor.org/rfc/rfc7889.html
         APPENDLIMIT,
         MESSAGES,
-        // https://www.rfc-editor.org/rfc/rfc8474.html#section-4.3
         MAILBOXID,
         RECENT,
         UID_NEXT,
         UID_VALIDITY,
         UNSEEN,
         HIGHEST_MODSEQ,
-        // See https://www.iana.org/go/rfc8438
         SIZE,
-        // See https://www.rfc-editor.org/rfc/rfc9208.html
         DELETED,
-        // See https://www.rfc-editor.org/rfc/rfc9208.html
         DELETED_STORAGE
     }
 

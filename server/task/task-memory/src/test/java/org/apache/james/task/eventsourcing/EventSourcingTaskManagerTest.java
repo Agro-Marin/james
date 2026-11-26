@@ -145,11 +145,6 @@ class EventSourcingTaskManagerTest implements TaskManagerContract {
         awaitUntilTaskHasStatus(taskId, TaskManager.Status.CANCELLED, taskManager);
     }
 
-    /**
-     * A task computing its additional information out of the very data it is working on: its progress reporting
-     * breaks down exactly when things go wrong. Recording the outcome of such a task needs to keep working, as
-     * it would otherwise be left in progress forever.
-     */
     private static class BrokenDetailsTask implements Task {
         private final ThrowingSupplier<Result> task;
 
@@ -182,11 +177,6 @@ class EventSourcingTaskManagerTest implements TaskManagerContract {
             .doesNotThrowAnyException();
     }
 
-    /**
-     * An entry of the execution details projection whose events are missing from the event store: such an
-     * inconsistency is caused by a data loss on the event store, and used to make the task impossible to
-     * interact with at all.
-     */
     private TaskExecutionDetails unfinishedDetailsWithoutEvents(TaskId taskId) {
         return new TaskExecutionDetails(taskId,
             TaskType.of("type"),

@@ -74,10 +74,6 @@ public class DNSRBLHandlerTest {
         this.relaying = relaying;
     }
 
-    /**
-     * Setup the mocked dnsserver
-     *
-     */
     private DNSRBLHandler createHandler() {
         return new DNSRBLHandler() {
 
@@ -110,9 +106,6 @@ public class DNSRBLHandlerTest {
         
     }
 
-    /**
-     * Setup mocked smtpsession
-     */
     private void setupMockedSMTPSession(MailAddress rcpt) {
         mockedSMTPSession = new BaseFakeSMTPSession() {
             HashMap<AttachmentKey<?>,Object> sessionState = new HashMap<>();
@@ -182,7 +175,6 @@ public class DNSRBLHandlerTest {
         };
     }
 
-    // ip is blacklisted and has txt details
     @Test
     void testBlackListedTextPresent() throws Exception {
         DNSRBLHandler rbl = createHandler();
@@ -196,7 +188,6 @@ public class DNSRBLHandlerTest {
         assertThat(mockedSMTPSession.getAttachment(RBL_BLOCKLISTED, Connection)).withFailMessage("Blocked").isPresent();
     }
 
-    // ip is blacklisted and has txt details but we don'T want to retrieve the txt record
     @Test
     void testGetNoDetail() throws Exception {
         DNSRBLHandler rbl = createHandler();
@@ -209,7 +200,6 @@ public class DNSRBLHandlerTest {
         assertThat(mockedSMTPSession.getAttachment(RBL_BLOCKLISTED, Connection)).withFailMessage("Blocked").isPresent();
     }
 
-    // ip is allowed to relay
     @Test
     void testRelayAllowed() throws Exception {
         DNSRBLHandler rbl = createHandler();
@@ -223,7 +213,6 @@ public class DNSRBLHandlerTest {
         assertThat(mockedSMTPSession.getAttachment(RBL_BLOCKLISTED, Connection)).withFailMessage("Not blocked").isEmpty();
     }
 
-    // ip not on blacklist
     @Test
     void testNotBlackListed() throws Exception {
         DNSRBLHandler rbl = createHandler();
@@ -238,7 +227,6 @@ public class DNSRBLHandlerTest {
         assertThat(mockedSMTPSession.getAttachment(RBL_BLOCKLISTED, Connection)).withFailMessage("Not blocked").isEmpty();
     }
 
-    // ip on blacklist without txt details
     @Test
     void testBlackListedNoTxt() throws Exception {
         DNSRBLHandler rbl = createHandler();
@@ -253,7 +241,6 @@ public class DNSRBLHandlerTest {
         assertThat(mockedSMTPSession.getAttachment(RBL_BLOCKLISTED, Connection)).withFailMessage("Blocked").isPresent();
     }
 
-    // ip on whitelist
     @Test
     void testWhiteListed() throws Exception {
         DNSRBLHandler rbl = createHandler();

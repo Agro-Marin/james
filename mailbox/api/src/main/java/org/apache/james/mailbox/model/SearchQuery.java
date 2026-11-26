@@ -36,18 +36,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * <p>
- * Models a query used to search for messages. A query is the logical
- * <code>AND</code> of the contained criteria.
- * </p>
- * <p>
- * Each <code>Criterion</code> is composed of an <code>Operator</code>
- * (combining value and operation) together with field information (optional
- * since the criteria type may imply a particular field). Factory methods are
- * provided for criteria.
- * </p>
- */
 public class SearchQuery {
     private static final String DATE_HEADER_NAME = "Date";
     public static final ImmutableList<Sort> DEFAULT_SORTS = ImmutableList.of(new Sort(Sort.SortClause.Uid, Sort.Order.NATURAL));
@@ -74,76 +62,24 @@ public class SearchQuery {
             NATURAL
         }
 
-        /**
-         * Specify on what to sort
-         */
         public enum SortClause {
 
-            /**
-             * Internal date and time of the message (internaldate)
-             */
             Arrival,
 
-            /**
-             * addr-mailbox of the first "cc" address.
-             * 
-             * This MUST BE converted to uppercase before doing the sort
-             */
             MailboxCc,
 
-            /**
-             * addr-mailbox of the first "from" address.
-             * 
-             * This MUST BE converted to uppercase before doing the sort
-             */
             MailboxFrom,
 
-            /**
-             * addr-mailbox of the first "To" address
-             * 
-             * This MUST BE converted to uppercase before doing the sort
-             */
             MailboxTo,
 
-            /**
-             * Base subject text.
-             * 
-             * This MUST BE converted to uppercase before doing the sort
-             */
             BaseSubject,
 
-            /**
-             * Size of the message in octets.
-             */
             Size,
 
-            /**
-             * <p>
-             * As used in this document, the term "sent date" refers to the date
-             * and time from the Date: header, adjusted by time zone to
-             * normalize to UTC. For example, "31 Dec 2000 16:01:33 -0800" is
-             * equivalent to the UTC date and time of
-             * "1 Jan 2001 00:01:33 +0000". If the time zone is invalid, the
-             * date and time SHOULD be treated as UTC. If the time is also
-             * invalid, the time SHOULD be treated as 00:00:00. If there is no
-             * valid date or time, the date and time SHOULD be treated as
-             * 00:00:00 on the earliest possible date.
-             * 
-             * If the sent date cannot be determined (a Date: header is missing
-             * or cannot be parsed), the INTERNALDATE for that message is used
-             * as the sent date.
-             * </p>
-             */
             SentDate,
 
-            /**
-             * Uid of the message. This is the DEFAULT if no other is specified
-             */
             Uid,
 
-            /**
-             * Unique Id of the message.
-             */
             Id
         }
 
@@ -162,9 +98,6 @@ public class SearchQuery {
             this(sortClause, Order.NATURAL);
         }
 
-        /**
-         * Return true if the sort should be in reverse order
-         */
         public boolean isReverse() {
             return order == Order.REVERSE;
         }
@@ -330,8 +263,6 @@ public class SearchQuery {
         return new SaveDateCriterion(new DateOperator(DateComparator.BEFORE, date, dateResolution));
     }
 
-    // Matches all messages in the mailbox when the underlying storage of
-    // that mailbox supports the save date attribute. RF: https://www.rfc-editor.org/rfc/rfc8514.html#page-4
     public static Criterion saveDateSupported() {
         return AllCriterion.all();
     }
@@ -972,9 +903,6 @@ public class SearchQuery {
 
     }
     
-    /**
-     * Marker superclass for criteria.
-     */
     public abstract static class Criterion {
 
     }
@@ -1041,9 +969,6 @@ public class SearchQuery {
 
     }
 
-    /**
-     * Any message.
-     */
     public static class AllCriterion extends Criterion {
 
         private static final AllCriterion ALL = new AllCriterion();
@@ -1069,22 +994,14 @@ public class SearchQuery {
     }
 
     public enum Scope {
-        /** Only message body content */
         BODY,
 
-        /** Full message content including headers and attachments */
         FULL,
-        /** Attachment content */
         ATTACHMENTS,
 
-        /** Attachment file name, specified on Content-Disposition
-         * header of mime body parts */
         ATTACHMENT_FILE_NAME
     }
 
-    /**
-     * Message text.
-     */
     public static class TextCriterion extends Criterion {
 
         private final Scope type;
@@ -1214,9 +1131,6 @@ public class SearchQuery {
         }
     }
 
-    /**
-     * Filters on the threadId of the messages.
-     */
     public static class ThreadIdCriterion extends Criterion {
         private final ThreadId threadId;
 
@@ -1251,9 +1165,6 @@ public class SearchQuery {
         }
     }
 
-    /**
-     * Header value content search.
-     */
     public static class HeaderCriterion extends Criterion {
 
         private final HeaderOperator operator;
@@ -1310,9 +1221,6 @@ public class SearchQuery {
 
     }
 
-    /**
-     * Filters on the internal date.
-     */
     public static class InternalDateCriterion extends Criterion {
 
         private final DateOperator operator;
@@ -1354,9 +1262,6 @@ public class SearchQuery {
         }
     }
 
-    /**
-     * Filters on the save date.
-     */
     public static class SaveDateCriterion extends Criterion {
 
         private final DateOperator operator;
@@ -1397,9 +1302,6 @@ public class SearchQuery {
         }
     }
 
-    /**
-     * Filters on the mod-sequence of the messages.
-     */
     public static class ModSeqCriterion extends Criterion {
 
         private final NumericOperator operator;
@@ -1484,9 +1386,6 @@ public class SearchQuery {
         }
     }
 
-    /**
-     * Filters on a custom flag valuation.
-     */
     public static class CustomFlagCriterion extends Criterion {
 
         private final String flag;
@@ -1543,9 +1442,6 @@ public class SearchQuery {
         }
     }
 
-    /***
-     * Filter on attachment presence
-     */
     public static class AttachmentCriterion extends Criterion {
         private final BooleanOperator operator;
 
@@ -1587,9 +1483,6 @@ public class SearchQuery {
     }
 
 
-    /**
-     * Filters on a standard flag.
-     */
     public static class FlagCriterion extends Criterion {
         private final Flag flag;
         private final BooleanOperator operator;
@@ -1606,8 +1499,6 @@ public class SearchQuery {
          * @return the flag, not null
          */
         public Flag getFlag() {
-           // safe because the Flags(Flag) does system flags, 
-           // and James code also constructs FlagCriterion only with system flags
            return flag;
         }
 
@@ -1646,9 +1537,6 @@ public class SearchQuery {
         }
     }
 
-    /**
-     * Filters on message identity.
-     */
     public static class UidCriterion extends Criterion {
 
         private final UidInOperator operator;
@@ -1658,9 +1546,6 @@ public class SearchQuery {
             this.operator = new UidInOperator(ranges);
         }
 
-        /**
-         * Gets the filtering operation.
-         */
         public UidInOperator getOperator() {
             return operator;
         }
@@ -1724,15 +1609,9 @@ public class SearchQuery {
         }
     }
 
-    /**
-     * Search operator.
-     */
     public interface Operator {
     }
 
-    /**
-     * Marks operator as suitable for header value searching.
-     */
     public interface HeaderOperator extends Operator {
     }
 
@@ -1778,9 +1657,6 @@ public class SearchQuery {
         }
     }
 
-    /**
-     * Contained value search.
-     */
     public static class ContainsOperator implements HeaderOperator {
 
         private final String value;
@@ -1823,9 +1699,6 @@ public class SearchQuery {
         }
     }
 
-    /**
-     * Existence search.
-     */
     public static class ExistsOperator implements HeaderOperator {
 
         private static final ExistsOperator EXISTS = new ExistsOperator();
@@ -1851,9 +1724,6 @@ public class SearchQuery {
 
     }
 
-    /**
-     * Boolean value search.
-     */
     public static class BooleanOperator implements Operator {
 
         private static final BooleanOperator SET = new BooleanOperator(true);
@@ -1914,9 +1784,6 @@ public class SearchQuery {
         EQUALS, LESS_THAN, GREATER_THAN
     }
 
-    /**
-     * Searches numeric values.
-     */
     public static class NumericOperator implements Operator {
 
         private final long value;
@@ -1977,9 +1844,6 @@ public class SearchQuery {
         BEFORE, AFTER, ON
     }
 
-    /**
-     * Operates on a date.
-     */
     public static class DateOperator implements HeaderOperator {
 
         public static final int BEFORE = 1;
@@ -2048,9 +1912,6 @@ public class SearchQuery {
 
     }
     
-    /**
-     * Search for uids within set of ranges.
-     */
     public static class UidInOperator implements Operator {
 
         private final UidRange[] ranges;

@@ -51,13 +51,8 @@ public class SPFHandler implements JamesMessageHook, MailHook, ProtocolHandler {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(SPFHandler.class);
 
-    /** This log is the fall back shared by all instances */
     private static final Logger FALLBACK_LOG = LoggerFactory.getLogger(SPFHandler.class);
 
-    /**
-     * Non context specific log should only be used when no context specific log
-     * is available
-     */
     private final Logger serviceLog = FALLBACK_LOG;
 
     private static final ProtocolSession.AttachmentKey<Boolean> SPF_BLOCKLISTED = ProtocolSession.AttachmentKey.of("SPF_BLOCKLISTED", Boolean.class);
@@ -70,7 +65,6 @@ public class SPFHandler implements JamesMessageHook, MailHook, ProtocolHandler {
 
     private static final AttributeName SPF_HEADER_MAIL_ATTRIBUTE_NAME = AttributeName.of("org.apache.james.spf.header");
 
-    /** If set to true the mail will also be rejected on a softfail */
     private boolean blockSoftFail = false;
 
     private boolean blockPermError = true;
@@ -117,7 +111,6 @@ public class SPFHandler implements JamesMessageHook, MailHook, ProtocolHandler {
     private void doSPFCheck(SMTPSession session, MaybeSender sender) {
         Optional<String> heloEhlo = session.getAttachment(SMTPSession.CURRENT_HELO_NAME, State.Connection);
 
-        // We have no Sender or HELO/EHLO yet return false
         if (sender.isNullSender() || !heloEhlo.isPresent()) {
             LOGGER.info("No Sender or HELO/EHLO present");
         } else {
@@ -130,12 +123,10 @@ public class SPFHandler implements JamesMessageHook, MailHook, ProtocolHandler {
 
             String explanation = "Blocked - see: " + result.getExplanation();
 
-            // Store the header
             session.setAttachment(SPF_HEADER, result.getHeaderText(), State.Transaction);
 
             LOGGER.info("Result for {} - {} - {} = {}", ip, sender.asString(), heloEhlo, spfResult);
 
-            // Check if we should block!
             if ((spfResult.equals(SPFErrorConstants.FAIL_CONV)) || (spfResult.equals(SPFErrorConstants.SOFTFAIL_CONV) && blockSoftFail) || (spfResult.equals(SPFErrorConstants.PERM_ERROR_CONV) && blockPermError)) {
 
                 if (spfResult.equals(SPFErrorConstants.PERM_ERROR_CONV)) {
@@ -157,7 +148,6 @@ public class SPFHandler implements JamesMessageHook, MailHook, ProtocolHandler {
         if (!session.isRelayingAllowed()) {
             doSPFCheck(session, sender);
 
-            // Check if session is blocklisted
             if (session.getAttachment(SPF_BLOCKLISTED, State.Transaction).isPresent()) {
 
                 return HookResult.builder()
@@ -177,7 +167,6 @@ public class SPFHandler implements JamesMessageHook, MailHook, ProtocolHandler {
 
     @Override
     public HookResult onMessage(SMTPSession session, Mail mail) {
-        // Store the spf header as attribute for later using (when present)
         session.getAttachment(SPF_HEADER, State.Transaction).ifPresent(s ->
                 mail.setAttribute(new Attribute(SPF_HEADER_MAIL_ATTRIBUTE_NAME, AttributeValue.of(s)))
         );

@@ -68,13 +68,11 @@ class ACLUsernameChangeTaskStepTest {
 
         MailboxSession bobSession = mailboxManager.createSystemSession(BOB);
         MailboxQuery allMailboxes = MailboxQuery.builder().matchesAllMailboxNames().build();
-        // Bob sees the migrated mailbox
         assertThat(mailboxManager.search(allMailboxes, Minimal, bobSession)
             .map(MailboxMetaData::getPath)
             .collectList()
             .block())
             .containsOnly(MailboxPath.inbox(CEDRIC));
-        // Bob can access the migrated mailbox
         assertThatCode(() -> mailboxManager.getMailbox(MailboxPath.inbox(CEDRIC), bobSession))
             .doesNotThrowAnyException();
     }
@@ -120,7 +118,6 @@ class ACLUsernameChangeTaskStepTest {
 
         MailboxSession aliceSession = mailboxManager.createSystemSession(ALICE);
         MailboxQuery allMailboxes = MailboxQuery.builder().matchesAllMailboxNames().build();
-        // Alice no longer sees the migrated mailbox
         assertThat(mailboxManager.search(allMailboxes, Minimal, aliceSession)
             .map(MailboxMetaData::getPath)
             .collectList()
@@ -128,5 +125,4 @@ class ACLUsernameChangeTaskStepTest {
             .isEmpty();
     }
 
-    // todo Alice subscribes to smb else mailbox
 }

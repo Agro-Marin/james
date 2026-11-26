@@ -31,7 +31,7 @@ import org.apache.james.mailbox.cassandra.table.CassandraDomainMaxQuota;
 import org.apache.james.mailbox.cassandra.table.CassandraGlobalMaxQuota;
 import org.apache.james.mailbox.cassandra.table.CassandraMaxQuota;
 
-@Deprecated() // To be removed after release 3.9.0
+@Deprecated()
 public interface CassandraMailboxQuotaDataDefinition {
     CassandraDataDefinition MODULE = CassandraDataDefinition.builder()
         .table(CassandraCurrentQuota.TABLE_NAME)

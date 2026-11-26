@@ -55,9 +55,6 @@ import org.mockito.stubbing.Answer;
 
 import reactor.core.publisher.Mono;
 
-/**
- * DeleteACLProcessor Test.
- */
 class DeleteACLProcessorTest {
     private static final String MAILBOX_NAME = ImapConstants.INBOX_NAME;
     private static final Username USER_1 = Username.of("user1");

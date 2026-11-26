@@ -278,10 +278,6 @@ public class NettyImapSession implements ImapSession, NettyConstants {
             ZlibDecoder decoder = new JdkZlibDecoder(ZlibWrapper.NONE);
             ZlibEncoder encoder = new JdkZlibEncoder(ZlibWrapper.NONE, 5);
 
-            // Check if we have the SslHandler in the pipeline already
-            // if so we need to move the compress encoder and decoder
-            // behind it in the chain
-            // See JAMES-1186
             if (channel.pipeline().get(SSL_HANDLER) == null) {
                 channel.pipeline().addFirst(ZLIB_DECODER, decoder);
                 channel.pipeline().addFirst(ZLIB_ENCODER, encoder);

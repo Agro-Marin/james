@@ -26,11 +26,6 @@ import com.google.common.io.ByteSource;
 import reactor.core.publisher.Mono;
 import reactor.util.function.Tuple2;
 
-/**
- * Saves the content of a message: its headers and its body.
- *
- * Implementations decide which recovery policy, if any, is applied alongside the content write.
- */
 public interface MessageContentSaver {
     /**
      * @return the blob id of the headers (T1) and the blob id of the body (T2).

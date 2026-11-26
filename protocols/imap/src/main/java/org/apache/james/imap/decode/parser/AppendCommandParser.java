@@ -42,9 +42,6 @@ import org.apache.james.imap.message.request.AppendRequest;
 
 import com.google.common.annotations.VisibleForTesting;
 
-/**
- * Parses APPEND command
- */
 public class AppendCommandParser extends AbstractImapCommandParser {
     private final Clock clock;
 
@@ -54,11 +51,6 @@ public class AppendCommandParser extends AbstractImapCommandParser {
             this.clock = clock;
     }
 
-    /**
-     * If the next character in the request is a '(', tries to read a
-     * "flag_list" argument from the request. If not, returns a Flags
-     * with no flags set.
-     */
     private Flags parseFlags(ImapRequestLineReader request) throws DecodingException {
         char next = request.nextWordChar();
         if (next == '(') {
@@ -67,10 +59,6 @@ public class AppendCommandParser extends AbstractImapCommandParser {
         return new Flags();
     }
 
-    /**
-     * If the next character in the request is a '"', tries to read a DateTime
-     * argument. If not, returns now.
-     */
     @VisibleForTesting
     LocalDateTime parseDateTime(ImapRequestLineReader request) throws DecodingException {
         char next = request.nextWordChar();

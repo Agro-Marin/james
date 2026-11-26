@@ -112,7 +112,6 @@ class SubAddressingTest {
     void subAddressedEmailShouldBeDeliveredInINBOXWhenSpecifiedFolderDoesNotExist(@TempDir File temporaryFolder) throws Exception {
         setup(temporaryFolder);
 
-        // do not create mailbox
 
         sendSubAddressedMail(TARGETED_MAILBOX);
         awaitSubAddressedMail(MailboxConstants.INBOX);
@@ -123,11 +122,9 @@ class SubAddressingTest {
     void subAddressedEmailShouldBeDeliveredInINBOXWhenSpecifiedFolderExistsForAnotherUser(@TempDir File temporaryFolder) throws Exception {
         setup(temporaryFolder);
 
-        // create mailbox for recipient 1
         testIMAPClient.sendCommand("CREATE " + TARGETED_MAILBOX);
         testIMAPClient.sendCommand("SETACL " + TARGETED_MAILBOX + " " + "anyone" + " p");
 
-        // send to recipient 2
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
                 .authenticate(FROM, PASSWORD)
                 .sendMessage(FROM, "recipient2+" + TARGETED_MAILBOX + "@" + DEFAULT_DOMAIN);
@@ -143,7 +140,6 @@ class SubAddressingTest {
     void subAddressedEmailShouldBeDeliveredInSpecifiedFolderWhenItExistsInUpperCase(@TempDir File temporaryFolder) throws Exception {
         setup(temporaryFolder);
 
-        // create mailbox
         testIMAPClient.sendCommand("CREATE " + TARGETED_MAILBOX_UPPER);
         testIMAPClient.sendCommand("SETACL " + TARGETED_MAILBOX_UPPER + " " + "anyone" + " p");
 
@@ -155,7 +151,6 @@ class SubAddressingTest {
     void subAddressedEmailShouldBeDeliveredInSpecifiedFolderWhenItExistsInLowerCase(@TempDir File temporaryFolder) throws Exception {
         setup(temporaryFolder);
 
-        // create mailbox
         testIMAPClient.sendCommand("CREATE " + TARGETED_MAILBOX_LOWER);
         testIMAPClient.sendCommand("SETACL " + TARGETED_MAILBOX_LOWER + " " + "anyone" + " p");
 
@@ -167,7 +162,6 @@ class SubAddressingTest {
     void subAddressedEmailShouldBeDeliveredInSpecifiedFolderWithCorrectLowerCaseWhenSeveralCasesExist(@TempDir File temporaryFolder) throws Exception {
         setup(temporaryFolder);
 
-        // create mailboxes
         testIMAPClient.sendCommand("CREATE " + TARGETED_MAILBOX_LOWER);
         testIMAPClient.sendCommand("SETACL " + TARGETED_MAILBOX_LOWER + " " + "anyone" + " p");
         testIMAPClient.sendCommand("CREATE " + TARGETED_MAILBOX_UPPER);
@@ -181,7 +175,6 @@ class SubAddressingTest {
     void subAddressedEmailShouldBeDeliveredInSpecifiedFolderWithCorrectUpperCaseWhenSeveralCasesExist(@TempDir File temporaryFolder) throws Exception {
         setup(temporaryFolder);
 
-        // create mailboxes
         testIMAPClient.sendCommand("CREATE " + TARGETED_MAILBOX_LOWER);
         testIMAPClient.sendCommand("SETACL " + TARGETED_MAILBOX_LOWER + " " + "anyone" + " p");
         testIMAPClient.sendCommand("CREATE " + TARGETED_MAILBOX_UPPER);
@@ -195,11 +188,9 @@ class SubAddressingTest {
     void subAddressedEmailShouldBeDeliveredInINBOXWhenSpecifiedFolderExistsWithCorrectCaseButNoRightAndOtherCaseButRight(@TempDir File temporaryFolder) throws Exception {
         setup(temporaryFolder);
 
-        // create mailbox with incorrect case and give posting right
         testIMAPClient.sendCommand("CREATE " + TARGETED_MAILBOX_LOWER);
         testIMAPClient.sendCommand("SETACL " + TARGETED_MAILBOX_LOWER + " " + "anyone" + " p");
 
-        // create mailbox with correct case but don't give posting right
         testIMAPClient.sendCommand("CREATE " + TARGETED_MAILBOX_UPPER);
 
         sendSubAddressedMail(TARGETED_MAILBOX_UPPER);
@@ -212,7 +203,6 @@ class SubAddressingTest {
 
         MailboxId targetMailboxId = jamesServer.getProbe(MailboxProbeImpl.class).createMailbox(MailboxPath.forUser(Username.of(RECIPIENT), TARGETED_MAILBOX_REQUIRING_ENCODING));
 
-        //give posting rights
         jamesServer.getProbe(ACLProbeImpl.class).executeCommand(
                 targetMailboxId,
                 Username.of(RECIPIENT),
@@ -238,10 +228,8 @@ class SubAddressingTest {
     void subAddressedEmailShouldBeDeliveredInINBOXWhenNobodyHasRight(@TempDir File temporaryFolder) throws Exception {
         setup(temporaryFolder);
 
-        // create mailbox
         testIMAPClient.sendCommand("CREATE " + TARGETED_MAILBOX);
 
-        // do not give posting rights
         testIMAPClient.sendCommand("SETACL " + TARGETED_MAILBOX + " " + "anyone" + " -p");
 
         sendSubAddressedMail(TARGETED_MAILBOX);
@@ -254,7 +242,6 @@ class SubAddressingTest {
 
         testIMAPClient.sendCommand("CREATE " + TARGETED_MAILBOX);
 
-        // give posting rights for anyone
         testIMAPClient.sendCommand("SETACL " + TARGETED_MAILBOX + " " + "anyone" + " +p");
 
         sendSubAddressedMail(TARGETED_MAILBOX);

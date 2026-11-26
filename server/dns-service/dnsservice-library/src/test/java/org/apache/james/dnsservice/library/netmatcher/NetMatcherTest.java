@@ -23,15 +23,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.apache.james.dnsservice.api.mock.DNSFixture;
 import org.junit.jupiter.api.Test;
 
-/**
- * Test the NetMatcher class with various IPv4 and IPv6 parameters.
- */
 class NetMatcherTest {
     private static NetMatcher netMatcher;
 
-    /**
-     * Test ability to split expressions even when comma is not followed by a space.
-     */
     @Test
     void testSplitterDoesNotRequireSpaceAfterComma() {
         netMatcher = new NetMatcher("127.0.0.1,192.168.100.14/24,10.*", DNSFixture.DNS_SERVER_IPV4_MOCK);
@@ -39,27 +33,18 @@ class NetMatcherTest {
                 .isEqualTo("[10.0.0.0/255.0.0.0, 127.0.0.1/255.255.255.255, 192.168.100.0/255.255.255.0]");
     }
 
-    /**
-     * Test for IPV4 uniqueness.
-     */
     @Test
     void testIpV4NetworksUniqueness() {
         netMatcher = new NetMatcher(DNSFixture.LOCALHOST_IP_V4_ADDRESSES_DUPLICATE, DNSFixture.DNS_SERVER_IPV4_MOCK);
         assertThat(netMatcher.toString()).isEqualTo("[172.16.0.0/255.255.0.0, 192.168.1.0/255.255.255.0]");
     }
 
-    /**
-     * Test for IPV6 uniqueness.
-     */
     @Test
     void testIpV6NetworksUniqueness() {
         netMatcher = new NetMatcher(DNSFixture.LOCALHOST_IP_V6_ADDRESSES_DUPLICATE, DNSFixture.DNS_SERVER_IPV6_MOCK);
         assertThat(netMatcher.toString()).isEqualTo("[0:0:0:0:0:0:0:1/32768, 2781:db8:1234:0:0:0:0:0/48]");
     }
 
-    /**
-     * Test for IPV4 matcher.
-     */
     @Test
     void testIpV4Matcher() {
 

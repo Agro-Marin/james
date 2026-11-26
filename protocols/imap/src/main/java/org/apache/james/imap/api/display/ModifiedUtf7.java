@@ -26,9 +26,6 @@ import java.nio.charset.CodingErrorAction;
 import com.beetstra.jutf7.CharsetProvider;
 import com.google.common.base.CharMatcher;
 
-/**
- * This class has some methods included which helps to encode/decode modified UTF7
- */
 public class ModifiedUtf7 {
     private static final CharMatcher UNENCODED_CHAR_MATCHER = CharMatcher.isNot('&');
 
@@ -46,8 +43,6 @@ public class ModifiedUtf7 {
             return input;
         }
         try {
-            // Charset::decode would report an unterminated shift sequence as a java.lang.Error, which
-            // callers can hardly handle: decode by hand in order to turn it into a regular exception.
             return X_MODIFIED_UTF_7_CHARSET.newDecoder()
                 .onMalformedInput(CodingErrorAction.REPLACE)
                 .onUnmappableCharacter(CodingErrorAction.REPLACE)

@@ -30,17 +30,6 @@ import org.apache.mailet.base.GenericMatcher;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * <p>
- * Checks if the mail has a permanent remote delivery failure attribute
- * </p>
- *
- * Example:
- *
- * <pre><code>
- * &lt;mailet match=&quot;IsRemoteDeliveryPermanentError&quot; class=&quot;&lt;any-class&gt;&quot;/&gt;
- * </code></pre>
- */
 public class IsRemoteDeliveryPermanentError extends GenericMatcher {
 
     @Override

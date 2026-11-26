@@ -25,14 +25,8 @@ import com.google.common.base.MoreObjects;
 import com.google.common.base.Objects;
 import com.google.common.base.Strings;
 
-/**
- * Simple bean to describe a mailet or a matcher
- */
 public class MailetMatcherDescriptor {
 
-    /**
-     * Enumerates subjects of description
-     */
     public enum Type {
 
         MAILET("mailet"),

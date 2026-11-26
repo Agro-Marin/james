@@ -119,12 +119,6 @@ public interface MailQueue extends Closeable {
             .then();
     }
 
-    /**
-     * Dequeue the next ready-to-process Mail of the queue. This method will
-     * block until a Mail is ready and then process the operation.
-     * Implementations should take care to do some kind of transactions to not
-     * loose any mail on error
-     */
     Publisher<MailQueueItem> deQueue();
 
     /**
@@ -141,9 +135,6 @@ public interface MailQueue extends Closeable {
         }
     }
 
-    /**
-     *
-     */
     interface MailQueueItem {
         enum CompletionStatus {
             SUCCESS,

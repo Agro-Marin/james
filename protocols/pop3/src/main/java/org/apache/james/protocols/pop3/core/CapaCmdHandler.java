@@ -37,9 +37,6 @@ import org.apache.james.util.MDCBuilder;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * This handler is used to handle CAPA commands
- */
 public class CapaCmdHandler extends AbstractPOP3CommandHandler implements ExtensibleHandler, CapaCapability {
     private List<CapaCapability> caps;
     private static final Collection<String> COMMANDS = ImmutableSet.of("CAPA");

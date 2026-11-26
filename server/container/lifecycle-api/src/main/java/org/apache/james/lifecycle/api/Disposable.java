@@ -37,9 +37,6 @@ import org.slf4j.LoggerFactory;
  */
 public interface Disposable {
 
-    /**
-     * Dispose the object
-     */
     void dispose();
 
     abstract class LeakAware<T extends LeakAware.Resource> implements Disposable {
@@ -177,7 +174,7 @@ public interface Disposable {
 
         public void detectLeak() {
             switch (LeakAware.LEVEL) {
-                case NONE: // nothing
+                case NONE:
                     break;
                 case SIMPLE:
                 case ADVANCED: {

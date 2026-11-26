@@ -22,9 +22,6 @@ package org.apache.james.util;
 import com.google.common.base.Preconditions;
 import com.google.common.math.LongMath;
 
-/**
- * This class is an helper for parsing integer input that may contain units.
- */
 public class Size {
 
     public static final String UNKNOWN = "UNKNOWN";
@@ -32,10 +29,6 @@ public class Size {
     public static final long UNKNOWN_VALUE = Long.MIN_VALUE;
     public static final long UNLIMITED_VALUE = -1;
 
-    /**
-     * supported units : B ( 2^0 ), K ( 2^10 ), M ( 2^20 ), G ( 2^30 )
-     * See  RFC822.SIZE
-     */
     public enum Unit {
         NoUnit,
         B,

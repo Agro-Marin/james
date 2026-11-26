@@ -27,5 +27,4 @@ public class DockerRabbitMQSingleton {
         SINGLETON.start();
     }
 
-    // Cleanup will be performed by test container resource reaper
 }

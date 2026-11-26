@@ -125,7 +125,6 @@ public class UsersRepositoryImpl<T extends UsersDAO> implements UsersRepository,
 
     protected void assertDomainPartValid(Username username) throws UsersRepositoryException {
         if (supportVirtualHosting()) {
-            // need a @ in the username
             if (!username.hasDomainPart()) {
                 throw new InvalidUsernameException("Given Username needs to contain a @domainpart");
             } else {
@@ -139,7 +138,6 @@ public class UsersRepositoryImpl<T extends UsersDAO> implements UsersRepository,
                 }
             }
         } else {
-            // @ only allowed when virtualhosting is supported
             if (username.hasDomainPart()) {
                 throw new InvalidUsernameException("Given Username contains a @domainpart but virtualhosting support is disabled");
             }
@@ -148,7 +146,6 @@ public class UsersRepositoryImpl<T extends UsersDAO> implements UsersRepository,
 
     protected Mono<Void> assertDomainPartValidReactive(Username username) {
         if (supportVirtualHosting()) {
-            // need a @ in the username
             if (!username.hasDomainPart()) {
                 return Mono.error(new InvalidUsernameException("Given Username needs to contain a @domainpart"));
             } else {
@@ -164,7 +161,6 @@ public class UsersRepositoryImpl<T extends UsersDAO> implements UsersRepository,
                     });
             }
         } else {
-            // @ only allowed when virtualhosting is supported
             if (username.hasDomainPart()) {
                 return Mono.error(new InvalidUsernameException("Given Username contains a @domainpart but virtualhosting support is disabled"));
             } else {

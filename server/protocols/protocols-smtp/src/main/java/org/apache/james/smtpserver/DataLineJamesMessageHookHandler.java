@@ -58,17 +58,10 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * Handles the calling of JamesMessageHooks
- */
 public class DataLineJamesMessageHookHandler implements DataLineFilter, ExtensibleHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(DataLineJamesMessageHookHandler.class);
     public static final boolean DETECT_SMTP_SMUGGLING = System.getProperty("james.prevent.smtp.smuggling", "true").equals("true");
 
-    /*
-    SMTP smuggling: https://sec-consult.com/blog/detail/smtp-smuggling-spoofing-e-mails-worldwide/
-    Strict CRLF enforcement rationals: https://haraka.github.io/barelf
-     */
     private static void detectSMTPSmuggling(byte[] line) {
         if (DETECT_SMTP_SMUGGLING) {
             if (line.length < 2
@@ -96,8 +89,6 @@ public class DataLineJamesMessageHookHandler implements DataLineFilter, Extensib
             OutputStream out = mmiss.getWritableOutputStream();
             detectSMTPSmuggling(line);
 
-            // 46 is "."
-            // Stream terminated
             if (line.length == 3 && line[0] == 46) {
                 String mailName = mmiss.getSourceId();
                 try (Closeable closeable = SMTPMDCContextFactory.forSession(session).addToContext("mail", mailName).build()) {
@@ -106,7 +97,6 @@ public class DataLineJamesMessageHookHandler implements DataLineFilter, Extensib
 
                     MailImpl mail = createMail(session, mailName);
 
-                    // store mail in the session so we can be sure it get disposed later
                     session.setAttachment(SMTPConstants.MAIL, mail, State.Transaction);
 
                     try {
@@ -118,7 +108,6 @@ public class DataLineJamesMessageHookHandler implements DataLineFilter, Extensib
                         return response;
 
                     } catch (MessagingException e) {
-                        // TODO probably return a temporary problem
                         LOGGER.info("Unexpected error handling DATA stream", e);
                         return new SMTPResponse(SMTPRetCode.LOCAL_ERROR, "Unexpected error handling DATA stream.");
                     } finally {
@@ -127,14 +116,9 @@ public class DataLineJamesMessageHookHandler implements DataLineFilter, Extensib
                     }
                 }
 
-                // DotStuffing.
             } else if (line[0] == 46 && line[1] == 46) {
                 out.write(line, 1, line.length - 1);
-                // Standard write
             } else {
-                // TODO: maybe we should handle the Header/Body recognition here
-                // and if needed let a filter to cache the headers to apply some
-                // transformation before writing them to output.
                 out.write(line);
             }
         } catch (IOException e) {
@@ -188,8 +172,6 @@ public class DataLineJamesMessageHookHandler implements DataLineFilter, Extensib
 
                     SMTPResponse response = AbstractHookableCmdHandler.calcDefaultSMTPResponse(hRes);
 
-                    // if the response is received, stop processing of command
-                    // handlers
                     if (response != null) {
                         return response;
                     }
@@ -198,10 +180,8 @@ public class DataLineJamesMessageHookHandler implements DataLineFilter, Extensib
                 return executeJamesMessageHooks(session, mail);
 
             } finally {
-                // Dispose the mail object and remove it\
                 LifecycleUtil.dispose(mail);
                 mail = null;
-                // do the clean up
                 session.resetState();
             }
         }
@@ -224,8 +204,6 @@ public class DataLineJamesMessageHookHandler implements DataLineFilter, Extensib
 
                 SMTPResponse response = AbstractHookableCmdHandler.calcDefaultSMTPResponse(hRes);
 
-                // if the response is received, stop processing of command
-                // handlers
                 if (response != null) {
                     return response;
                 }

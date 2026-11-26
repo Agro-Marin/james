@@ -29,19 +29,6 @@ import org.apache.mailet.base.GenericMailet;
 
 import com.google.common.base.Preconditions;
 
-/**
- * This Metrics mailet increments a counter on every incoming emails.
- *
- * This counter is accessible via JMX.
- *
- * Example :
- *
- * &lt;mailet match="all" class="MetricsMailet"&gt;
- *     &lt;metricName&gt;relayDenied&lt;/metricName&gt;
- * &lt;/mailet&gt;
- *
- * Will increment a counter relay denied
- */
 public class MetricsMailet extends GenericMailet {
     public static final String METRIC_NAME = "metricName";
 

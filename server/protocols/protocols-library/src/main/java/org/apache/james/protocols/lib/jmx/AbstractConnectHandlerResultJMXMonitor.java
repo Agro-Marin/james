@@ -73,7 +73,6 @@ public abstract class AbstractConnectHandlerResultJMXMonitor<R extends Response,
     @SuppressWarnings("unlikely-arg-type")
     public void wireExtensions(Class<?> interfaceName, List<?> extension) throws WiringException {
         if (interfaceName.equals(ConnectHandler.class)) {
-            // add stats for all hooks
             for (Object anExtension : extension) {
                 ConnectHandler<?> c = (ConnectHandler<?>) anExtension;
                 if (!equals(c)) {
@@ -88,8 +87,5 @@ public abstract class AbstractConnectHandlerResultJMXMonitor<R extends Response,
         }
     }
 
-    /**
-     * Return the default JMXName to use if none is configured
-     */
     protected abstract String getDefaultJMXName();
 }

@@ -114,7 +114,6 @@ public class SimpleMessageSearchIndex implements MessageSearchIndex {
             if (crit instanceof UidCriterion) {
                 return (UidCriterion) crit;
             }
-            // Only an AND narrows what to fetch: under OR the range is one alternative, under NOT the excluded part
             if (crit instanceof ConjunctionCriterion conjunction && conjunction.getType() == SearchQuery.Conjunction.AND) {
                 UidCriterion nested = findConjugatedUidCriterion(conjunction.getCriteria());
                 if (nested != null) {
@@ -214,8 +213,6 @@ public class SimpleMessageSearchIndex implements MessageSearchIndex {
             });
             return hits;
         }
-        // A whole mailbox's content does not fit in memory: each message is matched as it is read and let go, and the
-        // matches are read again with only what sorting needs
         SortedSet<MessageUid> hitUids = new TreeSet<>();
         forEachMessage(mapper, mailbox, ranges, FetchType.FULL, message -> {
             if (matcher.matches(message)) {

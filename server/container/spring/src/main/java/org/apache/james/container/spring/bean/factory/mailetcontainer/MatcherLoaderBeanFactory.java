@@ -42,7 +42,6 @@ public class MatcherLoaderBeanFactory extends AbstractLoaderBeanFactory<Matcher>
 
             final Matcher matcher = load(matchName);
 
-            // init the matcher
             matcher.init(config);
             return matcher;
 

@@ -25,9 +25,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.BooleanNode;
 import com.google.common.base.Preconditions;
 
-/**
- * https://datatracker.ietf.org/doc/html/rfc7662#section-2.2
- */
 public class TokenIntrospectionResponse {
     public static TokenIntrospectionResponse parse(JsonNode json) {
         return new TokenIntrospectionResponse(json);

@@ -138,13 +138,6 @@ public class MailModifier {
             .replaceSubject(mailet.getSubjectPrefix(mail, mailet.getInitParameters().getSubjectPrefix(), originalMail));
     }
 
-    /**
-     * <p>
-     * Sets the "Reply-To:" header of <i>newMail</i> to <i>replyTo</i>.
-     * </p>
-     * If the requested value is <code>SpecialAddress.NULL</code> will remove
-     * the "Reply-To:" header. If the requested value is null does nothing.</p>
-     */
     public void setReplyTo(Optional<MailAddress> optionalReplyTo) throws MessagingException {
         optionalReplyTo.ifPresent(Throwing
             .consumer((ThrowingConsumer<MailAddress>) this::setReplyTo)
@@ -168,11 +161,6 @@ public class MailModifier {
         }
     }
 
-    /**
-     * Sets the "reverse-path" of <i>newMail</i> to <i>reversePath</i>. If the
-     * requested value is <code>SpecialAddress.NULL</code> sets it to "<>". If
-     * the requested value is null does nothing.
-     */
     public void setReversePath(Optional<MailAddress> maybeReversePath) {
         if (maybeReversePath.isPresent()) {
             MailAddress reversePath = maybeReversePath.get();
@@ -190,10 +178,6 @@ public class MailModifier {
         }
     }
 
-    /**
-     * Sets the "In-Reply-To:" header of <i>newMail</i> to the "Message-Id:" of
-     * <i>originalMail</i>, if <i>isReply</i> is true.
-     */
     public void setIsReply(boolean isReply, Mail originalMail) throws MessagingException {
         if (isReply) {
             String messageId = originalMail.getMessage().getMessageID();

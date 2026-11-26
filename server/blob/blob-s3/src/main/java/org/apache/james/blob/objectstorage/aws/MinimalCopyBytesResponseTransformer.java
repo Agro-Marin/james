@@ -53,7 +53,6 @@ public class MinimalCopyBytesResponseTransformer implements AsyncResponseTransfo
 
     public CompletableFuture<ResponseBytes<GetObjectResponse>> prepare() {
         this.cf = new CompletableFuture();
-        // Modifcation: Remove a defensive copy of the buffer upon completion: the caller is now the sole user of the array
         return this.cf.thenApply(arr -> ResponseBytes.fromByteArrayUnsafe(response, arr));
     }
 
@@ -80,7 +79,6 @@ public class MinimalCopyBytesResponseTransformer implements AsyncResponseTransfo
 
     static class BaosSubscriber implements Subscriber<ByteBuffer> {
         private final CompletableFuture<byte[]> resultFuture;
-        // Modification: use a byte array instead of the ByteArrayInputStream and track position
         private final byte[] buffer;
         private int pos = 0;
         private Subscription subscription;
@@ -100,7 +98,6 @@ public class MinimalCopyBytesResponseTransformer implements AsyncResponseTransfo
         }
 
         public void onNext(ByteBuffer byteBuffer) {
-            // Modification: copy the response part in place into the result buffer and track position
             int written = byteBuffer.remaining();
             byteBuffer.get(buffer, pos, written);
             pos += written;

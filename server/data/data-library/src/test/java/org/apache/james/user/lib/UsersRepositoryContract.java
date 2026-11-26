@@ -168,19 +168,14 @@ public interface UsersRepositoryContract {
     interface ReadOnlyContract extends UsersRepositoryContract {
         @Test
         default void countUsersShouldReturnZeroWhenEmptyRepository() throws UsersRepositoryException {
-            //Given
             int expected = 0;
-            //When
             int actual = testee().countUsers();
-            //Then
             assertThat(actual).isEqualTo(expected);
         }
 
         @Test
         default void listShouldReturnEmptyIteratorWhenEmptyRepository(TestSystem testSystem) throws UsersRepositoryException {
-            //When
             Iterator<Username> actual = testee().list();
-            //Then
             assertThat(actual)
                 .toIterable()
                 .isEmpty();
@@ -228,27 +223,21 @@ public interface UsersRepositoryContract {
 
         @Test
         default void countUsersShouldReturnNumberOfUsersWhenNotEmptyRepository(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             List<Username> keys = Arrays.asList(testSystem.user1, testSystem.user2, testSystem.user3);
             for (Username username : keys) {
                 testee().addUser(username, username.asString());
             }
-            //When
             int actual = testee().countUsers();
-            //Then
             assertThat(actual).isEqualTo(keys.size());
         }
 
         @Test
         default void listShouldReturnExactlyUsersInRepository(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             List<Username> keys = Arrays.asList(testSystem.user1, testSystem.user2, testSystem.user3);
             for (Username username : keys) {
                 testee().addUser(username, username.asString());
             }
-            //When
             Iterator<Username> actual = testee().list();
-            //Then
             assertThat(actual)
                 .toIterable()
                 .containsOnly(testSystem.user1, testSystem.user2, testSystem.user3);
@@ -362,9 +351,7 @@ public interface UsersRepositoryContract {
 
         @Test
         default void addUserShouldAddAUserWhenEmptyRepository(TestSystem testSystem) throws UsersRepositoryException {
-            //When
             testee().addUser(testSystem.user2, "password2");
-            //Then
             assertThat(testee().contains(testSystem.user2)).isTrue();
         }
 
@@ -473,164 +460,121 @@ public interface UsersRepositoryContract {
 
         @Test
         default void addUserShouldAddAUserWhenNotEmptyRepository(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.user2, "password2");
-            //When
             testee().addUser(testSystem.user3, "password3");
-            //Then
             assertThat(testee().contains(testSystem.user3)).isTrue();
         }
 
         @Test
         default void addUserShouldThrowWhenSameUsernameWithDifferentCase(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.toUsername("myUsername"), "password");
-            //When
             assertThatThrownBy(() -> testee().addUser(testSystem.toUsername("MyUsername"), "password"))
                 .isInstanceOf(AlreadyExistInUsersRepositoryException.class);
         }
 
         @Test
         default void addUserShouldThrowWhenUserAlreadyPresentInRepository(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.user1, "password");
-            //When
             assertThatThrownBy(() -> testee().addUser(testSystem.user1, "password2"))
                 .isInstanceOf(AlreadyExistInUsersRepositoryException.class);
         }
 
         @Test
         default void getUserByNameShouldReturnAUserWhenContainedInRepository(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.user1, "password");
-            //When
             User actual = testee().getUserByName(testSystem.user1);
-            //Then
             assertThat(actual).isNotNull();
             assertThat(actual.getUserName()).isEqualTo(testSystem.user1);
         }
 
         @Test
         default void getUserByNameShouldReturnUserWhenDifferentCase(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.toUsername("username"), "password");
-            //When
             User actual = testee().getUserByName(testSystem.toUsername("uSERNAMe"));
-            //Then
             assertThat(actual).isNotNull();
             assertThat(actual.getUserName()).isEqualTo(testSystem.user1);
         }
 
         @Test
         default void testShouldReturnUsernameWhenAUserHasACorrectPassword(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.user1, "password");
-            //When
             Optional<Username> loggedInUser = testee().test(testSystem.user1, "password");
-            //Then
             assertThat(loggedInUser).isEqualTo(Optional.of(testSystem.user1));
         }
 
         @Test
         default void testShouldReturnEmptyWhenAUserHasAnIncorrectPassword(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.user1, "password");
-            //When
             Optional<Username> loggedInUser = testee().test(testSystem.user1, "password2");
-            //Then
             assertThat(loggedInUser).isEmpty();
         }
 
         @Test
         default void testShouldReturnEmptyWhenAUserHasAnIncorrectCasePassword(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.user1, "password");
-            //When
             Optional<Username> loggedInUser = testee().test(testSystem.user1, "Password");
-            //Then
             assertThat(loggedInUser).isEmpty();
         }
 
         @Test
         default void testShouldReturnEmptyWhenAUserIsNotInRepository(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.toUsername("username"), "password");
-            //When
             Optional<Username> loggedInUser = testee().test(testSystem.toUsername("username2"), "password");
-            //Then
             assertThat(loggedInUser).isEmpty();
         }
 
         @Test
         default void testShouldReturnUsernameWhenAUserHasAnIncorrectCaseName(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.toUsername("username"), "password");
-            //When
             Optional<Username> loggedInUser = testee().test(testSystem.toUsername("userName"), "password");
-            //Then
             assertThat(loggedInUser).isEqualTo(Optional.of(testSystem.toUsername("userName")));
         }
 
 
         @Test
         default void testShouldReturnEmptyWhenAUserIsRemovedFromRepository(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.user1, "password");
             testee().removeUser(testSystem.user1);
-            //When
             Optional<Username> loggedInUser = testee().test(testSystem.user1, "password");
-            //Then
             assertThat(loggedInUser).isEmpty();
         }
 
         @Test
         default void removeUserShouldRemoveAUserWhenPresentInRepository(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.user1, "password");
-            //When
             testee().removeUser(testSystem.user1);
-            //Then
             assertThat(testee().contains(testSystem.user1)).isFalse();
         }
 
         @Test
         default void updateUserShouldAllowToAuthenticateWithNewPassword(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.user1, "password");
             User user = testee().getUserByName(testSystem.user1);
             user.setPassword("newpass");
-            //When
             testee().updateUser(user);
-            //Then
             assertThat(testee().test(testSystem.user1, "newpass")).isEqualTo(Optional.of(testSystem.user1));
         }
 
         @Test
         default void updateUserShouldNotAllowToAuthenticateWithOldPassword(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.user1, "password");
             User user = testee().getUserByName(testSystem.user1);
             user.setPassword("newpass");
-            //When
             testee().updateUser(user);
-            //Then
             assertThat(testee().test(testSystem.user1, "password")).isEmpty();
         }
 
         @Test
         default void updateUserShouldThrowWhenAUserIsNoMoreInRepository(TestSystem testSystem) throws UsersRepositoryException {
-            //Given
             testee().addUser(testSystem.user1, "password");
             User user = testee().getUserByName(testSystem.user1);
             testee().removeUser(testSystem.user1);
-            //When
             assertThatThrownBy(() -> testee().updateUser(user))
                 .isInstanceOf(UsersRepositoryException.class);
         }
 
         @Test
         default void removeUserShouldThrowWhenUserNotInRepository(TestSystem testSystem) {
-            //When
             assertThatThrownBy(() -> testee().removeUser(testSystem.user1))
                 .isInstanceOf(UsersRepositoryException.class);
         }
@@ -822,7 +766,6 @@ public interface UsersRepositoryContract {
 
         @Test
         default void virtualHostedUsersRepositoryShouldUseFullMailAddressAsUsername() throws Exception {
-            // Some implementations do not support changing virtual hosting value
             Assumptions.assumeTrue(testee().supportVirtualHosting());
 
             assertThat(testee().getUsername(new MailAddress("local@domain"))).isEqualTo(Username.of("local@domain"));
@@ -830,7 +773,6 @@ public interface UsersRepositoryContract {
 
         @Test
         default void virtualHostedUsersRepositoryShouldUseFullMailAddressAsUsernameButStripSubAddressingDetails() throws Exception {
-            // Some implementations do not support changing virtual hosting value
             Assumptions.assumeTrue(testee().supportVirtualHosting());
 
             assertThat(testee().getUsername(new MailAddress("local+details@domain"))).isEqualTo(Username.of("local@domain"));
@@ -838,7 +780,6 @@ public interface UsersRepositoryContract {
 
         @Test
         default void getMailAddressForShouldBeIdentityWhenVirtualHosting() throws Exception {
-            // Some implementations do not support changing virtual hosting value
             Assumptions.assumeTrue(testee().supportVirtualHosting());
 
             String username = "user@domain";
@@ -882,7 +823,6 @@ public interface UsersRepositoryContract {
     interface WithOutVirtualHostingReadOnlyContract extends ReadOnlyContract {
         @Test
         default void nonVirtualHostedUsersRepositoryShouldUseLocalPartAsUsername() throws Exception {
-            // Some implementations do not support changing virtual hosting value
             Assumptions.assumeFalse(testee().supportVirtualHosting());
 
             assertThat(testee().getUsername(new MailAddress("local@domain"))).isEqualTo(Username.of("local"));
@@ -890,7 +830,6 @@ public interface UsersRepositoryContract {
 
         @Test
         default void nonVirtualHostedUsersRepositoryShouldUseLocalPartWithoutSubAddressingDetailsAsUsername() throws Exception {
-            // Some implementations do not support changing virtual hosting value
             Assumptions.assumeFalse(testee().supportVirtualHosting());
 
             assertThat(testee().getUsername(new MailAddress("local+details@domain"))).isEqualTo(Username.of("local"));
@@ -898,7 +837,6 @@ public interface UsersRepositoryContract {
 
         @Test
         default void getMailAddressForShouldAppendDefaultDomainWhenNoVirtualHosting(TestSystem testSystem) throws Exception {
-            // Some implementations do not support changing virtual hosting value
             Assumptions.assumeFalse(testee().supportVirtualHosting());
 
             String username = "user";

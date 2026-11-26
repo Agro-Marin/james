@@ -67,11 +67,8 @@ public class TransferEmailRoutes implements Routes {
 
     public void defineReceiveMailFromWebService(Service service) {
         service.post(BASE_URL, (request, response) -> {
-            //parse MimeMessage from request body
             MimeMessage mimeMessage = new MimeMessage(Session.getDefaultInstance(System.getProperties()), new ByteArrayInputStream(request.bodyAsBytes()));
-            //create MailImpl object from MimeMessage
             MailImpl mail = MailImpl.fromMimeMessage(UUID.randomUUID().toString(), mimeMessage);
-            //Send to queue api for mail processing
             queue.enQueue(mail);
             response.body("");
             response.status(201);

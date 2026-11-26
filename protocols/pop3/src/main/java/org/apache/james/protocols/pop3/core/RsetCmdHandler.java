@@ -39,9 +39,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles RSET command
- */
 public class RsetCmdHandler extends AbstractPOP3CommandHandler {
     private static final Collection<String> COMMANDS = ImmutableSet.of("RSET");
     private static final Logger LOGGER = LoggerFactory.getLogger(RsetCmdHandler.class);
@@ -53,10 +50,6 @@ public class RsetCmdHandler extends AbstractPOP3CommandHandler {
         this.metricFactory = metricFactory;
     }
 
-    /**
-     * Handler method called upon receipt of a RSET command. Calls stat() to
-     * reset the mailbox.
-     */
     @Override
     public Response onCommand(POP3Session session, Request request) {
         return metricFactory.decorateSupplierWithTimerMetric("pop3-rset", () ->
@@ -77,12 +70,6 @@ public class RsetCmdHandler extends AbstractPOP3CommandHandler {
         }
     }
 
-    /**
-     * Implements a "stat". If the handler is currently in a transaction state,
-     * this amounts to a rollback of the mailbox contents to the beginning of
-     * the transaction. This method is also called when first entering the
-     * transaction state to initialize the handler copies of the user inbox.
-     */
     protected void stat(POP3Session session) {
         try {
             List<MessageMetaData> messages = session.getUserMailbox().getMessages();
@@ -90,8 +77,6 @@ public class RsetCmdHandler extends AbstractPOP3CommandHandler {
             session.setAttachment(POP3Session.UID_LIST, messages, State.Transaction);
             session.setAttachment(POP3Session.DELETED_UID_LIST, new ArrayList<>(), State.Transaction);
         } catch (IOException e) {
-            // In the event of an exception being thrown there may or may not be
-            // anything in userMailbox
             LOGGER.error("Unable to STAT mail box ", e);
         }
 

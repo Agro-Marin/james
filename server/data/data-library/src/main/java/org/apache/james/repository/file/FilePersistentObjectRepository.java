@@ -28,10 +28,6 @@ import org.apache.james.repository.api.ObjectRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * This is a simple implementation of persistent object store using object
- * serialization on the file system.
- */
 public class FilePersistentObjectRepository extends AbstractFileRepository implements ObjectRepository {
     private static final Logger LOGGER = LoggerFactory.getLogger(FilePersistentObjectRepository.class);
 

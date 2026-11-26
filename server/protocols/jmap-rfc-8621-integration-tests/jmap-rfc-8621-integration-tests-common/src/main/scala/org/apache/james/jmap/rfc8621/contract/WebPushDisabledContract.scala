@@ -62,7 +62,6 @@ trait WebPushDisabledContract {
     val groups = server.getProbe(classOf[JmapGuiceProbe]).listRegisteredGroups()
 
     assertThat(groups).doesNotContain(PushListenerGroup())
-    // Ensures the above is not vacuously true: other JMAP listeners are registered on that very event bus
     assertThat(groups).contains(MailboxChangeListenerGroup())
   }
 

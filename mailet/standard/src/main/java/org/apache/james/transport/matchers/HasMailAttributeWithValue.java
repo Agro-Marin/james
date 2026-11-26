@@ -69,14 +69,8 @@ import org.apache.mailet.base.GenericMatcher;
  **/
 public class HasMailAttributeWithValue extends GenericMatcher {
 
-    /**
-     * The name of the attribute to match
-     */    
     private AttributeName fieldAttributeName;
 
-    /**
-     * The value of the attribute to match
-     */        
     private String fieldAttributeValue;
     
 

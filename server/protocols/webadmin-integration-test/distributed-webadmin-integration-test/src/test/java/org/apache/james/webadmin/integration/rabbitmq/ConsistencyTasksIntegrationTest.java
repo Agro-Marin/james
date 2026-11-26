@@ -141,7 +141,6 @@ class ConsistencyTasksIntegrationTest {
         .extension(new AwsS3BlobStoreExtension())
         .extension(new RabbitMQExtension())
         .server(configuration -> CassandraRabbitMQJamesServerMain.createServer(configuration)
-            // Enforce a single eventBus retry. Required as Current Quotas are handled by the eventBus.
             .overrideWith(binder -> binder.bind(RetryBackoffConfiguration.class)
                 .toInstance(RetryBackoffConfiguration.FAST))
             .overrideWith(new TestingSessionModule()))
@@ -214,7 +213,6 @@ class ConsistencyTasksIntegrationTest {
 
     @Test
     void shouldSolveMailboxesInconsistency(GuiceJamesServer server) throws Exception {
-        // schema version 6 or higher required to run solve mailbox inconsistencies task
         String upgradeTaskId = with().post(UPGRADE_TO_LATEST_VERSION)
             .jsonPath()
             .get("taskId");
@@ -234,7 +232,6 @@ class ConsistencyTasksIntegrationTest {
                 .login(BOB, BOB_PASSWORD)
                 .create(TEST_MAILBOX);
         } catch (Exception e) {
-            // Error is expected
         }
 
         server.getProbe(TestingSessionProbe.class)
@@ -253,10 +250,6 @@ class ConsistencyTasksIntegrationTest {
             .basePath(TasksRoutes.BASE)
             .get(solveConsistenciesTaskId + "/await");
 
-        // The path registration is the source of truth: the task re-creates the missing mailbox
-        // projection from it rather than dropping the registration, as the mailbox may already hold
-        // messages (keyed by id) that would otherwise become unreachable. The mailbox thus ends up
-        // fully usable - hence selectable, and no longer creatable.
         assertThat(testIMAPClient.sendCommand("SELECT " + TEST_MAILBOX))
             .contains("SELECT completed.");
         assertThatThrownBy(() -> testIMAPClient.create(TEST_MAILBOX))
@@ -264,8 +257,6 @@ class ConsistencyTasksIntegrationTest {
     }
 
     @Tag(Unstable.TAG)
-    // The creation of the initial inconsistency is unstable:
-    // Expecting: 0L to be greater than or equal to: 1L within 10 seconds.
     @Test
     void shouldRecomputeMailboxCounters(GuiceJamesServer server) throws Exception {
         server.getProbe(TestingSessionProbe.class)
@@ -295,7 +286,6 @@ class ConsistencyTasksIntegrationTest {
             .basePath(TasksRoutes.BASE)
             .get(taskId + "/await");
 
-        //Each of the LocalDelivery retries leads to an email being created in BOB mailbox and leading to 4 emails in total
         testIMAPClient.connect(JAMES_SERVER_HOST, server.getProbe(ImapGuiceProbe.class).getImapPort())
             .login(BOB, BOB_PASSWORD)
             .select(MailboxConstants.INBOX);
@@ -310,11 +300,11 @@ class ConsistencyTasksIntegrationTest {
         String updatedQuotaQueryString = "UPDATE quotacurrentvalue SET";
         server.getProbe(TestingSessionProbe.class)
             .getTestingSession().registerScenario(
-                awaitOn(barrier1) // Event bus first execution
+                awaitOn(barrier1)
                     .thenFail()
                     .times(1)
                     .whenQueryStartsWith(updatedQuotaQueryString),
-                awaitOn(barrier2) // scenari for event bus retry
+                awaitOn(barrier2)
                     .thenFail()
                     .times(1)
                     .whenQueryStartsWith(updatedQuotaQueryString));
@@ -327,10 +317,8 @@ class ConsistencyTasksIntegrationTest {
             .select(MailboxConstants.INBOX)
             .awaitMessage(Awaitility.await());
 
-        // Await first execution
         barrier1.awaitCaller();
         barrier1.releaseCaller();
-        // Await event bus retry
         barrier2.awaitCaller();
         barrier2.releaseCaller();
 
@@ -352,7 +340,6 @@ class ConsistencyTasksIntegrationTest {
 
     @Test
     void shouldSolveMessagesInconsistency(GuiceJamesServer server) throws IOException {
-        // schema version 6 or higher required to run solve message inconsistencies task
         String upgradeTaskId = with().post(UPGRADE_TO_LATEST_VERSION)
             .jsonPath()
             .get("taskId");
@@ -362,7 +349,6 @@ class ConsistencyTasksIntegrationTest {
         .then()
             .body("status", is("completed"));
 
-        // Given BOB has a message partially denormalized in message projection
         TestingSessionProbe testingProbe = server.getProbe(TestingSessionProbe.class);
         testingProbe.getTestingSession().registerScenario(fail()
             .forever()
@@ -375,7 +361,6 @@ class ConsistencyTasksIntegrationTest {
             .untilAsserted(() -> assertThat(server.getProbe(MailRepositoryProbeImpl.class)
                 .getRepositoryMailCount(MailRepositoryUrl.from("cassandra://var/mail/error/"))).isEqualTo(1));
 
-        // When we run solveInconsistenciesTask
         testingProbe.getTestingSession().registerScenario(executeNormally()
             .forever()
             .whenQueryStartsWith("UPDATE messageidtable"));
@@ -390,7 +375,6 @@ class ConsistencyTasksIntegrationTest {
             .basePath(TasksRoutes.BASE)
             .get(solveInconsistenciesTaskId + "/await");
 
-        // Then BOB can access this mail in IMAP
         testIMAPClient.connect(JAMES_SERVER_HOST, server.getProbe(ImapGuiceProbe.class).getImapPort())
             .login(BOB, BOB_PASSWORD)
             .select(MailboxConstants.INBOX);
@@ -425,7 +409,6 @@ class ConsistencyTasksIntegrationTest {
 
     @Test
     void solveMailboxesInconsistencyShouldSolveNothingWhenNoInconsistencies(GuiceJamesServer server) throws Exception {
-        // schema version 6 or higher required to run solve mailbox inconsistencies task
         String upgradeTaskId = with().post(UPGRADE_TO_LATEST_VERSION)
             .jsonPath()
             .get("taskId");
@@ -483,7 +466,7 @@ class ConsistencyTasksIntegrationTest {
         Barrier barrier = new Barrier();
         server.getProbe(TestingSessionProbe.class)
             .getTestingSession().registerScenario(
-                awaitOn(barrier) // Event bus first execution
+                awaitOn(barrier)
                     .thenExecuteNormally()
                     .times(1)
                     .whenQueryStartsWith("UPDATE quotacurrentvalue SET"));
@@ -496,7 +479,6 @@ class ConsistencyTasksIntegrationTest {
             .select(MailboxConstants.INBOX)
             .awaitMessage(Awaitility.await());
 
-        // Await first execution
         barrier.awaitCaller();
         barrier.releaseCaller();
 
@@ -518,7 +500,6 @@ class ConsistencyTasksIntegrationTest {
 
     @Test
     void solveMessagesInconsistencyShouldSolveNothingWhenNoInconsistencies(GuiceJamesServer server) throws Exception {
-        // schema version 6 or higher required to run solve mailbox inconsistencies task
         String upgradeTaskId = with().post(UPGRADE_TO_LATEST_VERSION)
             .jsonPath()
             .get("taskId");
@@ -570,7 +551,6 @@ class ConsistencyTasksIntegrationTest {
 
     @Test
     void shouldSolveMessagesDeletedInconsistency(GuiceJamesServer server) throws Exception {
-        // Given a message and a messageDeleted inconsistency
         smtpMessageSender.connect(LOCALHOST_IP, server.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .sendMessageWithHeaders(ALICE.asString(), BOB.asString(), MESSAGE);
 
@@ -584,17 +564,14 @@ class ConsistencyTasksIntegrationTest {
 
         testIMAPClient.setFlagsForAllMessagesInMailbox("\\Deleted");
 
-        // Make sure messageDeleted inconsistency is present
         testingSession.execute("TRUNCATE messagedeleted");
 
-        // When we run solveInconsistenciesTask
         String solveInconsistenciesTaskId = with()
             .queryParam("task", "SolveMessageDeletedInconsistencies")
             .post("/mailboxes")
             .jsonPath()
             .get("taskId");
 
-        // Then task details should be as expected
         with()
             .basePath(TasksRoutes.BASE)
             .get(solveInconsistenciesTaskId + "/await")
@@ -604,7 +581,6 @@ class ConsistencyTasksIntegrationTest {
             .body("additionalInformation.targetFlag", is("DELETED"))
             .body("additionalInformation.processedMailboxEntries", is(1));
 
-        // And messageDeleted inconsistency should be solved
         assertThat(testingSession.execute("SELECT * FROM messageDeleted").getAvailableWithoutFetching())
             .isEqualTo(1);
     }

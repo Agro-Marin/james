@@ -100,9 +100,6 @@ import com.google.common.collect.ImmutableList;
 public abstract class AbstractJPAMailboxMessage implements MailboxMessage {
     private static final String TOSTRING_SEPARATOR = " ";
 
-    /**
-     * Identifies composite key
-     */
     @Embeddable
     public static class MailboxIdUidKey implements Serializable {
 
@@ -111,14 +108,8 @@ public abstract class AbstractJPAMailboxMessage implements MailboxMessage {
         public MailboxIdUidKey() {
         }
 
-        /**
-         * The value for the mailbox field
-         */
         public long mailbox;
 
-        /**
-         * The value for the uid field
-         */
         public long uid;
 
         @Override
@@ -150,90 +141,54 @@ public abstract class AbstractJPAMailboxMessage implements MailboxMessage {
 
     }
 
-    /**
-     * The value for the mailboxId field
-     */
     @Id
     @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.REFRESH, CascadeType.MERGE}, fetch = FetchType.EAGER)
     @Column(name = "MAILBOX_ID", nullable = true)
     private JPAMailbox mailbox;
 
-    /**
-     * The value for the uid field
-     */
     @Id
     @Column(name = "MAIL_UID")
     private long uid;
 
-    /**
-     * The value for the modSeq field
-     */
     @Index
     @Column(name = "MAIL_MODSEQ")
     private long modSeq;
 
-    /**
-     * The value for the internalDate field
-     */
     @Basic(optional = false)
     @Column(name = "MAIL_DATE")
     private Date internalDate;
 
-    /**
-     * The value for the answered field
-     */
     @Basic(optional = false)
     @Column(name = "MAIL_IS_ANSWERED", nullable = false)
     private boolean answered = false;
 
-    /**
-     * The value for the deleted field
-     */
     @Basic(optional = false)
     @Column(name = "MAIL_IS_DELETED", nullable = false)
     @Index
     private boolean deleted = false;
 
-    /**
-     * The value for the draft field
-     */
     @Basic(optional = false)
     @Column(name = "MAIL_IS_DRAFT", nullable = false)
     private boolean draft = false;
 
-    /**
-     * The value for the flagged field
-     */
     @Basic(optional = false)
     @Column(name = "MAIL_IS_FLAGGED", nullable = false)
     private boolean flagged = false;
 
-    /**
-     * The value for the recent field
-     */
     @Basic(optional = false)
     @Column(name = "MAIL_IS_RECENT", nullable = false)
     @Index
     private boolean recent = false;
 
-    /**
-     * The value for the seen field
-     */
     @Basic(optional = false)
     @Column(name = "MAIL_IS_SEEN", nullable = false)
     @Index
     private boolean seen = false;
 
-    /**
-     * The first body octet
-     */
     @Basic(optional = false)
     @Column(name = "MAIL_BODY_START_OCTET", nullable = false)
     private int bodyStartOctet;
 
-    /**
-     * Number of octets in the full document content
-     */
     @Basic(optional = false)
     @Column(name = "MAIL_CONTENT_OCTETS_COUNT", nullable = false)
     private long contentOctets;
@@ -277,8 +232,6 @@ public abstract class AbstractJPAMailboxMessage implements MailboxMessage {
         this.userFlags = new ArrayList<>();
         setFlags(original.createFlags());
 
-        // A copy of a message is recent
-        // See MAILBOX-85
         this.recent = true;
 
         this.contentOctets = original.getFullContentOctets();
@@ -406,9 +359,6 @@ public abstract class AbstractJPAMailboxMessage implements MailboxMessage {
         }
     }
 
-    /**
-     * Utility getter on Mailbox.
-     */
     public JPAMailbox getMailbox() {
         return mailbox;
     }
@@ -424,9 +374,6 @@ public abstract class AbstractJPAMailboxMessage implements MailboxMessage {
             .toArray(String[]::new);
     }
 
-    /**
-     * Utility setter on Mailbox.
-     */
     public void setMailbox(JPAMailbox mailbox) {
         this.mailbox = mailbox;
     }

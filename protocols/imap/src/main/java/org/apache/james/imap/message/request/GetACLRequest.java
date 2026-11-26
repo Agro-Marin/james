@@ -25,9 +25,6 @@ import org.apache.james.imap.message.MailboxName;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * GETACL Request.
- */
 public class GetACLRequest extends AbstractImapRequest {
     private final MailboxName mailboxName;
 

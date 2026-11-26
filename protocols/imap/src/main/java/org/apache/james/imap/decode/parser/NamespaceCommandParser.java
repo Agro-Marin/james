@@ -30,9 +30,6 @@ import org.apache.james.imap.decode.ImapRequestLineReader;
 import org.apache.james.imap.decode.base.AbstractImapCommandParser;
 import org.apache.james.imap.message.request.NamespaceRequest;
 
-/**
- * Parse NAMESPACE commands
- */
 public class NamespaceCommandParser extends AbstractImapCommandParser {
 
     @Inject

@@ -56,11 +56,6 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import io.restassured.RestAssured;
 import reactor.core.publisher.Mono;
 
-/**
- * Regression test for the "Time out executing Postgres query" error reported when running a throttled full re-indexing
- * against the Postgres app: listing mailboxes and messages must not hold a Postgres query open while the messages are
- * slowly re-indexed, otherwise the jOOQ reactive timeout fails the task.
- */
 class PostgresReIndexingIntegrationTest {
     private static class AcceptingMessageSearchIndex extends FakeMessageSearchIndex {
         @Override

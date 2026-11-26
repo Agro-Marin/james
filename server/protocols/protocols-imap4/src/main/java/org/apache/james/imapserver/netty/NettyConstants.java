@@ -27,9 +27,6 @@ import io.netty.util.AttributeKey;
 import reactor.core.Disposable;
 
 
-/**
- * Just some constants which are used with the Netty implementation
- */
 public interface NettyConstants {
     String ZLIB_DECODER = "zlibDecoder";
     String ZLIB_ENCODER = "zlibEncoder";

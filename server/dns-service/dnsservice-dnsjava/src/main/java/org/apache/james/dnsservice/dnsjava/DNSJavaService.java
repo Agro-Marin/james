@@ -61,62 +61,29 @@ import org.xbill.DNS.Type;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * Provides DNS client functionality to services running inside James
- */
 public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable {
     private static final Logger LOGGER = LoggerFactory.getLogger(DNSJavaService.class);
 
     private static final int CACHE_TTL_DISABLE = -1;
 
-    /**
-     * A resolver instance used to retrieve DNS records. This is a reference to
-     * a third party library object.
-     */
     protected Resolver resolver;
 
-    /**
-     * A TTL cache of results received from the DNS server. This is a reference
-     * to a third party library object.
-     */
     protected Cache cache;
 
-    /**
-     * Maximum number of RR to cache.
-     */
     private int maxCacheSize = 50000;
 
     private int negativeCacheTTL;
 
-    /**
-     * Whether the DNS response is required to be authoritative
-     */
     private int dnsCredibility;
 
-    /**
-     * The DNS servers to be used by this service
-     */
     private final List<String> dnsServers = new ArrayList<>();
 
     private final MetricFactory metricFactory;
 
-    /**
-     * The search paths to be used
-     */
     private Name[] searchPaths = null;
 
-    /**
-     * The MX Comparator used in the MX sort.
-     *
-     * RFC 2821 section 5 requires that we sort the MX records by their
-     * preference.
-     */
     private final Comparator<MXRecord> mxComparator = Comparator.comparing(MXRecord::getPriority);
 
-    /**
-     * If true register this service as the default resolver/cache for DNSJava
-     * static calls
-     */
     private boolean setAsDNSJavaDefault;
 
     private String localHostName;
@@ -162,10 +129,8 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
 
         setAsDNSJavaDefault = configuration.getBoolean("setAsDNSJavaDefault", true);
 
-        // Get the DNS servers that this service will use for lookups
         Collections.addAll(dnsServers, configuration.getStringArray("servers.server"));
 
-        // Get the DNS servers that this service will use for lookups
         for (String aSearchPathsConfiguration : configuration.getStringArray("searchpaths.searchpath")) {
             try {
                 sPaths.add(Name.fromString(aSearchPathsConfiguration));
@@ -182,9 +147,6 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
         }
 
         boolean authoritative = configuration.getBoolean("authoritative", false);
-        // TODO: Check to see if the credibility field is being used correctly.
-        // From the
-        // docs I don't think so
         dnsCredibility = authoritative ? Credibility.AUTH_ANSWER : Credibility.NONAUTH_ANSWER;
 
         maxCacheSize = configuration.getInt("maxcachesize", maxCacheSize);
@@ -196,7 +158,6 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
     public void init() throws UnknownHostException {
         LOGGER.debug("DNSService init...");
 
-        // If no DNS servers were configured, default to local host
         if (dnsServers.isEmpty()) {
             try {
                 dnsServers.add(InetAddress.getLocalHost().getHostName());
@@ -205,7 +166,6 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
             }
         }
 
-        // Create the extended resolver...
         final String[] serversArray = dnsServers.toArray(String[]::new);
 
         if (LOGGER.isInfoEnabled()) {
@@ -227,10 +187,6 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
             LOGGER.info("Registered cache, resolver and search paths as DNSJava defaults");
         }
 
-        // Cache the local hostname and local address. This is needed because
-        // the following issues:
-        // JAMES-787
-        // JAMES-302
         InetAddress addr = getLocalHost();
         localCanonicalHostName = addr.getCanonicalHostName();
         localHostName = addr.getHostName();
@@ -269,12 +225,8 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
         for (int i = 0; i < answers.length; i++) {
             mxAnswers[i] = (MXRecord) answers[i];
         }
-        // just sort for now.. This will ensure that mx records with same prio
-        // are in sequence
         Arrays.sort(mxAnswers, mxComparator);
 
-        // now add the mx records to the right list and take care of shuffle
-        // mx records with the same priority
         int currentPrio = -1;
         List<String> samePrio = new ArrayList<>();
         for (int i = 0; i < mxAnswers.length; i++) {
@@ -291,8 +243,6 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
             if (same) {
                 samePrio.add(mxRecord);
             } else {
-                // shuffle entries with same prio
-                // JAMES-913
                 Collections.shuffle(samePrio);
                 servers.addAll(samePrio);
 
@@ -302,8 +252,6 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
             }
 
             if (lastItem) {
-                // shuffle entries with same prio
-                // JAMES-913
                 Collections.shuffle(samePrio);
                 servers.addAll(samePrio);
             }
@@ -321,16 +269,11 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
                 return Collections.unmodifiableCollection(servers);
             }
 
-            // If we found no results, we'll add the original domain name if
-            // it's a valid DNS entry
             LOGGER.info("Couldn't resolve MX records for domain {}. Falling back to A/AAAA resolution instead", hostname);
             try {
                 getByName(hostname);
                 return ImmutableList.of(hostname);
             } catch (UnknownHostException uhe) {
-                // The original domain name is not a valid host,
-                // so we can't add it to the server list. In this
-                // case we return an empty list of servers
                 LOGGER.info("Couldn't resolve IP address for host {}.", hostname, uhe);
                 return ImmutableList.of();
             }
@@ -364,12 +307,9 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
             }
 
         } catch (TextParseException tpe) {
-            // TODO: Figure out how to handle this correctly.
             LOGGER.error("Couldn't parse name {}", namestr, tpe);
             return null;
         } catch (IllegalStateException ise) {
-            // This is okay, because it mimics the original behaviour
-            // TODO find out if it's a bug in DNSJava
             throw new TemporaryResolutionException("DNSService is temporary not reachable", ise);
         }
     }
@@ -384,21 +324,6 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
 
 
 
-    /*
-     * java.net.InetAddress.get[All]ByName(String) allows an IP literal to be
-     * passed, and will recognize it even with a trailing '.'. However,
-     * org.xbill.DNS.Address does not recognize an IP literal with a trailing
-     * '.' character. The problem is that when we lookup an MX record for some
-     * domains, we may find an IP address, which will have had the trailing '.'
-     * appended by the time we get it back from dnsjava. An MX record is not
-     * allowed to have an IP address as the right-hand-side, but there are still
-     * plenty of such records on the Internet. Since java.net.InetAddress can
-     * handle them, for the time being we've decided to support them.
-     * 
-     * These methods are NOT intended for use outside of James, and are NOT
-     * declared by the org.apache.james.services.DNSServer. This is currently a
-     * stopgap measure to be revisited for the next release.
-     */
 
     private static String allowIPLiteral(String host) {
         if ((host.charAt(host.length() - 1) == '.')) {
@@ -416,7 +341,6 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
         String name = allowIPLiteral(host);
 
         try {
-            // Check if its local
             if (name.equalsIgnoreCase(localHostName) || name.equalsIgnoreCase(localCanonicalHostName) || name.equals(localAddress)) {
                 return getLocalHost();
             }
@@ -441,7 +365,6 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
         TimeMetric timeMetric = metricFactory.timer("getAllByName");
         String name = allowIPLiteral(host);
         try {
-            // Check if its local
             if (name.equalsIgnoreCase(localHostName) || name.equalsIgnoreCase(localCanonicalHostName) || name.equals(localAddress)) {
                 return ImmutableList.of(getLocalHost());
             }

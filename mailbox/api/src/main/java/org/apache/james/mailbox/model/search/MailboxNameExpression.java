@@ -20,14 +20,8 @@
 package org.apache.james.mailbox.model.search;
 
 public interface MailboxNameExpression {
-    /**
-     * Use this wildcard to match every char including the hierarchy delimiter
-     */
     char FREEWILDCARD = '*';
 
-    /**
-     * Use this wildcard to match every char except the hierarchy delimiter
-     */
     char LOCALWILDCARD = '%';
 
     /**
@@ -39,11 +33,6 @@ public interface MailboxNameExpression {
      */
     boolean isExpressionMatch(String name);
 
-    /**
-     * Get combined name formed by adding the expression to the base using the
-     * given hierarchy delimiter. Note that the wildcards are retained in the
-     * combined name.
-     */
     String getCombinedName();
 
     /**

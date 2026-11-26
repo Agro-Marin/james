@@ -55,9 +55,6 @@ public class ReceivedDataLineFilter extends SeparatingDataLineFilter {
         return Location.PREFIX;
     }
 
-    /**
-     * Returns the Received header for the message.
-     */
     protected Collection<Header> headers(SMTPSession session) {
         return Collections.singletonList(receivedHeaderGenerator.generateReceivedHeader(session));
     }
@@ -112,9 +109,6 @@ public class ReceivedDataLineFilter extends SeparatingDataLineFilter {
             this.values.add(value);
         }
 
-        /**
-         * Add the value to the header
-         */
         public Header add(String value) {
             values.add(value);
             return this;

@@ -31,9 +31,6 @@ import org.apache.james.imap.decode.ImapRequestLineReader;
 import org.apache.james.imap.decode.base.AbstractImapCommandParser;
 import org.apache.james.imap.message.request.SetQuotaRequest;
 
-/**
- * SETQUOTA command parser
- */
 public class SetQuotaCommandParser extends AbstractImapCommandParser {
 
     @Inject
@@ -45,8 +42,6 @@ public class SetQuotaCommandParser extends AbstractImapCommandParser {
     protected ImapMessage decode(ImapRequestLineReader request, Tag tag, ImapSession session) throws DecodingException {
         final String quotaRoot = request.atom();
         SetQuotaRequest setQuotaRequest = new SetQuotaRequest(tag, quotaRoot);
-        // We now parse resource limit declaration
-        // It has the following shape : (RESOURCE1 1024000) (RESOURCE2 2048000)\n
         request.nextWordChar();
         while (request.nextChar() == '(') {
             request.consume();
@@ -56,8 +51,6 @@ public class SetQuotaCommandParser extends AbstractImapCommandParser {
             request.nextWordChar();
             request.consumeChar(')');
             setQuotaRequest.addResourceLimit(resource, limit);
-            // Consume white spaces
-            // Do not use nextWorldChar as it throws an exception on end of lines
             while (request.nextChar() == ' ') {
                 request.consume();
             }

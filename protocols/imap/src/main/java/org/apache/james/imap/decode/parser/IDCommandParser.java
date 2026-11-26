@@ -34,11 +34,6 @@ import org.apache.james.imap.message.request.IDRequest;
 
 import com.google.common.collect.ImmutableMap;
 
-/**
- * Parses ID commands
- *
- * CF https://www.rfc-editor.org/rfc/rfc2971.html
- */
 public class IDCommandParser extends AbstractImapCommandParser {
 
     @Inject

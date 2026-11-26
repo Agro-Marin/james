@@ -32,9 +32,6 @@ import org.apache.james.user.api.UsersRepository;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMailet;
 
-/**
- * Execute Sieve scripts for incoming emails, and set the result of the execution as attributes of the mail
- */
 public class Sieve extends GenericMailet {
 
     private final UsersRepository usersRepository;

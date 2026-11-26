@@ -37,9 +37,6 @@ import org.slf4j.LoggerFactory;
  */
 public class MailboxCopierManagement implements MailboxCopierManagementMBean {
 
-    /**
-     * The Logger.
-     */
     private static final Logger log = LoggerFactory.getLogger(MailboxCopierManagement.class.getName());
 
     private MailboxCopier copier;

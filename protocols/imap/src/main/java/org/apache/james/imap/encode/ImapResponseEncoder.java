@@ -26,8 +26,5 @@ import org.apache.james.imap.api.ImapMessage;
 public interface ImapResponseEncoder<T extends ImapMessage> {
     Class<T> acceptableMessages();
 
-    /**
-     * Encodes the given message by the mean of the provided composer
-     */
     void encode(T message, ImapResponseComposer composer) throws IOException;
 }

@@ -140,7 +140,6 @@ public class LuceneIndexableDocument {
         doc.add(new LongPoint(SIZE_FIELD, message.getFullContentOctets()));
         doc.add(new NumericDocValuesField(SIZE_FIELD, message.getFullContentOctets()));
 
-        // create a unique key for the document which can be used later on updates to find the document
         doc.add(new StringField(ID_FIELD, message.getMailboxId().serialize().toUpperCase(Locale.US) + "-" + message.getUid().asLong(), Field.Store.YES));
 
         Optional.ofNullable(SearchUtil.getSerializedMessageIdIfSupportedByUnderlyingStorageOrNull(message))
@@ -153,14 +152,12 @@ public class LuceneIndexableDocument {
 
         HeaderCollection headerCollection = mimePartExtracted.getHeaderCollection();
 
-        // index date fields
         indexInternalDateFields(message.getInternalDate(), doc);
         message.getSaveDate().ifPresent(saveDate -> indexSaveDateFields(saveDate, doc));
         headerCollection.getSentDate()
             .or(() -> Optional.ofNullable(message.getInternalDate()).map(date -> date.toInstant().atZone(ZoneOffset.UTC)))
             .ifPresent(sentDate -> indexSentDateFields(sentDate, doc));
 
-        // index header
         headerCollection.getHeaders()
             .forEach(header -> {
                 String headerName = uppercase(header.getHeaderName());
@@ -199,14 +196,12 @@ public class LuceneIndexableDocument {
         doc.add(new TextField(CC_FIELD, uppercase(EMailers.from(headerCollection.getCcAddressSet()).serialize()), Field.Store.YES));
         doc.add(new TextField(BCC_FIELD, uppercase(EMailers.from(headerCollection.getBccAddressSet()).serialize()), Field.Store.YES));
 
-        // index body
         Optional<String> bodyText = mimePartExtracted.locateFirstTextBody().map(SearchUtil::removeGreaterThanCharactersAtBeginningOfLine);
         Optional<String> bodyHtml = mimePartExtracted.locateFirstHtmlBody();
 
         bodyText.or(() -> bodyHtml)
             .ifPresent(bodyContent -> doc.add(new TextField(BODY_FIELD, bodyContent, Field.Store.YES)));
 
-        // index attachment
         mimePartExtracted.getAttachmentsStream().forEach(attachmentFields -> {
             attachmentFields.getTextualBody().ifPresent(textualBody -> doc.add(new TextField(ATTACHMENT_TEXT_CONTENT_FIELD, textualBody, Field.Store.YES)));
             attachmentFields.getFileName().ifPresent(fileName -> doc.add(new StringField(ATTACHMENT_FILE_NAME_FIELD, uppercase(fileName), Field.Store.YES)));
@@ -241,7 +236,6 @@ public class LuceneIndexableDocument {
         Arrays.stream(messageFlags.getUserFlags())
             .forEach(userFlag -> doc.add(new StringField(FLAGS_FIELD, lowercase(userFlag), Field.Store.YES)));
 
-        // if no flags are there we just use a empty field
         if (messageFlags.getSystemFlags().length == 0 && messageFlags.getUserFlags().length == 0) {
             doc.add(new StringField(FLAGS_FIELD, "", Field.Store.NO));
         }
@@ -273,7 +267,6 @@ public class LuceneIndexableDocument {
     }
 
     private static void indexSentDateFields(ZonedDateTime sentDateTime, Document doc) {
-        // RFC 3501 SENTBEFORE/SENTON/SENTSINCE: a day is the header's own date, disregarding time and timezone
         Date ownDate = Date.from(sentDateTime.toLocalDateTime().toInstant(ZoneOffset.UTC));
         Date sentDate = Date.from(sentDateTime.toInstant());
         doc.add(new StringField(SENT_DATE_FIELD_YEAR_RESOLUTION, DateTools.dateToString(ownDate, DateTools.Resolution.YEAR), Field.Store.NO));

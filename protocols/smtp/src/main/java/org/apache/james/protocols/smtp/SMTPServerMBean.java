@@ -19,9 +19,6 @@
 
 package org.apache.james.protocols.smtp;
 
-/**
- * An interface to expose James management functionality through JMX.
- */
 public interface SMTPServerMBean {
     /**
     * Returns flag indicating it this service is enabled 

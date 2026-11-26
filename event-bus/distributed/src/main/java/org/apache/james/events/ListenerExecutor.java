@@ -32,8 +32,6 @@ import org.apache.james.util.ReactorUtils;
 import reactor.core.publisher.Mono;
 
 class ListenerExecutor {
-    // JAMES-3955 RabbitMQ handles timeout by closing channels thus
-    // causing event consumption to halt. We thus need to handle timeout beforehand.
     private static final Duration TIMEOUT = Duration.ofMinutes(10);
 
     private final MetricFactory metricFactory;

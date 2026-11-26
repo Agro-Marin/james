@@ -64,12 +64,10 @@ public class S3ClientFactory implements Startable, Closeable {
 
         @Override
         public void checkClientTrusted(X509Certificate[] chain, String authType) {
-            // Always trust
         }
 
         @Override
         public void checkServerTrusted(X509Certificate[] chain, String authType) {
-            // Always trust
         }
     };
 
@@ -152,7 +150,7 @@ public class S3ClientFactory implements Startable, Closeable {
 
     private KeyStore loadTrustStore(AwsS3AuthConfiguration configuration) {
         if (configuration.getTrustStorePath().isEmpty()) {
-            return null; // use java default truststore
+            return null;
         }
         try (FileInputStream trustStoreStream = new FileInputStream(configuration.getTrustStorePath().get())) {
             char[] secret = configuration.getTrustStoreSecret().map(String::toCharArray).orElse(null);

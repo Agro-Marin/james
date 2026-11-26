@@ -26,17 +26,9 @@ import org.apache.mailet.base.GenericMailet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * A simple in memory counter.  Designed to count messages sent to this recipient
- * for debugging purposes.
- *
- */
 public class Counter extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(Counter.class);
 
-    /**
-     * The number of mails processed by this mailet
-     */
     int counter = 0;
 
     /**

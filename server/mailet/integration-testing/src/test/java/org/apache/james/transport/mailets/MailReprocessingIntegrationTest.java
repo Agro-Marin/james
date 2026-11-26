@@ -106,7 +106,6 @@ class MailReprocessingIntegrationTest {
 
     @Test
     void reprocessingShouldAllowToTargetASpecificProcessor() throws Exception {
-        // Given an incoming email
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(FROM, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -117,10 +116,8 @@ class MailReprocessingIntegrationTest {
                     .setText("match me"))
                 .sender(FROM)
                 .recipient(RECIPIENT));
-        // Being stored in MailRepository B
         awaitAtMostOneMinute.until(() -> containsExactlyOneMail(REPOSITORY_B));
 
-        // When I reprocess it
         given()
             .spec(specification)
             .param("action", "reprocess")
@@ -128,14 +125,12 @@ class MailReprocessingIntegrationTest {
             .param("processor", TRANSPORT_PROCESSOR)
         .patch("/mailRepositories/" + REPOSITORY_B.getPath().urlEncoded() + "/mails");
 
-        // Then I can move it to repository A
         awaitAtMostOneMinute.until(() -> containsExactlyOneMail(REPOSITORY_A));
         assertThat(containsExactlyOneMail(REPOSITORY_A)).isTrue();
     }
 
     @Test
     void reprocessingShouldPreserveStateWhenProcessorIsNotSpecified() throws Exception {
-        // Given an incoming email
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(FROM, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -146,10 +141,8 @@ class MailReprocessingIntegrationTest {
                     .setText("match me"))
                 .sender(FROM)
                 .recipient(RECIPIENT));
-        // Being stored in MailRepository B
         awaitAtMostOneMinute.until(() -> containsExactlyOneMail(REPOSITORY_B));
 
-        // I reprocess it
         given()
             .spec(specification)
             .param("action", "reprocess")
@@ -157,10 +150,8 @@ class MailReprocessingIntegrationTest {
             .param("processor", TRANSPORT_PROCESSOR)
         .patch("/mailRepositories/" + REPOSITORY_B.getPath().urlEncoded() + "/mails");
 
-        // I can move it to repository A
         awaitAtMostOneMinute.until(() -> containsExactlyOneMail(REPOSITORY_A));
 
-        // When I reprocess it without target processor
         String taskId = given()
             .spec(specification)
             .param("action", "reprocess")
@@ -173,14 +164,12 @@ class MailReprocessingIntegrationTest {
             .spec(specification)
             .get("/tasks/" + taskId + "/await");
 
-        // It then is processed by the transport processor again
         awaitAtMostOneMinute.until(() -> containsExactlyOneMail(REPOSITORY_A));
         assertThat(containsExactlyOneMail(REPOSITORY_A)).isTrue();
     }
 
     @Test
     void reprocessingShouldProcessAsErrorWhenUnknownMailProcessor() throws Exception {
-        // Given an incoming email
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(FROM, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -191,10 +180,8 @@ class MailReprocessingIntegrationTest {
                     .setText("match me"))
                 .sender(FROM)
                 .recipient(RECIPIENT));
-        // Being stored in MailRepository B
         awaitAtMostOneMinute.until(() -> containsExactlyOneMail(REPOSITORY_B));
 
-        // When I reprocess it
         given()
             .spec(specification)
             .param("action", "reprocess")
@@ -202,7 +189,6 @@ class MailReprocessingIntegrationTest {
             .param("processor", "unknown")
             .patch("/mailRepositories/" + REPOSITORY_B.getPath().urlEncoded() + "/mails");
 
-        // Then I can move it to repository A
         awaitAtMostOneMinute.until(() -> containsExactlyOneMail(ERROR_REPOSITORY));
         assertThat(containsExactlyOneMail(ERROR_REPOSITORY)).isTrue();
     }

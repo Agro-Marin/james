@@ -30,9 +30,6 @@ import com.google.common.collect.ImmutableList;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Simplest implementation for ManageableDomainList
- */
 public class SimpleDomainList implements DomainList {
 
     private final List<Domain> domains = new LinkedList<>();

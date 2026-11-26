@@ -27,10 +27,6 @@ import org.apache.commons.io.IOUtils;
 import org.apache.james.imap.encode.ImapResponseWriter;
 import org.apache.james.imap.message.Literal;
 
-/**
- * Class providing methods to send response messages from the server to the
- * client.
- */
 public class OutputStreamImapResponseWriter implements ImapResponseWriter {
     @FunctionalInterface
     interface FlushCallback {

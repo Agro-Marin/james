@@ -24,9 +24,6 @@ import java.util.List;
 
 import org.apache.james.protocols.api.AbstractResponse;
 
-/**
- * Contains an SMTP result
- */
 public class SMTPResponse extends AbstractResponse {
     /**
      * Construct a new SMTPResponse. The given code and description can not be null, if null an IllegalArgumentException

@@ -73,10 +73,6 @@ public class MimeMessageUtils {
         return Optional.ofNullable(newSubject).orElse(originalSubject);
     }
 
-    /**
-     * Utility method for obtaining a string representation of a Message's
-     * headers
-     */
     public String getMessageHeaders() throws MessagingException {
         Enumeration<String> heads = message.getAllHeaderLines();
         StringBuilder headBuffer = new StringBuilder(1024);

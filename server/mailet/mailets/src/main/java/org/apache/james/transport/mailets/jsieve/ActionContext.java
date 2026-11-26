@@ -25,9 +25,6 @@ import jakarta.mail.MessagingException;
 import org.apache.james.core.MailAddress;
 import org.apache.mailet.Mail;
 
-/**
- * Provides context for action execution.
- */
 public interface ActionContext {
 
     /**

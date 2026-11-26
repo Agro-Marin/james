@@ -112,7 +112,6 @@ public class MimeMessageStore {
                             try {
                                 int size = message.getSize();
                                 if (size < 0) {
-                                    // Size is unknown: we need to compute it
                                     CountingOutputStream countingOutputStream = new CountingOutputStream(OutputStream.nullOutputStream());
                                     openStream().transferTo(countingOutputStream);
                                     return countingOutputStream.getCount();

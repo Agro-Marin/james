@@ -35,20 +35,12 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 
-/**
- * <code>SieveRepository</code>
- */
 public interface SieveRepository extends SieveQuotaRepository {
 
     ScriptName NO_SCRIPT_NAME = new ScriptName("");
 
     void haveSpace(Username username, ScriptName name, long size) throws QuotaExceededException, StorageException;
     
-    /**
-     * PutScript.
-     *
-     * <p><strong>Note:</strong> It is the responsibility of the caller to validate the script to be put.
-     */
     void putScript(Username username, ScriptName name, ScriptContent content) throws StorageException, QuotaExceededException;
     
     List<ScriptSummary> listScripts(Username username) throws StorageException;

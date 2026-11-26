@@ -44,17 +44,6 @@
             on the fly encryption/decryption.
             </p>
         </section>
-<!-- 
-        <section name="Installation">
-        </section>
-
-        <section name="Mailbox JPA Classes">
-            <subsection name="Managers">
-Image is no more in line with trunk
-      <p><img src="images/uml/org-apache-james-mailbox-jpa-managers.png"/></p>
-            </subsection>
-        </section>
--->
     </body>
 
 </document>

@@ -51,14 +51,14 @@ public interface DomainListContract {
         domainList().addDomain(DOMAIN_4);
         domainList().addDomain(DOMAIN_5);
         assertThat(domainList().getDomains()).containsOnly(DOMAIN_3, DOMAIN_4, DOMAIN_5,
-            Domain.LOCALHOST /*default domain*/);
+            Domain.LOCALHOST );
     }
 
     @Test
     default void domainsShouldBeListedInLowerCase() throws DomainListException {
         domainList().addDomain(DOMAIN_UPPER_5);
         assertThat(domainList().getDomains()).containsOnly(DOMAIN_5,
-            Domain.LOCALHOST /*default domain*/);
+            Domain.LOCALHOST );
     }
 
     @Test
@@ -75,14 +75,14 @@ public interface DomainListContract {
 
     @Test
     default void listDomainsShouldReturnNullWhenThereIsNoDomains() throws DomainListException {
-        assertThat(domainList().getDomains()).containsOnly(Domain.LOCALHOST /*default domain*/);
+        assertThat(domainList().getDomains()).containsOnly(Domain.LOCALHOST );
     }
 
     @Test
     default void testAddRemoveContainsSameDomain() throws DomainListException {
         domainList().addDomain(DOMAIN_1);
         domainList().removeDomain(DOMAIN_1);
-        assertThat(domainList().getDomains()).containsOnly(Domain.LOCALHOST /*default domain*/);
+        assertThat(domainList().getDomains()).containsOnly(Domain.LOCALHOST );
     }
 
     @Test
@@ -105,7 +105,7 @@ public interface DomainListContract {
             LOGGER.info("Ignored error", e);
         }
         assertThat(domainList().getDomains()).containsOnly(DOMAIN_1,
-            Domain.LOCALHOST /*default domain*/);
+            Domain.LOCALHOST );
     }
 
     @Test
@@ -151,9 +151,6 @@ public interface DomainListContract {
             .isInstanceOf(DomainListException.class);
     }
 
-    /**
-     * Return a fake DNSServer.
-     */
     default DNSService getDNSServer(final String hostName) throws UnknownHostException {
         return new InMemoryDNSService()
             .registerMxRecord(hostName, "127.0.0.1")

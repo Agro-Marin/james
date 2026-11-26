@@ -128,9 +128,6 @@ public interface MailboxEvents {
 
     }
 
-    /**
-     * A mailbox event.
-     */
     abstract class MailboxEvent implements Event {
         protected final MailboxPath path;
         protected final MailboxId mailboxId;
@@ -191,9 +188,6 @@ public interface MailboxEvents {
         }
     }
 
-    /**
-     * Indicates that mailbox has been deleted.
-     */
     class MailboxDeletion extends MailboxEvent {
         private final MailboxACL mailboxACL;
         private final QuotaRoot quotaRoot;
@@ -254,9 +248,6 @@ public interface MailboxEvents {
         }
     }
 
-    /**
-     * Indicates that a mailbox has been Added.
-     */
     class MailboxAdded extends MailboxEvent {
 
         public MailboxAdded(MailboxSession.SessionId sessionId, Username username, MailboxPath path, MailboxId mailboxId, EventId eventId) {
@@ -288,9 +279,6 @@ public interface MailboxEvents {
         }
     }
 
-    /**
-     * Indicates that a mailbox has been renamed.
-     */
     class MailboxRenamed extends MailboxEvent {
         private final MailboxPath newPath;
 
@@ -335,9 +323,6 @@ public interface MailboxEvents {
     }
 
 
-    /**
-     * A mailbox event related to updated ACL
-     */
     class MailboxACLUpdated extends MailboxEvent {
         private final ACLDiff aclDiff;
 
@@ -377,9 +362,6 @@ public interface MailboxEvents {
 
     }
 
-    /**
-     * A mailbox event related to a message.
-     */
     abstract class MessageEvent extends MailboxEvent {
 
         public MessageEvent(MailboxSession.SessionId sessionId, Username username, MailboxPath path, MailboxId mailboxId, EventId eventId) {
@@ -482,9 +464,6 @@ public interface MailboxEvents {
         }
     }
 
-    /**
-     * A mailbox event related to updated flags
-     */
     class FlagsUpdated extends MessageEvent {
         private final List<UpdatedFlags> updatedFlags;
 
@@ -558,9 +537,6 @@ public interface MailboxEvents {
         }
     }
 
-    /**
-     * A mailbox event related to added message
-     */
     class Added extends MetaDataHoldingEvent {
         public static boolean IS_DELIVERY = true;
         public static boolean IS_APPENDED = true;

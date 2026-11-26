@@ -1,5 +1,4 @@
 #!/bin/sh -e
-#
 
 printUsage() {
    echo "Usage : "
@@ -33,11 +32,9 @@ if [ -z "$SHA1" ]; then
    SHA1=master
 fi
 
-# Sources retrieval
 git clone $ORIGIN/.
 git checkout $SHA1
 
-# Compilation /james-project/src/jekyll/_site
 
 jekyll build --source src/homepage --destination $DESTINATION
 

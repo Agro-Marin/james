@@ -35,7 +35,6 @@ class PushSubscriptionKeysTest {
   private val publicKey: ECPublicKey = keyPair.getPublic.asInstanceOf[ECPublicKey]
   private val authSecret: Array[Byte] = "secret123secret1".getBytes(StandardCharsets.UTF_8)
   private val auth: String = Base64.getUrlEncoder.withoutPadding().encodeToString(authSecret)
-  // RFC 8291: what `PushSubscription.getKey("p256dh")` gives in a browser
   private val uncompressedPoint: Array[Byte] = EllipticCurves.pointEncode(CurveType.NIST_P256, PointFormatType.UNCOMPRESSED, publicKey.getW)
 
   private def decrypt(encrypted: Array[Byte]): String =

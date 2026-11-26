@@ -114,8 +114,6 @@ public class IMAPServerModule extends AbstractModule {
         bind(UnpooledStatusResponseFactory.class).in(Scopes.SINGLETON);
         bind(StatusResponseFactory.class).to(UnpooledStatusResponseFactory.class);
 
-        // Keep CapabilityProcessor, AuthenticateProcessor and EnableProcessor unscoped: IMAP suite loading configures
-        // their SASL mechanisms and capability links from each server configuration.
         bind(CapabilityProcessor.class);
         bind(AuthenticateProcessor.class);
         bind(EnableProcessor.class);

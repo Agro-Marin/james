@@ -25,9 +25,6 @@ import org.apache.mailet.MailetConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Simply logs a message.
- */
 public class HelloWorldMailet implements Mailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(HelloWorldMailet.class);
 

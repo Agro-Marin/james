@@ -23,9 +23,6 @@ import java.util.Optional;
 
 import org.apache.james.core.Username;
 
-/**
- * Protocol-neutral SASL failure with enough metadata for protocol-specific response mapping and audit logging.
- */
 public record SaslFailure(Type type,
                           Optional<Username> authenticationId,
                           Optional<Username> authorizationId,

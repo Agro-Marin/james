@@ -25,10 +25,6 @@ import com.github.fge.lambdas.Throwing;
 
 import reactor.core.publisher.Mono;
 
-/**
- *
- * Run Transaction and handle begin, commit and rollback in the right order
- */
 public abstract class TransactionalMapper implements Mapper {
 
     @Override
@@ -52,19 +48,10 @@ public abstract class TransactionalMapper implements Mapper {
             .doOnError(MailboxException.class, Throwing.consumer(e -> rollback()).sneakyThrow());
     }
 
-    /**
-     * Begin transaction
-     */
     protected abstract void begin() throws MailboxException;
 
-    /**
-     * Commit transaction
-     */
     protected abstract void commit() throws MailboxException;
     
-    /**
-     * Rollback transaction
-     */
     protected abstract void rollback() throws MailboxException;
 
 }

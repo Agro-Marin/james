@@ -46,7 +46,6 @@ import reactor.core.publisher.Flux;
 class ReadOnlyLDAPUsersDAOPaginationTest {
     static final String BASE_DN = "dc=james,dc=org";
     static final String PEOPLE_DN = "ou=people," + BASE_DN;
-    // More users than the server size limit, so that listing them can not rely on a single search
     static final List<Username> JAMES_USERS = IntStream.range(0, 560)
         .mapToObj(i -> Username.of(String.format("user%03d@james.org", i)))
         .collect(ImmutableList.toImmutableList());
@@ -55,7 +54,6 @@ class ReadOnlyLDAPUsersDAOPaginationTest {
         .collect(ImmutableList.toImmutableList());
     static final List<Username> ALL_USERS = Stream.concat(OTHER_USERS.stream(), JAMES_USERS.stream())
         .collect(ImmutableList.toImmutableList());
-    // Matches the OpenLDAP default size limit
     static final int SERVER_SIZE_LIMIT = 500;
 
     InMemoryDirectoryServer ldapServer;
@@ -126,7 +124,6 @@ class ReadOnlyLDAPUsersDAOPaginationTest {
 
     @Test
     void shouldSupportAnAnchorNotInTheDirectory() {
-        // "user0505@" sorts before "user050@" as '5' < '@'
         assertThat(search(ImmutableList.of(), Optional.of(Username.of("user0505@james.org")), Optional.of(2)))
             .containsExactly(Username.of("user050@james.org"), Username.of("user051@james.org"));
     }

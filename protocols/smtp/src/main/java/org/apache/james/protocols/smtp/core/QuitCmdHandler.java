@@ -36,15 +36,9 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles QUIT command
- */
 public class QuitCmdHandler extends AbstractHookableCmdHandler<QuitHook> {
     private static final Logger LOGGER = LoggerFactory.getLogger(QuitCmdHandler.class);
 
-    /**
-     * The name of the command handled by the command handler
-     */
     private static final Collection<String> COMMANDS = ImmutableSet.of("QUIT");
 
     private static final Response SYNTAX_ERROR;

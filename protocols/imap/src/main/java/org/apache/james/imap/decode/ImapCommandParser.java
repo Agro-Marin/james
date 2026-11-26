@@ -23,14 +23,6 @@ import org.apache.james.imap.api.ImapMessage;
 import org.apache.james.imap.api.Tag;
 import org.apache.james.imap.api.process.ImapSession;
 
-/**
- * <p>
- * Parses IMAP request into a command message.
- * </p>
- * <p>
- * <strong>Note:</strong> this is a transitional API and is liable to change.
- * </p>
- */
 public interface ImapCommandParser {
     /**
      * Parses IMAP request. TODO: consider error handling

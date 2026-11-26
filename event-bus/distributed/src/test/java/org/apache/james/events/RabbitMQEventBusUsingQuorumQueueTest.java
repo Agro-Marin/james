@@ -99,7 +99,6 @@ class RabbitMQEventBusUsingQuorumQueueTest implements GroupContract.SingleEventB
                 .delete(TEST_NAMING_STRATEGY.deadLetterQueue())
                 .block();
         } catch (Exception ignored) {
-            // exception while cleaning up data after a test -> force a RabbitMQ self clean up
             rabbitMQExtension.getRabbitMQ().reset();
         }
     }

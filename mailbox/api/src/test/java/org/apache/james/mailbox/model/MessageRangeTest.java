@@ -50,7 +50,6 @@ class MessageRangeTest {
         assertThat(ranges).containsExactly(MessageUid.of(1).toRange());
     }
     
-    // Test for MAILBOX-56
     @Test
     void testTwoSeqUidToRange() {
         List<MessageRange> ranges = MessageRange.toRanges(Arrays.asList(MessageUid.of(1L), MessageUid.of(2L)));

@@ -60,26 +60,11 @@ import org.slf4j.LoggerFactory;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 
-/**
- * <p>
- * Class <code>SieveMailAdapter</code> implements a <code>MailAdapter</code>
- * for use in a Mailet environment.
- * </p>
- */
 public class SieveMailAdapter implements MailAdapter, EnvelopeAccessors, ActionContext {
     private static final Logger LOGGER = LoggerFactory.getLogger(SieveMailAdapter.class);
 
-    /**
-     * The Mail being adapted.
-     */
     private Mail fieldMail;
-    /**
-     * The MailetContext.
-     */
     private MailetContext fieldMailetContext;
-    /**
-     * List of Actions to perform.
-     */
     private List<Action> fieldActions;
     
     private final ActionDispatcher dispatcher;
@@ -170,9 +155,6 @@ public class SieveMailAdapter implements MailAdapter, EnvelopeAccessors, ActionC
         fieldActions = actions;
     }
     
-    /**
-     * Updates the actions.
-     */
     protected void updateActions() {
         setActions(computeActions());
     }

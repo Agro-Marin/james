@@ -18,40 +18,16 @@
  ****************************************************************/
 package org.apache.james.imap.api.message.request;
 
-/**
- * Represent ESEARCH result options. See RFC4731 and RFC5182
- *
- */
 public enum SearchResultOption {
-    /**
-     * Return all matched message uids formatted as sequence-set
-     */
     ALL,
     
-    /**
-     * Return the minimum uid matched 
-     */
     MIN,
     
-    /**
-     * Return the maximum uid matched
-     */
     MAX,
     
-    /**
-     * Return the count of matched messages
-     */
     COUNT,
     
-    /**
-     * Save the last ESEARCH returned sequence-set's. 
-     * 
-     * See RFC5182 2.4. Interaction with ESEARCH Extension
-     */
     SAVE,
 
-    /**
-     * See RFC-9394
-     */
     PARTIAL
 }

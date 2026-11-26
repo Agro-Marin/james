@@ -36,17 +36,11 @@ public abstract class AbstractImapRequest implements ImapRequest {
         this.command = command;
     }
 
-    /**
-     * Gets the IMAP command whose execution is requested by the client.
-     */
     @Override
     public final ImapCommand getCommand() {
         return command;
     }
 
-    /**
-     * Gets the prefix tag identifying this request.
-     */
     @Override
     public final Tag getTag() {
         return tag;

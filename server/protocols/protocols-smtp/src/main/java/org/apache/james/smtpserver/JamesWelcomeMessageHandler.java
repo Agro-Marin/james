@@ -21,14 +21,8 @@ package org.apache.james.smtpserver;
 
 import org.apache.james.protocols.smtp.core.WelcomeMessageHandler;
 
-/**
- * This ConnectHandler print the greeting on connecting
- */
 public class JamesWelcomeMessageHandler extends WelcomeMessageHandler {
 
-    /**
-     * SMTP Server identification string used in SMTP headers
-     */
     private static final String SERVICE_TYPE = "JAMES SMTP Server";
 
     @Override

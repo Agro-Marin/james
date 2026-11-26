@@ -39,7 +39,6 @@ public class SMTPStartTlsResponse extends SMTPResponse implements StartTlsRespon
      */
     @Override
     public Response immutable() {
-        // We need to override this and return a StartTlsResponse. See ROTOCOLS-89
         return new StartTlsResponse() {
             
             @Override

@@ -1,10 +1,6 @@
-# Run James
-#
-# VERSION	1.0
 
 FROM apache/james:jpa-latest
 
-# Install git
 RUN apt-get update
 RUN apt-get install -y git openssl
 

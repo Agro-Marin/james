@@ -24,15 +24,8 @@ import jakarta.mail.MessagingException;
 import jakarta.mail.internet.ContentType;
 import jakarta.mail.internet.MimeMultipart;
 
-/**
- * Class <code>MimeMultipartReport</code> implements JavaMail support
- * for a MIME type of MimeMultipart with a subtype of report.
- */
 public class MimeMultipartReport extends MimeMultipart {
 
-    /**
-     * Default constructor
-     */
     public MimeMultipartReport() {
         this("report");
     }

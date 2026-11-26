@@ -74,7 +74,6 @@ class BlobStoreConfigurationTest {
         configuration.addProperty("implementation", "s3");
         configuration.addProperty("deduplication.enable", false);
         configuration.addProperty("encryption.aes.enable", true);
-        // Hex.encode("salty".getBytes(StandardCharsets.UTF_8))
         configuration.addProperty("encryption.aes.salt", "73616c7479");
         FakePropertiesProvider propertyProvider = FakePropertiesProvider.builder()
             .register(ConfigurationComponent.NAME, configuration)
@@ -141,7 +140,6 @@ class BlobStoreConfigurationTest {
         configuration.addProperty("deduplication.enable", false);
         configuration.addProperty("encryption.aes.enable", true);
         configuration.addProperty("encryption.aes.password", "myPass");
-        // Hex.encode("salty".getBytes(StandardCharsets.UTF_8))
         configuration.addProperty("encryption.aes.salt", "73616c7479");
         FakePropertiesProvider propertyProvider = FakePropertiesProvider.builder()
             .register(ConfigurationComponent.NAME, configuration)

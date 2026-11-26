@@ -53,10 +53,6 @@ import com.google.common.collect.Multimap;
 
 import reactor.core.publisher.Mono;
 
-/**
- * All implementations of the DomainList interface should extends this abstract
- * class
- */
 public abstract class AbstractDomainList implements DomainList, Configurable {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractDomainList.class);
 

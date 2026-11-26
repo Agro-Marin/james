@@ -58,10 +58,6 @@ import org.mockito.stubbing.Answer;
 
 import reactor.core.publisher.Mono;
 
-/**
- * GetACLProcessor Test.
- * 
- */
 class GetACLProcessorTest {
 
     private static final MailboxName MAILBOX_NAME = new MailboxName(ImapConstants.INBOX_NAME);

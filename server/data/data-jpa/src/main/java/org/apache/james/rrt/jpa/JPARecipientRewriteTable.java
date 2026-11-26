@@ -49,21 +49,11 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.base.Preconditions;
 
-/**
- * Class responsible to implement the Virtual User Table in database with JPA
- * access.
- */
 public class JPARecipientRewriteTable extends AbstractRecipientRewriteTable {
     private static final Logger LOGGER = LoggerFactory.getLogger(JPARecipientRewriteTable.class);
 
-    /**
-     * The entity manager to access the database.
-     */
     private EntityManagerFactory entityManagerFactory;
 
-    /**
-     * Set the entity manager to use.
-     */
     @Inject
     @PersistenceUnit(unitName = "James")
     public void setEntityManagerFactory(EntityManagerFactory entityManagerFactory) {

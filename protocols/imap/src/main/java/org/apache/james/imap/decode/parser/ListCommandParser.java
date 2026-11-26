@@ -43,9 +43,6 @@ import org.apache.james.imap.message.request.ListRequest.ListSelectOption;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * Parse LIST commands
- */
 public class ListCommandParser extends AbstractUidCommandParser {
 
     private static class ListCharValidator extends AtomCharValidator {
@@ -95,10 +92,6 @@ public class ListCommandParser extends AbstractUidCommandParser {
         }
     }
 
-    /**
-     * The reference is carried modified UTF-7 encoded, like the pattern it prefixes, and decoded once, upon
-     * processing.
-     */
     private String referenceName(ImapRequestLineReader request) throws DecodingException {
         String referenceName = request.mailboxUTF7();
         try {
@@ -109,10 +102,6 @@ public class ListCommandParser extends AbstractUidCommandParser {
         }
     }
 
-    /**
-     * RFC 5258 patterns: "(" list-mailbox *(SP list-mailbox) ")". The empty string in a list is ignored for
-     * the purpose of matching.
-     */
     private Optional<ImmutableList<String>> patterns(ImapRequestLineReader request) throws DecodingException {
         if (request.nextWordChar() != '(') {
             return Optional.empty();
@@ -213,7 +202,6 @@ public class ListCommandParser extends AbstractUidCommandParser {
     }
 
     private Pair<ListReturnOption, Optional<StatusDataItems>> readStatus(ImapRequestLineReader request) throws DecodingException {
-        // 'S' is already consummed
         assertChar(request, 'T', 't');
         assertChar(request, 'A', 'a');
         assertChar(request, 'T', 't');
@@ -228,7 +216,6 @@ public class ListCommandParser extends AbstractUidCommandParser {
     }
 
     private void consumeSpecialUse(ImapRequestLineReader request) throws DecodingException {
-        // 'S' is already consummed
         assertChar(request, 'P', 'p');
         assertChar(request, 'E', 'e');
         assertChar(request, 'C', 'c');
@@ -353,7 +340,6 @@ public class ListCommandParser extends AbstractUidCommandParser {
     }
 
     private void consumeSubscribed(ImapRequestLineReader request) throws DecodingException {
-        // s is already consumed
         assertChar(request, 'U', 'u');
         assertChar(request, 'B', 'b');
         assertChar(request, 'S', 's');

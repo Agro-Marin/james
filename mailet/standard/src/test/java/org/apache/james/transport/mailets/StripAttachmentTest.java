@@ -614,19 +614,15 @@ class StripAttachmentTest {
 
     @Test
     void processMultipartPartMessageShouldReturnFalseWhenPartIsNotMultipart() throws Exception {
-        //Given
         StripAttachment mailet = new StripAttachment();
         Part part = new MimeBodyPart(new ByteArrayInputStream(new byte[0]));
         Mail mail = mock(Mail.class);
-        //When
         boolean actual = mailet.processMultipartPartMessage(part, mail);
-        //Then
         assertThat(actual).isFalse();
     }
 
     @Test
     void processMultipartPartMessageShouldReturnTrueWhenAtLeastOneMultipartShouldHaveBeenRemoved() throws Exception {
-        //Given
         StripAttachment mailet = new StripAttachment();
 
         FakeMailetConfig mci = FakeMailetConfig.builder()
@@ -641,15 +637,12 @@ class StripAttachmentTest {
                 .filename("removeMe.tmp"))
             .build();
         Mail mail = mock(Mail.class);
-        //When
         boolean actual = mailet.processMultipartPartMessage(mimeMessage, mail);
-        //Then
         assertThat(actual).isTrue();
     }
 
     @Test
     void processMultipartPartMessageShouldReturnTrueWhenAtLeastOneMultipartShouldHaveBeenRemovedAndPartialRemove() throws Exception {
-        //Given
         StripAttachment mailet = new StripAttachment();
 
         FakeMailetConfig mci = FakeMailetConfig.builder()
@@ -665,15 +658,12 @@ class StripAttachmentTest {
             .build();
 
         Mail mail = mock(Mail.class);
-        //When
         boolean actual = mailet.processMultipartPartMessage(mimeMessage, mail);
-        //Then
         assertThat(actual).isTrue();
     }
 
     @Test
     void processMultipartPartMessageShouldPutTwoPartsInDefaultAttributeWhenTwoPartsMatch(TemporaryFolder temporaryFolder) throws Exception {
-        //Given
         StripAttachment mailet = new StripAttachment();
 
         FakeMailetConfig mci = FakeMailetConfig.builder()
@@ -693,9 +683,7 @@ class StripAttachmentTest {
             .build();
 
         Mail mail = FakeMail.builder().name("mail").build();
-        //When
         boolean actual = mailet.processMultipartPartMessage(mimeMessage, mail);
-        //Then
         assertThat(actual).isTrue();
         Optional<Collection<AttributeValue<String>>> removedAttachments = AttributeUtils.getValueAndCastFromMail(mail, StripAttachment.SAVED_ATTACHMENTS, COLLECTION_STRING_CLASS);
         assertThat(removedAttachments)
@@ -706,7 +694,6 @@ class StripAttachmentTest {
 
     @Test
     void processMultipartPartMessageShouldPutTwoPartsInCustomAttributeWhenTwoPartsMatch(TemporaryFolder temporaryFolder) throws Exception {
-        //Given
         StripAttachment mailet = new StripAttachment();
 
         String customAttribute = "my.custom.attribute";
@@ -729,10 +716,8 @@ class StripAttachmentTest {
         
         Mail mail = FakeMail.builder().name("mail").build();
         
-        //When
         boolean actual = mailet.processMultipartPartMessage(mimeMessage, mail);
         
-        //Then
         assertThat(actual).isTrue();
         Optional<Map<String,  AttributeValue<?>>> savedValue = AttributeUtils.getValueAndCastFromMail(mail, AttributeName.of(customAttribute), MAP_STRING_BYTES_CLASS);
         assertThat(savedValue)
@@ -744,7 +729,6 @@ class StripAttachmentTest {
 
     @Test
     void processMultipartPartMessageShouldReturnTrueWhenAtLeastOneSubMultipartShouldHaveBeenRemoved() throws Exception {
-        //Given
         StripAttachment mailet = new StripAttachment();
 
         FakeMailetConfig mci = FakeMailetConfig.builder()
@@ -762,15 +746,12 @@ class StripAttachmentTest {
                             .filename("removeMe.tmp")))
             .build();
         Mail mail = mock(Mail.class);
-        //When
         boolean actual = mailet.processMultipartPartMessage(message, mail);
-        //Then
         assertThat(actual).isTrue();
     }
 
     @Test
     void processMultipartPartMessageShouldReturnFalseWhenNoPartHasBeenRemovedInSubMultipart() throws Exception {
-        //Given
         StripAttachment mailet = new StripAttachment();
 
         FakeMailetConfig mci = FakeMailetConfig.builder()
@@ -788,15 +769,12 @@ class StripAttachmentTest {
                             .filename("dontRemoveMe.other")))
             .build();
         Mail mail = mock(Mail.class);
-        //When
         boolean actual = mailet.processMultipartPartMessage(message, mail);
-        //Then
         assertThat(actual).isFalse();
     }
 
     @Test
     void processMultipartPartMessageShouldRemovePartWhenOnePartShouldHaveBeenRemoved() throws Exception {
-        //Given
         StripAttachment mailet = new StripAttachment();
 
         FakeMailetConfig mci = FakeMailetConfig.builder()
@@ -813,9 +791,7 @@ class StripAttachmentTest {
             .build();
 
         Mail mail = mock(Mail.class);
-        //When
         mailet.processMultipartPartMessage(mimeMessage, mail);
-        //Then
         assertThat(mimeMessage.getContent()).isInstanceOf(MimeMultipart.class);
         MimeMultipart multipart = (MimeMultipart) mimeMessage.getContent();
         assertThat(multipart.getCount()).isZero();
@@ -823,7 +799,6 @@ class StripAttachmentTest {
 
     @Test
     void processMultipartPartMessageShouldSetFilenameToMatchingAttachmentsWhenAttachmentWithoutFilename(TemporaryFolder temporaryFolder) throws Exception {
-        //Given
         StripAttachment mailet = new StripAttachment();
 
         FakeMailetConfig mci = FakeMailetConfig.builder()
@@ -841,9 +816,7 @@ class StripAttachmentTest {
             .build();
 
         Mail mail = FakeMail.builder().name("mail").build();
-        //When
         boolean actual = mailet.processMultipartPartMessage(mimeMessage, mail);
-        //Then
         assertThat(actual).isTrue();
         Optional<Collection<AttributeValue<String>>> removedAttachments = AttributeUtils.getValueAndCastFromMail(mail, StripAttachment.SAVED_ATTACHMENTS, COLLECTION_STRING_CLASS);
         assertThat(removedAttachments)
@@ -854,7 +827,6 @@ class StripAttachmentTest {
 
     @Test
     void saveAttachmentShouldUsePartNameIfNoFilename(TemporaryFolder temporaryFolder) throws Exception {
-        //Given
         StripAttachment mailet = new StripAttachment();
         FakeMailetConfig mci = FakeMailetConfig.builder()
                 .setProperty("directory", temporaryFolder.getFolderPath())
@@ -865,9 +837,7 @@ class StripAttachmentTest {
         Part part = MimeMessageBuilder.bodyPartBuilder()
             .filename("example.tmp")
             .build();
-        //When
         Optional<String> maybeFilename = mailet.saveAttachmentToFile(part, ABSENT_MIME_TYPE);
-        //Then
         assertThat(maybeFilename).isPresent();
         String filename = maybeFilename.get();
         assertThat(filename).startsWith("example");
@@ -890,7 +860,6 @@ class StripAttachmentTest {
     
     @Test
     void saveAttachmentShouldAddBinExtensionWhenNoFileNameExtension(TemporaryFolder temporaryFolder) throws Exception {
-        //Given
         StripAttachment mailet = new StripAttachment();
         FakeMailetConfig mci = FakeMailetConfig.builder()
                 .setProperty("directory", temporaryFolder.getFolderPath())
@@ -899,9 +868,7 @@ class StripAttachmentTest {
         mailet.init(mci);
         Part part = MimeMessageBuilder.bodyPartBuilder().build();
         String fileName = "exampleWithoutSuffix";
-        //When
         Optional<String> maybeFilename = mailet.saveAttachmentToFile(part, Optional.of(fileName));
-        //Then
         assertThat(maybeFilename).isPresent();
         String filename = maybeFilename.get();
         assertThat(filename).startsWith("exampleWithoutSuffix");

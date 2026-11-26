@@ -27,9 +27,6 @@ import org.apache.james.mailbox.exception.MailboxException;
 import org.apache.james.user.api.UsersRepository;
 import org.apache.james.user.api.UsersRepositoryException;
 
-/**
- * Authorizator which use an UsersRepository to check if the delegation is allowed
- */
 public class UserRepositoryAuthorizator implements Authorizator {
 
     private final UsersRepository repos;

@@ -27,22 +27,9 @@ import jakarta.mail.internet.MimeMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * <p>
- * Class <code>FolderProcessor</code> opens a Folder and iterates over all of
- * the Messages, delegating their processing to <code>MessageProcessor</code>.
- * </p>
- * 
- * <p>
- * If isRecurse(), all subfolders are fetched recursively.
- * </p>
- */
 public class FolderProcessor extends ProcessorAbstract {
     private static final Logger LOGGER = LoggerFactory.getLogger(FolderProcessor.class);
 
-    /**
-     * The fetched folder
-     */
     private Folder fieldFolder;
 
     private Boolean fieldMarkSeenPermanent;
@@ -60,17 +47,11 @@ public class FolderProcessor extends ProcessorAbstract {
         setFolder(folder);
     }
 
-    /**
-     * Method process opens a Folder, fetches the Envelopes for all of its
-     * Messages, creates a <code>MessageProcessor</code> and runs it to process
-     * each message.
-     */
     @Override
     public void process() throws MessagingException {
         int messagesProcessed = 0;
         int messageCount = 0;
         try {
-            // open the folder
             try {
                 open();
             } catch (MessagingException ex) {
@@ -78,7 +59,6 @@ public class FolderProcessor extends ProcessorAbstract {
                 throw ex;
             }
 
-            // Lock the folder while processing each message
             synchronized (getFolder()) {
                 messageCount = getFolder().getMessageCount();
                 for (int i = 1; i <= messageCount; i++) {
@@ -88,8 +68,6 @@ public class FolderProcessor extends ProcessorAbstract {
                             new MessageProcessor(message, getAccount()).process();
                             messagesProcessed++;
                         } catch (Exception ex) {
-                            // Catch and report an exception but don't rethrow it,
-                            // allowing subsequent messages to be processed.
                             LOGGER.error("Exception processing message ID: {}", message.getMessageID(), ex);
                         }
                     }
@@ -98,16 +76,13 @@ public class FolderProcessor extends ProcessorAbstract {
         } catch (MessagingException mex) {
             LOGGER.error("A MessagingException has terminated fetching messages for this folder", mex);
         } finally {
-            // Close the folder
             try {
                 close();
             } catch (MessagingException ex) {
-                // No-op
             }
             LOGGER.info("Processed {} messages of {} in folder '{}'", messagesProcessed, messageCount, getFolder().getName());
         }
 
-        // Recurse through sub-folders if required
         try {
             if (isRecurse()) {
                 recurse();
@@ -135,7 +110,6 @@ public class FolderProcessor extends ProcessorAbstract {
      */
     protected void recurse() throws MessagingException {
         if ((getFolder().getType() & Folder.HOLDS_FOLDERS) == Folder.HOLDS_FOLDERS) {
-            // folder contains subfolders...
             Folder[] folders = getFolder().list();
 
             for (Folder folder : folders) {
@@ -258,9 +232,6 @@ public class FolderProcessor extends ProcessorAbstract {
         fieldMarkSeenPermanent = markSeenPermanent;
     }
 
-    /**
-     * Updates the markSeenPermanent.
-     */
     protected void updateMarkSeenPermanent() {
         setMarkSeenPermanent(computeMarkSeenPermanent());
     }

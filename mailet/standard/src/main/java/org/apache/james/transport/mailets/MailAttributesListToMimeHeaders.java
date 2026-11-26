@@ -37,18 +37,6 @@ import org.slf4j.LoggerFactory;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableMap;
 
-/**
- * <p>Convert attributes of type Collection&lt;String&gt; to headers</p>
- *
- * <p>Sample configuration:</p>
- * <pre><code>
- * &lt;mailet match="All" class="MailAttributesToMimeHeaders"&gt;
- * &lt;simplemapping&gt;org.apache.james.attribute1;
- * headerName1&lt;/simplemapping&gt;
- * &lt;simplemapping&gt;org.apache.james.attribute2;
- * headerName2&lt;/simplemapping&gt; &lt;/mailet&gt;
- * </code></pre>
- */
 public class MailAttributesListToMimeHeaders extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(MailAttributesListToMimeHeaders.class);
 

@@ -46,17 +46,11 @@ public class SMTPConfigurationImpl extends ProtocolConfigurationImpl implements 
         return maxMessageSize;
     }
 
-    /**
-     * Return <code>false</code>
-     */
     @Override
     public boolean isRelayingAllowed(String remoteIP) {
         return false;
     }
 
-    /**
-     * Return <code>false</code>
-     */
     @Override
     public boolean isAuthAnnounced(String remoteIP, boolean tlsStarted) {
         return false;

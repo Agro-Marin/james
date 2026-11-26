@@ -48,14 +48,6 @@ import org.bouncycastle.mail.smime.SMIMESigned;
 
 import com.google.common.base.Preconditions;
 
-/**
- * This class is used to handle in a simple way a keystore that contains a set
- * of trusted certificates. It loads the set from the specified keystore (type,
- * location and password are supplied during the object's creation) and it is
- * able to verify a s/mime signature, also checking if the signer's certificate
- * is trusted or not.
- * 
- */
 public class KeyStoreHolder {
 
     private static final String BC = BouncyCastleProvider.PROVIDER_NAME;
@@ -88,11 +80,7 @@ public class KeyStoreHolder {
         SignerInformationStore siginfo = signed.getSignerInfos();
         Collection<SignerInformation> sigCol = siginfo.getSigners();
         List<SMIMESignerInfo> result = new ArrayList<>(sigCol.size());
-        // I iterate over the signer collection 
-        // checking if the signatures put
-        // on the message are valid.
         for (SignerInformation info: sigCol) {
-            // I get the signer's certificate
             X509CertificateHolderSelector x509CertificateHolderSelector = new X509CertificateHolderSelector(info.getSID().getSubjectKeyIdentifier());
             X509CertSelector certSelector = new JcaX509CertSelectorConverter().getCertSelector(x509CertificateHolderSelector);
             @SuppressWarnings("unchecked")
@@ -100,19 +88,9 @@ public class KeyStoreHolder {
             Iterator<X509Certificate> iterator = certCollection.iterator();
             while (iterator.hasNext()) {
                 X509Certificate signerCert = iterator.next();
-                // The issuer's certifcate is searched in the list of trusted certificate.
                 CertPath path = verifyCertificate(signerCert, certs, keyStore);
 
                 try {
-                    // if the signature is valid the SMIMESignedInfo is 
-                    // created using "true" as last argument. If it is  
-                    // invalid an exception is thrown by the "verify" method
-                    // and the SMIMESignerInfo is created with "false".
-                    //
-                    // The second argument "path" is not null if the 
-                    // certificate can be trusted (it can be connected 
-                    // by a chain of trust to a trusted certificate), null
-                    // otherwise.
                     if (info.verify(new JcaSimpleSignerInfoVerifierBuilder().setProvider(BC).build(signerCert))) {
                         result.add(new SMIMESignerInfo(signerCert, path, true));
                     }
@@ -148,9 +126,6 @@ public class KeyStoreHolder {
 
         CertPathBuilder pathBuilder;
         
-        // I create the CertPathBuilder object. It will be used to find a
-        // certification path that starts from the signer's certificate and
-        // leads to a trusted root certificate.
         try {
             pathBuilder = CertPathBuilder.getInstance("PKIX", "BC");
         } catch (Exception e) {
@@ -167,11 +142,8 @@ public class KeyStoreHolder {
             CertPathBuilderResult result = pathBuilder.build(params);
             return result.getCertPath();
         } catch (CertPathBuilderException e) {
-            // A certification path is not found, so null is returned.
             return null;
         } catch (InvalidAlgorithmParameterException e) {
-            // If this exception is thrown an error has occurred during
-            // certification path search. 
             throw new MessagingException("Error during the certification path search.", e);
         }
     }

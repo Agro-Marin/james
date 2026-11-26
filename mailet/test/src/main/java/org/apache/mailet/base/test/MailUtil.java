@@ -29,9 +29,6 @@ import org.apache.james.core.MailAddress;
 import org.apache.james.core.builder.MimeMessageBuilder;
 import org.apache.mailet.Mail;
 
-/**
- * some utilities for James unit testing
- */
 public class MailUtil {
 
     public static final String SENDER = "test@james.apache.org";

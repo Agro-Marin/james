@@ -34,9 +34,6 @@ import com.google.common.annotations.VisibleForTesting;
 
 import reactor.core.publisher.Flux;
 
-/**
- * Authorizator which use an DelegationStore to check if the delegation is allowed
- */
 public class DelegationStoreAuthorizator implements Authorizator {
     private final DelegationStore delegationStore;
     private final UsersRepository usersRepository;

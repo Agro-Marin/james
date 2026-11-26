@@ -17,9 +17,6 @@
  * under the License.                                           *
  ****************************************************************/
 
-/**
- * 
- */
 package org.apache.james.mailbox.model;
 
 import java.io.ByteArrayInputStream;

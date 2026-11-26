@@ -35,28 +35,15 @@ import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMailet;
 
 
-/**
- * Assesses the message to determine if it was a hard or soft bounce, and if it was a soft bounce, something of its nature..
- * <p/>
- * Sample configuration:
- * <p/>
- * <mailet match="All" class="ClassifyBounce">
- * <headerName>X-MailetHeader</headerName>
- * </mailet>
- */
 @Experimental
 public class ClassifyBounce extends GenericMailet {
 
-    /**
-     * The name of the header to be added.
-     */
     private String headerName;
 
     @Override
     public void init() throws MessagingException {
         headerName = getInitParameter("headerName");
 
-        // Check if needed config values are used
         if (headerName == null || headerName.equals("")) {
             throw new MessagingException("Please configure a header name to contain the classification (if any).");
         }
@@ -73,10 +60,8 @@ public class ClassifyBounce extends GenericMailet {
         MimeMessage message = mail.getMessage();
         Classifier classifier = new Classifier(message);
         String classification = classifier.getClassification();
-        //if ( !classification.equals("Normal") ) {
         message.setHeader(headerName, classification);
         message.saveChanges();
-        //}
     }
 
     @Override
@@ -128,7 +113,6 @@ public class ClassifyBounce extends GenericMailet {
             }
             if (!(outOfOffice || mailBoxFull || failure)) {
                 if (assessMessageUnreadable()) {
-                    //get quite a few of these
                     failure = true;
                 } else {
                     outOfOffice = assessMessageOutOfOffice();
@@ -280,7 +264,6 @@ public class ClassifyBounce extends GenericMailet {
         }
 
         private boolean assessMessageOutOfOffice() {
-            //if ( subject.toLowerCase(Locale.US).startsWith("re:") ) {
             boolean out = findInBody("out[\\s]+of[\\s]+the[\\s]+office");
             if (!out) {
                 out = findInBody("out[\\s]+of[\\s]+my[\\s]+office");
@@ -300,7 +283,6 @@ public class ClassifyBounce extends GenericMailet {
             if (!out) {
                 out = (findInBody("Auto[\\s]*generated") && findInBody("on[\\s]+leave"));
             }
-            //}
             return out;
         }
 
@@ -336,7 +318,7 @@ public class ClassifyBounce extends GenericMailet {
             if (!failed) {
                 failed = findInSubject("User[\\s]+unknown");
             }
-            if (!failed) {  //no idea...
+            if (!failed) {
                 String s = subject.toLowerCase(Locale.US);
                 failed = (s.indexOf("user") > 0 && (s.indexOf("unknown") > s.indexOf("user")));
             }

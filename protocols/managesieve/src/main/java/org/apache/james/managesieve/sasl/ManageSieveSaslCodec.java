@@ -85,7 +85,6 @@ public class ManageSieveSaslCodec {
     }
 
     public static String challenge(SaslStep.Challenge challenge) {
-        // RFC 5804 section 2.1 encodes SASL challenges as ManageSieve strings, including an empty challenge as "".
         return serializeBase64(challenge.payload());
     }
 
@@ -173,7 +172,6 @@ public class ManageSieveSaslCodec {
             throw new NotEnoughDataException();
         }
         String sizeValue = input.substring(1, markerEnd);
-        // RFC 5804 section 4 defines client-to-server literals as {number+}; {number} is server-to-client syntax.
         if (!sizeValue.endsWith("+")) {
             throw new SyntaxException("invalid client authentication literal syntax");
         }
@@ -188,7 +186,6 @@ public class ManageSieveSaslCodec {
             throw new SyntaxException("invalid authentication literal size");
         }
         int contentStart = markerEnd + 3;
-        // RFC 5804 section 4 defines the literal size as an octet count, not a Java character count.
         int contentEnd = utf8ContentEnd(input, contentStart, size);
         return new ParsedString(input.substring(contentStart, contentEnd), input.substring(contentEnd));
     }

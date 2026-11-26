@@ -75,17 +75,6 @@ private[pulsar] object schemas {
   implicit val schema: Schema[String] = Schema.STRING
 }
 
-/**
- * In order to implement removal of mails from the queue, `PulsarMailQueue` makes use of a topic
- * in which some filters are pushed. That way, all instances of `PulsarMailQueue` in a cluster
- * eventually start dropping mails matching filters, effectively removing them from mail processing.
- *
- * The filtering is handled by a `FilterStage` Actor which maintains a set of active filters published by
- * the `remove` method. It is responsible for dropping filters that can no longer match any message, and providing
- * a consistent view of the messages that will be processed to the `browse` method.
- *
- * A filter cannot remove messages that are enqueued after the call to the `remove` method.
- */
 class PulsarMailQueue(
                        config: PulsarMailQueueConfiguration,
                        pulsar: PulsarClients,
@@ -171,9 +160,6 @@ class PulsarMailQueue(
 
   private def isScheduled(producerMessage: ProducerMessage[_]) = producerMessage.deliverAt.isDefined
 
-  /**
-   * All messages are first enqueued here
-   */
   private val enqueueFlow: RunnableGraph[SourceQueueWithComplete[(Mail, Duration, Promise[Done])]] =
     Source
       .queue[(Mail, Duration, Promise[Done])](config.enqueueBufferSize, OverflowStrategy.backpressure, config.maxEnqueueConcurrency)
@@ -184,9 +170,6 @@ class PulsarMailQueue(
       .divertTo(completingSinkOf(scheduledTopicProducer), { case (message, _) => isScheduled(message) })
       .to(completingSinkOf(outTopicProducer))
 
-  /**
-   * Scheduled messages go through this source when delay expires
-   */
   private val requeueFlow: RunnableGraph[SourceQueueWithComplete[ProducerMessage[MessageAsJson]]] = Source
     .queue[ProducerMessage[MessageAsJson]](config.requeueBufferSize, OverflowStrategy.backpressure)
     .via(debugLogger("requeue"))
@@ -218,7 +201,7 @@ class PulsarMailQueue(
 
   private val requeueScheduledMessages =
     streams.committableSource(scheduledConsumer)
-      .toMat(requeueMessage)(Keep.left) //use of toMat to keep reference of Control which would be lost by direct usage of flatMapConcat
+      .toMat(requeueMessage)(Keep.left)
 
   private val filterStage: ActorRef = system.actorOf(FilterStage.props)
   private val counter: Sink[Any, Future[Int]] =
@@ -231,14 +214,6 @@ class PulsarMailQueue(
       .map { case (mail, partsId, message) => new PulsarMailQueueItem(mail, partsId, message) }
       .map(mailQueueItemDecoratorFactory.decorate(_, config.name))
       .alsoTo(counter)
-      // akka streams virtual publisher handles a subscription timeout to the
-      // exposed publisher which will terminate the stream if the timeout is not
-      // honored. To do so, the akka stream implementation actually subscribes to
-      // the publisher.
-      // asPublisher thus requires either :
-      // * fanout=true
-      // * or to disable the subscription timeout mechanism
-      // see akka.stream.impl.VirtualPublisher.onSubscriptionTimeout
 
       .via(debugLogger("dequeueFlow"))
       .toMat(Sink.asPublisher[MailQueue.MailQueueItem](true).withAttributes(Attributes.inputBuffer(initial = 1, max = 1)))(Keep.both)
@@ -300,10 +275,8 @@ class PulsarMailQueue(
 
   def registerScheduledSubscription(): Unit = scheduledConsumer().close()
 
-  // make sure the subscription exists on the server so we can read the size
   registerDequeueSubscription()
   registerScheduledSubscription()
-  // the lazy makes the process testable by enforcing some level of determinism for tests
   private lazy val (dequeueControl: Control, dequeuePublisher: Publisher[MailQueueItem], scheduledConsumerControl: Control) = startDequeuing()
   private val enqueue: SourceQueueWithComplete[(Mail, Duration, Promise[Done])] = enqueueFlow.run()
   private val requeue: SourceQueueWithComplete[ProducerMessage[MessageAsJson]] = requeueFlow.run()
@@ -452,14 +425,13 @@ class PulsarMailQueue(
 
       def putMessageInOutTopic(message: ConsumerMessage[String]) = requeue.offer(ProducerMessage(message.value))
 
-      //prevents normal deque flow of scheduled messages by moving the scheduled subscription to last know message
       admin.topics().resetCursor(scheduledTopic.name, scheduledSubscription.name, lastMessageId)
 
       val copy = read(
         ReaderConfig(scheduledTopic, startMessage = Message(MessageId.earliest), startMessageIdInclusive = true)
       )
-        .filter(isScheduledAfterFlush) //avoid duplicate delivery of messages which are already handled by scheduledSubscription
-        .filter(_.messageId.underlying <= lastMessageId.underlying) //stop copying message at lastMessageId
+        .filter(isScheduledAfterFlush)
+        .filter(_.messageId.underlying <= lastMessageId.underlying)
         .runFold(0L) { (counter, message) =>
           putMessageInOutTopic(message)
           counter + 1
@@ -564,8 +536,6 @@ class PulsarMailQueue(
    */
   private def publishFilter(producer: Producer[String])(filter: Filter): Unit = {
     import Filter._
-    // Optimizes for the local/single instance case, the duplicated filter
-    // received through pulsar will be eliminated by the filter stage as
     // filters are stored in a set @see org.apache.james.queue.pulsar.FilterStage.filters
     filterStage ! filter
     producer.send(filter.asJson.noSpaces)

@@ -340,15 +340,12 @@ class StoreRightManagerTest {
 
     @Test
     void applyRightsCommandShouldThrowWhenAdministerIsRemovedByANegativeAclEntry() throws Exception {
-        // Alice holds a raw positive Administer grant, but an applicable negative ACL entry
-        // (as can be set through IMAP SETACL "-alice a") removes Administer from her effective rights.
         MailboxPath mailboxPath = MailboxPath.forUser(BOB, "mailbox");
         Mailbox mailbox = new Mailbox(mailboxPath, UID_VALIDITY, MAILBOX_ID);
         mailbox.setACL(new MailboxACL()
             .apply(MailboxACL.command().forUser(ALICE).rights(Right.Lookup, Right.Administer).asAddition())
             .apply(MailboxACL.command().key(EntryKey.createUserEntryKey(ALICE, true)).rights(Right.Administer).asAddition()));
 
-        // Sanity check: Alice's effective rights no longer contain Administer
         assertThat(storeRightManager.hasRight(mailbox, Right.Administer, aliceSession)).isFalse();
 
         ACLCommand aclCommand = MailboxACL.command()
@@ -364,8 +361,6 @@ class StoreRightManagerTest {
 
     @Test
     void applyRightsCommandShouldNotThrowWhenEffectiveAdministerIsHeld() throws Exception {
-        // Baseline counterpart: with a positive Administer grant and no negating entry,
-        // the mutation is legitimately authorized.
         MailboxPath mailboxPath = MailboxPath.forUser(BOB, "mailbox");
         Mailbox mailbox = new Mailbox(mailboxPath, UID_VALIDITY, MAILBOX_ID);
         mailbox.setACL(new MailboxACL(new MailboxACL.Entry(ALICE.asString(), Right.Lookup, Right.Administer)));
@@ -387,8 +382,6 @@ class StoreRightManagerTest {
 
     @Test
     void filteredForSessionShouldHideOtherEntriesWhenAdministerIsRemovedByANegativeAclEntry() throws UnsupportedRightException {
-        // BOB holds a raw positive Administer grant negated by an applicable negative ACL entry:
-        // his effective Administer right is false, so he must not be granted full-ACL visibility.
         MailboxACL acl = new MailboxACL()
             .apply(MailboxACL.command().forUser(BOB).rights(Right.Lookup, Right.Administer).asAddition())
             .apply(MailboxACL.command().key(EntryKey.createUserEntryKey(BOB, true)).rights(Right.Administer).asAddition())

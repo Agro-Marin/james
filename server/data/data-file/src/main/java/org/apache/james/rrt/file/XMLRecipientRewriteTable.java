@@ -36,14 +36,8 @@ import org.apache.james.rrt.lib.RecipientRewriteTableUtil;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 
-/**
- * Class responsible to implement the Virtual User Table in XML disk file.
- */
 public class XMLRecipientRewriteTable extends AbstractRecipientRewriteTable {
 
-    /**
-     * Holds the configured mappings
-     */
     private Map<MappingSource, String> mappings;
 
     @Override

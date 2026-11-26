@@ -511,8 +511,6 @@ trait VacationResponseGetMethodContract {
       .stripMargin
 
     assertThatJson(response)
-      //  I gave up trying to understand the escape sequence after 1 hour +.  (a Json in a JSON in a scala string)
-      // If somebody ants to give a shot to assert the description...
       .whenIgnoringPaths("methodResponses[0][1].description")
       .isEqualTo(
       s"""{

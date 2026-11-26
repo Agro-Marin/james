@@ -75,7 +75,7 @@ public abstract class LifeCycleStageModule extends LifeCycleModule {
     private static <A extends Annotation> TypeLiteral<Stager<A>> type(Class<A> stage) {
         ParameterizedType parameterizedType = Types.newParameterizedTypeWithOwner(null, Stager.class, stage);
         //noinspection unchecked
-        @SuppressWarnings("unchecked") // TODO
+        @SuppressWarnings("unchecked")
             TypeLiteral<Stager<A>> stagerType = (TypeLiteral<Stager<A>>) TypeLiteral.get(parameterizedType);
         return stagerType;
     }
@@ -91,7 +91,6 @@ public abstract class LifeCycleStageModule extends LifeCycleModule {
             .toList();
     }
 
-    // Invoking an overridden declaration runs the override: both must be registered only once
     private static Object overrideKey(Method method) {
         if (Modifier.isPrivate(method.getModifiers())) {
             return method;
@@ -134,7 +133,6 @@ public abstract class LifeCycleStageModule extends LifeCycleModule {
     private <A extends Annotation> void bind(BindingBuilder<A> binding) {
         final Stager<A> stager = binding.stager;
         final StageableTypeMapper typeMapper = binding.typeMapper;
-        // Shared by both listeners: an instance both injected and returned by a provider, or exposed under several keys, is staged once
         final Map<Object, Set<Object>> registeredMethods = new IdentityHashMap<>();
         bind(type(stager.getStage())).toInstance(stager);
 
@@ -147,7 +145,6 @@ public abstract class LifeCycleStageModule extends LifeCycleModule {
             }
         });
 
-        // Guice does not inject objects returned by providers (provider methods, instances or classes), so the type listener above never hears them
         bindListener(new AbstractMatcher<Binding<?>>() {
             @Override
             public boolean matches(Binding<?> candidate) {
@@ -195,9 +192,6 @@ public abstract class LifeCycleStageModule extends LifeCycleModule {
         MatcherBinding mappingWith(StageableTypeMapper typeMapper);
     }
 
-    /**
-     * Builder pattern helper.
-     */
     private static class BindingBuilder<A extends Annotation> implements MapperBinding {
 
         private Matcher<? super TypeLiteral<?>> typeMatcher = any();

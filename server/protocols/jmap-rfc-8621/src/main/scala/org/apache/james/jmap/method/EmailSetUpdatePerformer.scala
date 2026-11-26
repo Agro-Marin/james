@@ -215,7 +215,6 @@ class EmailSetUpdatePerformer @Inject() (serializer: EmailSetSerializer,
       SMono.just[EmailUpdateResult](EmailUpdateFailure(EmailSet.asUnparsed(messageId), MessageNotFoundException(messageId)))
     } else {
       if (update.update.isMailboxUpdate && update.update.isFlagUpdate) {
-        // JAMS-3728 Handling move nd flags update at once prevents data race
         val targetIds = update.mailboxIdsTransformation.apply(mailboxIds)
         val originalFlags: Flags = storedMetaData
           .foldLeft[Flags](new Flags())((flags: Flags, m: ComposedMessageIdWithMetaData) => {

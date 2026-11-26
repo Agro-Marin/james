@@ -38,9 +38,6 @@ import org.apache.james.droplists.api.OwnerScope;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * A JPA entity representing a drop list entry.
- */
 @Entity(name = "JamesDropList")
 @Table(name = "JAMES_DROP_LIST")
 @NamedQuery(name = "listDropListEntries",
@@ -71,7 +68,6 @@ public class JPADropListEntry {
     private String deniedEntity;
 
     public JPADropListEntry() {
-        //  Default no-args constructor for JPA class enhancement.
     }
 
     public long getId() {

@@ -1,4 +1,3 @@
--- This is a script to delete old rows from some tables. One of the attempts to clean up the never-used data after a long time.
 
 DO
 $$

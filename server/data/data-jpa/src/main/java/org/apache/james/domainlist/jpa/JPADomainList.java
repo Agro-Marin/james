@@ -40,17 +40,9 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * JPA implementation of the DomainList.<br>
- * This implementation is compatible with the JDBCDomainList, meaning same
- * database schema can be reused.
- */
 public class JPADomainList extends AbstractDomainList {
     private static final Logger LOGGER = LoggerFactory.getLogger(JPADomainList.class);
 
-    /**
-     * The entity manager to access the database.
-     */
     private EntityManagerFactory entityManagerFactory;
 
     @Inject
@@ -59,9 +51,6 @@ public class JPADomainList extends AbstractDomainList {
         this.entityManagerFactory = entityManagerFactory;
     }
 
-    /**
-     * Set the entity manager to use.
-     */
     @Inject
     @PersistenceUnit(unitName = "James")
     public void setEntityManagerFactory(EntityManagerFactory entityManagerFactory) {

@@ -25,51 +25,28 @@ import java.util.Optional;
 
 import org.apache.commons.lang3.StringUtils;
 
-/**
- * Wire encoding shared by the line based protocols carrying SASL exchanges (IMAP, SMTP, POP3).
- *
- * Those protocols agree on the encoding rules defined by RFC 4422: payloads travel base64
- * encoded on a single line, "*" cancels the exchange, and an empty line acknowledges final
- * server data. Only the framing of the encoded payload is protocol specific and thus stays
- * in the respective command handlers.
- */
 public class SaslCodec {
     private static final String ABORT = "*";
     private static final String EMPTY_INITIAL_CLIENT_RESPONSE = "=";
 
-    /**
-     * Converts a protocol authentication command into a protocol-neutral SASL initial request.
-     */
     public static SaslInitialRequest initialRequest(String mechanismName, Optional<String> initialClientResponse) {
         return new SaslInitialRequest(mechanismName, initialClientResponse.map(SaslCodec::decodeInitialClientResponse));
     }
 
-    /**
-     * Decodes a client continuation line into the bytes to feed to the SASL exchange.
-     */
     public static byte[] decodeClientResponse(byte[] line) {
         return decodeBase64(stripTrailingCrlf(line));
     }
 
-    /**
-     * Encodes a SASL payload (challenge or final server data) for the wire.
-     */
     public static String encode(Optional<byte[]> payload) {
         return payload
             .map(Base64.getEncoder()::encodeToString)
             .orElse("");
     }
 
-    /**
-     * Detects SASL client cancellation.
-     */
     public static boolean isAbort(byte[] line) {
         return ABORT.equals(stripTrailingCrlf(line));
     }
 
-    /**
-     * Detects the empty client response used to acknowledge final SASL server data.
-     */
     public static boolean isEmptyClientResponse(byte[] line) {
         return stripTrailingCrlf(line).isEmpty();
     }

@@ -54,7 +54,6 @@ public abstract class AbstractSubscriptionProcessor<R extends ImapRequest> exten
     @Override
     protected final Mono<Void> processRequestReactive(R request, ImapSession session, Responder responder) {
 
-        // take care of calling the start/end processing
         MailboxSession mSession = session.getMailboxSession();
 
         return Mono.fromRunnable(() -> getSubscriptionManager().startProcessingRequest(mSession))
@@ -62,9 +61,6 @@ public abstract class AbstractSubscriptionProcessor<R extends ImapRequest> exten
             .then(Mono.fromRunnable(() -> getSubscriptionManager().endProcessingRequest(mSession)));
     }
 
-    /**
-     * Process the request
-     */
     protected abstract Mono<Void> doProcessRequest(R request, ImapSession session, Responder responder);
 
 }

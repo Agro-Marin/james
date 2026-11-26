@@ -57,22 +57,15 @@ public class JPAMailboxMessageWithAttachmentStorage extends AbstractJPAMailboxMe
 
     private static final byte[] EMPTY_ARRAY = new byte[] {};
 
-    /** The value for the body field. Lazy loaded */
-    /** We use a max length to represent 1gb data. Thats prolly overkill, but who knows */
     @Basic(optional = false, fetch = FetchType.LAZY)
     @Column(name = "MAIL_BYTES", length = 1048576000, nullable = false)
     @Lob
     private byte[] body;
 
-    /** The value for the header field. Lazy loaded */
-    /** We use a max length to represent 10mb data. Thats prolly overkill, but who knows */
     @Basic(optional = false, fetch = FetchType.LAZY)
     @Column(name = "HEADER_BYTES", length = 10485760, nullable = false)
     @Lob private byte[] header;
 
-    /**
-     * Metadata for attachments
-     */
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @OrderBy("attachmentId")
     @ElementJoinColumns({@ElementJoinColumn(name = "MAILBOX_ID", referencedColumnName = "MAILBOX_ID"),
@@ -101,9 +94,6 @@ public class JPAMailboxMessageWithAttachmentStorage extends AbstractJPAMailboxMe
         attachments = new ArrayList<>();
     }
 
-    /**
-     * Create a copy of the given message
-     */
     public JPAMailboxMessageWithAttachmentStorage(JPAMailbox mailbox, MessageUid uid, ModSeq modSeq, MailboxMessage message) throws MailboxException {
         super(mailbox, uid, modSeq, message);
         try {
@@ -137,9 +127,6 @@ public class JPAMailboxMessageWithAttachmentStorage extends AbstractJPAMailboxMe
         return new JPAMailboxMessage(JPAMailbox.from(mailbox), getUid(), getModSeq(), this);
     }
 
-    /**
-     * Utility attachments' setter.
-     */
     public void setAttachments(List<JPAAttachment> attachments) {
         this.attachments = attachments;
     }

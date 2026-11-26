@@ -23,9 +23,6 @@ import java.util.Map;
 
 import org.apache.james.rrt.lib.Mappings;
 
-/**
- * Expose virtualusertable management functionality through JMX.
- */
 public interface RecipientRewriteTableManagementMBean {
 
     /**

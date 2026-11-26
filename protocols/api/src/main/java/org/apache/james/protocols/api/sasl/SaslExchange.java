@@ -19,24 +19,11 @@
 
 package org.apache.james.protocols.api.sasl;
 
-/**
- * Stateful SASL authentication exchange.
- */
 public interface SaslExchange extends AutoCloseable {
-    /**
-     * Starts the exchange and returns the first server step.
-     */
     SaslStep firstStep();
 
-    /**
-     * Continues the exchange with a decoded client response.
-     */
     SaslStep onResponse(byte[] clientResponse);
 
-    /**
-     * Releases resources associated with the exchange after any terminal outcome, including success,
-     * failure, cancellation, disconnect, timeout, or protocol error.
-     */
     @Override
     void close();
 }

@@ -79,8 +79,6 @@ public class FetchGroupConverter {
             case MIME_CONTENT:
             case MIME_HEADERS:
             case MIME_DESCRIPTOR:
-                // If we need the mimedescriptor we MAY need the full profile later too.
-                // This gives us no other choice then request it
                 return MessageMapper.FetchType.FULL;
             default:
                 throw new NotImplementedException("Unsupported FetchGroup Profile" + profile);

@@ -69,7 +69,6 @@ public final class ExternalSession implements Session {
         readlineInto(buffer);
         final String result;
         if (first && shabang != null) {
-            // fake shabang
             monitor.note("<-" + buffer.toString());
             result = shabang;
             first = false;
@@ -86,7 +85,6 @@ public final class ExternalSession implements Session {
         while (oneFromLine(buffer)) {
             ;
         }
-        // May have partial read
         readBuffer.compact();
         monitor.debug("[Done]");
     }
@@ -97,14 +95,11 @@ public final class ExternalSession implements Session {
             char next = (char) readBuffer.get();
             if (next == '\n') {
                 monitor.debug("[LF]");
-                // Reached end of the line
                 result = false;
             } else if (next == '\r') {
-                // CRLF line endings so drop
                 monitor.debug("[CR]");
                 result = true;
             } else {
-                // Load buffer
                 monitor.debug(next);
                 buffer.append(next);
                 result = true;
@@ -113,7 +108,6 @@ public final class ExternalSession implements Session {
             monitor.debug("[Reading into buffer]");
             readBuffer.clear();
             result = tryReadFromSocket();
-            // Reset for transfer into string buffer
             readBuffer.flip();
             monitor.debug(String.format("[Read %d characters]", readBuffer.limit()));
         }

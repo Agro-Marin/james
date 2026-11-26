@@ -25,16 +25,8 @@ import java.util.List;
 
 import org.apache.james.protocols.api.handler.ProtocolHandler;
 
-/**
- * Provides a mean to bundle a set of handlers (defined by their classnames) within
- * a single object.
- * This is used for the default set of CoreCommands.
- */
 public interface HandlersPackage extends ProtocolHandler {
     
-    /**
-     * Return a List which contains a set of CommandHandlers
-     */
     List<String> getHandlers();
 
 }

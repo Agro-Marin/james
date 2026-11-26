@@ -48,9 +48,6 @@ import org.slf4j.LoggerFactory;
 import com.github.fge.lambdas.Throwing;
 import com.google.common.collect.ImmutableMap;
 
-/**
- * Queue the message
- */
 public class SendMailHandler implements JamesMessageHook {
     private static final Logger LOGGER = LoggerFactory.getLogger(SendMailHandler.class);
 
@@ -76,9 +73,6 @@ public class SendMailHandler implements JamesMessageHook {
         }
     }
 
-    /**
-     * Adds header to the message
-     */
     @Override
     public HookResult onMessage(SMTPSession session, Mail mail) {
         LOGGER.debug("sending mail");

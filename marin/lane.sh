@@ -1,10 +1,4 @@
 #!/usr/bin/env bash
-# The fork's gate: build, James's own tests (without Docker, and on PostgreSQL), a time-zone matrix and imaptest,
-# counted against marin/floors.json. A run lives in $LANE_CACHE/runs/<time>.
-#
-#   marin/lane.sh                     every stage
-#   marin/lane.sh junit pg            only these stages (build, junit, pg, tz, imap)
-#   marin/lane.sh --update ...        rewrite the floors from this run, to commit with the change that moved them
 set -euo pipefail
 shopt -s inherit_errexit
 
@@ -40,11 +34,8 @@ TZ_ZONES=(America/Mexico_City America/Monterrey)
 TZ_MODULES=(mailbox/store mailbox/memory mailbox/scanning-search mailbox/lucene)
 TZ_JMAP=server/protocols/jmap-rfc-8621-integration-tests/memory-jmap-rfc-8621-integration-tests
 TZ_JMAP_TESTS='MemoryEmailQueryMethodTest,MemoryEmailQueryMethodNoViewTest'
-# The deployed search: the scanning search over PostgreSQL. The module's other classes need Docker, and its pom runs
-# only the BasicFeature tag unless jmap.postgres.groups says otherwise.
 PG_JMAP=server/protocols/jmap-rfc-8621-integration-tests/postgres-jmap-rfc-8621-integration-tests
 PG_JMAP_TESTS=PostgresScanningEmailQueryMethodTest
-# The Rspamd module's other classes need Docker.
 RSPAMD_TESTS=RspamdSMTPHookTest
 PG_SEARCH_TESTS='PostgresMessageSearchIndexTest,PostgresSearchTest,PostgresUidSearchTest,PostgresUidSearchOnIndexTest'
 
@@ -53,7 +44,7 @@ mkdir -p "$RUN"
 echo "lane: $(git -C "$REPO" rev-parse --short HEAD)$([[ -z $(git -C "$REPO" status --porcelain) ]] || echo ' (dirty)'), run $RUN"
 QUIET=(-Dcheckstyle.skip -Drat.skip -Dmaven.javadoc.skip=true)
 
-mvn_logged() {  # name mvn-args...
+mvn_logged() {
     local name=$1
     shift
     echo "lane: $name"
@@ -64,7 +55,7 @@ mvn_logged() {  # name mvn-args...
     fi
 }
 
-tests() {  # stage modules-csv extra-args...: runs the modules' tests and keeps their reports
+tests() {
     local stage=$1 modules=$2 module
     shift 2
     for module in ${modules//,/ }; do rm -rf "$REPO/$module/target/surefire-reports"; done
@@ -104,7 +95,6 @@ run_imaptest() {
     user=$(python3 -I -c 'import json, sys; print(json.loads(sys.argv[1])["user"])' "$james")
     password=$(python3 -I -c 'import json, sys; print(json.loads(sys.argv[1])["password"])' "$james")
     echo "lane: imaptest scripted"
-    # imaptest exits 2 when a scripted test fails; count.py judges the result
     (cd "$IMAPTEST_SCRIPTS" && timeout 900 "$IMAPTEST" host=127.0.0.1 port="$port" user="$user" pass="$password" \
         test=. >"$RUN/imaptest-scripted.log" 2>&1) || [[ $? -eq 2 ]]
     echo "lane: imaptest stress"

@@ -66,12 +66,10 @@ public class SMTPSessionImpl extends ProtocolSessionImpl implements SMTPSession 
 
     @Override
     public void resetState() {
-        // remember the ehlo mode between resets
         Optional<String> currentHeloMode = getAttachment(CURRENT_HELO_MODE, State.Connection);
 
         getState().clear();
 
-        // start again with the old helo mode
         currentHeloMode.ifPresent(heloMode -> setAttachment(CURRENT_HELO_MODE, heloMode, State.Connection));
 
         currentMessageSize = 0L;

@@ -55,7 +55,7 @@ class ICalendarParserTest {
     static final String FAULTY_ICAL_VALUE = "BEGIN:VCALENDAR\n" +
         "BEGIN:VEVENT\n" +
         "BEGIN:VALARM\n" +
-        "TRIGGER:P1800S\n" + // net.fortuna.ical4j.data.ParserException: Error at line 9:Text cannot be parsed to a Duration
+        "TRIGGER:P1800S\n" +
         "ACTION:display\n" +
         "DESCRIPTION:XXXXXXXXXXXXX\n" +
         "END:VALARM\n" +

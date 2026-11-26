@@ -207,7 +207,6 @@ class SerialTaskManagerWorkerTest {
 
     @Test
     void taskExecutingReactivelyShouldStopExecutionUponCancel() throws InterruptedException {
-        // Provide a task ticking every 100ms in a separate reactor thread
         AtomicInteger tickCount = new AtomicInteger();
         int tikIntervalInMs = 100;
         MemoryReferenceTask tickTask = new MemoryReferenceTask(() -> Flux.interval(Duration.ofMillis(tikIntervalInMs))
@@ -219,7 +218,6 @@ class SerialTaskManagerWorkerTest {
             .thenReturn(Task.Result.COMPLETED)
             .block());
 
-        // Execute the task
         TaskId id = TaskId.generateTaskId();
         TaskWithId taskWithId = new TaskWithId(id, tickTask);
         Mono<Task.Result> resultMono = worker.executeTask(taskWithId).cache();
@@ -234,7 +232,6 @@ class SerialTaskManagerWorkerTest {
         int tikCountSnapshot1 = tickCount.get();
         Thread.sleep(2 * tikIntervalInMs);
         int tikCountSnapshot2 = tickCount.get();
-        // If the task had effectively been canceled tikCount should no longer be incremented
         assertThat(tikCountSnapshot1).isEqualTo(tikCountSnapshot2);
     }
 
@@ -264,8 +261,6 @@ class SerialTaskManagerWorkerTest {
 
         resultMono.block(Duration.ofSeconds(10));
 
-        // Due to the use of signals, cancellation cannot be instantaneous
-        // Let a grace period for the cancellation to complete to increase test stability
         Thread.sleep(50);
 
         verify(listener, atLeastOnce()).cancelled(eq(id), additionalInformationPublisherCapture.capture());
@@ -307,8 +302,6 @@ class SerialTaskManagerWorkerTest {
 
         resultMono.block(Duration.ofSeconds(10));
 
-        // Due to the use of signals, cancellation cannot be instantaneous
-        // Let a grace period for the cancellation to complete to increase test stability
         Thread.sleep(50);
 
         verify(listener, atLeastOnce()).cancelled(eq(id), any());

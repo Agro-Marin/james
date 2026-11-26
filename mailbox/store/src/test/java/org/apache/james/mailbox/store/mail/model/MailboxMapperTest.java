@@ -40,11 +40,6 @@ import org.apache.james.mailbox.store.mail.MailboxMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * Generic purpose tests for your implementation MailboxMapper.
- * 
- * You then just need to instantiate your mailbox mapper and an IdGenerator.
- */
 public abstract class MailboxMapperTest {
 
     private static final char DELIMITER = '.';

@@ -188,7 +188,6 @@ class AttributeValueTest {
         void fromJsonStringShouldThrowOnLongJson() {
             assertThatIllegalStateException()
                 .isThrownBy(() -> AttributeValue.fromJsonString("{\"serializer\":\"IntSerializer\",\"value\": 2147483648}"));
-            // Int.MAX_VALUE + 1
         }
     }
 

@@ -26,18 +26,12 @@ import org.apache.james.mpt.api.Session;
 import org.apache.james.mpt.api.SessionFactory;
 import org.apache.james.mpt.protocol.ProtocolSession;
 
-/**
- * Runs protocol scripts.
- */
 public class Runner {
     
-    /** The Protocol session which is run before the testElements */
     private final ProtocolSession preElements = new ProtocolSession();
 
-    /** The Protocol session which contains the tests elements */
     private final ProtocolSession testElements = new ProtocolSession();
 
-    /** The Protocol session which is run after the testElements. */
     private final ProtocolSession postElements = new ProtocolSession();
     
     public void continueAfterFailure() {

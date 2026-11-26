@@ -18,12 +18,6 @@
  ****************************************************************/
 package org.apache.james.imap.api.display;
 
-/**
- * Thrown when a value can not be decoded as modified UTF-7, as defined by RFC3501.
- *
- * This denotes a client side protocol error: such a value needs to be rejected rather than
- * to be treated as an internal error.
- */
 public class MalformedUtf7Exception extends RuntimeException {
     public MalformedUtf7Exception(String input, Throwable cause) {
         super("'" + input + "' is not a valid modified UTF-7 value", cause);

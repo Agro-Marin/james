@@ -49,7 +49,6 @@ public class ContinuationResponseEncoder implements ImapResponseEncoder<Continua
     }
 
     private String asString(HumanReadableText text) {
-        // TODO: calculate locales
         return localizer.localize(text, Locales.DEFAULT);
     }
 }

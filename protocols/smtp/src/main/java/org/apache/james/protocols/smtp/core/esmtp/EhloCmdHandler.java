@@ -47,17 +47,10 @@ import com.google.common.collect.Sets;
 import com.google.common.net.InetAddresses;
 import com.google.common.net.InternetDomainName;
 
-/**
- * Handles EHLO command
- */
 public class EhloCmdHandler extends AbstractHookableCmdHandler<HeloHook> implements EhloExtension {
 
-    /**
-     * The name of the command handled by the command handler
-     */
     private static final String COMMAND_NAME = "EHLO";
     private static final Collection<String> COMMANDS = ImmutableSet.of(COMMAND_NAME);
-    // see http://issues.apache.org/jira/browse/JAMES-419
     private static final List<String> ESMTP_FEATURES = ImmutableList.of("PIPELINING", "ENHANCEDSTATUSCODES", "8BITMIME");
     private static final Response DOMAIN_ADDRESS_REQUIRED = new SMTPResponse(SMTPRetCode.SYNTAX_ERROR_ARGUMENTS, DSNStatus.getStatus(DSNStatus.PERMANENT, DSNStatus.DELIVERY_INVALID_ARG) + " Domain address required: " + COMMAND_NAME).immutable();
     private static final Logger LOGGER = LoggerFactory.getLogger(EhloCmdHandler.class);
@@ -111,22 +104,14 @@ public class EhloCmdHandler extends AbstractHookableCmdHandler<HeloHook> impleme
     public static boolean isValid(String argument) {
         String hostname = unquote(argument);
 
-        // Without [] Guava attempt to parse IPV4
         return InetAddresses.isUriInetAddress(hostname)
-            // Guava tries parsing IPv6 if and only if wrapped by []
             || InetAddresses.isUriInetAddress("[" + removeEmIPV6Prefix(hostname) + "]")
-            // Guava's InternetDomainName requires labels to start with a letter (RFC 1034),
-            // but RFC 1123 / RFC 5321 allow labels to start with a digit (e.g. "2s1n").
-            // We keep Guava as a fast path and fall back to our own RFC 5321 validator.
             || InternetDomainName.isValid(hostname)
             || emClientCompatibility(hostname)
             || isOpaqueIdentifier(hostname)
             || isRfc5321Hostname(hostname);
     }
 
-    // RFC 5321 §4.1.2 / RFC 1123 §2.1: labels may start with a letter or digit,
-    // contain letters/digits/hyphens, and must not start or end with a hyphen.
-    // Validated character-by-character to avoid any regex backtracking (ReDoS).
     private static boolean isRfc5321Hostname(String hostname) {
         if (hostname.isEmpty() || hostname.length() > MAX_HOSTNAME_LENGTH) {
             return false;
@@ -145,14 +130,11 @@ public class EhloCmdHandler extends AbstractHookableCmdHandler<HeloHook> impleme
         return LABEL_CHAR_MATCHER.matchesAllOf(label);
     }
 
-    // Some clients uses hostname (CF JAMES-4066) or MAC address, neither of which is a domain nor an
-    // address-literal.
     private static boolean isOpaqueIdentifier(String hostname) {
         return ALPHANUMERIC_MATCHER.matchesAnyOf(hostname)
             && OPAQUE_IDENTIFIER_MATCHER.matchesAllOf(hostname);
     }
 
-    // CF JAMES-4040 IPv6v4-full https://datatracker.ietf.org/doc/html/rfc5321
     private static boolean emClientCompatibility(String hostname) {
         int separator = hostname.lastIndexOf(':');
         if (separator == -1 || separator == hostname.length() - 1) {
@@ -236,7 +218,6 @@ public class EhloCmdHandler extends AbstractHookableCmdHandler<HeloHook> impleme
         if (parameters == null) {
             return DOMAIN_ADDRESS_REQUIRED;
         } else {
-            // store provided name
             session.setAttachment(SMTPSession.CURRENT_HELO_NAME, parameters, State.Connection);
             return null;
         }

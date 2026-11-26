@@ -212,10 +212,6 @@ public abstract class AbstractMailboxSelectionRequest extends AbstractImapReques
     }
     
    
-    /**
-     * Return the known uid set or null if it was not given. This is a OPTIONAL parameter when
-     * using the <code>QRESYNC</code> option. 
-     */
     public final UidRange[] getUidSet() {
         return uidSet;
     }

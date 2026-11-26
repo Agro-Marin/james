@@ -117,7 +117,7 @@ public class OidcJwtTokenVerifier {
                 }
                 return matches;
             })
-            .orElse(true); // true if no aud is configured
+            .orElse(true);
     }
 
     private Optional<String> extractConfiguredClaim(Claims claims) {

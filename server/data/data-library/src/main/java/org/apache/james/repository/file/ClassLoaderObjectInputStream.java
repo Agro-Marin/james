@@ -24,10 +24,6 @@ import java.io.InputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectStreamClass;
 
-/**
- * A special ObjectInputStream to handle highly transient classes hosted by
- * Avalon components that are juggling many classloaders.
- */
 public class ClassLoaderObjectInputStream extends ObjectInputStream {
     private final ClassLoader classLoader;
 
@@ -41,9 +37,8 @@ public class ClassLoaderObjectInputStream extends ObjectInputStream {
         final Class<?> clazz = Class.forName(objectStreamClass.getName(), false, classLoader);
 
         if (null != clazz) {
-            return clazz; // the classloader knows of the class
+            return clazz;
         } else {
-            // classloader knows not of class, let the super classloader do it
             return super.resolveClass(objectStreamClass);
         }
     }

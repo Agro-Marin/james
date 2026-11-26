@@ -109,8 +109,6 @@ abstract class AbstractSelectionProcessor<R extends AbstractMailboxSelectionRequ
         MailboxPath fullMailboxPath = pathConverterFactory.forSession(session).buildFullPath(mailboxName);
 
         return respond(session, fullMailboxPath, request, responder)
-            // RFC 3501 6.3.1: SELECT deselects the current mailbox before attempting the new one, so after a failed
-            // SELECT none is selected, neither the previous one nor the one whose opening failed half way
             .onErrorResume(e -> session.deselect().then(Mono.error(e)))
             .onErrorResume(MailboxNotFoundException.class, e -> {
                 responder.respond(statusResponseFactory.taggedNo(request.getTag(), request.getCommand(), HumanReadableText.FAILURE_NO_SUCH_MAILBOX));
@@ -127,15 +125,6 @@ abstract class AbstractSelectionProcessor<R extends AbstractMailboxSelectionRequ
         IdRange[] knownSequences = request.getKnownSequenceSet();
         UidRange[] knownUids = request.getKnownUidSet();
 
-        // Check if a QRESYNC parameter was used and if so if QRESYNC was enabled before.
-        // If it was not enabled before its needed to return a BAD response
-        //
-        // From RFC5162 3.1. QRESYNC Parameter to SELECT/EXAMINE
-        //
-        //    A server MUST respond with a tagged BAD response if the Quick
-        //    Resynchronization parameter to SELECT/EXAMINE command is specified
-        //    and the client hasn't issued "ENABLE QRESYNC" in the current
-        //    connection.
         if (!lastKnownUidValidity.isUnknown() && !EnableProcessor.getEnabledCapabilities(session).contains(ImapConstants.SUPPORTS_QRESYNC)) {
             taggedBad(request, responder, HumanReadableText.QRESYNC_NOT_ENABLED);
             return Mono.empty();
@@ -163,19 +152,9 @@ abstract class AbstractSelectionProcessor<R extends AbstractMailboxSelectionRequ
                     condstoreEnablingCommand(session, responder, metaData, false);
                 }
 
-                // Now do the QRESYNC processing if necessary
-                //
-                // If the mailbox does not store the mod-sequence in a permanent way its needed to not process the QRESYNC parameters
-                // The same is true if none are given ;)
                 if (!lastKnownUidValidity.isUnknown()) {
                     if (lastKnownUidValidity.correspondsTo(metaData.getUidValidity())) {
 
-                        //  If the provided UIDVALIDITY matches that of the selected mailbox, the
-                        //  server then checks the last known modification sequence.
-                        //
-                        //  The server sends the client any pending flag changes (using FETCH
-                        //  responses that MUST contain UIDs) and expunges those that have
-                        //  occurred in this mailbox since the provided modification sequence.
 
                         uidSet(request, metaData)
                             .ifPresent(Throwing.<UidRange[]>consumer(
@@ -191,16 +170,12 @@ abstract class AbstractSelectionProcessor<R extends AbstractMailboxSelectionRequ
                     taggedOk(responder, request, metaData, HumanReadableText.SELECT);
                 }
 
-                // Reset the saved sequence-set after successful SELECT / EXAMINE
-                // See RFC 5812 2.1. Normative Description of the SEARCHRES Extension
                 SearchResUtil.resetSavedSequenceSet(session);
             })
             .then();
     }
 
     private Mono<MessageUid> firstUnseen(ImapSession session, MailboxPath fullMailboxPath, Responder responder, MessageUid firstUnseen, SelectedMailbox selected) {
-        // try to write the UNSEEN message to the client and retry if we fail because of concurrent sessions.
-        // See IMAP-345
 
         if (firstUnseen == null) {
             return Mono.empty();
@@ -213,7 +188,6 @@ abstract class AbstractSelectionProcessor<R extends AbstractMailboxSelectionRequ
             .filter(unseenUid -> unseen(responder, firstUnseen, selected))
             .next()
             .switchIfEmpty(Mono.fromCallable(() -> {
-                // if we not was able to get find the unseen within 5 retries we should just not send it
                 LOGGER.info("Unable to uid for unseen message {} in mailbox {}", firstUnseen, selected.getMailboxId().serialize());
                 return firstUnseen;
             }));
@@ -227,10 +201,8 @@ abstract class AbstractSelectionProcessor<R extends AbstractMailboxSelectionRequ
     private Optional<UidRange[]> uidSet(AbstractMailboxSelectionRequest request, MailboxMetaData metaData) {
         return Optional.ofNullable(request.getUidSet())
             .or(() -> {
-                // See mailbox had some messages stored before, if not we don't need to query at all
                 MessageUid uidNext = metaData.getUidNext();
                 if (!uidNext.isFirst()) {
-                    // Use UIDNEXT -1 as max uid as stated in the QRESYNC RFC
                     return Optional.of(new UidRange[] {new UidRange(MessageUid.MIN_VALUE, uidNext.previous())});
                 }
                 return Optional.empty();
@@ -238,32 +210,6 @@ abstract class AbstractSelectionProcessor<R extends AbstractMailboxSelectionRequ
     }
 
     private void respondVanished(ImapSession session, Responder responder, IdRange[] knownSequences, UidRange[] knownUids, SelectedMailbox selected, UidRange[] uidSet) {
-        // RFC5162 3.1. QRESYNC Parameter to SELECT/EXAMINE
-        //
-        // Message sequence match data:
-        //
-        //      A client MAY provide a parenthesized list of a message sequence set
-        //      and the corresponding UID sets.  Both MUST be provided in ascending
-        //      order.  The server uses this data to restrict the range for which it
-        //      provides expunged message information.
-        //
-        //
-        //      Conceptually, the client provides a small sample of sequence numbers
-        //      for which it knows the corresponding UIDs.  The server then compares
-        //      each sequence number and UID pair the client provides with the
-        //      current state of the mailbox.  If a pair matches, then the client
-        //      knows of any expunges up to, and including, the message, and thus
-        //      will not include that range in the VANISHED response, even if the
-        //      "mod-sequence-value" provided by the client is too old for the server
-        //      to have data of when those messages were expunged.
-        //
-        //      Thus, if the Nth message number in the first set in the list is 4,
-        //      and the Nth UID in the second set in the list is 8, and the mailbox's
-        //      fourth message has UID 8, then no UIDs equal to or less than 8 are
-        //      present in the VANISHED response.  If the (N+1)th message number is
-        //      12, and the (N+1)th UID is 24, and the (N+1)th message in the mailbox
-        //      has UID 25, then the lowest UID included in the VANISHED response
-        //      would be 9.
         if (knownSequences != null && knownUids != null) {
 
             uidSet = recomputeUidSet(knownSequences, knownUids, selected, uidSet);
@@ -279,25 +225,6 @@ abstract class AbstractSelectionProcessor<R extends AbstractMailboxSelectionRequ
             }
         }
 
-        //      As we don't store the <<MSN, UID>, <MODSEQ>> in a permanent way its the best to just ignore it here.
-        //
-        //      From RFC5162 4.1. Server Implementations That Don't Store Extra State
-        //
-        //
-        //          Strictly speaking, a server implementation that doesn't remember mod-
-        //          sequences associated with expunged messages can be considered
-        //          compliant with this specification.  Such implementations return all
-        //          expunged messages specified in the UID set of the UID FETCH
-        //          (VANISHED) command every time, without paying attention to the
-        //          specified CHANGEDSINCE mod-sequence.  Such implementations are
-        //          discouraged, as they can end up returning VANISHED responses that are
-        //          bigger than the result of a UID SEARCH command for the same UID set.
-        //
-        //          Clients that use the message sequence match data can reduce the scope
-        //          of this VANISHED response substantially in the typical case where
-        //          expunges have not happened, or happen only toward the end of the
-        //          mailbox.
-        //
         respondVanished(selected, ranges, responder);
     }
 
@@ -306,9 +233,7 @@ abstract class AbstractSelectionProcessor<R extends AbstractMailboxSelectionRequ
         int size = Math.min(knownSequences.length, knownUids.length);
         MessageUid firstKnownUid = IntStream.range(0, size)
             .mapToObj(i -> Pair.of(knownSequences[i], knownUids[i]))
-            // We are guarantied of the ranges being individual items
             .map(pair -> Pair.of(pair.getLeft().getLowVal(), pair.getRight().getLowVal()))
-            // T3(MSN, UID, MATCH)
             .map(pair -> Tuple.of(pair.getLeft(), pair.getRight(),
                 selected.uid(pair.getLeft().intValue())
                     .filter(selectedUid -> selectedUid.equals(pair.getRight()))
@@ -438,11 +363,6 @@ abstract class AbstractSelectionProcessor<R extends AbstractMailboxSelectionRequ
                 if (getMailboxManager().myRights(mailbox.getMailboxEntity(), session).contains(MailboxACL.Right.Write)) {
                     return RESET;
                 }
-                // https://datatracker.ietf.org/doc/html/rfc3501#section-6.3.1
-                //      If the client is not permitted to modify the mailbox but is
-                //      permitted read access, the mailbox is selected as read-only, and
-                //      the server MUST prefix the text of the tagged OK response to
-                //      SELECT with the "[READ-ONLY]" response code.
                 return RETRIEVE;
             } catch (MailboxException e) {
                 return RESET;
@@ -453,11 +373,6 @@ abstract class AbstractSelectionProcessor<R extends AbstractMailboxSelectionRequ
 
     private Mono<SelectedMailbox> selectMailbox(ImapSession session, Responder responder, MessageManager mailbox, SelectedMailbox currentMailbox) throws MailboxException {
         if (currentMailbox == null || !currentMailbox.getMailboxId().equals(mailbox.getId())) {
-            // QRESYNC EXTENSION
-            //
-            // Response with the CLOSE return-code when the currently selected mailbox is closed implicitly using the SELECT/EXAMINE command on another mailbox
-            //
-            // See rfc5162 3.7. CLOSED Response Code
             if (currentMailbox != null && EnableProcessor.getEnabledCapabilities(session).contains(ImapConstants.SUPPORTS_QRESYNC)) {
                 responder.respond(getStatusResponseFactory()
                     .untaggedOk(HumanReadableText.QRESYNC_CLOSED, ResponseCode.closed()));
@@ -493,10 +408,6 @@ abstract class AbstractSelectionProcessor<R extends AbstractMailboxSelectionRequ
     public Mono<Void> enable(ImapMessage message, Responder responder, ImapSession session, Capability capability) {
         if (EnableProcessor.getEnabledCapabilities(session).contains(capability) == false) {
             SelectedMailbox sm = session.getSelected();
-            // Send a HIGHESTMODSEQ response if the there was a select mailbox before and the client just enabled
-            // QRESYNC or CONDSTORE
-            //
-            // See http://www.dovecot.org/list/dovecot/2008-March/029561.html
             if (capability.equals(ImapConstants.SUPPORTS_CONDSTORE) || capability.equals(ImapConstants.SUPPORTS_QRESYNC)) {
                 if (sm != null) {
                     boolean send = true;

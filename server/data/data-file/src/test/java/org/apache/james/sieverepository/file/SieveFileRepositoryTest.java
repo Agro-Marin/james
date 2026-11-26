@@ -71,7 +71,6 @@ class SieveFileRepositoryTest implements SieveRepositoryContract {
     @AfterEach
     void tearDown() throws Exception {
         File root = fileSystem.getFile(SIEVE_ROOT);
-        // Remove files from the previous test, if any
         if (root.exists()) {
             FileUtils.forceDelete(root);
         }

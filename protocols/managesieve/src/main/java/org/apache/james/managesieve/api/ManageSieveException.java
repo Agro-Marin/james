@@ -21,30 +21,18 @@
 package org.apache.james.managesieve.api;
 
 public class ManageSieveException extends Exception {
-    /**
-     * Creates a new instance of ManageSieveException.
-     */
     public ManageSieveException() {
         super();
     }
 
-    /**
-     * Creates a new instance of ManageSieveException.
-     */
     public ManageSieveException(String message, Throwable cause) {
         super(message, cause);
     }
 
-    /**
-     * Creates a new instance of ManageSieveException.
-     */
     public ManageSieveException(String message) {
         super(message);
     }
 
-    /**
-     * Creates a new instance of ManageSieveException.
-     */
     public ManageSieveException(Throwable cause) {
         super(cause);
     }

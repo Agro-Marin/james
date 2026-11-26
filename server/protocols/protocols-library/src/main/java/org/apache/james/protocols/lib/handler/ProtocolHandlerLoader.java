@@ -40,9 +40,6 @@ public interface ProtocolHandlerLoader {
      *
      */
     class LoadingException extends Exception {
-        /**
-         * 
-         */
         private static final long serialVersionUID = 1710169767810301710L;
 
         public LoadingException(String msg, Throwable t) {

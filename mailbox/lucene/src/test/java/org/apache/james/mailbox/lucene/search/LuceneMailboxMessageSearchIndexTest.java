@@ -372,7 +372,6 @@ class LuceneMailboxMessageSearchIndexTest {
         List<MessageId> result = index.search(session, ImmutableList.of(mailbox.getMailboxId(), mailbox2.getMailboxId(), mailbox3.getMailboxId()), query, LIMIT)
             .collectList().block();
 
-        // The query is not limited to one mailbox and we have 5 indexed messages
         assertThat(result).hasSize(5);
     }
 

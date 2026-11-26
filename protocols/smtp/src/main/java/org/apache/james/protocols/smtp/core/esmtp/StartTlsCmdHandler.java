@@ -35,13 +35,7 @@ import org.apache.james.protocols.smtp.dsn.DSNStatus;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles STARTTLS command
- */
 public class StartTlsCmdHandler implements CommandHandler<SMTPSession>, EhloExtension {
-    /**
-     * The name of the command handled by the command handler
-     */
     private static final String COMMAND_NAME = "STARTTLS";
     private static final Collection<String> COMMANDS = ImmutableSet.of(COMMAND_NAME);
     private static final List<String> FEATURES = ImmutableList.of(COMMAND_NAME);
@@ -57,11 +51,6 @@ public class StartTlsCmdHandler implements CommandHandler<SMTPSession>, EhloExte
         return COMMANDS;
     }
 
-    /**
-     * Handler method called upon receipt of a STARTTLS command. Resets
-     * message-specific, but not authenticated user, state.
-     * 
-     */
     @Override
     public Response onCommand(SMTPSession session, Request request) {
         if (session.isStartTLSSupported()) {
@@ -69,8 +58,6 @@ public class StartTlsCmdHandler implements CommandHandler<SMTPSession>, EhloExte
                 return TLS_ALREADY_ACTIVE;
             } else {
                 if (session.getUsername() != null) {
-                    // Prevents session fixation as described in https://www.usenix.org/system/files/sec21-poddebniak.pdf
-                    // Session 6.2
                     return ALREADY_AUTH_ERROR;
                 }
                 String parameters = request.getArgument();
@@ -88,7 +75,6 @@ public class StartTlsCmdHandler implements CommandHandler<SMTPSession>, EhloExte
 
     @Override
     public List<String> getImplementedEsmtpFeatures(SMTPSession session) {
-        // SMTP STARTTLS
         if (!session.isTLSStarted() && session.isStartTLSSupported()) {
             return FEATURES;
         } else {

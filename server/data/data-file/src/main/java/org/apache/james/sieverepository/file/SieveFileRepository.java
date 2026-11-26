@@ -65,12 +65,6 @@ import com.google.common.collect.ImmutableList;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * <code>SieveFileRepository</code> manages sieve scripts stored on the file system.
- * <p>The sieve root directory is a sub-directory of the application base directory named "sieve".
- * Scripts are stored in sub-directories of the sieve root directory, each with the name of the
- * associated user.
- */
 public class SieveFileRepository implements SieveRepository {
 
     private static final String SIEVE_ROOT = FileSystem.FILE_PROTOCOL + "sieve/";
@@ -103,7 +97,6 @@ public class SieveFileRepository implements SieveRepository {
     }
 
     protected static void toFile(File file, String content) throws StorageException {
-        // Create a temporary file
         int bufferSize = Math.min(content.length(), MAX_BUFF_SIZE);
         File tmpFile = null;
 
@@ -118,8 +111,6 @@ public class SieveFileRepository implements SieveRepository {
             throw new StorageException(ex);
         }
 
-        // Does the file exist?
-        // If so, make a backup
         File backupFile = new File(file.getParentFile(), file.getName() + ".bak");
         if (file.exists()) {
             try {
@@ -129,13 +120,11 @@ public class SieveFileRepository implements SieveRepository {
             }
         }
 
-        // Copy the temporary file to its final name
         try {
             FileUtils.copyFile(tmpFile, file);
         } catch (IOException ex) {
             throw new StorageException(ex);
         }
-        // Tidy up
         if (tmpFile.exists()) {
             FileUtils.deleteQuietly(tmpFile);
         }
@@ -177,12 +166,6 @@ public class SieveFileRepository implements SieveRepository {
         return script;
     }
 
-    /**
-     * The default quota, if any, is stored in file '.quota' in the sieve root directory. Quotas for
-     * specific users are stored in file '.quota' in the user's directory.
-     *
-     * The '.quota' file contains a single positive integer value representing the quota in octets.
-     */
     @Override
     public void haveSpace(Username username, ScriptName name, long size) throws QuotaExceededException, StorageException {
         long usedSpace = Arrays.stream(getUserDirectory(username).listFiles())
@@ -199,7 +182,6 @@ public class SieveFileRepository implements SieveRepository {
             try (Scanner scanner = new Scanner(file, UTF_8)) {
                 quota = scanner.nextLong();
             } catch (FileNotFoundException | NoSuchElementException ex) {
-                // no op
             }
         }
         if ((usedSpace + size) > quota) {
@@ -214,7 +196,6 @@ public class SieveFileRepository implements SieveRepository {
         try {
             activeFile = getActiveFile(username);
         } catch (ScriptNotFoundException ex) {
-            // no op
         }
 
         Predicate<File> isActive = isActiveValidator(activeFile);
@@ -285,15 +266,12 @@ public class SieveFileRepository implements SieveRepository {
     @Override
     public void setActive(Username username, ScriptName scriptName) throws ScriptNotFoundException, StorageException {
         synchronized (lock) {
-            // Turn off currently active script, if any
             File oldActive = null;
             try {
                 oldActive = getActiveFile(username);
                 setActiveFile(oldActive, username, false);
             } catch (ScriptNotFoundException ex) {
-                // This is permissible
             }
-            // Turn on the new active script if not an empty name
             String name = scriptName.getValue();
             if ((null != name) && (!name.trim().isEmpty())) {
                 try {
@@ -330,13 +308,6 @@ public class SieveFileRepository implements SieveRepository {
         }
     }
 
-    /**
-     * Resolves a script name within the directory of its owner.
-     *
-     * Enforcing the sieve root alone is not enough: it prevents escaping the repository but still lets a crafted
-     * name reach a sibling user directory, and thus lets one user write another user's scripts and '.active' marker.
-     * Scripts therefore need to resolve as a direct child of their own user directory.
-     */
     private File resolveInUserDirectory(File userDirectory, String name) throws StorageException {
         if (name == null || name.trim().isEmpty()) {
             throw new StorageException(new IllegalArgumentException("Script name should not be empty"));
@@ -441,7 +412,6 @@ public class SieveFileRepository implements SieveRepository {
             try (Scanner scanner = new Scanner(file, UTF_8)) {
                 quota = scanner.nextLong();
             } catch (FileNotFoundException | NoSuchElementException ex) {
-                // no op
             }
         }
         if (null == quota) {
@@ -487,7 +457,6 @@ public class SieveFileRepository implements SieveRepository {
             try (Scanner scanner = new Scanner(file, UTF_8)) {
                 quota = scanner.nextLong();
             } catch (FileNotFoundException | NoSuchElementException ex) {
-                // no op
             }
         }
         if (null == quota) {

@@ -37,7 +37,6 @@ class BodyOffsetInputStreamTest {
         BodyOffsetInputStream in = new BodyOffsetInputStream(new ByteArrayInputStream(mail.getBytes()));
 
         while (in.read() != -1) {
-            // consume stream
         }
         assertThat(in.getBodyStartOffset()).isEqualTo(expectedOffset);
         assertThat(in.getReadBytes()).isEqualTo(bytes);
@@ -50,7 +49,6 @@ class BodyOffsetInputStreamTest {
 
         byte[] b = new byte[8];
         while (in.read(b) != -1) {
-            // consume stream
         }
         assertThat(in.getBodyStartOffset()).isEqualTo(expectedOffset);
         assertThat(in.getReadBytes()).isEqualTo(bytes);
@@ -71,7 +69,6 @@ class BodyOffsetInputStreamTest {
 
         byte[] b = new byte[4096];
         while (in.read(b) != -1) {
-            // consume stream
         }
         assertThat(in.getBodyStartOffset()).isEqualTo(expectedOffset);
         assertThat(in.getReadBytes()).isEqualTo(bytes);

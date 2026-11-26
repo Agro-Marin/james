@@ -70,9 +70,6 @@ public class EnableProcessor extends AbstractMailboxProcessor<EnableRequest> imp
         this.capabilityProcessor = capabilityProcessor;
     }
 
-    /**
-     * Use the capability processor from the same IMAP suite.
-     */
     public void configureCapabilityProcessor(CapabilityProcessor capabilityProcessor) {
         this.capabilityProcessor = capabilityProcessor;
     }
@@ -93,7 +90,6 @@ public class EnableProcessor extends AbstractMailboxProcessor<EnableRequest> imp
     public Mono<Set<Capability>> enable(ImapRequest request, Responder responder, ImapSession session, List<Capability> caps) {
         return Flux.fromIterable(caps)
             .flatMap(cap -> {
-                // Check if the CAPABILITY is supported at all
                 if (capabilityProcessor.getSupportedCapabilities(session).contains(cap)) {
                     return Flux.fromIterable(capabilities)
                         .flatMap(enableProcessor -> {

@@ -106,7 +106,6 @@ public class PostDequeueDecoratorTest {
         try {
             testee.done(MailQueueItem.CompletionStatus.SUCCESS);
         } catch (Exception e) {
-            //Ignore
         }
 
         verify(mockedMailQueueItem).done(MailQueueItem.CompletionStatus.SUCCESS);

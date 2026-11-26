@@ -20,9 +20,6 @@
 package org.apache.james.mailbox.exception;
 
 
-/**
- * Indicates exception during subscription processing.
- */
 public class SubscriptionException extends MailboxException {
 
     private static final long serialVersionUID = -4512372322774311468L;

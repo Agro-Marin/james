@@ -78,7 +78,6 @@ public class S3MinioTest implements BlobStoreDAOContract, MetadataAwareBlobStore
 
     @BeforeEach
     void beforeEach() throws Exception {
-        // Why? https://github.com/apache/james-project/pull/1981#issuecomment-2380396460
         createBucket(TEST_BUCKET_NAME.asString());
     }
 

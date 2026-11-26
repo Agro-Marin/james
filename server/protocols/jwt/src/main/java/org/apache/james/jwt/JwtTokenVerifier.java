@@ -44,10 +44,6 @@ public class JwtTokenVerifier {
         .map(Boolean::parseBoolean)
         .orElse(false);
 
-    /**
-     * A CompressionAlgorithm that delegates to another compression algorithm
-     * if compression is allowed, or throws exceptions if not.
-     */
     private static class SecureCompressionAlgorithm implements CompressionAlgorithm {
         String id;
         CompressionAlgorithm delegate;
@@ -83,7 +79,6 @@ public class JwtTokenVerifier {
         }
     }
 
-    // wrap all supported compression algorithms with 'secure' ones that throw exception if disabled
     private static final List<SecureCompressionAlgorithm> SECURE_COMPRESSION_ALGORITHMS =
         Jwts.ZIP.get().values().stream().map(c -> new SecureCompressionAlgorithm(c.getId(), c)).toList();
 
@@ -102,12 +97,10 @@ public class JwtTokenVerifier {
     private final List<JwtParser> jwtParsers;
 
     public JwtTokenVerifier(PublicKeyProvider pubKeyProvider) {
-        // one parser that performs key lookup by kid
         this.kidJwtParser = toImmutableJwtParser(jwtHeaders -> {
             String kid = Objects.requireNonNull((String)jwtHeaders.get("kid"));
             return pubKeyProvider.get(kid).orElse(null);
         });
-        // a list of parsers, one for each of the provider's keys
         this.jwtParsers = pubKeyProvider.get()
             .stream()
             .map(key -> toImmutableJwtParser(jwtHeaders -> key))
@@ -133,10 +126,8 @@ public class JwtTokenVerifier {
 
     public Optional<Claims> verify(String token) {
         try {
-            // if the token contains a kid, verify only with the corresponding key (or fail)
             return retrieveClaims(token, kidJwtParser);
-        } catch (NullPointerException npe) { // our own key locator throws NPE when there is no kid
-            // if token does not specify kid, fallback to trying all keys
+        } catch (NullPointerException npe) {
             return jwtParsers.stream()
                 .flatMap(parser -> retrieveClaims(token, parser).stream())
                 .findFirst();
@@ -147,7 +138,7 @@ public class JwtTokenVerifier {
         try {
             Jws<Claims> jws = parser.parseSignedClaims(token);
             return Optional.of(jws.getPayload());
-        } catch (JwtException e) { // also if kid was given but our locator didn't find the corresponding key
+        } catch (JwtException e) {
             LOGGER.info("Failed Jwt verification", e);
             return Optional.empty();
         }

@@ -62,9 +62,6 @@ public interface TestJPAConfigurationModuleWithSqlValidation {
 
         private void setupDatabaseAuthentication() {
             try (Connection conn = DriverManager.getConnection(JDBC_EMBEDDED_URL, DATABASE_USERNAME, DATABASE_PASSWORD)) {
-                // H2 authentication is handled through the connection URL and credentials
-                // No additional setup required as H2 accepts user/password in connection parameters
-                // The database will be created with the provided credentials
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }

@@ -121,7 +121,6 @@ public interface BlobStoreDAO {
     sealed interface Blob {
         BlobMetadata metadata();
 
-        // Have the POJOs encode some conversions ?
         InputStreamBlob asInputStream() throws IOException;
 
         BytesBlob asBytes() throws IOException;

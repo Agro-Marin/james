@@ -172,7 +172,6 @@ class SolveMailboxInconsistenciesServiceTest {
 
     @Test
     void fixMailboxInconsistenciesShouldReturnCompletedWhenDAOMisMatchOnPath() {
-        // Same mailbox id referenced by two paths: auto-resolvable without data loss.
         mailboxDAO.save(MAILBOX).block();
         mailboxPathV3DAO.save(MAILBOX_NEW_PATH).block();
 
@@ -266,8 +265,6 @@ class SolveMailboxInconsistenciesServiceTest {
 
         testee.fixMailboxInconsistencies(context).block();
 
-        // The orphan mailbox pass re-registers the projection path, then the same-id conflict pass
-        // keeps the most recent path and drops the stale one: two fixes, no conflicting entry.
         assertThat(context.snapshot())
             .isEqualTo(Context.builder()
                 .processedMailboxEntries(1)
@@ -323,9 +320,6 @@ class SolveMailboxInconsistenciesServiceTest {
 
         testee.fixMailboxInconsistencies(new Context()).block();
 
-        // The path table is the source of truth: rather than dropping the dangling path registration
-        // (and losing the reference to a mailbox that may still hold messages), the missing projection
-        // is re-created from it, yielding a consistent registration on both sides.
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(mailboxDAO.retrieveAllMailboxes().collectList().block())
                 .containsExactlyInAnyOrder(MAILBOX);
@@ -356,8 +350,6 @@ class SolveMailboxInconsistenciesServiceTest {
 
     @Test
     void fixMailboxInconsistenciesShouldAlterStateWhenDaoMisMatchOnPath() {
-        // Same mailbox id referenced by two paths (a partial rename leftover): the solver keeps the
-        // most recently written path and drops the stale one, leaving a single consistent registration.
         mailboxDAO.save(MAILBOX).block();
         mailboxPathV3DAO.save(MAILBOX_NEW_PATH).block();
 
@@ -373,9 +365,6 @@ class SolveMailboxInconsistenciesServiceTest {
 
     @Test
     void fixMailboxInconsistenciesShouldKeepMostRecentPathWhenSameMailboxRegisteredUnderTwoPaths() {
-        // Real partial rename leftover: the projection points to the new path, and both the old and
-        // the new path are still registered to the same id. The most recently written path (the
-        // rename target) wins and the stale old path reference is dropped.
         mailboxDAO.save(MAILBOX_NEW_PATH).block();
         mailboxPathV3DAO.save(MAILBOX).block();
         mailboxPathV3DAO.save(MAILBOX_NEW_PATH).block();
@@ -398,10 +387,6 @@ class SolveMailboxInconsistenciesServiceTest {
 
         testee.fixMailboxInconsistencies(new Context()).block();
 
-        // The path registration is the source of truth and is thus preserved: the missing projection
-        // is re-created for the registered mailbox instead of dropping the registration. The stale
-        // projection squatting that path is left untouched and reported as a conflicting entry, as
-        // merging the two mailboxes requires the admin (or auto-merge) to arbitrate.
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(mailboxDAO.retrieveAllMailboxes().collectList().block())
                 .containsExactlyInAnyOrder(MAILBOX, MAILBOX_2);
@@ -418,8 +403,6 @@ class SolveMailboxInconsistenciesServiceTest {
         testee.fixMailboxInconsistencies(new Context()).block();
         testee.fixMailboxInconsistencies(new Context()).block();
 
-        // Re-creating the missing projection reaches a stable state: further runs only keep reporting
-        // the unresolved conflict, they do not alter the data any more.
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(mailboxDAO.retrieveAllMailboxes().collectList().block())
                 .containsExactlyInAnyOrder(MAILBOX, MAILBOX_2);
@@ -430,7 +413,6 @@ class SolveMailboxInconsistenciesServiceTest {
 
     @Test
     void fixMailboxInconsistenciesShouldNotAlterStateWhenTwoEntriesWithSamePath() {
-        // Both mailbox merge is required
         Mailbox mailbox2 = new Mailbox(MAILBOX_PATH, UID_VALIDITY_2, CASSANDRA_ID_2);
 
         mailboxDAO.save(MAILBOX).block();
@@ -449,15 +431,11 @@ class SolveMailboxInconsistenciesServiceTest {
 
     @Test
     void fixMailboxInconsistenciesShouldAutoMergeGhostMailboxWhenAutoMergeEnabled() {
-        // Two different mailboxes resolve to the same path "abc": CASSANDRA_ID_2 owns the path (path
-        // table = source of truth), CASSANDRA_ID_1 is a ghost projection squatting it with no path
-        // registration of its own. With autoMerge on, the ghost is merged into the path owner.
         Mailbox pathOwnerProjection = new Mailbox(MAILBOX_PATH, UID_VALIDITY_2, CASSANDRA_ID_2);
         mailboxDAO.save(MAILBOX).block();
         mailboxDAO.save(pathOwnerProjection).block();
         mailboxPathV3DAO.save(MAILBOX_2).block();
 
-        // The merging runner moves messages then drops the loser's projection row: simulate that side effect.
         when(mergingRunner.runReactive(eq(CASSANDRA_ID_1), eq(CASSANDRA_ID_2), any()))
             .thenReturn(mailboxDAO.delete(CASSANDRA_ID_1).thenReturn(Result.COMPLETED));
 
@@ -477,10 +455,6 @@ class SolveMailboxInconsistenciesServiceTest {
 
     @Test
     void fixMailboxInconsistenciesShouldRealignLoserInsteadOfMergingWhenLoserIsRegisteredElsewhere() {
-        // CASSANDRA_ID_1 squats path "abc" (owned by CASSANDRA_ID_2) but also legitimately owns path
-        // "xyz": it is not a clean ghost. Rather than being merged away, its stale projection is
-        // realigned onto its registered path "xyz", which makes the ghost on "abc" disappear without
-        // any merge. The whole picture becomes consistent within a single run.
         Mailbox pathOwnerProjection = new Mailbox(MAILBOX_PATH, UID_VALIDITY_2, CASSANDRA_ID_2);
         Mailbox loserOtherPath = new Mailbox(NEW_MAILBOX_PATH, UID_VALIDITY_1, CASSANDRA_ID_1);
         mailboxDAO.save(MAILBOX).block();
@@ -503,13 +477,11 @@ class SolveMailboxInconsistenciesServiceTest {
 
     @Test
     void autoMergeShouldReportAnErrorWhenMergeIsPartial(CassandraCluster cassandra) {
-        // Ghost CASSANDRA_ID_1 squats path "abc" owned by CASSANDRA_ID_2.
         Mailbox pathOwnerProjection = new Mailbox(MAILBOX_PATH, UID_VALIDITY_2, CASSANDRA_ID_2);
         mailboxDAO.save(MAILBOX).block();
         mailboxDAO.save(pathOwnerProjection).block();
         mailboxPathV3DAO.save(MAILBOX_2).block();
 
-        // Real merging runner: failing to drop the ghost projection makes the merge partial.
         testee = new SolveMailboxInconsistenciesService(mailboxDAO, mailboxPathV3DAO,
             new CassandraSchemaVersionManager(versionDAO), realMergingRunner());
         cassandra.getConf().registerScenario(fail()
@@ -530,13 +502,11 @@ class SolveMailboxInconsistenciesServiceTest {
 
     @Test
     void autoMergeShouldReportAnErrorWhenCleanGhostCheckFails(CassandraCluster cassandra) {
-        // Ghost CASSANDRA_ID_1 squats path "abc" owned by CASSANDRA_ID_2.
         Mailbox pathOwnerProjection = new Mailbox(MAILBOX_PATH, UID_VALIDITY_2, CASSANDRA_ID_2);
         mailboxDAO.save(MAILBOX).block();
         mailboxDAO.save(pathOwnerProjection).block();
         mailboxPathV3DAO.save(MAILBOX_2).block();
 
-        // The first read by id is the one checking the ghost still resolves to the conflicting path.
         cassandra.getConf().registerScenario(fail()
             .times(1)
             .whenQueryStartsWith("SELECT id,mailboxbase,uidvalidity,name FROM mailbox WHERE"));

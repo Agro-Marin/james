@@ -43,20 +43,11 @@ import org.apache.james.util.concurrent.JMXEnabledScheduledThreadPoolExecutor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * A class to instantiate and schedule a set of mail fetching tasks
- */
 public class FetchScheduler implements FetchSchedulerMBean, Configurable {
     private static final Logger LOGGER = LoggerFactory.getLogger(FetchScheduler.class);
 
-    /**
-     * Configuration object for this service
-     */
     private HierarchicalConfiguration<ImmutableNode> conf;
 
-    /**
-     * Whether this service is enabled.
-     */
     private volatile boolean enabled = false;
 
     private final List<ScheduledFuture<?>> schedulers = new ArrayList<>();
@@ -103,15 +94,11 @@ public class FetchScheduler implements FetchSchedulerMBean, Configurable {
             String jmxName = conf.getString("jmxName", "fetchmail");
             String jmxPath = "org.apache.james:type=component,name=" + jmxName + ",sub-type=threadpool";
 
-            /*
-      The scheduler service that is used to trigger fetch tasks.
-     */
             ScheduledExecutorService scheduler = new JMXEnabledScheduledThreadPoolExecutor(numThreads, jmxPath, "scheduler");
             queue = queueFactory.createQueue(MailQueueFactory.SPOOL);
 
             List<HierarchicalConfiguration<ImmutableNode>> fetchConfs = conf.configurationsAt("fetch");
             for (HierarchicalConfiguration<ImmutableNode> fetchConf : fetchConfs) {
-                // read configuration
                 Long interval = fetchConf.getLong("interval");
 
                 FetchMail fetcher = new FetchMail();
@@ -123,7 +110,6 @@ public class FetchScheduler implements FetchSchedulerMBean, Configurable {
 
                 fetcher.configure(fetchConf);
 
-                // initialize scheduling
                 schedulers.add(scheduler.scheduleWithFixedDelay(fetcher, 0, interval, TimeUnit.MILLISECONDS));
             }
 

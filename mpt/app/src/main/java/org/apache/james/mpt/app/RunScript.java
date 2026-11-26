@@ -30,9 +30,6 @@ import org.apache.james.mpt.monitor.SystemLoggingMonitor;
 import org.apache.james.mpt.protocol.ProtocolSessionBuilder;
 import org.apache.james.util.Port;
 
-/**
- * Runs a single script.
- */
 class RunScript {
 
     private static final ImapFeatures SUPPORTED_FEATURES = ImapFeatures.of(Feature.NAMESPACE_SUPPORT);
@@ -52,9 +49,6 @@ class RunScript {
         monitor = new SystemLoggingMonitor(verbose);
     }
 
-    /**
-     * Runs the script.
-     */
     public void run() throws Exception {
        System.out.println("Running " + file + " against " + host + ":"  + port.getValue() + "...");
        

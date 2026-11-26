@@ -21,9 +21,6 @@ package org.apache.james.mpt.monitor;
 
 import org.apache.james.mpt.api.Monitor;
 
-/**
- * Discards all monitored messages.
- */
 public class NullMonitor implements Monitor {
 
     @Override

@@ -89,7 +89,6 @@ public class CassandraReIndexerImplTest {
 
     @Test
     void reIndexShouldBeWellPerformed() throws Exception {
-        // Given a mailbox with 1000 messages * 150 KB
         MailboxSession systemSession = mailboxManager.createSystemSession(USERNAME);
         mailboxManager.createMailbox(INBOX, systemSession);
 
@@ -107,10 +106,8 @@ public class CassandraReIndexerImplTest {
             .operationCount(operationCount)
             .runSuccessfullyWithin(Duration.ofMinutes(10));
 
-        // When We re-index
         reIndexer.reIndex(INBOX, ReIndexer.RunningOptions.DEFAULT).run();
 
-        // The indexer is called for each message
         verify(messageSearchIndex).deleteAll(any(MailboxSession.class), any(MailboxId.class));
         verify(messageSearchIndex, times(threadCount * operationCount))
             .add(any(MailboxSession.class), any(Mailbox.class),any(MailboxMessage.class));

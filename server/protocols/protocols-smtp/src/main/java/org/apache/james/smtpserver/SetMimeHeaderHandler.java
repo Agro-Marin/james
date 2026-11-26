@@ -31,15 +31,9 @@ import org.apache.mailet.Mail;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Adds the header to the message
- */
 public class SetMimeHeaderHandler implements JamesMessageHook, ProtocolHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(SetMimeHeaderHandler.class);
 
-    /**
-     * The header name and value that needs to be added
-     */
     private String headerName;
     private String headerValue;
 
@@ -63,15 +57,11 @@ public class SetMimeHeaderHandler implements JamesMessageHook, ProtocolHandler {
         this.headerValue = headerValue;
     }
 
-    /**
-     * Adds header to the message
-     */
     @Override
     public HookResult onMessage(SMTPSession session, Mail mail) {
         try {
             MimeMessage message = mail.getMessage();
 
-            // Set the header name and value (supplied at init time).
             if (headerName != null) {
                 message.setHeader(headerName, headerValue);
                 message.saveChanges();

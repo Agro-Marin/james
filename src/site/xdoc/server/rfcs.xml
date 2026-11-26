@@ -88,7 +88,6 @@
       <a href="rfclist/pop3/rfc1725.txt">RFC 1725: POP3 Protocol</a><br/>
       <a href="rfclist/pop3/rfc1734.txt">RFC 1734: POP3 AUTHentication command</a><br/>
       <a href="rfclist/pop3/rfc1939.txt">RFC 1939: POP3 Protocol (obsoletes RFC 1725)</a><br/>
-      <!-- Add RFC 1082, 2449, 2595, 3206 -->
     </subsection>
     <subsection name="NNTP RFCs (v 2.3.x only)">
       <a href="rfclist/nntp/rfc0977.txt">RFC 977: NNTP Protocol</a><br/>

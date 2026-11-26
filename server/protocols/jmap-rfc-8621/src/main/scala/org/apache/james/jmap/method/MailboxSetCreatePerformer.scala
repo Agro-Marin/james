@@ -182,7 +182,6 @@ class MailboxSetCreatePerformer @Inject()(serializer: MailboxSerializer,
                             path: MailboxPath,
                             mailboxCreationRequest: MailboxCreationRequest): Either[Exception, MailboxCreationResponse] = {
     try {
-      //can safely do a get as the Optional is empty only if the mailbox name is empty which is forbidden by the type constraint on MailboxName
       val mailboxId = mailboxManager.createMailbox(path, mailboxSession).get()
 
       val defaultSubscribed = IsSubscribed(true)

@@ -60,7 +60,6 @@ public abstract class AbstractChannelPipelineFactory<C extends SocketChannel> ex
     
     @Override
     protected void initChannel(C channel) throws Exception {
-        // Create a default pipeline implementation.
         ChannelPipeline pipeline = channel.pipeline();
 
         connectionLimitUpstreamHandler.ifPresent(handler -> pipeline.addLast(HandlerConstants.CONNECTION_LIMIT_HANDLER, handler));
@@ -70,10 +69,8 @@ public abstract class AbstractChannelPipelineFactory<C extends SocketChannel> ex
             pipeline.addLast(HandlerConstants.PROXY_HANDLER, new HAProxyMessageDecoder());
         }
 
-        // Add the ChunkedWriteHandler to be able to write ChunkInput
         pipeline.addLast(HandlerConstants.CHUNK_HANDLER, new ChunkedWriteHandler());
         pipeline.addLast(HandlerConstants.TIMEOUT_HANDLER, new TimeoutHandler(timeout));
-        // Add the text line decoder which limit the max line length, don't strip the delimiter and use CRLF as delimiter
         pipeline.addLast(eventExecutorGroup, HandlerConstants.FRAMER, frameHandlerFactory.create(pipeline));
         pipeline.addLast(eventExecutorGroup, HandlerConstants.CORE_HANDLER, createHandler());
     }

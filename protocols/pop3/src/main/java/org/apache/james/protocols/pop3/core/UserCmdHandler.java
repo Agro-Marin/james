@@ -36,9 +36,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles USER command
- */
 public class UserCmdHandler extends AbstractPOP3CommandHandler implements CapaCapability {
     private static final Logger LOGGER = LoggerFactory.getLogger(UserCmdHandler.class);
     private static final Collection<String> COMMANDS = ImmutableSet.of("USER");
@@ -51,10 +48,6 @@ public class UserCmdHandler extends AbstractPOP3CommandHandler implements CapaCa
         this.metricFactory = metricFactory;
     }
 
-    /**
-     * Handler method called upon receipt of a USER command. Reads in the user
-     * id.
-     */
     @Override
     public Response onCommand(POP3Session session, Request request) {
         return metricFactory.decorateSupplierWithTimerMetric("pop3-user", () ->

@@ -55,7 +55,6 @@ public class DataLineMessageHookHandler extends org.apache.james.protocols.smtp.
                 }
             }
             if (response == null) {
-                // Add some default response for not handled responses
                 response = new SMTPResponse(SMTPRetCode.LOCAL_ERROR, DSNStatus.getStatus(DSNStatus.TRANSIENT, DSNStatus.UNDEFINED_STATUS) + "Temporary error deliver message to " + recipient);
             }
             if (mResponse == null) {

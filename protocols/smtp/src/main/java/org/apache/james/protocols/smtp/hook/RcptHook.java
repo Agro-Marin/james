@@ -27,9 +27,6 @@ import org.apache.james.protocols.smtp.SMTPSession;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Implement this interfaces to hook in the RCPT Command
- */
 public interface RcptHook extends Hook {
     /**
      * @return RCPT parameters supported by this hook
@@ -53,11 +50,6 @@ public interface RcptHook extends Hook {
         return doRcpt(session, MaybeSender.of(sender), rcpt);
     }
 
-    /**
-     * Return the HookResult after run the hook
-     *
-     * this strongly typed version smoothly handle null sender and should be preferred.
-     */
     default HookResult doRcpt(SMTPSession session, MaybeSender sender, MailAddress rcpt) {
         return doRcpt(session, sender.asOptional().orElse(null), rcpt);
     }

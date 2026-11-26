@@ -31,18 +31,6 @@ import org.apache.mailet.base.GenericMailet;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Remove mime headers from the message (global) and per recipient (specific).
- * 
- * Sample configuration:
- * 
- * <pre><code>
- * &lt;mailet match="All" class="RemoveMimeHeader"&gt;
- * &lt;name&gt;header1,header2&lt;/name&gt;
- * &lt;/mailet&gt;
- * </code></pre>
- * 
- */
 public class RemoveMimeHeader extends GenericMailet {
     private List<String> headers;
 
@@ -79,7 +67,6 @@ public class RemoveMimeHeader extends GenericMailet {
     }
 
     protected void removeSpecific(Mail mail) {
-        // Copying to avoid concurrent modifications
         ImmutableList.copyOf(mail.getPerRecipientSpecificHeaders().getRecipientsWithSpecificHeaders())
             .forEach(recipient -> mail.getPerRecipientSpecificHeaders()
                 .getHeadersForRecipient(recipient)

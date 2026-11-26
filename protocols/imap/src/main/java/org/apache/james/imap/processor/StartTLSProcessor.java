@@ -36,9 +36,6 @@ import com.google.common.collect.ImmutableList;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Processing STARTLS commands
- */
 public class StartTLSProcessor extends AbstractProcessor<StartTLSRequest> implements CapabilityImplementingProcessor {
     private static final List<Capability> STARTTLS_CAP = ImmutableList.of(ImapConstants.SUPPORTS_STARTTLS);
     private final StatusResponseFactory factory;

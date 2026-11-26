@@ -26,10 +26,6 @@ import org.apache.mailet.base.GenericMailet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Simplest Mailet which destroys any incoming messages
- * by setting their state to GHOST
- */
 public class Null extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(Null.class);
 

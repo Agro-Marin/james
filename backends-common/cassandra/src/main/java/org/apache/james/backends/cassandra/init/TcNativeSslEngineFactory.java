@@ -104,7 +104,6 @@ public class TcNativeSslEngineFactory implements SslEngineFactory {
         }
 
         if (profile.isDefined(DefaultDriverOption.SSL_CIPHER_SUITES)) {
-            // IdentityCipherSuiteFilter: see TCNativeEncryptionFactory, the default filter strips TLS 1.3 suites
             builder.ciphers(profile.getStringList(DefaultDriverOption.SSL_CIPHER_SUITES), IdentityCipherSuiteFilter.INSTANCE);
         }
         return builder.build();
@@ -155,7 +154,5 @@ public class TcNativeSslEngineFactory implements SslEngineFactory {
 
     @Override
     public void close() {
-        // SslProvider.OPENSSL contexts and engines are released by the GC: nothing to close, and the
-        // factory stays usable when ClusterFactory reuses its session builder
     }
 }

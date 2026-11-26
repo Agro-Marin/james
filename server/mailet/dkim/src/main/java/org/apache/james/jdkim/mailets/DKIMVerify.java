@@ -39,19 +39,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.annotations.VisibleForTesting;
 
-/**
- * This mailet verify a message using the DKIM protocol
- *
- * Sample configuration:
- * <pre><code>
- * &lt;mailet match=&quot;All&quot; class=&quot;DKIMVerify&quot;&gt;
- * &lt;/mailet&gt;
- * </code></pre>
- *
- * By default the mailet assume that Javamail will use LF instead of CRLF
- * so it will verify the hash using converted newlines. If you don't want this
- * behaviour then set forceCRLF attribute to false.
- */
 public class DKIMVerify extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(DKIMVerify.class);
 
@@ -78,11 +65,9 @@ public class DKIMVerify extends GenericMailet {
             MimeMessage message =  mail.getMessage();
             List<SignatureRecord> res = verifier.verify(message, forceCRLF);
             if (res == null || res.isEmpty()) {
-                // neutral
                 mail.setAttribute(new Attribute(DKIM_AUTH_RESULT, AttributeValue.of("neutral (no signatures)")));
                 LOGGER.info("DKIM signature neutral (no signatures)");
             } else {
-                // pass
                 StringBuilder msg = new StringBuilder();
                 msg.append("pass");
                 for (SignatureRecord rec : res) {
@@ -96,7 +81,6 @@ public class DKIMVerify extends GenericMailet {
                 LOGGER.info("DKIM signature {}", msg);
             }
         } catch (FailException e) {
-            // fail
             String relatedRecordIdentity = Optional.ofNullable(e.getRelatedRecordIdentity())
                 .map(value -> "identity" + value + ":")
                 .orElse("");

@@ -57,7 +57,6 @@ import play.api.libs.json.{JsObject, JsString, Json}
 
 object WebPushVapidContract {
   private val KEY_PAIR: KeyPair = EllipticCurves.generateKeyPair(CurveType.NIST_P256)
-  // As Web Push tools generate them: the uncompressed point and the private value, base64url encoded
   private val APPLICATION_SERVER_KEY: String = Base64.getUrlEncoder.withoutPadding()
     .encodeToString(EllipticCurves.pointEncode(CurveType.NIST_P256, PointFormatType.UNCOMPRESSED, KEY_PAIR.getPublic.asInstanceOf[ECPublicKey].getW))
   private val PRIVATE_KEY: String = Base64.getUrlEncoder.withoutPadding()
@@ -133,7 +132,6 @@ trait WebPushVapidContract {
       .jsonPath()
       .get("methodResponses[0][1].created.4f29.id")
 
-  // The claims of a `vapid t=<token>, k=<key>` header, once its signature is verified with the configured public key
   private def verifiedClaims(pushRequest: HttpRequest): JsObject = {
     val authorization: String = pushRequest.getFirstHeader("Authorization")
     assertThat(authorization).startsWith("vapid t=").endsWith(s", k=$APPLICATION_SERVER_KEY")
@@ -237,7 +235,6 @@ trait WebPushVapidContract {
     val uaKeyPair: KeyPair = EllipticCurves.generateKeyPair(CurveType.NIST_P256)
     val uaPublicKey: ECPublicKey = uaKeyPair.getPublic.asInstanceOf[ECPublicKey]
     val authSecret: Array[Byte] = "secret123secret1".getBytes(StandardCharsets.UTF_8)
-    // RFC 8291: the public key as an uncompressed point, as `PushSubscription.getKey("p256dh")` gives it
     val p256dh: String = Base64.getUrlEncoder.withoutPadding()
       .encodeToString(EllipticCurves.pointEncode(CurveType.NIST_P256, PointFormatType.UNCOMPRESSED, uaPublicKey.getW))
     val auth: String = Base64.getUrlEncoder.withoutPadding().encodeToString(authSecret)

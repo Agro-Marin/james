@@ -62,7 +62,6 @@ class JPAAttachmentMapperTest extends AttachmentMapperTest {
     @Test
     @Override
     public void getAttachmentsShouldReturnTheAttachmentsWhenSome() throws Exception {
-        //Given
         ContentType content1 = ContentType.of("content");
         byte[] bytes1 = "payload".getBytes(StandardCharsets.UTF_8);
         ContentType content2 = ContentType.of("content");
@@ -84,7 +83,6 @@ class JPAAttachmentMapperTest extends AttachmentMapperTest {
                 .inline(false)), messageId1).get(0)
             .getAttachment();
 
-        // JPA does not support MessageId
         assertThat(attachmentMapper.getAttachments(ImmutableList.of(stored1.getAttachmentId(), stored2.getAttachmentId())))
             .extracting(
                 AttachmentMetadata::getAttachmentId,

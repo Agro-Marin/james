@@ -19,19 +19,10 @@
 
 package org.apache.james.protocols.api;
 
-/**
- * Request received from the client
- */
 public interface Request {
 
     
-    /**
-     * Return the current argument. If there is no argument null is returned
-     */
     String getArgument();
 
-    /**
-     * Return the current command
-     */
     String getCommand();
 }

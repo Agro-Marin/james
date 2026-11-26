@@ -29,15 +29,6 @@ import org.apache.mailet.AttributeValue;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMailet;
 
-/**
- * This mailet sets the priority of the incoming mail.
- *
- * Example configuration:
- *
- * <mailet match="All" class="WithPriority">
- *     <priority>7</priority>
- * </mailet>
- */
 public class WithPriority extends GenericMailet {
 
     private Attribute priority;

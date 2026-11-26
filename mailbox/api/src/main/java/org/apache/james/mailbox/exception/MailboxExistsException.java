@@ -20,9 +20,6 @@
 package org.apache.james.mailbox.exception;
 
 
-/**
- * Indicates that the operation failed since the mailbox already exists.
- */
 public class MailboxExistsException extends MailboxException {
 
     private static final long serialVersionUID = -486951759505030166L;

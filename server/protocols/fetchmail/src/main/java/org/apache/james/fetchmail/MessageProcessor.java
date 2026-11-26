@@ -42,232 +42,35 @@ import org.apache.mailet.base.RFC2822Headers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * <p>
- * Class <code>MessageProcessor</code> handles the delivery of
- * <code>MimeMessages</code> to the James input spool.
- * </p>
- * <p/>
- * <p>
- * Messages written to the input spool always have the following Mail Attributes
- * set:
- * </p>
- * <dl>
- * <dt>org.apache.james.fetchmail.taskName (java.lang.String)</dt>
- * <dd>The name of the fetch task that processed the message</dd>
- * <dt>org.apache.james.fetchmail.folderName (java.lang.String)</dt>
- * <dd>The name of the folder from which the message was fetched</dd>
- * </dl>
- * <p/>
- * <p>
- * Messages written to the input spool have the following Mail Attributes set if
- * the corresponding condition is satisfied:
- * <dl>
- * <dt>org.apache.james.fetchmail.isBlacklistedRecipient</dt>
- * <dd>The recipient is in the configured blacklist</dd>
- * <dt>org.apache.james.fetchmail.isMaxMessageSizeExceeded (java.lang.String)</dt>
- * <dd>The message size exceeds the configured limit. An empty message is
- * written to the input spool. The Mail Attribute value is a String representing
- * the size of the original message in bytes.</dd>
- * <dt>org.apache.james.fetchmail.isRecipientNotFound</dt>
- * <dd>The recipient could not be found. Delivery is to the configured
- * recipient. See the discussion of delivery to a sole intended recipient below.
- * </dd>
- * <dt>org.apache.james.fetchmail.isRemoteRecievedHeaderInvalid</dt>
- * <dd>The Receieved header at the index specified by parameter
- * <code>remoteReceivedHeaderIndex</code> is invalid.</dd>
- * <dt>org.apache.james.fetchmail.isRemoteRecipient</dt>
- * <dd>The recipient is on a remote host</dd>
- * <dt>org.apache.james.fetchmail.isUserUndefined</dt>
- * <dd>The recipient is on a localhost but not defined to James</dd>
- * <dt>org.apache.james.fetchmail.isDefaultSenderLocalPart</dt>
- * <dd>The local part of the sender address could not be obtained. The default
- * value has been used.</dd>
- * <dt>org.apache.james.fetchmail.isDefaultSenderDomainPart</dt>
- * <dd>The domain part of the sender address could not be obtained. The default
- * value has been used.</dd>
- * <dt>org.apache.james.fetchmail.isDefaultRemoteAddress</dt>
- * <dd>The remote address could not be determined. The default value
- * (localhost/127.0.0.1)has been used.</dd>
- * </dl>
- * <p/>
- * <p>
- * Configuration settings - see
- * <code>org.apache.james.fetchmail.ParsedConfiguration</code> - control the
- * messages that are written to the James input spool, those that are rejected
- * and what happens to messages that are rejected.
- * </p>
- * <p/>
- * <p>
- * Rejection processing is based on the following filters:
- * </p>
- * <dl>
- * <dt>RejectRemoteRecipient</dt>
- * <dd>Rejects recipients on remote hosts</dd>
- * <dt>RejectBlacklistedRecipient</dt>
- * <dd>Rejects recipients configured in a blacklist</dd>
- * <dt>RejectUserUndefined</dt>
- * <dd>Rejects recipients on local hosts who are not defined as James users</dd>
- * <dt>RejectRecipientNotFound</dt>
- * <dd>See the discussion of delivery to a sole intended recipient below</dd>
- * <dt>RejectMaxMessageSizeExceeded</dt>
- * <dd>Rejects messages whose size exceeds the configured limit</dd>
- * <dt>RejectRemoteReceievedHeaderInvalid</dt>
- * <dd>Rejects messages whose Received header is invalid.</dd>
- * </dl>
- * <p/>
- * <p>
- * Rejection processing is intentionally limited to managing the status of the
- * messages that are rejected on the server from which they were fetched. View
- * it as a simple automation of the manual processing an end-user would perform
- * through a mail client. Messages may be marked as seen or be deleted.
- * </p>
- * <p/>
- * <p>
- * Further processing can be achieved by configuring to disable rejection for
- * one or more filters. This enables Messages that would have been rejected to
- * be written to the James input spool. The conditional Mail Attributes
- * described above identify the filter states. The Matcher/Mailet chain can then
- * be used to perform any further processing required, such as notifying the
- * Postmaster and/or sender, marking the message for error processing, etc.
- * </p>
- * <p/>
- * <p>
- * Note that in the case of a message exceeding the message size limit, the
- * message that is written to the input spool has no content. This enables
- * configuration of a mailet notifying the sender that their mail has not been
- * delivered due to its size while maintaining the purpose of the filter which
- * is to avoid injecting excessively large messages into the input spool.
- * </p>
- * <p/>
- * <p>
- * Delivery is to a sole intended recipient. The recipient is determined in the
- * following manner:
- * </p>
- * <p/>
- * <ol>
- * <li>If isIgnoreIntendedRecipient(), use the configured recipient</li>
- * <li>If the Envelope contains a for: stanza, use the recipient in the stanza</li>
- * <li>If the Message has a sole intended recipient, use this recipient</li>
- * <li>If not rejectRecipientNotFound(), use the configured recipient</li>
- * </ol>
- * <p/>
- * <p>
- * If a recipient cannot be determined after these steps, the message is
- * rejected.
- * </p>
- * <p/>
- * <p>
- * Every delivered message CURRENTLY has an "X-fetched-from" header added
- * containing the name of the fetch task. Its primary uses are to detect
- * bouncing mail and provide backwards compatibility with the fetchPop task that
- * inserted this header to enable injected messages to be detected in the
- * Matcher/Mailet chain. This header is DEPRECATED and WILL BE REMOVED in a
- * future version of fetchmail. Use the Mail Attribute
- * <code>org.apache.james.fetchmail.taskName</code> instead.
- * <p/>
- * <p>
- * <code>MessageProcessor</code> is as agnostic as it can be about the format
- * and contents of the messages it delivers. There are no RFCs that govern its
- * behavior. The most releveant RFCs relate to the exchange of messages between
- * MTA servers, but not POP3 or IMAP servers which are normally end-point
- * servers and not expected to re-inject mail into MTAs. None the less, the
- * intent is to conform to the 'spirit' of the RFCs.
- * <code>MessageProcessor</code> relies on the MTA (James in this
- * implementation) to manage and validate the injected mail just as it would
- * when receiving mail from an upstream MTA.
- * </p>
- * <p/>
- * <p>
- * The only correction applied by <code>MessageProcessor</code> is to correct a
- * missing or partial sender address. If the sender address can not be obtained,
- * the default local part and default domain part is added. If the sender domain
- * part is absent, the default domain part is added.
- * </p>
- * <p/>
- * <p>
- * Mail with corrections applied to the sender address will most likely pass
- * Matcher tests on the sender that they might otherwise fail. The Mail
- * Attributes <code>org.apache.james.fetchmail.isDefaultSenderLocalPart</code>
- * and <code>org.apache.james.fetchmail.isDefaultSenderDomainPart</code> are
- * added to the injected mail to enable such mail to be detected and processed
- * accordingly.
- * </p>
- * <p/>
- * <p>
- * The status of messages on the server from which they were fetched that cannot
- * be injected into the input spool due to non-correctable errors is determined
- * by the undeliverable configuration options.
- * </p>
- */
 public class MessageProcessor extends ProcessorAbstract {
     private static final Logger LOGGER = LoggerFactory.getLogger(MessageProcessor.class);
 
     private MimeMessage fieldMessageIn;
 
-    /**
-     * Recipient cannot be found
-     */
     private boolean fieldRecipientNotFound = false;
 
-    /**
-     * Recipient is a local user on a local host
-     */
     private boolean fieldRemoteRecipient = true;
 
-    /**
-     * The mail's Received header at index remoteReceivedHeaderIndex is invalid.
-     */
     private Boolean fieldRemoteReceivedHeaderInvalid;
 
-    /**
-     * Recipient is not a local user
-     */
     private boolean fieldUserUndefined = false;
 
-    /**
-     * The Maximum Message has been exceeded
-     */
     private Boolean fieldMaxMessageSizeExceeded;
 
-    /**
-     * Field names for an RFC2822 compliant RECEIVED Header
-     */
     private static final String fieldRFC2822RECEIVEDHeaderFields = "from by via with id for ;";
 
-    /**
-     * Recipient is blacklisted
-     */
     private boolean fieldBlacklistedRecipient = false;
 
-    /**
-     * The RFC2822 compliant "Received : from" domain
-     */
     private String fieldRemoteDomain;
 
-    /**
-     * The remote address derived from the remote domain
-     */
     private String fieldRemoteAddress;
 
-    /**
-     * The remote host name derived from the remote domain
-     */
     private String fieldRemoteHostName;
 
-    /**
-     * The default sender local part has been used.
-     */
     private boolean fieldDefaultSenderLocalPart = false;
 
-    /**
-     * The default sender domain part has been used.
-     */
     private boolean fieldDefaultSenderDomainPart = false;
 
-    /**
-     * The default remote address has been used.
-     */
     private boolean fieldDefaultRemoteAddress = false;
 
     /**
@@ -291,15 +94,10 @@ public class MessageProcessor extends ProcessorAbstract {
         setMessageIn(messageIn);
     }
 
-    /**
-     * Method process attempts to deliver a fetched message.
-     */
     @Override
     public void process() throws MessagingException {
-        // Log delivery attempt
         LOGGER.debug("Attempting delivery of message with id. {}", getMessageIn().getMessageID());
 
-        // Determine the intended recipient
         MailAddress intendedRecipient = getIntendedRecipient();
         setRecipientNotFound(null == intendedRecipient);
 
@@ -328,7 +126,6 @@ public class MessageProcessor extends ProcessorAbstract {
             logStatusInfo(messageBuffer.toString());
         }
 
-        // Set the filter states
         setBlacklistedRecipient(isBlacklistedRecipient(intendedRecipient));
         setRemoteRecipient(!isLocalServer(intendedRecipient));
         try {
@@ -337,7 +134,6 @@ public class MessageProcessor extends ProcessorAbstract {
             throw new MessagingException("Unable to access USersRepository", e);
         }
 
-        // Apply the filters. Return if rejected
         if (isRejectBlacklisted() && isBlacklistedRecipient()) {
             rejectBlacklistedRecipient(intendedRecipient);
             return;
@@ -363,14 +159,6 @@ public class MessageProcessor extends ProcessorAbstract {
             return;
         }
 
-        // Create the mail
-        // If any of the mail addresses are malformed, we will get a
-        // ParseException.
-        // If the IP address and host name for the remote domain cannot
-        // be found, we will get an UnknownHostException.
-        // In both cases, we log the problem and
-        // return. The message disposition is defined by the
-        // <undeliverable> attributes.
         Mail mail;
         try {
             mail = createMail(createMessage(), intendedRecipient);
@@ -385,13 +173,11 @@ public class MessageProcessor extends ProcessorAbstract {
         addMailAttributes(mail);
         addErrorMessages(mail);
 
-        // If this mail is bouncing move it to the ERROR repository
         if (isBouncing()) {
             handleBouncing(mail);
             return;
         }
 
-        // OK, lets send that mail!
         sendMail(mail);
     }
 
@@ -402,7 +188,6 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws MessagingException
      */
     protected void rejectRemoteRecipient(MailAddress recipient) throws MessagingException {
-        // Update the flags of the received message
         if (!isLeaveRemoteRecipient()) {
             setMessageDeleted();
         }
@@ -424,7 +209,6 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws MessagingException
      */
     protected void rejectBlacklistedRecipient(MailAddress recipient) throws MessagingException {
-        // Update the flags of the received message
         if (!isLeaveBlacklisted()) {
             setMessageDeleted();
         }
@@ -444,7 +228,6 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws MessagingException
      */
     protected void rejectRecipientNotFound() throws MessagingException {
-        // Update the flags of the received message
         if (!isLeaveRecipientNotFound()) {
             setMessageDeleted();
         }
@@ -471,7 +254,6 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws MessagingException
      */
     protected void rejectUserUndefined(MailAddress recipient) throws MessagingException {
-        // Update the flags of the received message
         if (!isLeaveUserUndefined()) {
             setMessageDeleted();
         }
@@ -493,7 +275,6 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws MessagingException
      */
     protected void rejectMaxMessageSizeExceeded(int messageSize) throws MessagingException {
-        // Update the flags of the received message
         if (!isLeaveMaxMessageSizeExceeded()) {
             setMessageDeleted();
         }
@@ -514,7 +295,6 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws MessagingException
      */
     protected void rejectRemoteReceivedHeaderInvalid() throws MessagingException {
-        // Update the flags of the received message
         if (!isLeaveRemoteReceivedHeaderInvalid()) {
             setMessageDeleted();
         }
@@ -544,7 +324,6 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws MessagingException
      */
     protected MimeMessage createMessage() throws MessagingException {
-        // Create a new messsage from the received message
         MimeMessage messageOut;
         if (isMaxMessageSizeExceeded()) {
             messageOut = createEmptyMessage();
@@ -552,9 +331,6 @@ public class MessageProcessor extends ProcessorAbstract {
             messageOut = new MimeMessage(getMessageIn());
         }
 
-        // set the X-fetched headers
-        // Note this is still required to detect bouncing mail and
-        // for backwards compatibility with fetchPop
         messageOut.addHeader("X-fetched-from", getFetchTaskName());
 
         return messageOut;
@@ -568,20 +344,16 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws MessagingException
      */
     protected MimeMessage createEmptyMessage() throws MessagingException {
-        // Create an empty messsage
         MimeMessage messageOut = new MimeMessage(getSession());
 
-        // Propogate the headers and subject
         Enumeration<String> headersInEnum = getMessageIn().getAllHeaderLines();
         while (headersInEnum.hasMoreElements()) {
             messageOut.addHeaderLine(headersInEnum.nextElement());
         }
         messageOut.setSubject(getMessageIn().getSubject());
 
-        // Add empty text
         messageOut.setText("");
 
-        // Save
         messageOut.saveChanges();
 
         return messageOut;
@@ -607,12 +379,7 @@ public class MessageProcessor extends ProcessorAbstract {
             builder.remoteHost(getRemoteHostName());
             setDefaultRemoteAddress(false);
         } catch (UnknownHostException e) {
-            // check if we should ignore this
-            // See: JAMES-795
             if (!isRejectRemoteReceivedHeaderInvalid()) {
-                // Ensure the builder is created with non-null remote host name and
-                // address,
-                // otherwise the Mailet chain may go splat!
                 builder.remoteAddr("127.0.0.1");
                 builder.remoteHost("localhost");
                 setDefaultRemoteAddress(true);
@@ -675,7 +442,6 @@ public class MessageProcessor extends ProcessorAbstract {
             logStatusInfo(buffer.toString());
         }
 
-        // Check for domain part, add default if missing
         if (from.indexOf('@') < 0) {
             StringBuilder fromBuffer = new StringBuilder(from);
             fromBuffer.append('@');
@@ -735,24 +501,17 @@ public class MessageProcessor extends ProcessorAbstract {
             headers = getMessageIn().getHeader(RFC2822Headers.RECEIVED);
         }
 
-        // There are RECEIVED headers if the array is not null
-        // and its length at is greater than 0
         boolean hasHeaders = (null != headers && headers.length > 0);
 
-        // If there are RECEIVED headers try and extract the domain
         if (hasHeaders) {
             final String headerTokens = " \n\r";
 
-            // Search the headers for a domain
             for (int headerIndex = headers.length > getRemoteReceivedHeaderIndex() ? getRemoteReceivedHeaderIndex() : headers.length - 1; headerIndex >= 0 && domainBuffer.length() == 0; headerIndex--) {
-                // Find the "from" token
                 StringTokenizer tokenizer = new StringTokenizer(headers[headerIndex], headerTokens);
                 boolean inFrom = false;
                 while (!inFrom && tokenizer.hasMoreTokens()) {
                     inFrom = tokenizer.nextToken().equals("from");
                 }
-                // Add subsequent tokens to the domain buffer until another
-                // field is encountered or there are no more tokens
                 while (inFrom && tokenizer.hasMoreTokens()) {
                     String token = tokenizer.nextToken();
                     inFrom = (!getRFC2822RECEIVEDHeaderFields().contains(token));
@@ -763,11 +522,6 @@ public class MessageProcessor extends ProcessorAbstract {
                 }
             }
         }
-        // If a domain was not found, the default is the local host and
-        // if we cannot resolve this, the local address 127.0.0.1
-        // Note that earlier versions of this code simply used 'localhost'
-        // which works fine with java.net but is not resolved by dnsjava
-        // which was introduced in v2.2.0. See Jira issue JAMES-302.
         if (domainBuffer.length() == 0) {
             try {
                 domainBuffer.append(getDNSServer().getLocalHost().getCanonicalHostName());
@@ -799,7 +553,6 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws MessagingException
      */
     protected void handleParseException(ParseException ex) throws MessagingException {
-        // Update the flags of the received message
         if (!isLeaveUndeliverable()) {
             setMessageDeleted();
         }
@@ -817,7 +570,6 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws MessagingException
      */
     protected void handleUnknownHostException(UnknownHostException ex) throws MessagingException {
-        // Update the flags of the received message
         if (!isLeaveUndeliverable()) {
             setMessageDeleted();
         }
@@ -838,9 +590,6 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws UsersRepositoryException
      */
     protected boolean isLocalRecipient(MailAddress recipient) throws UsersRepositoryException {
-        // check if we use virtualhosting or not and use the right part of
-        // the recipient in respect of this
-        // See JAMES-1135
         return isLocalServer(recipient)
             && getLocalUsers().contains(getLocalUsers().getUsername(recipient));
     }
@@ -895,10 +644,8 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws MessagingException
      */
     protected void sendMail(Mail mail) throws MessagingException {
-        // queue the mail
         getMailQueue().enQueue(mail);
 
-        // Update the flags of the received message
         if (!isLeave()) {
             setMessageDeleted();
         }
@@ -907,7 +654,6 @@ public class MessageProcessor extends ProcessorAbstract {
             setMessageSeen();
         }
 
-        // Log the status
         StringBuilder messageBuffer = new StringBuilder("Spooled message to recipients: ");
         for (MailAddress address : mail.getRecipients()) {
             messageBuffer.append(address);
@@ -978,10 +724,8 @@ public class MessageProcessor extends ProcessorAbstract {
                         }
                     }
                     if (usableAddress) {
-                        // lets try and grab the email address
                         String mailFor = received.substring(start, end);
 
-                        // strip the <> around the address if there are any
                         if (mailFor.startsWith("<") && mailFor.endsWith(">")) {
                             mailFor = mailFor.substring(1, (mailFor.length() - 1));
                         }
@@ -1004,8 +748,6 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws MessagingException
      */
     protected MailAddress getIntendedRecipient() throws MessagingException {
-        // If the original recipient should be ignored, answer the
-        // hard-coded recipient
         if (isIgnoreRecipientHeader()) {
             StringBuilder messageBuffer = new StringBuilder("Ignoring recipient header. Using configured recipient as new envelope recipient: ");
             messageBuffer.append(getRecipient());
@@ -1014,8 +756,6 @@ public class MessageProcessor extends ProcessorAbstract {
             return getRecipient();
         }
 
-        // If we can determine who the message was received for, answer
-        // the target recipient
         String targetRecipient = getEnvelopeRecipient(getMessageIn());
         if (targetRecipient != null) {
             MailAddress recipient = new MailAddress(targetRecipient);
@@ -1026,13 +766,6 @@ public class MessageProcessor extends ProcessorAbstract {
             return recipient;
         }
 
-        // If we can determine the intended recipient from all of the
-        // recipients,
-        // answer the intended recipient. This requires that there is exactly
-        // one
-        // recipient answered by getAllRecipients(), which examines the TO: CC:
-        // and
-        // BCC: headers
         Address[] allRecipients = getMessageIn().getAllRecipients();
         if (allRecipients.length == 1) {
             MailAddress recipient = new MailAddress((InternetAddress) allRecipients[0]);
@@ -1174,8 +907,6 @@ public class MessageProcessor extends ProcessorAbstract {
      * @throws MessagingException
      */
     protected void setMessageSeen() throws MessagingException {
-        // If the Seen flag is not handled by the folder
-        // allow a handler to do whatever it deems necessary
         if (!getMessageIn().getFolder().getPermanentFlags().contains(Flags.Flag.SEEN)) {
             handleMarkSeenNotPermanent();
         } else {
@@ -1349,9 +1080,6 @@ public class MessageProcessor extends ProcessorAbstract {
         fieldRemoteDomain = remoteDomain;
     }
 
-    /**
-     * Updates the remoteDomain.
-     */
     protected void updateRemoteDomain() throws MessagingException {
         setRemoteDomain(computeRemoteDomain());
     }
@@ -1374,8 +1102,6 @@ public class MessageProcessor extends ProcessorAbstract {
         if (ipAddressStart > -1) {
             ipAddressEnd = domain.indexOf(']', ipAddressStart);
         } else {
-            // Handle () which enclose the ipaddress
-            // See JAMES-344
             ipAddressStart = domain.indexOf('(');
             if (ipAddressStart > -1) {
                 ipAddressEnd = domain.indexOf(')', ipAddressStart);
@@ -1462,9 +1188,6 @@ public class MessageProcessor extends ProcessorAbstract {
         fieldRemoteAddress = remoteAddress;
     }
 
-    /**
-     * Updates the remoteAddress.
-     */
     protected void updateRemoteAddress() throws MessagingException, UnknownHostException {
         setRemoteAddress(computeRemoteAddress());
     }
@@ -1478,9 +1201,6 @@ public class MessageProcessor extends ProcessorAbstract {
         fieldRemoteHostName = remoteHostName;
     }
 
-    /**
-     * Updates the remoteHostName.
-     */
     protected void updateRemoteHostName() throws MessagingException, UnknownHostException {
         setRemoteHostName(computeRemoteHostName());
     }
@@ -1508,9 +1228,6 @@ public class MessageProcessor extends ProcessorAbstract {
         return isMaxMessageSizeExceeded;
     }
 
-    /**
-     * Refreshes the maxMessageSizeExceeded.
-     */
     protected void updateMaxMessageSizeExceeded() throws MessagingException {
         setMaxMessageSizeExceeded(computeMaxMessageSizeExceeded());
     }
@@ -1592,9 +1309,6 @@ public class MessageProcessor extends ProcessorAbstract {
         fieldRemoteReceivedHeaderInvalid = remoteReceivedHeaderInvalid;
     }
 
-    /**
-     * Updates the remoteReceivedHeaderInvalid.
-     */
     protected void updateRemoteReceivedHeaderInvalid() throws MessagingException {
         setRemoteReceivedHeaderInvalid(computeRemoteReceivedHeaderInvalid());
     }

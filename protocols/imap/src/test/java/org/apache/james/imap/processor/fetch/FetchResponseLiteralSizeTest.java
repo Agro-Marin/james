@@ -47,7 +47,6 @@ import org.junit.jupiter.api.Test;
  */
 class FetchResponseLiteralSizeTest {
     private static final MessageSequenceNumber MSN = MessageSequenceNumber.of(1);
-    // Matches the FIRST literal marker "{N}\r\n" in the response.
     private static final Pattern LITERAL = Pattern.compile("\\{(\\d+)}\r\n");
 
     private byte[] encode(BodyElement element) throws Exception {
@@ -60,18 +59,12 @@ class FetchResponseLiteralSizeTest {
         return writer.getBytes();
     }
 
-    /**
-     * Parses "... {N}\r\n<content>)\r\n" and returns [declaredN, measuredContentLength].
-     * The response always ends with the section-closing ")" then CRLF, so the streamed content is everything
-     * between the "{N}\r\n" marker and the trailing ")\r\n".
-     */
     private long[] declaredVsStreamed(byte[] response) {
         String asString = new String(response, US_ASCII);
         Matcher matcher = LITERAL.matcher(asString);
         assertThat(matcher.find()).as("response must contain a literal marker: %s", asString).isTrue();
         long declared = Long.parseLong(matcher.group(1));
         int contentStart = matcher.end();
-        // Response tail is ")\r\n" (3 octets): ")" closing the FETCH paren, then CRLF.
         int contentEnd = response.length - 3;
         assertThat(new String(response, contentEnd, 3, US_ASCII)).isEqualTo(")\r\n");
         return new long[] {declared, contentEnd - contentStart};
@@ -86,7 +79,6 @@ class FetchResponseLiteralSizeTest {
 
     @Test
     void headerFieldsMessageIdShouldAdvertiseExactLiteralSize() throws Exception {
-        // The exact shape reported by the failing client: BODY[HEADER.FIELDS (MESSAGE-ID)] with a single header.
         // Streamed content is "Message-ID: <initial@source>\r\n" (30) + section-terminating "\r\n" (2) = 32 octets.
         HeaderBodyElement element = new HeaderBodyElement("BODY[HEADER.FIELDS (MESSAGE-ID)]",
             List.of(new Header("Message-ID", "<initial@source>")));

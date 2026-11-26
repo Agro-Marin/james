@@ -56,11 +56,6 @@ import com.google.common.collect.ImmutableList;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Support for RFC-5464 IMAP METADATA (GETMETADATA command)
- *
- * CF https://www.rfc-editor.org/rfc/rfc5464.html
- */
 public class GetMetadataProcessor extends AbstractMailboxProcessor<GetMetadataRequest> implements CapabilityImplementingProcessor {
     private static final Logger LOGGER = LoggerFactory.getLogger(GetMetadataProcessor.class);
     private final ImmutableList<Capability> capabilities;

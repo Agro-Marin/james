@@ -57,9 +57,6 @@ abstract class AbstractMethodTypeListener implements TypeListener {
         return pkg != null && pkg.getName().startsWith(JAVA_PACKAGE);
     }
 
-    /**
-     * The lifecycle annotations to search on methods in the order to be searched.
-     */
     protected final List<? extends Class<? extends Annotation>> annotationTypes;
 
     /**

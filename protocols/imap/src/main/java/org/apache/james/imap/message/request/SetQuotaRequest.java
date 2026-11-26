@@ -28,9 +28,6 @@ import org.apache.james.imap.api.Tag;
 import com.google.common.base.MoreObjects;
 import com.google.common.collect.ImmutableList;
 
-/**
- * SETQUOTA request
- */
 public class SetQuotaRequest extends AbstractImapRequest {
 
     public static class ResourceLimit {

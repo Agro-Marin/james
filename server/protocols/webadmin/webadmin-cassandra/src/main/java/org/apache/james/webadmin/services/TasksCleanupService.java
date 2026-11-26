@@ -131,8 +131,6 @@ public class TasksCleanupService {
                 taskDetail.getStatus().getValue(), lastActivity(taskDetail));
             return Mono.just(true);
         }
-        // Still showing signs of life, yet a task without any event can not be running either: its history
-        // was lost. As cancelling it has no effect, removing it is the only way to get rid of such an entry.
         return Mono.from(eventStore.getEventsOfAggregate(new TaskAggregateId(taskDetail.getTaskId())))
             .map(history -> history.getEventsJava().isEmpty());
     }
@@ -142,11 +140,6 @@ public class TasksCleanupService {
             || taskDetail.getStatus().equals(TaskManager.Status.IN_PROGRESS);
     }
 
-    /**
-     * A task being executed keeps refreshing its execution details. One left untouched since the cleanup
-     * horizon lost the node running it, and would otherwise stay in the listing forever: such an entry can
-     * neither be cancelled nor deleted through any other route.
-     */
     private boolean isStale(TaskExecutionDetails taskDetail, Instant beforeDate) {
         return lastActivity(taskDetail).isBefore(beforeDate);
     }

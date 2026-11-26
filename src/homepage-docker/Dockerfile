@@ -17,9 +17,7 @@ RUN gem install \
   rdiscount \
   rouge
 
-# Copy the script
 COPY compile.sh /root/compile.sh
 
-# Define the entrypoint
 WORKDIR /james-project
 ENTRYPOINT ["/root/compile.sh"]

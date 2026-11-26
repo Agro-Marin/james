@@ -32,23 +32,11 @@ import org.apache.james.core.MailAddress;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * This is a generic matcher that uses regular expressions.  If any of
- * the regular expressions match, the matcher is considered to have
- * matched.  This is an abstract class that must be subclassed to feed
- * patterns.  Patterns are provided by calling the compile method.  A
- * subclass will generally call compile() once during init(), but it
- * could subclass match(), and call it as necessary during message
- * processing (e.g., if a file of expressions changed). 
- *
- * 
- */
 
 public abstract class GenericRegexMatcher extends GenericMatcher {
     protected Object[][] patterns;
 
     public void compile(Object[][] patterns) throws PatternSyntaxException {
-        // compile a bunch of regular expressions
         this.patterns = patterns;
         for (int i = 0; i < patterns.length; i++) {
             String pattern = (String)patterns[i][1];
@@ -63,16 +51,11 @@ public abstract class GenericRegexMatcher extends GenericMatcher {
     public Collection<MailAddress> match(Mail mail) throws MessagingException {
         MimeMessage message = mail.getMessage();
 
-        //Loop through all the patterns
         if (patterns != null) {
             for (Object[] pattern1 : patterns) {
-                //Get the header name
                 String headerName = (String) pattern1[0];
-                //Get the patterns for that header
                 Pattern pattern = (Pattern) pattern1[1];
-                //Get the array of header values that match that
                 String[] headers = message.getHeader(headerName);
-                //Loop through the header values
                 if (headers != null) {
                     for (String header : headers) {
                         if (pattern.matcher(header).matches()) {

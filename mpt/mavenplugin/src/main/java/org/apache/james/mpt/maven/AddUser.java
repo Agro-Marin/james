@@ -26,9 +26,6 @@ import org.apache.james.core.Username;
 import org.apache.james.util.Port;
 
 
-/**
- * Adds a user.
- */
 public class AddUser {
     
     private Optional<Port> port = Optional.empty();

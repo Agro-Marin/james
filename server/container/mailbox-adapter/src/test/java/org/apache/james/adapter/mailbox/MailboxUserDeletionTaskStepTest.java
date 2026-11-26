@@ -85,19 +85,16 @@ class MailboxUserDeletionTaskStepTest {
 
     @Test
     void shouldRemoveSubscriptionsOnSharedMailboxes() throws Exception {
-        // BOB shares his Inbox access to ALICE
         MailboxSession bobSession = mailboxManager.createSystemSession(BOB);
         mailboxManager.createMailbox(MailboxPath.inbox(BOB), MailboxManager.CreateOption.NONE, bobSession);
         mailboxManager.applyRightsCommand(MailboxPath.inbox(BOB),
             MailboxACL.command().forUser(ALICE).rights(MailboxACL.FULL_RIGHTS).asAddition(),
             bobSession);
 
-        // ALICE subscribes to BOB Inbox
         subscriptionManager.subscribe(mailboxManager.createSystemSession(ALICE), MailboxPath.inbox(BOB));
 
         Mono.from(testee.deleteUserData(ALICE)).block();
 
-        // ALICE subscription on the shared mailbox should be deleted
         assertThat(subscriptionManager.subscriptions(mailboxManager.createSystemSession(ALICE)))
             .isEmpty();
     }
@@ -181,18 +178,15 @@ class MailboxUserDeletionTaskStepTest {
 
     @Test
     void shouldRevokeRightsOnSharedMailboxes() throws Exception {
-        // BOB creates Inbox
         MailboxSession bobSession = mailboxManager.createSystemSession(BOB);
         mailboxManager.createMailbox(MailboxPath.inbox(BOB), MailboxManager.CreateOption.NONE, bobSession);
 
-        // BOB shares his Inbox access to ALICE
         mailboxManager.applyRightsCommand(MailboxPath.inbox(BOB),
             MailboxACL.command().forUser(ALICE).rights(MailboxACL.FULL_RIGHTS).asAddition(),
             bobSession);
 
         Mono.from(testee.deleteUserData(ALICE)).block();
 
-        // Alice ACL on the shared mailbox should be no longer existed
         MailboxSession aliceSession = mailboxManager.createSystemSession(ALICE);
 
         assertThat(mailboxManager.search(MailboxQuery.builder().matchesAllMailboxNames().build(), Minimal, aliceSession)

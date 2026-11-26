@@ -70,9 +70,6 @@ public abstract class AbstractLMTPSServerTest extends AbstractLMTPServerTest {
             return ok;
         }
 
-        /**
-         * Issue the LHLO command
-         */
         @Override
         public int helo(String hostname) throws IOException {
             return sendCommand("LHLO", hostname);

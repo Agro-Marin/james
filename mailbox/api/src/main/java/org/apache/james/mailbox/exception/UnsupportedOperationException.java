@@ -20,9 +20,6 @@
 package org.apache.james.mailbox.exception;
 
 
-/**
- * Indicates that an operation required is not supported by this mailbox.
- */
 public class UnsupportedOperationException extends MailboxException {
 
     private static final long serialVersionUID = 1943118588115772317L;

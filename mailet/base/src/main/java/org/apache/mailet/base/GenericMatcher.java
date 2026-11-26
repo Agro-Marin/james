@@ -47,13 +47,8 @@ public abstract class GenericMatcher implements Matcher, MatcherConfig {
     private static final Logger LOGGER = LoggerFactory.getLogger(GenericMatcher.class);
     private MatcherConfig config = null;
 
-    /**
-     * Called by the mailet container to indicate to a matcher that the
-     * matcher is being taken out of service.
-     */
     @Override
     public void destroy() {
-        //Do nothing
     }
 
     /**
@@ -145,7 +140,6 @@ public abstract class GenericMatcher implements Matcher, MatcherConfig {
      *          if an exception occurs that interrupts the matcher's normal operation
      */
     public void init() throws MessagingException {
-        //Do nothing... can be overridden
     }
 
     /**

@@ -101,7 +101,6 @@ class MemoryWebAdminServerIntegrationTest extends WebAdminServerIntegrationTest 
 
         assertThat(authenticateResponse).contains("OK AUTHENTICATE completed.");
 
-        // loggedInUser should be well recorded for delegation
         when()
             .get("/servers/channels/" + USERNAME)
         .then()

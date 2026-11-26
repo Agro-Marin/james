@@ -32,24 +32,18 @@ import com.google.common.collect.ImmutableList;
 
 public class ListRequest extends AbstractImapRequest {
 
-    // https://www.rfc-editor.org/rfc/rfc5258.html
     public enum ListSelectOption {
         REMOTE,
         RECURSIVEMATCH,
         SUBSCRIBED,
-        // https://www.rfc-editor.org/rfc/rfc6154.html
         SPECIAL_USE
     }
 
-    // https://www.rfc-editor.org/rfc/rfc5258.html
     public enum ListReturnOption {
         CHILDREN,
         SUBSCRIBED,
-        // https://www.rfc-editor.org/rfc/rfc5819.html LIST STATUS
         STATUS,
-        // https://www.rfc-editor.org/rfc/rfc8440.html
         MYRIGHTS,
-        // https://www.rfc-editor.org/rfc/rfc6154.html
         SPECIAL_USE
     }
 
@@ -69,9 +63,6 @@ public class ListRequest extends AbstractImapRequest {
             EnumSet.noneOf(ListSelectOption.class), EnumSet.noneOf(ListReturnOption.class), Optional.empty());
     }
 
-    /**
-     * An extended LIST (RFC 5258): selection options, return options or a parenthesized list of patterns.
-     */
     public ListRequest(ImapCommand imapCommand, String referenceName, List<String> mailboxPatterns, Tag tag,
                        EnumSet<ListSelectOption> selectOptions, EnumSet<ListReturnOption> returnOptions, Optional<StatusDataItems> statusDataItems) {
         this(imapCommand, referenceName, mailboxPatterns, true, tag, selectOptions, returnOptions, statusDataItems);
@@ -88,25 +79,14 @@ public class ListRequest extends AbstractImapRequest {
         this.statusDataItems = statusDataItems;
     }
 
-    /**
-     * The reference name, modified UTF-7 encoded.
-     */
     public final String getBaseReferenceName() {
         return baseReferenceName;
     }
 
-    /**
-     * The mailbox patterns, modified UTF-7 encoded. A pattern that is not valid modified UTF-7 matches no
-     * mailbox name.
-     */
     public final ImmutableList<String> getMailboxPatterns() {
         return mailboxPatterns;
     }
 
-    /**
-     * RFC 3501's request for the hierarchy delimiter: a LIST with the empty pattern. RFC 5258 3: an extended
-     * LIST never is one.
-     */
     public boolean isHierarchyDelimiterRequest() {
         return !extended && mailboxPatterns.equals(ImmutableList.of(""));
     }

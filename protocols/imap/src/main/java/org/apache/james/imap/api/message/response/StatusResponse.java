@@ -100,19 +100,11 @@ public interface StatusResponse extends ImapResponseMessage {
      */
     ResponseCode getResponseCode();
 
-    /**
-     * Enumerates types of RC2060 status response
-     */
     enum Type {
-        /** RFC2060 <code>OK</code> server response */
         OK("OK"),
-        /** RFC2060 <code>OK</code> server response */
         NO("NO"),
-        /** RFC2060 <code>BAD</code> server response */
         BAD("BAD"),
-        /** RFC2060 <code>PREAUTH</code> server response */
         PREAUTH("PREAUTH"),
-        /** RFC2060 <code>BYE</code> server response */
         BYE("BYE");
 
         private final String code;
@@ -136,32 +128,22 @@ public interface StatusResponse extends ImapResponseMessage {
         }
     }
 
-    /**
-     * Enumerates response codes.
-     */
     final class ResponseCode {
 
-        /** RFC2060 <code>ALERT</code> response code */
         private static final ResponseCode ALERT = new ResponseCode("ALERT");
 
-        /** RFC2060 <code>PARSE</code> response code */
         private static final ResponseCode PARSE = new ResponseCode("PARSE");
 
-        /** RFC2060 <code>READ_ONLY</code> response code */
         private static final ResponseCode READ_ONLY = new ResponseCode("READ-ONLY");
 
-        /** RFC2060 <code>READ_WRITE</code> response code */
         private static final ResponseCode READ_WRITE = new ResponseCode("READ-WRITE");
 
-        /** RFC2060 <code>TRYCREATE</code> response code */
         private static final ResponseCode TRYCREATE = new ResponseCode("TRYCREATE");
         private static final ResponseCode OVERQUOTA = new ResponseCode("OVERQUOTA");
 
-        /** RFC5162 <code>CLOSED</code> response code */
         private static final ResponseCode CLOSED = new ResponseCode("CLOSED");
 
         
-        /** RFC4315 <code>APPENDUID</code> response code */
         public static ResponseCode appendUid(UidValidity uidValidity, UidRange[] uids) {
             String uidParam = formatRanges(uids);
             return new ResponseCode("APPENDUID", Arrays.asList(uidParam), uidValidity.asLong(), false);
@@ -171,7 +153,6 @@ public interface StatusResponse extends ImapResponseMessage {
             return new ResponseCode("MAILBOXID", ImmutableList.of(mailboxId.serialize()), NO_NUMBER, true);
         }
 
-        /** RFC4315 <code>COPYUID</code> response code */
         public static ResponseCode copyUid(UidValidity uidValidity, IdRange[] sourceRanges, IdRange[] targetRanges) {
             String source = formatRanges(sourceRanges);
             String target = formatRanges(targetRanges);
@@ -179,14 +160,12 @@ public interface StatusResponse extends ImapResponseMessage {
             return new ResponseCode("COPYUID", Arrays.asList(source, target), uidValidity.asLong(), false);
         }
 
-        /** RFC4551 <code>Conditional STORE</code> response code */
         public static ResponseCode condStore(IdRange[] failedRanges) {
             String failed = formatRanges(failedRanges);
 
             return new ResponseCode("MODIFIED", Arrays.asList(failed), 0, false);
         }
         
-        /** RFC4551 <code>Conditional STORE</code> response code */
         public static ResponseCode condStore(UidRange[] failedRanges) {
             String failed = formatRanges(failedRanges);
 

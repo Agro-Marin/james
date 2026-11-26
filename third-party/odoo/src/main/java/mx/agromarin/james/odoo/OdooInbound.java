@@ -113,7 +113,6 @@ public class OdooInbound extends GenericMailet {
                 return number;
             }
         } catch (NumberFormatException error) {
-            // reported below
         }
         throw new MessagingException(name + " must be a positive integer: " + value);
     }

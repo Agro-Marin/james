@@ -76,7 +76,6 @@ public class DisabledListeningMessageSearchIndex extends ListeningMessageSearchI
 
     @Override
     public void postReindexing() {
-        // do nothing
     }
 
     @Override

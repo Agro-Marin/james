@@ -43,9 +43,6 @@ import io.netty.handler.ssl.SslHandler;
 import io.netty.handler.stream.ChunkedStream;
 
 
-/**
- * A Netty implementation of a ProtocolTransport
- */
 public class NettyProtocolTransport extends AbstractProtocolTransport {
     
     private final Channel channel;
@@ -135,7 +132,6 @@ public class NettyProtocolTransport extends AbstractProtocolTransport {
                 channel.writeAndFlush(new DefaultFileRegion(fChannel, 0, fChannel.size()));
 
             } catch (IOException e) {
-                // We handle this later
                 channel.writeAndFlush(new ChunkedStream(new ExceptionInputStream(e)));
             }
             return;

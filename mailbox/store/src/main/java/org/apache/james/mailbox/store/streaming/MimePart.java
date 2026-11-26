@@ -40,11 +40,6 @@ import org.apache.james.mime4j.stream.RecursionMode;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * A part of a message, located by its IMAP part number (RFC 3501 6.4.5) in the message's raw bytes: its MIME header
- * fields and its raw body. A multipart's parts are its body parts; a message/rfc822 part's parts are those of the
- * message it holds; a message that is not multipart has a single part 1, its body.
- */
 public final class MimePart {
     private static final String TEXT_PLAIN = "text/plain";
     private static final String MESSAGE_RFC822 = "message/rfc822";
@@ -85,9 +80,6 @@ public final class MimePart {
         this.body = body;
     }
 
-    /**
-     * The part of this message at the given part number, empty when there is none.
-     */
     public Optional<MimePart> locate(int[] path) throws IOException, MimeException {
         List<MimePart> candidates = isMultipart() ? bodyParts() : List.of(this);
         MimePart current = null;
@@ -111,16 +103,10 @@ public final class MimePart {
         return body;
     }
 
-    /**
-     * The header of the message a message/rfc822 part holds, for its HEADER section; none for another part.
-     */
     public List<Header> messageHeaders() throws IOException, MimeException {
         return encapsulated().map(MimePart::mimeHeaders).orElse(List.of());
     }
 
-    /**
-     * The body of the message a message/rfc822 part holds, for its TEXT section; none for another part.
-     */
     public byte[] messageBody() throws IOException, MimeException {
         return encapsulated().map(MimePart::body).orElse(new byte[0]);
     }
@@ -151,9 +137,6 @@ public final class MimePart {
         return mimeType.equals(MESSAGE_RFC822) || mimeType.equals("message/global");
     }
 
-    // RFC 2046 5.1.1: a delimiter is "--" boundary at the start of a line, "--" more for the last one, then optional
-    // whitespace; the line break before it belongs to the delimiter, not to the part. RFC 2046 5.1.5: in a digest a
-    // body part without a Content-Type is a message/rfc822.
     private List<MimePart> bodyParts() throws IOException, MimeException {
         String defaultMimeType = mimeType.equals("multipart/digest") ? MESSAGE_RFC822 : TEXT_PLAIN;
         byte[] delimiter = ("--" + boundary).getBytes(US_ASCII);

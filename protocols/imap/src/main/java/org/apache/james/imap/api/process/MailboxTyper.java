@@ -20,9 +20,6 @@ package org.apache.james.imap.api.process;
 
 import org.apache.james.mailbox.model.MailboxPath;
 
-/**
- * 
- */
 public interface MailboxTyper {
 
     /**

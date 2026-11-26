@@ -730,12 +730,10 @@ trait IdentityGetContract {
       .jsonPath()
       .get("methodResponses[0][1].list[0].id")
 
-    // When admin update the server set identity
     server.getProbe(classOf[IdentityProbe])
       .update(bobUsername, IdentityId(UUID.fromString(serverSetIdentityId)), IdentityUpdateRequest(htmlSignature = Some(IdentityHtmlSignatureUpdate(HtmlSignature("html signature")))))
       .block()
 
-    // Then mayDelete always return false
     val response = `given`
       .header(ACCEPT.toString, ACCEPT_RFC8621_VERSION_HEADER)
       .body( s"""{

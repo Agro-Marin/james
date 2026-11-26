@@ -71,12 +71,6 @@ public class UidValidity {
     }
 
     public boolean isValid() {
-        // RFC-3501 section
-        /*
-        nz-number       = digit-nz *DIGIT
-                    ; Non-zero unsigned 32-bit integer
-                    ; (0 < n < 4,294,967,296)
-         */
         return isValid(uidValidity);
     }
 

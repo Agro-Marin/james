@@ -26,20 +26,10 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-/**
- * Helper class which is used to store ipAddresses and timestamps for pop before
- * smtp support.
- */
 public class POP3BeforeSMTPHelper {
 
-    /**
-     * The map in which the ipAddresses and timestamp stored
-     */
     public static final Map<String, Instant> IP_MAP = Collections.synchronizedMap(new HashMap<>());
 
-    /**
-     * Default expire time in ms (60 hour)
-     */
     public static final Duration EXPIRE_TIME = Duration.ofHours(60);
 
     /**
@@ -79,11 +69,7 @@ public class POP3BeforeSMTPHelper {
                 String key = storedIP.next();
                 Instant storedTime = IP_MAP.get(key);
 
-                // remove the ip from the map when it is expired
                 if (Instant.now().minus(clearTime).isAfter(storedTime)) {
-                    // remove the entry from the iterator first to get sure that
-                    // we not get
-                    // a ConcurrentModificationException
                     storedIP.remove();
 
                     IP_MAP.remove(key);

@@ -39,9 +39,6 @@ import org.apache.james.mime4j.dom.address.MailboxList;
 import org.apache.james.mime4j.field.address.LenientAddressParser;
 import org.apache.james.mime4j.util.MimeUtil;
 
-/**
- * Utility class which helps with extracting of data for searches
- */
 public class SearchUtil {
 
     private static final String FWD_PARENS = "(fwd)";
@@ -126,13 +123,6 @@ public class SearchUtil {
         return "";
     }
     
-    /**
-     * Return addr-mailbox of the first "From" address.
-     * 
-     * See RFC5256 and RFC3501
-     * 
-     * Which is in fact the LocalPart
-     */
     public static String getMailboxAddress(Mailbox mailbox) {
         return mailbox.getLocalPart();
     }
@@ -236,11 +226,6 @@ public class SearchUtil {
      */
     public static String getBaseSubject(String subject) {
             
-            //   (1) Convert any RFC 2047 encoded-words in the subject to [UTF-8]
-            //    as described in "Internationalization Considerations".
-            //    Convert all tabs and continuations to space.  Convert all
-            //    multiple spaces to a single space.
-            // replace all tabs with spaces and replace multiple spaces with one space
             String decodedSubject = StringUtils.normalizeSpace(
                 MimeUtil.unfold(
                     DecoderUtil.decodeEncodedWords(subject, DecodeMonitor.SILENT)));
@@ -249,8 +234,6 @@ public class SearchUtil {
             while (true) {
                 int decodedSubjectLength = decodedSubject.length();
                 while (true) {
-                    //    (2) Remove all trailing text of the subject that matches the
-                    //    subj-trailer ABNF; repeat until no more matches are possible.
                     String subj = removeSubTrailers(decodedSubject);
                     if (decodedSubjectLength > subj.length()) {
                         decodedSubject = subj;
@@ -264,8 +247,6 @@ public class SearchUtil {
                 while (true) {
                     boolean matchedInner = false;
 
-                    //    (3) Remove all prefix text of the subject that matches the subj-
-                    //    leader ABNF.
                     decodedSubjectLength = decodedSubject.length();
                     decodedSubject = removeSubjLeaders(decodedSubject);
                     if (decodedSubjectLength > decodedSubject.length()) {
@@ -274,13 +255,9 @@ public class SearchUtil {
 
                     }
 
-                    //    (4) If there is prefix text of the subject that matches the subj-
-                    //    blob ABNF, and removing that prefix leaves a non-empty subj-
-                    //    base, then remove the prefix text.
                     decodedSubjectLength = decodedSubject.length();
                     String subj = removeBlob(decodedSubject);
 
-                    // check if it will leave a non-empty subject
                     if (subj.length() > 0) {
                         decodedSubject = subj;
                         if (decodedSubjectLength > decodedSubject.length()) {
@@ -290,18 +267,13 @@ public class SearchUtil {
                         }
 
                     }
-                    // (5) Repeat (3) and (4) until no matches remain.
                     if (!matchedInner) {
-                        // no more matches so break the loop 
                         break;
                     } 
                 }
                 String lowcaseSubject = decodedSubject.toLowerCase(Locale.US);
                 
                 if (lowcaseSubject.startsWith(SUBJ_FWD_HDR) && lowcaseSubject.endsWith(SUBJ_FWD_TRL)) {
-                    //    (6) If the resulting text begins with the subj-fwd-hdr ABNF and
-                    //    ends with the subj-fwd-trl ABNF, remove the subj-fwd-hdr and
-                    //    subj-fwd-trl and repeat from step (2).
                     decodedSubject = decodedSubject.substring(SUBJ_FWD_HDR.length(), decodedSubject.length() - SUBJ_FWD_TRL.length());
                     decodedSubjectLength = decodedSubject.length();
                 } else {
@@ -309,7 +281,6 @@ public class SearchUtil {
                 }
                
             }
-            // (7) The resulting text is the "base subject" used in the SORT.
             return decodedSubject;
     }
  
@@ -367,7 +338,6 @@ public class SearchUtil {
             subString++;
         }
         if (subString > 0) {
-            // check if we have matched WSP
             return subject.substring(subString);
         } else {
 
@@ -387,11 +357,6 @@ public class SearchUtil {
                 subString++;
             }
 
-            /*
-             * subj = removeSubjectBlob(subj.substring(subString)); if
-             * (subj.endsWith(String.valueOf(CLOSE_SQUARE_BRACKED))) { subString
-             * = 1; } else { subString = 0; }
-             */
 
             if (subString < subj.length() && subj.charAt(subString) == COLON) {
                 subString++;
@@ -458,7 +423,6 @@ public class SearchUtil {
         if (lastChar != CLOSE_SQUARE_BRACKED) {
             return subject;
         } else {
-            // the lastChar was a ] so increase the count before substring
             i++;
             return subject.substring(i);
         }

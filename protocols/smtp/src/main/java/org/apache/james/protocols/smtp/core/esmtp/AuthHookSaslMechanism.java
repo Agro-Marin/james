@@ -45,9 +45,6 @@ import org.apache.james.protocols.smtp.hook.HookReturnCode;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * Legacy AuthHook adapter exposed as a standard PLAIN SASL mechanism.
- */
 class AuthHookSaslMechanism implements SaslMechanism {
     static Optional<Response> terminalResponse(SaslExchange exchange) {
         if (exchange instanceof AuthHookSaslMechanism.Exchange authHookExchange) {

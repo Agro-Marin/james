@@ -73,8 +73,6 @@ public abstract class AbstractStartTlsPOP3ServerTest {
             InetSocketAddress bindedAddress = new ProtocolServerUtils(server).retrieveBindedAddress();
             client.connect(bindedAddress.getAddress().getHostAddress(), bindedAddress.getPort());
             
-            // TODO: Make use of client.capa() once possible
-            //       See NET-438
             assertThat(client.sendCommand("CAPA")).isEqualTo(POP3Reply.OK);
             client.getAdditionalReply();
 
@@ -83,10 +81,6 @@ public abstract class AbstractStartTlsPOP3ServerTest {
             assertThat(startTlsCapa).isTrue();
             
             assertThat(client.execTLS()).isTrue();
-            // TODO: Reenable when commons-net 3.1.0 was released
-            //       See NET-430
-            //
-            //assertTrue(client.logout());
             client.disconnect();
            
         } finally {

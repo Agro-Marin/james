@@ -32,11 +32,6 @@ import org.apache.james.imap.decode.ImapRequestLineReader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * <p>
- * <strong>Note:</strong>
- * </p>
- */
 public abstract class AbstractImapCommandParser implements ImapCommandParser {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractImapCommandParser.class);

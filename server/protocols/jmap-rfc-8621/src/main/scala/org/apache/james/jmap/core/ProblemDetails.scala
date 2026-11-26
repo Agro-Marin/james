@@ -28,11 +28,6 @@ import org.apache.james.util.MDCStructuredLogger
 import org.slf4j.{Logger, LoggerFactory}
 import reactor.netty.channel.AbortedException
 
-/**
- * Problem Details for HTTP APIs within the JMAP context
- * https://tools.ietf.org/html/rfc7807
- * see https://jmap.io/spec-core.html#errors
- */
 case class ProblemDetails(`type`: ErrorTypeIdentifier = DEFAULT_ERROR_TYPE,
                           status: HttpResponseStatus,
                           limit: Option[String] = None,

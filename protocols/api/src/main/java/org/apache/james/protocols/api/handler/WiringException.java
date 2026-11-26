@@ -18,9 +18,6 @@
  ****************************************************************/
 package org.apache.james.protocols.api.handler;
 
-/**
- * Indicates an issue prevent the successful wiring of the components in the ProtocolHandlerChain.
- */
 public class WiringException extends Exception {
 
     private static final long serialVersionUID = 8824880646965171467L;

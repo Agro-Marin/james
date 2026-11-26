@@ -78,17 +78,14 @@ public abstract class QuotaSearchIntegrationTest {
     @Tag(BasicFeature.TAG)
     @Test
     public void quotaSearchShouldPlayWellWithDelegation(GuiceJamesServer server) throws Exception {
-        // GIVEN two users with 0/20 mails quota
         webAdminApi.body("20")
             .put("/quota/users/" + BOB.asString() + "/count");
         webAdminApi.body("20")
             .put("/quota/users/" + CEDRIC.asString() + "/count");
-        // AND CEDRIC delegates his mailbox to BOB
         MailboxId mailboxId = server.getProbe(MailboxProbeImpl.class).createMailbox(MailboxPath.inbox(CEDRIC));
         server.getProbe(ACLProbeImpl.class)
             .replaceRights(MailboxPath.inbox(CEDRIC), BOB.asString(), MailboxACL.FULL_RIGHTS);
 
-        // WHEN BOB adds 19 message to CEDRIC mailbox
         String accountId = Hashing.sha256().hashString(BOB.asString(), StandardCharsets.UTF_8).toString();
         String requestBody = "{" +
             "  \"using\": [\"urn:ietf:params:jmap:core\", \"urn:ietf:params:jmap:mail\"]," +
@@ -115,7 +112,6 @@ public abstract class QuotaSearchIntegrationTest {
                 .post("/jmap"));
         awaitSearchUpToDate();
 
-        // THEN we expect CEDRIC to be reported with a 95% quota ration by quota search
         webAdminApi
             .param("minOccupationRatio", 0.9)
         .when()

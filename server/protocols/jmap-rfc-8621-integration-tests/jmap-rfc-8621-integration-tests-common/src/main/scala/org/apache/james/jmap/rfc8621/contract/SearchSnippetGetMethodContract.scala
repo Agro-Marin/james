@@ -319,7 +319,6 @@ trait SearchSnippetGetMethodContract {
 
   @Test
   def searchSnippetShouldAcceptSharedMailboxesWhenExtension(server: GuiceJamesServer): Unit = {
-    // Given: andres inbox with a message
     val mailboxProbe: MailboxProbeImpl = server.getProbe(classOf[MailboxProbeImpl])
     val andreInboxId = mailboxProbe.createMailbox(inbox(andreUsername))
     val messageId: MessageId = mailboxProbe
@@ -331,11 +330,9 @@ trait SearchSnippetGetMethodContract {
             .setBody("Please let naruto know if this time works for you or if you would prefer a different time.", StandardCharsets.UTF_8)
             .build)).getMessageId
 
-    // Given: Bob has read rights on Andres mailbox
     server.getProbe(classOf[ACLProbeImpl])
       .replaceRights(inbox(andreUsername), bobUsername.asString, new MailboxACL.Rfc4314Rights(Right.Read))
 
-    // When: Bob search snippet request on Andres mailbox
     val request: String =
       s"""{
          |  "using": [
@@ -355,7 +352,6 @@ trait SearchSnippetGetMethodContract {
          |    "c1"]]
          |}""".stripMargin
 
-    // Then: Bob should see the snippet
     awaitAtMostTenSeconds.untilAsserted { () =>
       val response = `given`
         .header(ACCEPT.toString, ACCEPT_RFC8621_VERSION_HEADER)
@@ -409,7 +405,6 @@ trait SearchSnippetGetMethodContract {
       .replaceRights(inbox(andreUsername), bobUsername.asString, new MailboxACL.Rfc4314Rights(Right.Read))
 
     Thread.sleep(500)
-    // request without urn:apache:james:params:jmap:mail:shares capability
     `given`
       .header(ACCEPT.toString, ACCEPT_RFC8621_VERSION_HEADER)
       .body(s"""{

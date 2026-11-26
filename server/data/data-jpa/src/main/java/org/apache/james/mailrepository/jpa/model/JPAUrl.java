@@ -40,12 +40,6 @@ public class JPAUrl {
     @Column(name = "MAIL_REPO_NAME", nullable = false)
     private String value;
 
-    /**
-     * Default no-args constructor for JPA class enhancement.
-     * The constructor need to be public or protected to be used by JPA.
-     * See:  http://docs.oracle.com/javaee/6/tutorial/doc/bnbqa.html
-     * Do not us this constructor, it is for JPA only.
-     */
     protected JPAUrl() {
     }
 

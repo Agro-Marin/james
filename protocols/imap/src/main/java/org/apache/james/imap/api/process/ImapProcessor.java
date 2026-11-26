@@ -25,14 +25,6 @@ import org.apache.james.imap.api.message.response.ImapResponseMessage;
 
 import reactor.core.publisher.Mono;
 
-/**
- * <p>
- * Processable IMAP command.
- * </p>
- * <p>
- * <strong>Note:</strong> this is a transitional API and is liable to change.
- * </p>
- */
 public interface ImapProcessor {
 
     /**
@@ -55,9 +47,6 @@ public interface ImapProcessor {
 
     void configure(ImapConfiguration imapConfiguration);
 
-    /**
-     * Response message sink.
-     */
     interface Responder {
         /**
          * Writes the given response.
@@ -68,7 +57,6 @@ public interface ImapProcessor {
 
         void flush();
 
-        /** Flushes iff the response just written deferred a literal, so its short-lived source is read while live. */
         default void flushIfNeeded() {
 
         }

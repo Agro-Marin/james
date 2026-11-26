@@ -64,13 +64,10 @@ public class GenericSimpleScriptedTestProtocol<T extends HostSystem, SelfT exten
     private final FileProtocolSessionBuilder builder = new FileProtocolSessionBuilder();
     private final String scriptDirectory;
 
-    /** The Protocol session which is run before the testElements */
     private ProtocolSession preElements = new ProtocolSession();
 
-    /** The Protocol session which contains the tests elements */
     private ProtocolSession testElements = new ProtocolSession();
 
-    /** The Protocol session which is run after the testElements. */
     private ProtocolSession postElements = new ProtocolSession();
     
     private final T hostSystem;
@@ -199,7 +196,6 @@ public class GenericSimpleScriptedTestProtocol<T extends HostSystem, SelfT exten
 
         fileName = scriptDirectory + fileName;
         
-        // Need to find local resource.
         try (InputStream is = this.getClass().getResourceAsStream(fileName)) {
             if (is == null) {
                 throw new Exception("Test Resource '" + fileName + "' not found.");

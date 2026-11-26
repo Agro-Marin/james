@@ -33,7 +33,6 @@ public class ProtocolHandlerLoaderBeanFactory extends AbstractBeanFactory implem
     public ProtocolHandler load(String name, Configuration config) throws LoadingException {
         
         try {
-            // Use the classloader which is used for bean instance stuff
             Class<ProtocolHandler> c = (Class<ProtocolHandler>) getBeanFactory().getBeanClassLoader().loadClass(name);
             @SuppressWarnings("deprecation")
             ProtocolHandler handler =  (ProtocolHandler) getBeanFactory().createBean(c, AutowireCapableBeanFactory.AUTOWIRE_AUTODETECT, true);

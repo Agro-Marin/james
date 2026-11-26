@@ -131,14 +131,8 @@ import org.slf4j.LoggerFactory;
 public class BayesianAnalysisFeeder extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(BayesianAnalysisFeeder.class);
 
-    /**
-     * The JDBCUtil helper class
-     */
     private final JDBCUtil theJDBCUtil = new JDBCUtil();
 
-    /**
-     * The JDBCBayesianAnalyzer class that does all the work.
-     */
     private final JDBCBayesianAnalyzer analyzer = new JDBCBayesianAnalyzer();
  
     private DataSource datasource;
@@ -155,9 +149,6 @@ public class BayesianAnalysisFeeder extends GenericMailet {
         return "BayesianAnalysisFeeder Mailet";
     }
 
-    /**
-     * Holds value of property maxSize.
-     */
     private int maxSize = 100000;
 
     private SystemContext fs;
@@ -268,7 +259,6 @@ public class BayesianAnalysisFeeder extends GenericMailet {
 
             BufferedReader br = new BufferedReader(new StringReader(baos.toString()));
 
-            // this is synchronized to avoid concurrent update of the corpus
             synchronized (JDBCBayesianAnalyzer.DATABASE_LOCK) {
 
                 conn = datasource.getConnection();
@@ -279,26 +269,20 @@ public class BayesianAnalysisFeeder extends GenericMailet {
 
                 dbUpdated = true;
 
-                // Clear out any existing word/counts etc..
                 analyzer.clear();
 
                 if ("ham".equalsIgnoreCase(feedType)) {
                     LOGGER.debug("{} Feeding HAM", messageId);
-                    // Process the stream as ham (not spam).
                     analyzer.addHam(br);
 
-                    // Update storage statistics.
                     analyzer.updateHamTokens(conn);
                 } else {
                     LOGGER.debug("{} Feeding SPAM", messageId);
-                    // Process the stream as spam.
                     analyzer.addSpam(br);
 
-                    // Update storage statistics.
                     analyzer.updateSpamTokens(conn);
                 }
 
-                // Commit our changes if necessary.
                 if (conn != null && dbUpdated && !conn.getAutoCommit()) {
                     conn.commit();
                     dbUpdated = false;
@@ -315,7 +299,6 @@ public class BayesianAnalysisFeeder extends GenericMailet {
         } catch (MessagingException me) {
             LOGGER.error("MessagingException: ", me);
         } finally {
-            // Rollback our changes if necessary.
             try {
                 if (conn != null && dbUpdated && !conn.getAutoCommit()) {
                     conn.rollback();

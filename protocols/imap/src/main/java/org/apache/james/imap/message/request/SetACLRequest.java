@@ -26,9 +26,6 @@ import org.apache.james.mailbox.model.MailboxACL;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * SETACL Request.
- */
 public class SetACLRequest extends AbstractImapRequest {
 
     private final MailboxName mailboxName;

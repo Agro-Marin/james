@@ -214,7 +214,6 @@ public class HealthCheckRoutes implements PublicRoutes {
                 }
                 break;
             case HEALTHY:
-                // Here only to fix a warning, such cases are already filtered
                 break;
         }
     }

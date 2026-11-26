@@ -17,9 +17,6 @@
  * under the License.                                           *
  ****************************************************************/
 
-/**
- * 
- */
 package org.apache.james.imap.processor.fetch;
 
 import java.io.IOException;
@@ -127,12 +124,10 @@ public final class FetchResponseBuilder {
         }, msn -> {
             reset(msn);
 
-            // INTERNALDATE response
             if (fetch.contains(Item.INTERNAL_DATE)) {
                 setInternalDate(result.getInternalDate());
             }
 
-            // RFC822.SIZE response
             if (fetch.contains(Item.SIZE)) {
                 setSize(result.getSize());
             }
@@ -141,7 +136,6 @@ public final class FetchResponseBuilder {
                 this.envelope = buildEnvelope(result);
             }
 
-            // BODY part responses.
             Collection<BodyFetchElement> elements = fetch.getBodyElements();
             this.elements = new ArrayList<>();
             for (BodyFetchElement fetchElement : elements) {
@@ -151,19 +145,11 @@ public final class FetchResponseBuilder {
                 }
             }
 
-            // Only create when needed
             if (fetch.contains(Item.BODY) || fetch.contains(Item.BODY_STRUCTURE)) {
-                // BODY response
-                //
-                // the STRUCTURE is only needed when no specific element is requested otherwise we don't need
-                // to access it and may be able to not parse the message
-                //
-                // See IMAP-333
                 if (fetch.contains(Item.BODY) && this.elements.isEmpty()) {
                     body = new MimeDescriptorStructure(false, result.getMimeDescriptor(), envelopeBuilder);
                 }
 
-                // BODYSTRUCTURE response
                 if (fetch.contains(Item.BODY_STRUCTURE)) {
                     bodystructure = new MimeDescriptorStructure(true, result.getMimeDescriptor(), envelopeBuilder);
                 }
@@ -177,38 +163,30 @@ public final class FetchResponseBuilder {
 
             addModSeq(fetch, result.getModSeq());
 
-            // FLAGS response
-            // Check if this fetch will cause the "SEEN" flag to be set on this
-            // message. If so, update the flags, and ensure that a flags response is
-            // included in the response.
             return addFlags(fetch, mailbox, selectedMailbox, resultUid, mailboxSession, result.getFlags())
                 .then(Mono.fromCallable(this::build));
         });
     }
 
     private void addUid(FetchData fetch, MessageUid resultUid) {
-        // UID response
         if (fetch.contains(Item.UID)) {
             setUid(resultUid);
         }
     }
 
     private void addMessageId(FetchData fetch, MessageId messageId) {
-        // EMAILID response
         if (fetch.contains(Item.EMAILID)) {
             setMessageId(messageId);
         }
     }
 
     private void addThreadId(FetchData fetch, ThreadId threadId) {
-        // THREADID response
         if (fetch.contains(Item.THREADID)) {
             setThreadId(threadId);
         }
     }
 
     private void addSaveDate(FetchData fetch, Optional<Date> saveDate) {
-        // SAVEDATE response
         if (fetch.contains(Item.SAVEDATE)) {
             setSaveDate(saveDate);
         }
@@ -218,7 +196,6 @@ public final class FetchResponseBuilder {
         if (fetch.contains(Item.MODSEQ)) {
             long changedSince = fetch.getChangedSince();
             if (changedSince != -1) {
-                // check if the modsequence if higher then the one specified by the CHANGEDSINCE option
                 if (changedSince < modSeq.asLong()) {
                     setModSeq(modSeq);
                 }
@@ -242,11 +219,6 @@ public final class FetchResponseBuilder {
     }
 
     private Mono<Boolean> ensureFlagResponse(FetchData fetch, MessageManager mailbox, SelectedMailbox selected, MessageUid resultUid, MailboxSession mailboxSession, Flags flags) {
-        // A BODY[] - as opposed to a BODY.PEEK[] - implicitly sets \Seen, which a mailbox selected by
-        // EXAMINE does not allow.
-        //
-        // https://datatracker.ietf.org/doc/html/rfc3501#section-6.3.2
-        //      No changes to the permanent state of the mailbox, including per-user state, are permitted.
         if (fetch.isSetSeen() && !selected.isReadOnly() && !flags.contains(Flags.Flag.SEEN)) {
             return Mono.from(mailbox.setFlagsReactive(new Flags(Flags.Flag.SEEN), MessageManager.FlagsUpdateMode.ADD, MessageRange.one(resultUid), mailboxSession))
                 .then(Mono.fromCallable(() -> {
@@ -265,15 +237,10 @@ public final class FetchResponseBuilder {
 
             reset(msn);
 
-            // UID response
             addUid(fetch, resultUid);
 
             addModSeq(fetch, result.getModSeq());
 
-            // FLAGS response
-            // Check if this fetch will cause the "SEEN" flag to be set on this
-            // message. If so, update the flags, and ensure that a flags response is
-            // included in the response.
             return addFlags(fetch, mailbox, selectedMailbox, resultUid, mailboxSession, result.getFlags())
                 .then(Mono.fromCallable(this::build));
         });
@@ -359,22 +326,14 @@ public final class FetchResponseBuilder {
 
     private HeaderBodyElement headerBodyElement(MessageResult messageResult, String name, List<Header> lines, Optional<MimePath> path) throws MailboxException {
         final HeaderBodyElement result = new HeaderBodyElement(name, lines);
-        // if the size is 2 we had found not header and just want to write the empty line with CLRF terminated
-        // so check if there is a content for it. If not we MUST NOT write the empty line in any case
-        // as stated in rfc3501
         if (result.size() == 2) {
-            // Check if its base as this can give use a more  correctly working check
-            // to see if we need to write the newline out to the client. 
-            // This is related to IMAP-298
             if (path.isEmpty()) {
                 if (messageResult.getSize() - result.size() <= 0) {
-                    // Seems like this mail has no body 
                     result.noBody();
                 }
             } else {
                 try {
                     if (content(messageResult, name, path).size() <= 0) {
-                        // Seems like this mail has no body
                         result.noBody();
                     }
                 } catch (IOException e) {
@@ -387,12 +346,9 @@ public final class FetchResponseBuilder {
     
     private FetchResponse.BodyElement headers(MessageResult messageResult, String name, Optional<MimePath> path) throws MailboxException {
         if (path.isEmpty()) {
-            // if its base we can just return the raw headers without parsing
-            // them. See MAILBOX-311 and IMAP-?
             HeadersBodyElement element = new HeadersBodyElement(name, messageResult.getHeaders());
             try {
                 if (messageResult.getSize() - element.size() <= 0) {
-                    // Seems like this mail has no body
                     element.noBody();
                 }
             } catch (IOException e) {

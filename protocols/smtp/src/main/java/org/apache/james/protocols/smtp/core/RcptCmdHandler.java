@@ -49,9 +49,6 @@ import org.slf4j.LoggerFactory;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles RCPT command
- */
 public class RcptCmdHandler extends AbstractHookableCmdHandler<RcptHook> implements
         CommandHandler<SMTPSession> {
     private static final Logger LOGGER = LoggerFactory.getLogger(RcptCmdHandler.class);
@@ -123,15 +120,11 @@ public class RcptCmdHandler extends AbstractHookableCmdHandler<RcptHook> impleme
 
         recipient = recipient.trim();
         int lastChar = recipient.lastIndexOf('>');
-        // Check to see if any options are present and, if so, whether they
-        // are correctly formatted
-        // (separated from the closing angle bracket by a ' ').
         String rcptOptionString = null;
         if ((lastChar > 0) && (recipient.length() > lastChar + 2)
                 && (recipient.charAt(lastChar + 1) == ' ')) {
             rcptOptionString = recipient.substring(lastChar + 2);
 
-            // Remove the options from the recipient
             recipient = recipient.substring(0, lastChar + 1);
         }
         if (session.getConfiguration().useAddressBracketsEnforcement()
@@ -140,14 +133,12 @@ public class RcptCmdHandler extends AbstractHookableCmdHandler<RcptHook> impleme
             return SYNTAX_ERROR_DELIVERY;
         }
         MailAddress recipientAddress = null;
-        // Remove < and >
         if (session.getConfiguration().useAddressBracketsEnforcement()
                 || (recipient.startsWith("<") && recipient.endsWith(">"))) {
             recipient = recipient.substring(1, recipient.length() - 1);
         }
 
         if (!recipient.contains("@")) {
-            // set the default domain
             recipient = recipient
                     + "@"
                     + getDefaultDomain();
@@ -157,10 +148,6 @@ public class RcptCmdHandler extends AbstractHookableCmdHandler<RcptHook> impleme
             recipientAddress = new MailAddress(recipient);
         } catch (Exception pe) {
             LOGGER.info("Error parsing recipient address{}", getContext(session, recipientAddress, recipient), pe);
-            /*
-             * from RFC2822; 553 Requested action not taken: mailbox name
-             * not allowed (e.g., mailbox syntax incorrect)
-             */
             return SYNTAX_ERROR_ADDRESS;
         }
 
@@ -175,7 +162,6 @@ public class RcptCmdHandler extends AbstractHookableCmdHandler<RcptHook> impleme
                 Pair<String, String> parameter = parseParameter(rcptOption);
 
                 if (!supportedParameter(parameter.getKey())) {
-                    // Unexpected option attached to the RCPT command
                     LOGGER.debug("RCPT command had unrecognized/unexpected option {} with value {}{}",
                         parameter.getKey(), parameter.getValue(), getContext(session, recipientAddress, recipient));
 

@@ -102,8 +102,6 @@ public class AppendProcessor extends AbstractMailboxProcessor<AppendRequest> imp
             .flatMap(mailbox -> appendToMailbox(messageIn, datetime, flags, session, request, mailbox, responder))
             .doOnEach(logOnError(MailboxNotFoundException.class, e -> LOGGER.debug("Append failed for mailbox {}", mailboxPath, e)))
             .onErrorResume(MailboxNotFoundException.class, e -> {
-                // Indicates that the mailbox does not exist
-                // So TRY CREATE
                 no(request, responder, HumanReadableText.FAILURE_NO_SUCH_MAILBOX, StatusResponse.ResponseCode.tryCreate());
                 return Mono.empty();
             })
@@ -114,7 +112,6 @@ public class AppendProcessor extends AbstractMailboxProcessor<AppendRequest> imp
             })
             .doOnEach(logOnError(MailboxException.class, e -> LOGGER.error("Append failed for mailbox {}", mailboxPath, e)))
             .onErrorResume(MailboxException.class, e -> {
-                // Some other issue
                 no(request, responder, HumanReadableText.GENERIC_FAILURE_DURING_PROCESSING);
                 return Mono.empty();
             });
@@ -152,7 +149,6 @@ public class AppendProcessor extends AbstractMailboxProcessor<AppendRequest> imp
                 }).sneakyThrow())
             .flatMap(messageId -> unsolicitedResponses(session, responder, false).thenReturn(messageId))
             .doOnNext(Throwing.consumer(messageId -> {
-                // get folder UIDVALIDITY
                 UidValidity uidValidity = mailbox
                     .getMailboxEntity()
                     .getUidValidity();

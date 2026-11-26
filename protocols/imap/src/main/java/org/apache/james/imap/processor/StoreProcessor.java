@@ -92,8 +92,6 @@ public class StoreProcessor extends AbstractMailboxProcessor<StoreRequest> {
 
         SelectedMailbox selected = session.getSelected();
         if (selected.isReadOnly()) {
-            // https://datatracker.ietf.org/doc/html/rfc3501#section-6.3.2
-            //      No changes to the permanent state of the mailbox, including per-user state, are permitted.
             no(request, responder, HumanReadableText.MAILBOX_IS_READ_ONLY);
             return Mono.empty();
         }
@@ -115,7 +113,6 @@ public class StoreProcessor extends AbstractMailboxProcessor<StoreRequest> {
                 }))
             .then(unsolicitedResponses(session, responder, omitExpunged, request.isUseUids()))
             .doOnSuccess(any -> {
-                // check if we had some failed uids which didn't pass the UNCHANGEDSINCE filter
                 if (failed.isEmpty() && failedMsns.isEmpty()) {
                     okComplete(request, responder);
                 } else {
@@ -152,13 +149,6 @@ public class StoreProcessor extends AbstractMailboxProcessor<StoreRequest> {
 
         boolean fail = false;
 
-        // Check if UNCHANGEDSINCE 0 was used and the Message contains the request flag.
-        // In such cases we need to fail for this message.
-        //
-        // From RFC4551:
-        //       Use of UNCHANGEDSINCE with a modification sequence of 0 always
-        //       fails if the metadata item exists.  A system flag MUST always be
-        //       considered existent, whether it was set or not.
         if (request.getUnchangedSince() == 0) {
             String[] uFlags = r.getFlags().getUserFlags();
             for (String uFlag : uFlags) {
@@ -169,9 +159,6 @@ public class StoreProcessor extends AbstractMailboxProcessor<StoreRequest> {
             }
         }
 
-        // Check if the mod-sequence of the message is <= the unchangedsince.
-        //
-        // See RFC4551 3.2. STORE and UID STORE Commands
         if (!fail && r.getModSeq().asLong() <= request.getUnchangedSince()) {
             return Optional.of(uid);
         } else {
@@ -188,13 +175,6 @@ public class StoreProcessor extends AbstractMailboxProcessor<StoreRequest> {
         if (request.getUnchangedSince() == 0) {
             Flags.Flag[] systemFlags = flags.getSystemFlags();
             if (systemFlags != null && systemFlags.length != 0) {
-                // we need to return all sequences as failed when using a UNCHANGEDSINCE 0 and the request specify a SYSTEM flags
-                //
-                // See RFC4551 3.2. STORE and UID STORE Command
-                //
-                //       Use of UNCHANGEDSINCE with a modification sequence of 0 always
-                //       fails if the metadata item exists.  A system flag MUST always be
-                //       considered existent, whether it was set or not.
                 StatusResponse response = getStatusResponseFactory().taggedOk(request.getTag(), request.getCommand(), HumanReadableText.FAILED, ResponseCode.condStore(idSet));
                 responder.respond(response);
                 return true;
@@ -209,9 +189,6 @@ public class StoreProcessor extends AbstractMailboxProcessor<StoreRequest> {
                 .stream()
                 .map(r -> new UidRange(r.getUidFrom(), r.getUidTo()))
                 .toArray(UidRange[]::new);
-            // we need to return the failed sequences
-            //
-            // See RFC4551 3.2. STORE and UID STORE Commands
             StatusResponse response = getStatusResponseFactory().taggedOk(request.getTag(), request.getCommand(), HumanReadableText.FAILED, ResponseCode.condStore(idRanges));
             responder.respond(response);
         } else {
@@ -220,15 +197,11 @@ public class StoreProcessor extends AbstractMailboxProcessor<StoreRequest> {
                 msn.ifPresent(id -> ranges.add(new IdRange(id.asInt())));
             }
             IdRange[] failedRanges = IdRange.mergeRanges(ranges).toArray(IdRange[]::new);
-            // See RFC4551 3.2. STORE and UID STORE Commands
             StatusResponse response = getStatusResponseFactory().taggedOk(request.getTag(), request.getCommand(), HumanReadableText.FAILED, ResponseCode.condStore(failedRanges));
             responder.respond(response);
         }
     }
 
-    /**
-     * Set the flags for given messages (single range)
-     */
     private Mono<Void> setFlags(StoreRequest request, MailboxSession mailboxSession, MessageManager mailbox, MessageRange messageSet, ImapSession session, Responder responder) {
         boolean silent = request.isSilent();
         long unchangedSince = request.getUnchangedSince();
@@ -239,10 +212,6 @@ public class StoreProcessor extends AbstractMailboxProcessor<StoreRequest> {
             .flatMap(flagsByUid -> handleCondstore(request, mailboxSession, mailbox, messageSet, session, responder, silent, unchangedSince, selected, flagsByUid));
     }
 
-    /**
-     * Set the flags for all message ranges in a single batched operation, dispatching a single event.
-     * Only used when UNCHANGEDSINCE == -1 (no CONDSTORE filtering needed).
-     */
     private Mono<Void> setFlagsAll(StoreRequest request, ImapSession session, Responder responder,
                                     SelectedMailbox selected, MessageManager mailbox,
                                     MailboxSession mailboxSession, List<MessageRange> messageSets) {
@@ -279,7 +248,6 @@ public class StoreProcessor extends AbstractMailboxProcessor<StoreRequest> {
                     sendFetchResponses(responder, request.isUseUids(), silent, unchangedSince, selected, flagsByUid, qresyncEnabled, condstoreEnabled, modSeqs);
 
                     if (unchangedSince != -1) {
-                        // Enable CONDSTORE as this is a CONDSTORE enabling command
                         return mailbox.getMetaDataReactive(IGNORE, mailboxSession, EnumSet.of(MailboxMetaData.Item.HighestModSeq))
                             .doOnNext(metaData -> condstoreEnablingCommand(session, responder,  metaData, true));
                     }
@@ -290,9 +258,6 @@ public class StoreProcessor extends AbstractMailboxProcessor<StoreRequest> {
     }
 
     private void handlePermanentFlagChanges(MailboxSession mailboxSession, Responder responder, SelectedMailbox selected, Map<MessageUid, Flags> flagsByUid) {
-        // As the STORE command is allowed to create a new "flag/keyword", we need to send a FLAGS and PERMANENTFLAGS response before the FETCH response
-        // if some new flag/keyword was used
-        // See IMAP-303
         Flags storedFlags = new Flags();
         flagsByUid.values().forEach(storedFlags::add);
         announceFlags(responder, selected, storedFlags, mailboxSession);
@@ -304,20 +269,12 @@ public class StoreProcessor extends AbstractMailboxProcessor<StoreRequest> {
 
             selected.msn(uid).foldSilent(() -> {
                 LOGGER.debug("No message found with uid {} in the uid<->msn mapping for mailbox {}. This may be because it was deleted by a concurrent session. So skip it..", uid, selected.getMailboxId());
-                // skip this as it was not found in the mapping
-                //
-                // See IMAP-346
                 return null;
             }, msn -> {
 
                 final Flags resultFlags = entry.getValue();
                 final MessageUid resultUid;
 
-                // Check if we need to include the uid. T
-                //
-                // This is the case if one of these is true:
-                //      - FETCH (UID...)  was used
-                //      - QRESYNC was enabled via ENABLE QRESYNC
                 if (useUids || qresyncEnabled) {
                     resultUid = uid;
                 } else {
@@ -336,13 +293,6 @@ public class StoreProcessor extends AbstractMailboxProcessor<StoreRequest> {
     }
 
     private Mono<Map<MessageUid, ModSeq>> computeModSeqs(MailboxSession mailboxSession, MessageManager mailbox, MessageRange messageSet, long unchangedSince, boolean qresyncEnabled, boolean condstoreEnabled) {
-        // Check if we need to also send the the mod-sequences back to the client
-        //
-        // This is the case if one of these is true:
-        //      - UNCHANGEDSINCE was used
-        //      - CONDSTORE was enabled via ENABLE CONDSTORE
-        //      - QRESYNC was enabled via ENABLE QRESYNC
-        //
         if (unchangedSince != -1 || qresyncEnabled || condstoreEnabled) {
             return Flux.from(mailbox.listMessagesMetadata(messageSet, mailboxSession))
                 .collectMap(r -> r.getComposedMessageId().getUid(), ComposedMessageIdWithMetaData::getModSeq);
@@ -351,19 +301,13 @@ public class StoreProcessor extends AbstractMailboxProcessor<StoreRequest> {
     }
 
     private FetchResponse computeFetchResponse(boolean silent, long unchangedSince, boolean qresyncEnabled, boolean condstoreEnabled, Map<MessageUid, ModSeq> modSeqs, MessageUid uid, org.apache.james.mailbox.MessageSequenceNumber msn, Flags resultFlags, MessageUid resultUid) {
-        // For more information related to the FETCH response see
-        //
-        // RFC4551 3.2. STORE and UID STORE Commands
         if (unchangedSince != -1 || qresyncEnabled || condstoreEnabled) {
             if (silent) {
-                // We need to return an FETCH response which contains the mod-sequence of the message even if FLAGS.SILENT was used
                 return new FetchResponse(msn, null, resultUid, null, modSeqs.get(uid), null, null, null, null, null, null, null, null);
             } else {
-                // Use a FETCH response which contains the mod-sequence and the flags
                 return new FetchResponse(msn, resultFlags, resultUid, null, modSeqs.get(uid), null, null, null, null, null, null, null, null);
             }
         } else {
-            // Use a FETCH response which only contains the flags as no CONDSTORE was used
             return new FetchResponse(msn, resultFlags, resultUid, null, null, null, null, null, null, null, null, null, null);
         }
     }

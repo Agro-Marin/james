@@ -52,7 +52,6 @@ class AddFooterTest {
     static class CharsetTuples implements ArgumentsProvider {
         @Override
         public Stream<? extends Arguments> provideArguments(ExtensionContext context) throws Exception {
-            //javamail has its own charset handling logic, it needs to be exercised
             List<String> charsetNamesToTest = Lists.newArrayList(
                     "ANSI_X3.4-1968", 
                     "iso-ir-6", 
@@ -174,10 +173,6 @@ class AddFooterTest {
         assertThat(MailUtil.toString(mail, javaCharset)).isEqualTo(quotedPrintableTextPlainMessage);
     }
     
-    /*
-     * Test for JAMES-443
-     * This should not add the header and should leave the multipart/mixed Content-Type intact
-     */
     @ParameterizedTest
     @ArgumentsSource(CharsetTuples.class)
     void shouldNotAddFooterWhenNestedUnsupportedMultipart(String javaCharset, String javaMailCharset) throws MessagingException, IOException {
@@ -212,9 +207,6 @@ class AddFooterTest {
         assertThat(MailUtil.toString(mail, javaCharset)).isEqualTo(quotedPrintableMultipartMixedMessage);
     }
     
-    /*
-     * Test for JAMES-368
-     */
     @ParameterizedTest
     @ArgumentsSource(CharsetTuples.class)
     void shouldAddFooterWhenMultipartRelatedHtmlMessage(String javaCharset, String javaMailCharset) throws MessagingException, IOException {

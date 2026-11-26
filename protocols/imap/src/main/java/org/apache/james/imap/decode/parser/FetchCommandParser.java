@@ -53,9 +53,6 @@ import org.apache.james.imap.message.request.FetchRequest;
 
 import com.google.common.base.CharMatcher;
 
-/**
- * Parse FETCH commands
- */
 public class FetchCommandParser extends AbstractUidCommandParser {
     private static final String CHANGEDSINCE = "CHANGEDSINCE";
     private static final String VANISHED = "VANISHED";
@@ -110,7 +107,6 @@ public class FetchCommandParser extends AbstractUidCommandParser {
         char next = request.nextChar();
         switch (next) {
         case 'C':
-            // Now check for the CHANGEDSINCE option which is part of CONDSTORE
             request.consumeWord(StringMatcherCharacterValidator.ignoreCase(CHANGEDSINCE));
             fetch.changedSince(request.number(true));
             return true;
@@ -119,7 +115,6 @@ public class FetchCommandParser extends AbstractUidCommandParser {
             fetch.partial(request.parsePartialRange());
             return true;
         case 'V':
-            // Check for the VANISHED option which is part of QRESYNC
             request.consumeWord(StringMatcherCharacterValidator.ignoreCase(VANISHED), true);
             fetch.vanished(true);
             return true;
@@ -131,7 +126,6 @@ public class FetchCommandParser extends AbstractUidCommandParser {
     private void addNextElement(ImapRequestLineReader reader, FetchData.Builder fetch) throws DecodingException {
         String name = reader.readUntil(NEXT_ELEMENT_END);
         char next = reader.nextChar();
-        // Simple elements with no '[]' parameters.
         if (next != '[') {
             addNextName(fetch, name);
         } else {
@@ -242,9 +236,6 @@ public class FetchCommandParser extends AbstractUidCommandParser {
         IdRange[] idSet = request.parseIdRange(session);
         FetchData fetch = fetchRequest(request, useUids);
 
-        // Check if we have VANISHED and and UID FETCH as its only allowed there
-        //
-        // See RFC5162 3.2. VANISHED UID FETCH Modifier
         if (fetch.getVanished() && !useUids) {
             throw new DecodingException(HumanReadableText.ILLEGAL_ARGUMENTS, "VANISHED only allowed in UID FETCH");
         }

@@ -59,7 +59,6 @@ class OnlyTextTest {
                 .build();
         mailet.init(mci);
 
-        // ----------------
 
         message = new MimeMessage(Session.getDefaultInstance(new Properties()));
         message.setSubject("prova");
@@ -75,7 +74,6 @@ class OnlyTextTest {
         assertThat(mail.getMessage().getSubject()).isEqualTo("prova");
         assertThat(mail.getMessage().getContent()).isEqualTo("Questa è una prova");
 
-        // -----------------
 
         message = new MimeMessage(Session.getDefaultInstance(new Properties()));
         message.setSubject("prova");
@@ -104,7 +102,6 @@ class OnlyTextTest {
         assertThat(mail.getMessage()
                 .getContent()).isEqualTo("Questo è un part interno1");
 
-        // -----------------
 
         message = new MimeMessage(Session.getDefaultInstance(new Properties()));
         message.setSubject("prova");
@@ -138,7 +135,6 @@ class OnlyTextTest {
         assertThat(mail.getMessage()
                 .getContent()).isEqualTo("Questo è un part interno1");
 
-        // ---------------------
 
         message = new MimeMessage(Session.getDefaultInstance(new Properties()));
         message.setSubject("prova");
@@ -157,7 +153,6 @@ class OnlyTextTest {
                 .getContent()).isEqualTo("Questa è una prova\ndi html\n");
         assertThat(mail.getMessage().isMimeType("text/plain")).isTrue();
 
-        // -----------------
 
         message = new MimeMessage(Session.getDefaultInstance(new Properties()));
         message.setSubject("prova");

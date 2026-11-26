@@ -55,10 +55,8 @@ public class ResourceFactory {
             return handleFileProtocol(fileURL);
         } else {
             try {
-                // Try to parse the location as a URL...
                 return handleUrlResource(fileURL);
             } catch (MalformedURLException ex) {
-                // No URL -> resolve as resource path.
                 return new ClassPathResource(fileURL);
             }
         }
@@ -87,7 +85,6 @@ public class ResourceFactory {
         } else if (FileProtocol.ABSOLUTE.match(fileURL)) {
             return new File(directoryProvider.getAbsoluteDirectory() + FileProtocol.ABSOLUTE.removeProtocolFromPath(fileURL));
         } else {
-            // move to the root folder of the spring deployment
             return new File(directoryProvider.getRootDirectory() + "/" + FileProtocol.OTHER.removeProtocolFromPath(fileURL));
         }
     }

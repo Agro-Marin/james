@@ -27,14 +27,8 @@ import org.apache.james.dnsservice.library.inetnetwork.InetNetworkBuilder;
 
 public class Inet6Network implements InetNetwork {
 
-    /**
-     * The IP address on which a subnet mask is applied.
-     */
     private final InetAddress network;
 
-    /**
-     * The subnet mask to apply on the IP address.
-     */
     private final Integer netmask;
 
     /**
@@ -124,7 +118,6 @@ public class Inet6Network implements InetNetwork {
 
         InetAddress addr = Inet6Address.getByAddress(ip);
 
-        // TODO Don't know if this is correct?
         if (addr == null) {
             addr = InetAddress.getByName(Integer.toString(ip[0] & 0xFF, 10) + ":" + Integer.toString(ip[1] & 0xFF, 10) + ":" + Integer.toString(ip[2] & 0xFF, 10) + ":" + Integer.toString(ip[3] & 0xFF, 10) + ":" + Integer.toString(ip[4] & 0xFF, 10) + ":" + Integer.toString(ip[5] & 0xFF, 10) + ":"
                     + Integer.toString(ip[6] & 0xFF, 10) + ":" + Integer.toString(ip[7] & 0xFF, 10) + ":" + Integer.toString(ip[8] & 0xFF, 10) + ":" + Integer.toString(ip[9] & 0xFF, 10) + ":" + Integer.toString(ip[10] & 0xFF, 10) + ":" + Integer.toString(ip[11] & 0xFF, 10) + ":"

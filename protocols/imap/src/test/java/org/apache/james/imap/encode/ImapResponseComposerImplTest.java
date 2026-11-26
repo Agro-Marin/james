@@ -89,8 +89,6 @@ class ImapResponseComposerImplTest {
         composer.flush();
 
         assertThat(writer.getString()).isEqualTo("* 1 FETCH (BODY[] {15}\r\nBody of Initial)\r\n");
-        // Whole response (prefix + literal + trailing ")" + CRLF) leaves through a single writer call, no
-        // separate byte[] write that would split the literal from the ")".
         assertThat(literalWrites).hasValue(1);
         assertThat(byteWrites).hasValue(0);
     }

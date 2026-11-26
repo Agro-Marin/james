@@ -67,14 +67,6 @@ import com.google.common.collect.ImmutableList;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * STATUS command initial definition: https://www.rfc-editor.org/rfc/rfc3501#section-6.3.10
- *
- * STATUS=SIZE extension: https://www.rfc-editor.org/rfc/rfc8438.html
- * DELETED extension: https://datatracker.ietf.org/doc/html/rfc9051#section-6.3.11
- *     and https://datatracker.ietf.org/doc/html/rfc9208#section-4.1.4
- * DELETED-STORAGE extension: https://datatracker.ietf.org/doc/html/rfc9208#section-4.1.4
- */
 public class StatusProcessor extends AbstractMailboxProcessor<StatusRequest> implements CapabilityImplementingProcessor {
     private static final Logger LOGGER = LoggerFactory.getLogger(StatusProcessor.class);
     public static final boolean RELATIVE = true;
@@ -138,7 +130,6 @@ public class StatusProcessor extends AbstractMailboxProcessor<StatusRequest> imp
         return retrieveMetadata(mailbox, statusDataItems, mailboxSession)
             .flatMap(metaData -> computeStatusResponse(mailbox, statusDataItems, metaData, mailboxSession)
                 .doOnNext(response -> {
-                    // Enable CONDSTORE as this is a CONDSTORE enabling command
                     if (response.getHighestModSeq() != null) {
                         condstoreEnablingCommand(session, responder, metaData, false);
                     }

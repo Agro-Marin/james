@@ -28,11 +28,6 @@ import reactor.core.scala.publisher.SFlux
 
 import scala.jdk.CollectionConverters._
 
-/**
- * Mailbox/set keeps a subscribed mailbox's parents subscribed (JAMES-3927): subscribing a mailbox subscribes its
- * parents, unsubscribing one unsubscribes its children. It is JMAP's: IMAP's SUBSCRIBE and UNSUBSCRIBE act on the
- * one name they are given (RFC 3501 6.3.6, 6.3.7).
- */
 class MailboxSubscriptions @Inject()(subscriptionManager: SubscriptionManager, mailboxManager: MailboxManager) {
   def subscribeWithParents(session: MailboxSession, path: MailboxPath): Unit = {
     subscriptionManager.subscribe(session, path)

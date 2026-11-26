@@ -106,20 +106,15 @@ public class NettyImapRequestLineReader extends AbstractNettyImapRequestLineRead
         if (maxLiteralSize > 0 && (readSoFar + size) > maxLiteralSize) {
             throw new DecodingException(HumanReadableText.FAILED_LITERAL_SIZE_EXCEEDED, "Specified literals total size is greater then the allowed size. " + (readSoFar + size) + " instead of " + maxLiteralSize + " limit.");
         }
-        // Check if we have enough data
         if (size + crlf > buffer.readableBytes()) {
-            // ok let us throw a exception which till the decoder how many more
-            // bytes we need
             throw new NotEnoughDataException(size + read + crlf);
         }
 
-        // Unset the next char.
         nextSeen = false;
         nextChar = 0;
 
 
         try {
-            // limit the size via commons-io as ByteBufInputStream size limiting is buggy
             InputStream in = new BoundedInputStream(new ByteBufInputStream(buffer), size);
             if (extraCRLF) {
                 return BytesBackedLiteral.copy(new EolInputStream(this, in), size);

@@ -30,9 +30,6 @@ import org.apache.james.imap.decode.DecodingException;
 import org.apache.james.imap.decode.ImapRequestLineReader;
 import org.apache.james.imap.message.request.ExpungeRequest;
 
-/**
- * Parse EXPUNGE commands
- */
 public class ExpungeCommandParser extends AbstractUidCommandParser {
 
     @Inject

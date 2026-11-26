@@ -102,13 +102,11 @@ public interface SpamAssassinContract {
         UserCredential aliceCredential = getUserCredential(ALICE, ALICE_PASSWORD);
         UserCredential bobCredential = getUserCredential(BOB, BOB_PASSWORD);
 
-        // Bob is sending a message to Alice
         bobSendSpamEmailToAlice(bobCredential);
 
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 1));
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertEveryListenerGotCalled(jamesServer));
 
-        // Alice is moving this message to Spam -> learning in SpamAssassin
         String aliceInboxId = JmapRFCCommonRequests.getMailboxId(aliceCredential, Role.INBOX);
         List<String> msgIds = JmapRFCCommonRequests.listMessageIdsInMailbox(aliceCredential, aliceInboxId);
 
@@ -139,10 +137,8 @@ public interface SpamAssassinContract {
 
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 1));
 
-        // Bob is sending again the same message to Alice
         bobSendSpamEmailToAlice(bobCredential);
 
-        // This message is delivered in Alice Spam mailbox (she now must have 2 messages in her Spam mailbox)
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 2));
     }
 
@@ -154,14 +150,12 @@ public interface SpamAssassinContract {
         UserCredential aliceCredential = getUserCredential(ALICE, ALICE_PASSWORD);
         UserCredential bobCredential = getUserCredential(BOB, BOB_PASSWORD);
 
-        // Bob is sending a message to Alice
         bobSendSpamEmailToAlice(bobCredential);
 
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 1));
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertEveryListenerGotCalled(jamesServer));
 
 
-        // Alice is copying this message to Spam -> learning in SpamAssassin
         try (TestIMAPClient testIMAPClient = new TestIMAPClient()) {
             testIMAPClient.connect(LOCALHOST_IP, jamesServer.getProbe(ImapGuiceProbe.class).getImapPort())
                 .login(ALICE, ALICE_PASSWORD)
@@ -171,10 +165,8 @@ public interface SpamAssassinContract {
         }
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 1));
 
-        // Bob is sending again the same message to Alice
         bobSendSpamEmailToAlice(bobCredential);
 
-        // This message is delivered in Alice Spam mailbox (she now must have 2 messages in her Spam mailbox)
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 2));
     }
 
@@ -185,7 +177,6 @@ public interface SpamAssassinContract {
         UserCredential aliceCredential = getUserCredential(ALICE, ALICE_PASSWORD);
         UserCredential bobCredential = getUserCredential(BOB, BOB_PASSWORD);
 
-        // Bob is sending a message to Alice
         bobSendSpamEmailToAlice(bobCredential);
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 1));
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertEveryListenerGotCalled(jamesServer));
@@ -199,10 +190,8 @@ public interface SpamAssassinContract {
         }
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 1));
 
-        // Bob is sending again the same message to Alice
         bobSendSpamEmailToAlice(bobCredential);
 
-        // This message is delivered in Alice Spam mailbox (she now must have 2 messages in her Spam mailbox)
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 2));
     }
 
@@ -213,12 +202,10 @@ public interface SpamAssassinContract {
         UserCredential aliceCredential = getUserCredential(ALICE, ALICE_PASSWORD);
         UserCredential bobCredential = getUserCredential(BOB, BOB_PASSWORD);
 
-        // Bob is sending a message to Alice
         bobSendSpamEmailToAlice(bobCredential);
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 1));
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertEveryListenerGotCalled(jamesServer));
 
-        // Alice is moving this message to Spam -> learning in SpamAssassin
         String aliceInboxId = JmapRFCCommonRequests.getMailboxId(aliceCredential, Role.INBOX);
         List<String> msgIds = JmapRFCCommonRequests.listMessageIdsInMailbox(aliceCredential, aliceInboxId);
 
@@ -249,7 +236,6 @@ public interface SpamAssassinContract {
 
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 1));
 
-        // Alice is moving this message out of Spam -> forgetting in SpamAssassin
         Consumer<String> moveMessageOutOfSpamMailbox = messageId -> given()
             .auth().basic(aliceCredential.username().asString(), aliceCredential.password())
             .body("""
@@ -274,10 +260,8 @@ public interface SpamAssassinContract {
 
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 1));
 
-        // Bob is sending again the same message to Alice
         bobSendSpamEmailToAlice(bobCredential);
 
-        // This message is delivered in Alice INBOX mailbox (she now must have 2 messages in her Inbox mailbox)
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 2));
     }
 
@@ -288,12 +272,10 @@ public interface SpamAssassinContract {
         UserCredential aliceCredential = getUserCredential(ALICE, ALICE_PASSWORD);
         UserCredential bobCredential = getUserCredential(BOB, BOB_PASSWORD);
 
-        // Bob is sending a message to Alice
         bobSendSpamEmailToAlice(bobCredential);
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 1));
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertEveryListenerGotCalled(jamesServer));
 
-        // Alice is moving this message to Spam -> learning in SpamAssassin
         String aliceInboxId = JmapRFCCommonRequests.getMailboxId(aliceCredential, Role.INBOX);
         List<String> msgIds = JmapRFCCommonRequests.listMessageIdsInMailbox(aliceCredential, aliceInboxId);
 
@@ -302,15 +284,12 @@ public interface SpamAssassinContract {
 
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 1));
 
-        // Alice is moving this message to trash
         moveMessagesToNewMailbox(msgIds, getTrashId(aliceCredential), aliceCredential);
 
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getTrashId(aliceCredential), 1));
 
-        // Bob is sending again the same message to Alice
         bobSendSpamEmailToAlice(bobCredential);
 
-        // This message is delivered in Alice Spam mailbox (she now must have 1 messages in her Spam mailbox)
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 1));
     }
 
@@ -321,19 +300,16 @@ public interface SpamAssassinContract {
         UserCredential bobCredential = getUserCredential(BOB, BOB_PASSWORD);
         UserCredential aliceCredential = getUserCredential(ALICE, ALICE_PASSWORD);
 
-        // Bob is sending a message to Alice
         bobSendSpamEmailToAlice(bobCredential);
 
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 1));
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertEveryListenerGotCalled(jamesServer));
 
-        // Alice is moving this message to Spam -> learning in SpamAssassin
         List<String> messageIds = JmapRFCCommonRequests.listMessageIdsInMailbox(aliceCredential, JmapRFCCommonRequests.getMailboxId(aliceCredential, Role.INBOX));
         moveMessagesToNewMailbox(messageIds, getMailboxId(aliceCredential, "junk"), aliceCredential);
         
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 1));
 
-        // Alice is moving this message out of Spam -> forgetting in SpamAssassin
         try (TestIMAPClient testIMAPClient = new TestIMAPClient()) {
             testIMAPClient.connect(LOCALHOST_IP, jamesServer.getProbe(ImapGuiceProbe.class).getImapPort())
                 .login(ALICE, ALICE_PASSWORD)
@@ -343,10 +319,8 @@ public interface SpamAssassinContract {
         }
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 1));
 
-        // Bob is sending again the same message to Alice
         bobSendSpamEmailToAlice(bobCredential);
 
-        // This message is delivered in Alice INBOX mailbox (she now must have 2 messages in her Inbox mailbox)
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 2));
     }
 
@@ -357,18 +331,15 @@ public interface SpamAssassinContract {
         UserCredential bobCredential = getUserCredential(BOB, BOB_PASSWORD);
         UserCredential aliceCredential = getUserCredential(ALICE, ALICE_PASSWORD);
 
-        // Bob is sending a message to Alice
         bobSendSpamEmailToAlice(bobCredential);
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 1));
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertEveryListenerGotCalled(jamesServer));
 
-        // Alice is moving this message to Spam -> learning in SpamAssassin
         List<String> messageIds = JmapRFCCommonRequests.listMessageIdsInMailbox(aliceCredential, JmapRFCCommonRequests.getMailboxId(aliceCredential, Role.INBOX));
         moveMessagesToNewMailbox(messageIds, getMailboxId(aliceCredential, Role.SPAM), aliceCredential);
 
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 1));
 
-        // Alice is deleting this message
         try (TestIMAPClient testIMAPClient = new TestIMAPClient()) {
             testIMAPClient.connect(LOCALHOST_IP, jamesServer.getProbe(ImapGuiceProbe.class).getImapPort())
                 .login(ALICE, ALICE_PASSWORD)
@@ -379,10 +350,8 @@ public interface SpamAssassinContract {
         }
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 0));
 
-        // Bob is sending again the same message to Alice
         bobSendSpamEmailToAlice(bobCredential);
 
-        // This message is delivered in Alice SPAM mailbox (she now must have 1 messages in her Spam mailbox)
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 1));
     }
 
@@ -393,26 +362,21 @@ public interface SpamAssassinContract {
         UserCredential bobCredential = getUserCredential(BOB, BOB_PASSWORD);
         UserCredential aliceCredential = getUserCredential(ALICE, ALICE_PASSWORD);
 
-        // Bob is sending a message to Alice
         bobSendSpamEmailToAlice(bobCredential);
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 1));
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertEveryListenerGotCalled(jamesServer));
 
-        // Alice is moving this message to Spam -> learning in SpamAssassin
         List<String> messageIds = JmapRFCCommonRequests.listMessageIdsInMailbox(aliceCredential, JmapRFCCommonRequests.getMailboxId(aliceCredential, Role.INBOX));
         moveMessagesToNewMailbox(messageIds, getMailboxId(aliceCredential, Role.SPAM), aliceCredential);
 
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 1));
 
-        // Alice is deleting this message
         JmapRFCCommonRequests.deleteMessages(aliceCredential, messageIds);
 
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 0));
 
-        // Bob is sending again the same message to Alice
         bobSendSpamEmailToAlice(bobCredential);
 
-        // This message is delivered in Alice SPAM mailbox (she now must have 1 messages in her Spam mailbox)
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 1));
     }
 
@@ -488,7 +452,6 @@ public interface SpamAssassinContract {
         UserCredential bobCredential = getUserCredential(BOB, BOB_PASSWORD);
         UserCredential paulCredential = getUserCredential(PAUL, PAUL_PASSWORD);
 
-        // Bob is sending a message to Alice & Paul
         String bobSendSpamEmailToAliceAndPaulRequest =
             "{" +
                 "    \"using\": [\"urn:ietf:params:jmap:core\", \"urn:ietf:params:jmap:mail\", \"urn:ietf:params:jmap:submission\"]," +
@@ -550,20 +513,16 @@ public interface SpamAssassinContract {
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 1));
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(paulCredential, getInboxId(paulCredential), 1));
 
-        // Alice is moving this message to Spam -> learning in SpamAssassin
         String aliceInboxId = JmapRFCCommonRequests.getMailboxId(aliceCredential, Role.INBOX);
         List<String> msgIds = JmapRFCCommonRequests.listMessageIdsInMailbox(aliceCredential, aliceInboxId);
         moveMessagesToNewMailbox(msgIds, JmapRFCCommonRequests.getMailboxId(aliceCredential, Role.SPAM), aliceCredential);
         
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 1));
 
-        // Bob is sending again the same message to Alice & Paul
         bobSendAndEmail.accept(bobSendSpamEmailToAliceAndPaulRequest);
 
-        // This message is delivered in Alice Spam mailbox (she now must have 2 messages in her Spam mailbox)
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getSpamId(aliceCredential), 2));
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(aliceCredential, getInboxId(aliceCredential), 0));
-        // This message is delivered in Paul Inbox (he now must have 2 messages in his Inbox)
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(paulCredential, getInboxId(paulCredential), 2));
         calmlyAwait.atMost(ONE_MINUTE).untilAsserted(() -> assertMessagesFoundInMailbox(paulCredential, getSpamId(paulCredential), 0));
     }

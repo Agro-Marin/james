@@ -27,7 +27,6 @@ limitations under the License.
     </formats>
 
     <fileSets>
-        <!-- include README.adoc -->
         <fileSet>
             <directory>.</directory>
             <directoryMode>0755</directoryMode>
@@ -36,7 +35,6 @@ limitations under the License.
                 <include>README*</include>
             </includes>
         </fileSet>
-        <!-- include stuff from jar plugin -->
         <fileSet>
             <directory>target/james-server-cli.lib</directory>
             <outputDirectory>/james-server-cli.lib</outputDirectory>

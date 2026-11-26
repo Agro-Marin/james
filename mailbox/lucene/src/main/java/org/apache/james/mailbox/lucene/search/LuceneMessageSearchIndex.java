@@ -160,9 +160,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
 
     public static final org.apache.james.events.Group GROUP = new LuceneMessageSearchIndexGroup();
 
-    /**
-     * Default max queryBuilder results
-     */
     private static final int DEFAULT_MAX_QUERY_RESULTS = 100000;
 
     private static final boolean INCLUDE_LOWER = true;
@@ -330,7 +327,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
             Sort sort = createSort(searchQuery.getSorts());
             groupingSearch.setGroupSort(sort);
             groupingSearch.setSortWithinGroup(sort);
-            // get the first message of each thread group
             groupingSearch.setGroupDocsOffset(0);
             groupingSearch.setGroupDocsLimit(1);
 
@@ -370,7 +366,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
             IndexSearcher searcher = new IndexSearcher(reader);
             Query query = buildQuery(mailboxIds, searchQuery);
 
-            // query for all the documents sorted as specified in the SearchQuery
             TopDocs docs = searcher.search(query, maxQueryResults, createSort(searchQuery.getSorts()));
 
             return Stream.of(docs.scoreDocs)
@@ -394,7 +389,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         Query inMailboxes = buildQueryFromMailboxes(mailboxIds);
         BooleanQuery.Builder queryBuilder = new BooleanQuery.Builder();
         queryBuilder.add(inMailboxes, BooleanClause.Occur.MUST);
-        // Not return flags documents
         queryBuilder.add(new PrefixQuery(new Term(FLAGS_FIELD, "")), BooleanClause.Occur.MUST_NOT);
 
         List<Criterion> crits = searchQuery.getCriteria();
@@ -567,7 +561,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         if (isSet) {
             queryBuilder.add(new TermQuery(new Term(FLAGS_FIELD, flag)), BooleanClause.Occur.MUST);
         } else {
-            // lucene does not support simple NOT queries so we do some nasty hack here
             BooleanQuery.Builder bQuery = new BooleanQuery.Builder();
             bQuery.add(new PrefixQuery(new Term(FLAGS_FIELD, "")), BooleanClause.Occur.MUST);
             bQuery.add(new TermQuery(new Term(FLAGS_FIELD, flag)),BooleanClause.Occur.MUST_NOT);
@@ -580,7 +573,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
             IndexSearcher searcher = new IndexSearcher(reader);
             Set<MessageUid> uids = new HashSet<>();
 
-            // queryBuilder for all the documents sorted by uid
             TopDocs docs = searcher.search(queryBuilder.build(), maxQueryResults, new Sort(UID_SORT));
             ScoreDoc[] sDocs = docs.scoreDocs;
             for (ScoreDoc sDoc : sDocs) {
@@ -588,7 +580,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
                 uids.add(uid);
             }
 
-            // add or remove recent uids
             if (flag.equalsIgnoreCase("\\RECENT")) {
                 if (isSet) {
                     uids.addAll(recentUids);
@@ -619,7 +610,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
 
                 fields.add(sortField);
 
-                // Add the uid sort as tie-breaker
                 if (sortField == SENT_DATE_SORT) {
                     fields.add(UID_SORT);
                 } else if (sortField == SENT_DATE_SORT_REVERSE) {
@@ -627,7 +617,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
                 }
             }
         }
-        // add the uid sorting as last so if no other sorting was able to do the job it will get sorted by the uid
         fields.add(UID_SORT);
         return new Sort(fields.toArray(SortField[]::new));
     }

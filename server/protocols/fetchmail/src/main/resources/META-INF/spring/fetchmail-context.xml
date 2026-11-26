@@ -19,6 +19,5 @@
        xsi:schemaLocation="http://www.springframework.org/schema/beans
        http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
 
-    <!-- FetchMail -->
     <bean id="fetchmail" class="org.apache.james.fetchmail.FetchScheduler" autowire="byName"/>
 </beans>

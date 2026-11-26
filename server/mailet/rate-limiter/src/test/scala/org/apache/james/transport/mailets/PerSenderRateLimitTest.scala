@@ -270,7 +270,6 @@ class PerSenderRateLimitTest {
 
     val recipients = (1 to 450).map(i => new MailAddress(s"rcpt${i}@domain.tld")).toList
 
-    // 450 * 10 MB = 4.5GB (overflow to a positive integer)
     val mail: Mail = FakeMail.builder()
       .name("mail1")
       .sender("sender@domain.tld")
@@ -295,7 +294,6 @@ class PerSenderRateLimitTest {
 
     val recipients = (1 to 450).map(i => new MailAddress(s"rcpt${i}@domain.tld")).toList
 
-    // 450 * 10 MB = 4.5GB (overflow to a positive integer)
     val mail: Mail = FakeMail.builder()
       .name("mail1")
       .sender("sender@domain.tld")
@@ -327,7 +325,6 @@ class PerSenderRateLimitTest {
       .state("transport")
       .build()
 
-    // Will exceed the size rate limit
     val mail2: Mail = FakeMail.builder()
       .name("mail2")
       .sender("sender@domain.tld")
@@ -336,7 +333,6 @@ class PerSenderRateLimitTest {
       .state("transport")
       .build()
 
-    // Will exceed the recipient rate limit
     val mail3: Mail = FakeMail.builder()
       .name("mail3")
       .sender("sender@domain.tld")
@@ -345,7 +341,6 @@ class PerSenderRateLimitTest {
       .state("transport")
       .build()
 
-    // Will exceed the recipient rate limit
     val mail4: Mail = FakeMail.builder()
       .name("mail4")
       .sender("sender@domain.tld")

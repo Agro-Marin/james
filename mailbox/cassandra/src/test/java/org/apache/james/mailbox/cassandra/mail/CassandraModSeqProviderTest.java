@@ -131,7 +131,6 @@ class CassandraModSeqProviderTest {
         retryBarrier.awaitCaller();
         retryBarrier.releaseCaller();
 
-        // Artificially fail the insert failure
         cassandra.getConf()
             .execute(deleteFrom(TABLE_NAME)
                 .where(column(MAILBOX_ID).isEqualTo(literal(CASSANDRA_ID.asUuid())))

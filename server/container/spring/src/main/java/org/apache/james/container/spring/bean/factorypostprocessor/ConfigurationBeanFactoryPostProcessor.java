@@ -52,25 +52,19 @@ public class ConfigurationBeanFactoryPostProcessor implements BeanFactoryPostPro
         this.beans = beans;
     }
 
-    /**
-     * Parse the configuration file and depending on it register the beans
-     */
     @Override
     public void postProcessBeanFactory(ConfigurableListableBeanFactory beanFactory) throws BeansException {
 
         ConfigurationProvider confProvider = beanFactory.getBean(ConfigurationProvider.class);
 
-        // loop over the beans
         for (String name : beans.keySet()) {
 
             try {
 
                 HierarchicalConfiguration<ImmutableNode> config = confProvider.getConfiguration(name);
 
-                // Get the configuration for the class
                 String repClass = config.getString("[@class]");
 
-                // Create the definition and register it
                 BeanDefinitionRegistry registry = (BeanDefinitionRegistry) beanFactory;
                 BeanDefinition def = BeanDefinitionBuilder.genericBeanDefinition(repClass).getBeanDefinition();
                 registry.registerBeanDefinition(name, def);
@@ -78,7 +72,6 @@ public class ConfigurationBeanFactoryPostProcessor implements BeanFactoryPostPro
                 String aliases = beans.get(name);
                 String[] aliasArray = aliases.split(",");
 
-                // check if we need to register some aliases for this bean
                 if (aliasArray != null) {
                     for (String anAliasArray : aliasArray) {
                         String alias = anAliasArray.trim();

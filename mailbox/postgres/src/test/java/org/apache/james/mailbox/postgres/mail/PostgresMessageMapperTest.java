@@ -60,8 +60,6 @@ public class PostgresMessageMapperTest extends MessageMapperTest {
         return postgresMapperProvider.getUpdatableTickingClock();
     }
 
-    // Two sessions expunging one message: the mapper's read still sees it, its DELETE waits for the other to commit
-    // and then removes nothing. Reporting it expunged anyway decreased the quota a second time.
     @Test
     void deleteMessagesShouldNotReportAMessageAConcurrentDeleteRemoved() throws Exception {
         saveMessages();

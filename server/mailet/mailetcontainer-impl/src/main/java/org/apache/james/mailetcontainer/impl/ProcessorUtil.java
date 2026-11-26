@@ -79,9 +79,6 @@ public class ProcessorUtil {
         try {
             MailAddress[] addresses = col.toArray(MailAddress[]::new);
 
-            // Why is this here? According to the javadoc for
-            // java.util.Collection.toArray(Object[]), this should
-            // never happen. The exception will be thrown.
             if (addresses.length != col.size()) {
                 throw new MailetException("The recipient list contains objects other than MailAddress objects");
             }

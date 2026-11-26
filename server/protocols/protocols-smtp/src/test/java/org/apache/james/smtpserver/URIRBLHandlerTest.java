@@ -139,10 +139,6 @@ class URIRBLHandlerTest {
             .build();
     }
 
-    /**
-     * Setup the mocked dnsserver
-     * 
-     */
     private DNSService setupMockedDnsServer() {
 
         return new MockDNSService() {
@@ -228,27 +224,4 @@ class URIRBLHandlerTest {
         assertThat(HookReturnCode.deny()).describedAs("Email was rejected").isEqualTo(response.getResult());
     }
 
-    /*
-     * public void testAddJunkScore() throws IOException, MessagingException {
-     * 
-     * ArrayList servers = new ArrayList(); servers.add(URISERVER);
-     * 
-     * SMTPSession session =
-     * setupMockedSMTPSession(setupMockedMail(setupMockedMimeMessage("http://" +
-     * BAD_DOMAIN1 + "/"))); session.getState().put(JunkScore.JUNK_SCORE, new
-     * JunkScoreImpl());
-     * 
-     * URIRBLHandler handler = new URIRBLHandler();
-     * 
-     * ContainerUtil.enableLogging(handler, new MockLogger());
-     * handler.setDnsServer(setupMockedDnsServer());
-     * handler.setUriRblServer(servers); handler.setAction("junkScore");
-     * handler.setScore(20); HookResult response = handler.onMessage(session,
-     * mockedMail);
-     * 
-     * assertNull("Email was not rejected", response);
-     * assertEquals("JunkScore added", ((JunkScore)
-     * session.getState().get(JunkScore
-     * .JUNK_SCORE)).getStoredScore("UriRBLCheck"), 20.0, 0d); }
-     */
 }

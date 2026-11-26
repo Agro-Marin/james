@@ -225,7 +225,6 @@ public class S3RecoveryService {
             try {
                 mailboxManager.createMailbox(path, session);
             } catch (MailboxExistsException e) {
-                // The mailbox already exists, nothing to do.
             }
         }
         return path;

@@ -39,25 +39,11 @@ import org.apache.james.user.api.UsersRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * <p>
- * Parses and validates an
- * <code>org.apache.avalon.framework.configuration.Configuration</code>.
- * </p>
- */
 class ParsedConfiguration {
     private static final Logger LOGGER = LoggerFactory.getLogger(ParsedConfiguration.class);
 
-    /**
-     * The name of the folder to fetch from the javamail provider
-     * 
-     */
     private String fieldJavaMailFolderName = "INBOX";
 
-    /**
-     * The name of the javamail provider we want to user (pop3,imap,nntp,etc...)
-     * 
-     */
     private String fieldJavaMailProviderName = "pop3";
 
     /**
@@ -98,200 +84,76 @@ class ParsedConfiguration {
         fieldJavaMailProviderName = javaMailProviderName;
     }
 
-    /**
-     * Fetch both old (seen) and new messages from the mailserver. The default
-     * is to fetch only messages the server are not marked as seen.
-     */
     private boolean fieldFetchAll = false;
 
-    /**
-     * The unique, identifying name for this task
-     */
     private String fieldFetchTaskName;
 
-    /**
-     * The server host name for this fetch task
-     */
     private String fieldHost;
 
-    /**
-     * Keep retrieved messages on the remote mailserver. Normally, messages are
-     * deleted from the folder on the mailserver after they have been retrieved
-     */
     private boolean fieldLeave = false;
 
-    /**
-     * Keep blacklisted messages on the remote mailserver. Normally, messages
-     * are kept in the folder on the mailserver if they have been rejected
-     */
     private boolean fieldLeaveBlacklisted = true;
 
-    /**
-     * Keep messages for remote recipients on the remote mailserver. Normally,
-     * messages are kept in the folder on the mailserver if they have been
-     * rejected.
-     */
     private boolean fieldLeaveRemoteRecipient = true;
 
-    /**
-     * Keep messages for undefined users on the remote mailserver. Normally,
-     * messages are kept in the folder on the mailserver if they have been
-     * rejected.
-     */
     private boolean fieldLeaveUserUndefined = true;
 
-    /**
-     * Keep undeliverable messages on the remote mailserver. Normally, messages
-     * are kept in the folder on the mailserver if they cannot be delivered.
-     */
     private boolean fieldLeaveUndeliverable = true;
 
-    /**
-     * Mark retrieved messages on the remote mailserver as seen. Normally,
-     * messages are marked as seen after they have been retrieved
-     */
     private boolean fieldMarkSeen = true;
 
-    /**
-     * Mark blacklisted messages on the remote mailserver as seen. Normally,
-     * messages are not marked as seen if they have been rejected
-     */
     private boolean fieldMarkBlacklistedSeen = false;
 
-    /**
-     * Mark remote recipient messages on the remote mailserver as seen.
-     * Normally, messages are not marked as seen if they have been rejected
-     */
     private boolean fieldMarkRemoteRecipientSeen = false;
 
-    /**
-     * Mark messages for undefined users on the remote mail server as seen.
-     * Normally, messages are not marked as seen if they have been rejected.
-     */
     private boolean fieldMarkUserUndefinedSeen = false;
 
-    /**
-     * Mark undeliverable messages on the remote mail server as seen. Normally,
-     * messages are not marked as seen if they are undeliverable.
-     */
     private boolean fieldMarkUndeliverableSeen = false;
 
-    /**
-     * Defer processing of messages for which the intended recipient cannot be
-     * determined to the next pass.
-     */
     private boolean fieldDeferRecipientNotFound = false;
 
-    /**
-     * Recurse folders if available?
-     */
     private boolean fieldRecurse = false;
 
-    /**
-     * The domain part to use to complete partial addresses
-     */
     private String fieldDefaultDomainName;
 
-    /**
-     * Only accept mail for defined recipients. All other mail is rejected.
-     */
     private boolean fieldRejectUserUndefined;
 
-    /**
-     * The index of the received header to use to compute the remote address and
-     * remote host name for a message. This is 0 based and defaults to -1.
-     */
     private int fieldRemoteReceivedHeaderIndex = -1;
 
-    /**
-     * Keep messages with an invalid received header on the remote mailserver.
-     * Normally, messages are kept in the folder on the mailserver if they have
-     * been rejected
-     */
     private boolean fieldLeaveRemoteReceivedHeaderInvalid = true;
 
-    /**
-     * Mark messages with an invalid received header on the remote mailserver as
-     * seen. Normally, messages are not marked as seen if they have been
-     * rejected.
-     */
     private boolean fieldMarkRemoteReceivedHeaderInvalidSeen = false;
 
-    /**
-     * Reject messages with an invalid received header.
-     */
     private boolean fieldRejectRemoteReceivedHeaderInvalid;
 
-    /**
-     * Reject messages for which a recipient could not be determined.
-     */
     private boolean fieldRejectRecipientNotFound;
 
-    /**
-     * Leave messages on the server for which a recipient could not be
-     * determined.
-     */
     private boolean fieldLeaveRecipientNotFound;
 
-    /**
-     * Mark as seen messages on the server for which a recipient could not be
-     * determined.
-     */
     private boolean fieldMarkRecipientNotFoundSeen;
 
-    /**
-     * Reject mail for blacklisted users
-     */
     private boolean fieldRejectBlacklisted;
 
-    /**
-     * Only accept mail for local recipients. All other mail is rejected.
-     */
     private boolean fieldRejectRemoteRecipient;
 
-    /**
-     * The Set of MailAddresses for whom mail should be rejected
-     */
     private Set<MailAddress> fieldBlacklist;
 
-    /**
-     * The maximum message size limit 0 means no limit.
-     */
     private int fieldMaxMessageSizeLimit = 0;
 
-    /**
-     * Reject mail exceeding the maximum message size limit
-     */
     private boolean fieldRejectMaxMessageSizeExceeded;
 
-    /**
-     * Leave messages on the server that exceed the maximum message size limit.
-     */
     private boolean fieldLeaveMaxMessageSizeExceeded;
 
-    /**
-     * Mark as seen messages on the server that exceed the maximum message size
-     * limit.
-     */
     private boolean fieldMarkMaxMessageSizeExceededSeen;
 
-    /**
-     * The Local Users repository
-     */
     private UsersRepository fieldLocalUsers;
 
-    /**
-     * The DNSService
-     */
     private DNSService dnsServer;
 
     private MailQueue queue;
 
     private DomainList domainList;
 
-    /**
-     * Constructor for ParsedConfiguration.
-     */
     private ParsedConfiguration() {
         super();
     }
@@ -790,9 +652,6 @@ class ParsedConfiguration {
         }
     }
 
-    /**
-     * Computes the defaultDomainName.
-     */
     protected String computeDefaultDomainName() {
         String hostName;
         try {
@@ -803,9 +662,6 @@ class ParsedConfiguration {
         return hostName;
     }
 
-    /**
-     * Updates the defaultDomainName.
-     */
     protected void updateDefaultDomainName() {
         setDefaultDomainNameBasic(computeDefaultDomainName());
     }

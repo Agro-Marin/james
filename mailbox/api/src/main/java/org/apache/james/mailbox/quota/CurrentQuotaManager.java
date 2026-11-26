@@ -26,9 +26,6 @@ import org.apache.james.mailbox.model.QuotaOperation;
 import org.apache.james.mailbox.model.QuotaRoot;
 import org.reactivestreams.Publisher;
 
-/**
- * This interface allows us to get the current value associated to a quota value
- */
 public interface CurrentQuotaManager {
 
     Publisher<QuotaCountUsage> getCurrentMessageCount(QuotaRoot quotaRoot);

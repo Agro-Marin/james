@@ -20,9 +20,6 @@ package org.apache.james.cli.type;
 
 import java.util.Arrays;
 
-/**
- * Enumeration of valid command types.
- */
 public enum CmdType {
     ADDUSER("AddUser", "username", "password"),
     REMOVEUSER("RemoveUser", "username"),

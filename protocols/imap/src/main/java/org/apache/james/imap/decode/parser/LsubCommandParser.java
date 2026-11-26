@@ -26,9 +26,6 @@ import org.apache.james.imap.api.Tag;
 import org.apache.james.imap.api.message.response.StatusResponseFactory;
 import org.apache.james.imap.message.request.LsubRequest;
 
-/**
- * Parse LSUB commands
- */
 public class LsubCommandParser extends ListCommandParser {
 
     @Inject

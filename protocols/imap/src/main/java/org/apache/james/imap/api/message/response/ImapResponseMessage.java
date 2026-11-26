@@ -21,14 +21,6 @@ package org.apache.james.imap.api.message.response;
 
 import org.apache.james.imap.api.ImapMessage;
 
-/**
- * <p>
- * Responds to an IMAP command.
- * </p>
- * <p>
- * <strong>Note:</strong> this is a transitional API and is liable to change.
- * </p>
- */
 public interface ImapResponseMessage extends ImapMessage {
 
 }

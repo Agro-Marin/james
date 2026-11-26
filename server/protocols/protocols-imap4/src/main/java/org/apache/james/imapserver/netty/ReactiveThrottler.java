@@ -71,7 +71,6 @@ public class ReactiveThrottler {
 
     private final int maxConcurrentRequests;
     private final int maxQueueSize;
-    // In flight + executing
     private final AtomicInteger concurrentRequests = new AtomicInteger(0);
     private final Queue<TaskHolder> queue = new ConcurrentLinkedQueue<>();
     private final Sinks.Many<TaskHolder> sink;
@@ -108,12 +107,10 @@ public class ReactiveThrottler {
         int requestNumber = concurrentRequests.incrementAndGet();
 
         if (requestNumber <= maxConcurrentRequests) {
-            // We have capacity for one more concurrent request
             return Mono.from(task)
                 .timeout(MAX_EXECUTION_TIME)
                 .doFinally(any -> onRequestDone());
         } else if (requestNumber <= maxQueueSize + maxConcurrentRequests) {
-            // Queue the request for later
             AtomicBoolean cancelled = new AtomicBoolean(false);
             Sinks.One<Void> one = Sinks.one();
             TaskHolder taskHolder = new TaskHolder(Mono.fromCallable(cancelled::get)
@@ -123,20 +120,12 @@ public class ReactiveThrottler {
                     }
                     return Mono.from(task);
                 })
-                // Signal the outer one.asMono() subscriber on both success and error paths.
-                // tryEmitEmpty/tryEmitError are used (not FAIL_FAST) to avoid throwing when
-                // the subscriber has already cancelled (e.g. channel closed mid-queue).
                 .doOnSuccess(ignored -> one.tryEmitEmpty())
                 .doOnError(one::tryEmitError), ctx);
             queue.add(taskHolder);
-            // Let the caller await task completion
             return one.asMono()
                 .doOnCancel(() -> {
                     cancelled.set(true);
-                    // Do NOT decrement concurrentRequests here when disposable is null
-                    // (task not yet dispatched). The TaskHolder stays in the queue, will be
-                    // dispatched as Mono.empty() by the next onRequestDone(), and that call
-                    // handles the single authoritative decrement. 
                     Optional.ofNullable(taskHolder.disposable.get())
                         .ifPresent(Disposable::dispose);
                 });

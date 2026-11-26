@@ -79,7 +79,6 @@ public abstract class AbstractStateMailetProcessorTest {
                                      Collection<MailAddress> matches, long processTime, Throwable e) {
                 if (MockMatcher.class.equals(m.getClass())) {
                     assertThat(mailName).isEqualTo(mail.getName());
-                    // match one recipient
                     assertThat(matches.size()).isEqualTo(1);
                     assertThat(e).isNull();
                     latch.countDown();
@@ -89,10 +88,8 @@ public abstract class AbstractStateMailetProcessorTest {
 
             @Override
             public void afterMailet(Mailet m, String mailName, String state, long processTime, Throwable e) {
-                // check for class name as the terminating  mailet will kick in too
 
                 if (MockMailet.class.equals(m.getClass())) {
-                    //assertEquals(mail.getName(), mailName);
                     assertThat(state).isEqualTo("test");
                     assertThat(e).isNull();
                     latch.countDown();
@@ -108,7 +105,6 @@ public abstract class AbstractStateMailetProcessorTest {
         processor.service(mail);
 
 
-        // the source mail should be ghosted as it reached the end of processor as only one recipient matched
         assertThat(mail.getState()).isEqualTo(Mail.GHOST);
         assertThat(latch.await(3L, TimeUnit.SECONDS)).isTrue();
         processor.destroy();
@@ -127,7 +123,6 @@ public abstract class AbstractStateMailetProcessorTest {
                                      Collection<MailAddress> matches, long processTime, Throwable e) {
                 if (MockMatcher.class.equals(m.getClass())) {
                     assertThat(mailName).isEqualTo(mail.getName());
-                    // match all recipient
                     assertThat(matches.size()).isEqualTo(2);
                     assertThat(e).isNull();
                     latch.countDown();
@@ -137,10 +132,8 @@ public abstract class AbstractStateMailetProcessorTest {
 
             @Override
             public void afterMailet(Mailet m, String mailName, String state, long processTime, Throwable e) {
-                // check for class name as the terminating  mailet will kick in too
 
                 if (MockMailet.class.equals(m.getClass())) {
-                    // the name should be the same as we have a full match
                     assertThat(mailName).isEqualTo(mail.getName());
                     assertThat(state).isEqualTo("test");
                     assertThat(e).isNull();
@@ -157,7 +150,6 @@ public abstract class AbstractStateMailetProcessorTest {
         processor.service(mail);
 
 
-        // the source mail should have the new state as it was a full match
         assertThat(mail.getState()).isEqualTo("test");
         assertThat(latch.await(3L, TimeUnit.SECONDS)).isTrue();
         processor.destroy();
@@ -176,7 +168,6 @@ public abstract class AbstractStateMailetProcessorTest {
                                      Collection<MailAddress> matches, long processTime, Throwable e) {
                 if (ExceptionThrowingMatcher.class.equals(m.getClass())) {
                     assertThat(mailName).isEqualTo(mail.getName());
-                    // match no recipient because of the error
                     assertThat(matches).isNull();
                     assertThat(e).isNotNull();
                     latch.countDown();
@@ -198,7 +189,6 @@ public abstract class AbstractStateMailetProcessorTest {
 
         processor.service(mail);
 
-        // the source mail should have state error as the exception was thrown
         assertThat(mail.getState()).isEqualTo(Mail.ERROR);
         assertThat(latch.await(3L, TimeUnit.SECONDS)).isTrue();
         processor.destroy();
@@ -233,7 +223,6 @@ public abstract class AbstractStateMailetProcessorTest {
 
         processor.service(mail);
 
-        // the source mail should have captured the exception which was thrown
         assertThat(mail.getAttribute(Mail.MAILET_ERROR)).hasValueSatisfying(attribute ->
                 assertThat(attribute.getValue().value().getClass()).isEqualTo(MessagingException.class));
         assertThat(latch.await(3L, TimeUnit.SECONDS)).isTrue();
@@ -252,7 +241,6 @@ public abstract class AbstractStateMailetProcessorTest {
                                      Collection<MailAddress> matches, long processTime, Throwable e) {
                 if (MockMatcher.class.equals(m.getClass())) {
                     assertThat(mailName).isEqualTo(mail.getName());
-                    // match one recipient
                     assertThat(matches.size()).isEqualTo(1);
                     assertThat(e).isNull();
                     latch.countDown();
@@ -263,7 +251,6 @@ public abstract class AbstractStateMailetProcessorTest {
             @Override
             public void afterMailet(Mailet m, String mailName, String state, long processTime, Throwable e) {
                 if (ExceptionThrowingMailet.class.equals(m.getClass())) {
-                    // the name should be not the same as we have a part match
                     assertThat(mail.getName()).isNotEqualTo(mailName);
                     assertThat(e).isNotNull();
                     assertThat(state).isEqualTo(Mail.ERROR);

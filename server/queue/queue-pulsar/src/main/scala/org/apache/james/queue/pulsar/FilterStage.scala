@@ -27,9 +27,6 @@ import org.apache.james.blob.api.BlobId
 import scala.math.Ordered.orderingToOrdered
 
 private[pulsar] class FilterStage(implicit val blobIdFactory:BlobId.Factory) extends Actor with ActorLogging {
-  // PulsarMailQueue#publishFilter relies on the stage being able to
-  // deduplicate filters. The deduplication capability comes from this being
-  // a Set and Filters being value objects.
   private var filters = Set.empty[Filter]
   private val name = self.path.name
 
@@ -39,7 +36,6 @@ private[pulsar] class FilterStage(implicit val blobIdFactory:BlobId.Factory) ext
       registerFilter(filter)
       log.debug(s"$name - new filter registered, active filters : $filters ")
 
-    // processing mail
     case (metadata: MailMetadata, cm: CommittableMessage[_]) =>
       val sequenceId = cm.message.sequenceId
       log.debug(s"$name - filtering mail with active filters : $filters , sequence: ${sequenceId} metadata : $metadata")
@@ -52,7 +48,6 @@ private[pulsar] class FilterStage(implicit val blobIdFactory:BlobId.Factory) ext
       }
       removeExpiredFilters(sequenceId)
 
-    // support browsing
     case (metadata: MailMetadata, message: ConsumerMessage[_]) =>
       val sequenceId = message.sequenceId
       log.debug(s"$name - filtering browse with filters : $filters , sequence: ${sequenceId} metadata : $metadata")

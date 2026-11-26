@@ -148,7 +148,7 @@ public class ExecutionFlowTest {
             .sendMessage(FROM, ImmutableList.of(FROM, RECIPIENT));
 
 
-        Thread.sleep(100); // queue delays might cause the processing not to start straight at the end of the SMTP session
+        Thread.sleep(100);
         awaitAtMostOneMinute.untilAsserted(() -> assertThat(
             jamesServer.getProbe(SpoolerProbe.class).processingFinished())
             .isTrue());
@@ -545,7 +545,7 @@ public class ExecutionFlowTest {
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, ImmutableList.of(FROM, RECIPIENT));
 
-        Thread.sleep(100); // queue delays might cause the processing not to start straight at the end of the SMTP session
+        Thread.sleep(100);
         awaitAtMostOneMinute.untilAsserted(() -> assertThat(
             jamesServer.getProbe(SpoolerProbe.class).processingFinished())
             .isTrue());
@@ -587,7 +587,7 @@ public class ExecutionFlowTest {
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, ImmutableList.of(FROM, RECIPIENT));
 
-        Thread.sleep(100); // queue delays might cause the processing not to start straight at the end of the SMTP session
+        Thread.sleep(100);
         awaitAtMostOneMinute.untilAsserted(() -> assertThat(
             jamesServer.getProbe(SpoolerProbe.class).processingFinished())
             .isTrue());
@@ -627,7 +627,7 @@ public class ExecutionFlowTest {
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, ImmutableList.of(FROM, RECIPIENT));
 
-        Thread.sleep(100); // queue delays might cause the processing not to start straight at the end of the SMTP session
+        Thread.sleep(100);
         awaitAtMostOneMinute.untilAsserted(() -> assertThat(
             jamesServer.getProbe(SpoolerProbe.class).processingFinished())
             .isTrue());
@@ -669,7 +669,7 @@ public class ExecutionFlowTest {
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, ImmutableList.of(FROM, RECIPIENT));
 
-        Thread.sleep(100); // queue delays might cause the processing not to start straight at the end of the SMTP session
+        Thread.sleep(100);
         awaitAtMostOneMinute.untilAsserted(() -> assertThat(
             jamesServer.getProbe(SpoolerProbe.class).processingFinished())
             .isTrue());
@@ -709,7 +709,7 @@ public class ExecutionFlowTest {
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, ImmutableList.of(FROM, RECIPIENT));
 
-        Thread.sleep(100); // queue delays might cause the processing not to start straight at the end of the SMTP session
+        Thread.sleep(100);
         awaitAtMostOneMinute.untilAsserted(() -> assertThat(
             jamesServer.getProbe(SpoolerProbe.class).processingFinished())
             .isTrue());
@@ -755,7 +755,7 @@ public class ExecutionFlowTest {
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, ImmutableList.of(FROM, RECIPIENT));
 
-        Thread.sleep(100); // queue delays might cause the processing not to start straight at the end of the SMTP session
+        Thread.sleep(100);
         awaitAtMostOneMinute.untilAsserted(() -> assertThat(
             jamesServer.getProbe(SpoolerProbe.class).processingFinished())
             .isTrue());
@@ -801,7 +801,7 @@ public class ExecutionFlowTest {
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, ImmutableList.of(FROM, RECIPIENT));
 
-        Thread.sleep(100); // queue delays might cause the processing not to start straight at the end of the SMTP session
+        Thread.sleep(100);
         awaitAtMostOneMinute.untilAsserted(() -> assertThat(
             jamesServer.getProbe(SpoolerProbe.class).processingFinished())
             .isTrue());
@@ -859,7 +859,7 @@ public class ExecutionFlowTest {
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, ImmutableList.of(FROM, RECIPIENT));
 
-        Thread.sleep(100); // queue delays might cause the processing not to start straight at the end of the SMTP session
+        Thread.sleep(100);
         awaitAtMostOneMinute.untilAsserted(() -> assertThat(
             jamesServer.getProbe(SpoolerProbe.class).processingFinished())
             .isTrue());
@@ -906,7 +906,7 @@ public class ExecutionFlowTest {
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, ImmutableList.of(FROM, RECIPIENT));
 
-        Thread.sleep(100); // queue delays might cause the processing not to start straight at the end of the SMTP session
+        Thread.sleep(100);
         awaitAtMostOneMinute.untilAsserted(() -> assertThat(
             jamesServer.getProbe(SpoolerProbe.class).processingFinished())
             .isTrue());
@@ -944,7 +944,7 @@ public class ExecutionFlowTest {
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, ImmutableList.of(FROM, RECIPIENT));
 
-        Thread.sleep(100); // queue delays might cause the processing not to start straight at the end of the SMTP session
+        Thread.sleep(100);
         awaitAtMostOneMinute.untilAsserted(() -> assertThat(
             jamesServer.getProbe(SpoolerProbe.class).processingFinished())
             .isTrue());
@@ -988,7 +988,7 @@ public class ExecutionFlowTest {
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, ImmutableList.of(FROM, RECIPIENT));
 
-        Thread.sleep(100); // queue delays might cause the processing not to start straight at the end of the SMTP session
+        Thread.sleep(100);
         awaitAtMostOneMinute.untilAsserted(() -> assertThat(
             jamesServer.getProbe(SpoolerProbe.class).processingFinished())
             .isTrue());

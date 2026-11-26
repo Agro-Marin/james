@@ -28,28 +28,9 @@ import java.security.Security;
 import jakarta.activation.CommandMap;
 import jakarta.activation.MailcapCommandMap;
 
-/**
- * Security Providers initialization class. The first call of the init method
- * will have the class loader do the job. This technique ensures proper
- * initialization without the need of maintaining the
- * <i>${java_home}/lib/security/java.security</i> file, that would otherwise
- * need the addition of the following line:
- * <code>security.provider.<i>n</i>=org.bouncycastle.jce.provider.BouncyCastleProvider</code>.
- * 
- * The call also registers to the javamail's MailcapCommandMap the content
- * handlers that are needed to work with s/mime mails.
- * 
- */
 public class InitJCE {
     private static boolean initialized = false;
 
-    /**
-     * Method that registers the security provider BouncyCastle as a system
-     * security provider. The provider class is dinamically loaded on runtime so
-     * there is no need to include the bouncycastle jar in the James
-     * distribution. It can be downloaded and installed by the user if she needs
-     * it.
-     */        
     public static void init() throws InstantiationException, IllegalAccessException, ClassNotFoundException, NoSuchMethodException, InvocationTargetException {
         if (!initialized) {
             String bouncyCastleProviderClassName = "org.bouncycastle.jce.provider.BouncyCastleProvider";

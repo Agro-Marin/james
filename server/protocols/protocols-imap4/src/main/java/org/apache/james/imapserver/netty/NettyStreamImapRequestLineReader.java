@@ -154,7 +154,6 @@ public class NettyStreamImapRequestLineReader extends AbstractNettyImapRequestLi
     @Override
     public Literal read(int size, boolean extraCRLF) throws DecodingException {
 
-        // Unset the next char.
         nextSeen = false;
         nextChar = 0;
 

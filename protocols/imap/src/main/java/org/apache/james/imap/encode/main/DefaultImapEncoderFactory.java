@@ -59,9 +59,6 @@ import org.apache.james.imap.encode.base.EndImapEncoder;
 
 import com.google.common.collect.ImmutableMap;
 
-/**
- * TODO: perhaps a POJO would be better
- */
 public class DefaultImapEncoderFactory implements ImapEncoderFactory {
     public static class DefaultImapEncoder implements ImapEncoder {
         private final Map<Class<? extends ImapMessage>, ImapResponseEncoder> encoders;

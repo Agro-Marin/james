@@ -28,10 +28,6 @@ import net.fortuna.ical4j.model.TimeZone;
 import net.fortuna.ical4j.model.TimeZoneRegistry;
 import net.fortuna.ical4j.model.TimeZoneRegistryImpl;
 
-/**
- * Uses built-in rules for standard timezones to avoid exhausting the timezone ID pool.
- * Custom timezones keep the rules supplied in the calendar.
- */
 public class ICal4JTimeZoneRegistry implements TimeZoneRegistry {
     private final TimeZoneRegistryImpl delegate = new TimeZoneRegistryImpl();
 

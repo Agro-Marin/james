@@ -37,7 +37,6 @@ public class WithEncryptedBlobStoreTest implements MailsShouldBeWellReceivedConc
                 .deduplication()
                 .cryptoConfig(CryptoConfig.builder()
                     .password("myPass".toCharArray())
-                    // Hex.encode("salty".getBytes(StandardCharsets.UTF_8))
                     .salt("73616c7479")
                     .build()))
             .searchConfiguration(SearchConfiguration.openSearch())

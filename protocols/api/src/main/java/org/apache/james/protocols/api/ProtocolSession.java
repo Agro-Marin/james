@@ -35,9 +35,6 @@ import com.google.common.base.MoreObjects;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
 
-/**
- * Session for a protocol. Every new connection generates a new session
- */
 public interface ProtocolSession extends CommandDetectionSession {
    
     enum State {
@@ -144,9 +141,6 @@ public interface ProtocolSession extends CommandDetectionSession {
     Map<AttachmentKey<?>, Object> getConnectionState();
 
     
-    /**
-     * Reset the state
-     */
     void resetState();
 
     
@@ -174,9 +168,6 @@ public interface ProtocolSession extends CommandDetectionSession {
      */
     InetSocketAddress getLocalAddress();
     
-    /**
-     * Return the ID for the session
-     */
     String getSessionID();
 
     /**
@@ -217,9 +208,6 @@ public interface ProtocolSession extends CommandDetectionSession {
      */
     boolean isStartTLSSupported();
     
-    /**
-     * Return true if the starttls was started
-     */
     boolean isTLSStarted();
     
     /**
@@ -244,14 +232,8 @@ public interface ProtocolSession extends CommandDetectionSession {
      */
     String getLineDelimiter();
     
-    /**
-     * Put a new line handler in the chain
-     */
     <T extends ProtocolSession> void pushLineHandler(LineHandler<T> overrideCommandHandler);
     
-    /**
-     * Pop the last command handler 
-     */
     void popLineHandler();
 
     default void schedule(Runnable runnable, Duration waitDelay) {

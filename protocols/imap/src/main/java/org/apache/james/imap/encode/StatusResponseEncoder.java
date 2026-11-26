@@ -69,7 +69,6 @@ public class StatusResponseEncoder implements ImapResponseEncoder<ImmutableStatu
             number = responseCode.getNumber();
             useParens = responseCode.useParens();
         }
-        //composer.statusResponse(tag, command, type, code, parameters, useParens, number, text);
         
         if (tag == null) {
             composer.untagged();
@@ -106,7 +105,6 @@ public class StatusResponseEncoder implements ImapResponseEncoder<ImmutableStatu
     }
 
     private String asString(HumanReadableText text) {
-        // TODO: calculate locales
         return localizer.localize(text, Locales.DEFAULT);
     }
 

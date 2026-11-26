@@ -101,7 +101,6 @@ public class MockMailbox extends ImapMailbox {
 
     @Override
     public void close() {
-        // nothing
     }
     
     public static final class Message {

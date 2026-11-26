@@ -103,7 +103,6 @@ class PostgresPopulateEmailQueryViewTaskIntegrationTest {
         dataProbe.addUser(ALICE.asString(), PASSWORD);
         dataProbe.addUser(CEDRIC.asString(), PASSWORD);
 
-        // Provision 1000 dummy users. A good users amount is needed to trigger the hanging scenario.
         Flux.range(1, 1000)
             .flatMap(counter -> Mono.fromRunnable(Throwing.runnable(() -> dataProbe.addUser(counter + "@" + DOMAIN, "password"))),
                 128)

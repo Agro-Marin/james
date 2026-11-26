@@ -86,29 +86,7 @@ public class SMIMESign extends Sign {
         );
     }
     
-    /* ******************************************************************** */
-    /* ****************** Begin of setters and getters ******************** */
-    /* ******************************************************************** */    
     
-    /**
-     * Gets text offering an explanation.
-     * If the <CODE>&lt;explanationText&gt;</CODE> init parameter is missing
-     * returns the following default explanation template string:
-     * <pre><code>
-     * The message this file is attached to has been signed on the server by
-     *     "[signerName]" <[signerAddress]>
-     * to certify that the sender is known and truly has the following address (reverse-path):
-     *     [reversePath]
-     * and that the original message has the following message headers:
-     *
-     * [headers]
-     *
-     * The signature envelopes this attachment too.
-     * Please check the signature integrity.
-     *
-     *     "[signerName]" <[signerAddress]>
-     * </code></pre>
-     */
     @Override
     public String getExplanationText() {
         String explanationText = super.getExplanationText();
@@ -145,17 +123,11 @@ public class SMIMESign extends Sign {
         }
     }
     
-    /**
-     * If the <CODE>&lt;postmasterSigns&gt;</CODE> init parameter is missing sets it to <I>true</I>.
-     */
     @Override
     protected void initPostmasterSigns() {
         setPostmasterSigns((getInitParameter("postmasterSigns") == null) ? true : Boolean.parseBoolean(getInitParameter("postmasterSigns")));
     }
     
-    /**
-     * If the <CODE>&lt;rebuildFrom&gt;</CODE> init parameter is missing sets it to <I>true</I>.
-     */
     @Override
     protected void initRebuildFrom() throws MessagingException {
         setRebuildFrom((getInitParameter("rebuildFrom") == null) ? true : Boolean.parseBoolean(getInitParameter("rebuildFrom")));
@@ -168,9 +140,6 @@ public class SMIMESign extends Sign {
         }
     }
     
-    /* ******************************************************************** */
-    /* ****************** End of setters and getters ********************** */
-    /* ******************************************************************** */
     
     /**
      * A text file with the massaged contents of {@link #getExplanationText}
@@ -181,7 +150,6 @@ public class SMIMESign extends Sign {
         
         String explanationText = getExplanationText();
         
-        // if there is no explanation text there should be no wrapping
         if (explanationText == null) {
             return null;
         }

@@ -32,9 +32,6 @@ import javax.management.StandardMBean;
 import org.apache.james.lifecycle.api.Disposable;
 import org.apache.james.protocols.api.Response;
 
-/**
- * Gather stats for LineHandlers
- */
 public class LineHandlerStats extends StandardMBean implements HandlerStatsMBean, Disposable {
 
     private final String name;
@@ -53,9 +50,6 @@ public class LineHandlerStats extends StandardMBean implements HandlerStatsMBean
         mbeanserver.registerMBean(this, baseObjectName);
     }
 
-    /**
-     * Increment the stats
-     */
     public void increment(Response response) {
         all.incrementAndGet();
         if (response.isEndSession()) {
@@ -83,7 +77,6 @@ public class LineHandlerStats extends StandardMBean implements HandlerStatsMBean
         try {
             mbeanserver.unregisterMBean(new ObjectName(name));
         } catch (Exception e) {
-            // ignore here
         }
     }
 

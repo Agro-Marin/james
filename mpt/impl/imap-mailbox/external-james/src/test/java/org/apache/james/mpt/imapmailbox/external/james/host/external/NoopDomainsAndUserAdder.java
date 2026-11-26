@@ -29,13 +29,9 @@ public class NoopDomainsAndUserAdder implements ProvisioningAPI {
 
     @Override
     public void addUser(Username user, String password) throws Exception {
-        // User should already be configured
-        // We do not throw an exception in order to use BaseImapProtocol based tests
     }
 
     @Override
     public void addDomain(String domain) throws Exception {
-        // Domain should already be configured
-        // We do not throw an exception in order to use BaseImapProtocol based tests
     }
 }

@@ -30,17 +30,9 @@ import org.apache.mailet.Mail;
 import org.apache.mailet.base.AutomaticallySentMailDetector;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * <p>Matches if mail is from a mailing list.</p>
- * <p>Implements the match method to check if the incoming mail is from a mailing list.
- * If the mail is from a mailing list, then returns all the recipients of the mail.</p>
- */
 
 public class IsFromMailingList extends GenericMatcher {
 
-    /**
-     * Used to detect automatically sent mails.
-     */
     private final AutomaticallySentMailDetector automaticallySentMailDetector;
 
     /**

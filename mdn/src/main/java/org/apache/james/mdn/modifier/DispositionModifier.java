@@ -23,12 +23,6 @@ import java.util.Objects;
 
 import com.google.common.base.Preconditions;
 
-/**
- * Interface <code>DispositionModifier</code> marks a type encapsulating
- * disposition modifier information as defined by RFC 8098.
- *
- * https://tools.ietf.org/html/rfc8098#section-3.2.6.3
- */
 public class DispositionModifier {
     public static final DispositionModifier Error = new DispositionModifier("error");
     public static final DispositionModifier Expired = new DispositionModifier("expired");

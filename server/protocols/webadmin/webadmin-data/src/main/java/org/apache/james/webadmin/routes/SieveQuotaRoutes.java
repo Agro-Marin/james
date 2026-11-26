@@ -99,7 +99,6 @@ public class SieveQuotaRoutes implements Routes {
             try {
                 sieveQuotaRepository.removeQuota();
             } catch (QuotaNotFoundException e) {
-                // Do nothing
             }
             return Responses.returnNoContent(response);
         });
@@ -133,7 +132,6 @@ public class SieveQuotaRoutes implements Routes {
             try {
                 sieveQuotaRepository.removeQuota(usernameId);
             } catch (QuotaNotFoundException e) {
-                // Do nothing
             }
             return Responses.returnNoContent(response);
         });

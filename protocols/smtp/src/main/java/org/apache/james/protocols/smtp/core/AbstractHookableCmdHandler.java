@@ -44,9 +44,6 @@ import org.apache.james.util.MDCBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Abstract class which Handle hook-aware CommanHandler.
- */
 public abstract class AbstractHookableCmdHandler<HookT extends org.apache.james.protocols.smtp.hook.Hook> implements CommandHandler<SMTPSession>, ExtensibleHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractHookableCmdHandler.class);
 
@@ -124,7 +121,6 @@ public abstract class AbstractHookableCmdHandler<HookT extends org.apache.james.
                     }
                 }
 
-                // call the core cmd if we receive a ok return code of the hook so no other hooks are executed
                 if (hRes.getResult().getAction() == HookReturnCode.Action.OK) {
                     final Response response = doCoreCmd(session, command, parameters);
                     if (hRes.getResult().isDisconnected()) {

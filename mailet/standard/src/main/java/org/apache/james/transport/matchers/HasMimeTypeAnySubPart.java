@@ -46,13 +46,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
 
-/**
- * <p>This matcher checks if the content type matches.</p>
- *
- * <p>This matcher walks down the mime tree and will try to match any of the mime parts of this message.</p>
- *
- * use: <pre><code><mailet match="HasMimeTypeAnySubPart=text/plain,text/html" class="..." /></code></pre>
- */
 public class HasMimeTypeAnySubPart extends GenericMatcher {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(HasMimeTypeAnySubPart.class);

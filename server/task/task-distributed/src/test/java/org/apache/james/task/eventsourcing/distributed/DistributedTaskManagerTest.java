@@ -566,10 +566,10 @@ class DistributedTaskManagerTest implements TaskManagerContract {
 
         cassandra.getConf().registerScenario(Scenario.combine(
             executeNormally()
-                .times(2) // submit + inProgress
+                .times(2)
                 .whenQueryStartsWith("INSERT INTO eventstore"),
             executeNormally()
-                .times(2) // submit + inProgress
+                .times(2)
                 .whenQueryStartsWith("INSERT INTO taskexecutiondetailsprojection"),
             fail()
                 .forever()
@@ -666,14 +666,12 @@ class DistributedTaskManagerTest implements TaskManagerContract {
             this.session = session;
             this.pause = pause;
 
-            // Some task requires cassandra query execution upon their creation
             Mono.from(session.executeReactive("SELECT toTimestamp(now()) FROM system.local;"))
                 .block();
         }
 
         @Override
         public Result run() throws InterruptedException {
-            // Task often execute Cassandra logic
             Mono.from(session.executeReactive("SELECT toTimestamp(now()) FROM system.local;"))
                 .block();
 
@@ -691,7 +689,6 @@ class DistributedTaskManagerTest implements TaskManagerContract {
 
         @Override
         public Mono<Optional<TaskExecutionDetails.AdditionalInformation>> detailsReactive() {
-            // Some task requires cassandra query execution upon detail generation
             return Mono.from(session.executeReactive("SELECT toTimestamp(now()) FROM system.local;"))
                 .thenReturn(Optional.empty());
         }

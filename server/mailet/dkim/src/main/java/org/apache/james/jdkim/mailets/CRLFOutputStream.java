@@ -23,23 +23,11 @@ import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 
-/**
- * A Filter for use with SMTP or other protocols in which lines must end with
- * CRLF. Converts every "isolated" occourency of \r or \n with \r\n
- * 
- * RFC 2821 #2.3.7 mandates that line termination is CRLF, and that CR and LF
- * must not be transmitted except in that pairing. If we get a naked LF, convert
- * to CRLF.
- * 
- */
 public class CRLFOutputStream extends FilterOutputStream {
     private static final int LAST_WAS_OTHER = 0;
     private static final int LAST_WAS_CR = 1;
     private static final int LAST_WAS_LF = 2;
 
-    /**
-     * Counter for number of last (0A or 0D).
-     */
     protected int statusLast;
 
 
@@ -53,9 +41,7 @@ public class CRLFOutputStream extends FilterOutputStream {
      */
     public CRLFOutputStream(OutputStream out) {
         super(out);
-        statusLast = LAST_WAS_LF; // we already assume a CRLF at beginning
-        // (otherwise TOP would not work correctly
-        // !)
+        statusLast = LAST_WAS_LF;
     }
 
     /**
@@ -86,7 +72,6 @@ public class CRLFOutputStream extends FilterOutputStream {
                 statusLast = LAST_WAS_LF;
                 break;
             default:
-                // we're no longer at the start of a line
                 out.write(b);
                 startOfLine = false;
                 statusLast = LAST_WAS_OTHER;
@@ -111,13 +96,10 @@ public class CRLFOutputStream extends FilterOutputStream {
     @Override
     public synchronized void write(byte[] buffer, int offset, int length)
             throws IOException {
-        /* optimized */
         int lineStart = offset;
         for (int i = offset; i < length + offset; i++) {
             switch (buffer[i]) {
                 case '\r':
-                    // CR case. Write down the last line
-                    // and position the new lineStart at the next char
                     writeChunk(buffer, lineStart, i - lineStart);
                     out.write('\r');
                     out.write('\n');

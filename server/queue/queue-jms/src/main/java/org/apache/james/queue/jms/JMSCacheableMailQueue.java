@@ -109,7 +109,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
             try {
                 session.close();
             } catch (JMSException e) {
-                // Ignore. See JAMES-2509
             }
         }
     }
@@ -119,7 +118,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
             try {
                 consumer.close();
             } catch (JMSException e) {
-                // Ignore. See JAMES-2509
             }
         }
     }
@@ -139,7 +137,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
             try {
                 browser.close();
             } catch (JMSException e) {
-                // Ignore. See JAMES-2509
             }
         }
     }
@@ -227,7 +224,7 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
 
         this.joiner = Joiner.on(JAMES_MAIL_SEPARATOR).skipNulls();
         this.splitter = Splitter.on(JAMES_MAIL_SEPARATOR)
-                .omitEmptyStrings() // ignore null values. See JAMES-1294
+                .omitEmptyStrings()
                 .trimResults();
         flux = Mono.defer(this::deQueueOneItem).repeat();
     }
@@ -273,7 +270,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
             Message message = consumer.receive(10000);
 
             if (message != null && hasNoPayload(message)) {
-                // Can happen when the broker replaced an incomplete large message: drop it so that it does not block the queue
                 LOGGER.error("Discarding message {} from queue {} as it has no payload", message.getJMSMessageID(), queueName.asString());
                 session.commit();
                 closeConsumer(consumer);
@@ -363,11 +359,7 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
         return Mono.fromRunnable(Throwing.runnable(() -> enQueue(mail)).sneakyThrow());
     }
 
-    /**
-     * Produce the mail to the JMS Queue
-     */
     protected void produceMail(Map<String, Object> props, int msgPrio, Mail mail) throws JMSException, MessagingException, IOException {
-        // JMS sessions are not thread safe: use a dedicated session for each enqueue
         try (Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
              MessageProducer producer = session.createProducer(session.createQueue(queueName.asString()))) {
             produceMail(session, producer, props, msgPrio, mail);
@@ -390,9 +382,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
         }
         mail.getMessage().writeTo(out);
 
-        // store the byte array in a ObjectMessage so we can use a
-        // SharedByteArrayInputStream later
-        // without the need of copy the day
         message.setObject(out.toByteArray());
 
         producer.send(message, Message.DEFAULT_DELIVERY_MODE, msgPrio, Message.DEFAULT_TIME_TO_LIVE);
@@ -515,8 +504,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
                 MailAddress rcpt = new MailAddress(token);
                 builder.addRecipient(rcpt);
             } catch (AddressException e) {
-                // Should never happen as long as the user does not modify the
-                // the header by himself
                 LOGGER.error("Unable to parse the recipient address {} for builder {}, so we ignore it", token, name, e);
             }
         }
@@ -536,8 +523,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
     }
 
     private Stream<Attribute> mailAttribute(Message message, String name) {
-        // Now cast the property back to Serializable and set it as attribute.
-        // See JAMES-1241. Property name is encoded to ensure it is a valid JMS identifier.
         String encodedPropName = encodeAttributePropertyName(name);
         Object attrValue;
         try {
@@ -619,7 +604,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
                     Message message = null;
                     while (first || message != null) {
                         if (first) {
-                            // give the consumer 2000 ms to receive messages
                             message = consumer.receive(2000);
                         } else {
                             message = consumer.receiveNoWait();
@@ -673,7 +657,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
                     Message message = null;
                     while (first || message != null) {
                         if (first) {
-                            // give the consumer 2000 ms to receive messages
                             message = consumer.receive(2000);
                         } else {
                             message = consumer.receiveNoWait();
@@ -725,10 +708,10 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
             case Recipient:
                 return count(removeWithSelector(
                     String.join(" or ",
-                        JAMES_MAIL_RECIPIENTS + " = '" + value + "'", // = value
-                        JAMES_MAIL_RECIPIENTS + " LIKE '" + value + JAMES_MAIL_SEPARATOR + "%'", // LIKE value;%
-                        JAMES_MAIL_RECIPIENTS + " LIKE '%" + JAMES_MAIL_SEPARATOR + value + JAMES_MAIL_SEPARATOR + "%'", // LIKE %;value;%
-                        JAMES_MAIL_RECIPIENTS + " LIKE '%" + JAMES_MAIL_SEPARATOR + value + "'" // LIKE %;value
+                        JAMES_MAIL_RECIPIENTS + " = '" + value + "'",
+                        JAMES_MAIL_RECIPIENTS + " LIKE '" + value + JAMES_MAIL_SEPARATOR + "%'",
+                        JAMES_MAIL_RECIPIENTS + " LIKE '%" + JAMES_MAIL_SEPARATOR + value + JAMES_MAIL_SEPARATOR + "%'",
+                        JAMES_MAIL_RECIPIENTS + " LIKE '%" + JAMES_MAIL_SEPARATOR + value + "'"
                     )));
             default:
                 break;

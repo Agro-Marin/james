@@ -43,17 +43,6 @@ import com.github.fge.lambdas.Throwing;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableMap;
 
-/**
- * This mailet replace the mail attribute map of key to MimePart
- * by a map of key to the MimePart content (as bytes).
- * <br />
- * It takes only one parameter:
- * <ul>
- * <li>attribute (mandatory): mime content to be decoded, expected to be a Map&lt;String, byte[]&gt;
- * </ul>
- *
- * Then all this map attribute values will be replaced by their content.
- */
 public class MimeDecodingMailet extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(MimeDecodingMailet.class);
 

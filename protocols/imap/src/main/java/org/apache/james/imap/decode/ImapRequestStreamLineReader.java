@@ -77,7 +77,6 @@ public class ImapRequestStreamLineReader extends ImapRequestLineReader implement
     @Override
     public Literal read(int size, boolean extraCRLF) throws IOException {
 
-        // Unset the next char.
         nextSeen = false;
         nextChar = 0;
         InputStream limited = ByteStreams.limit(input, size);
@@ -89,10 +88,6 @@ public class ImapRequestStreamLineReader extends ImapRequestLineReader implement
         }
     }
 
-    /**
-     * Sends a server command continuation request '+' back to the client,
-     * requesting more data to be sent.
-     */
     @Override
     protected void commandContinuationRequest() throws DecodingException {
         try {

@@ -194,8 +194,6 @@ public abstract class AbstractMessageSearchIndexTest {
             session,
             RECENT,
             new Flags(Flags.Flag.DELETED)).getId();
-        // sentDate: Thu, 4 Jun 2015 09:23:37 +0000
-        // Internal date : 2014/02/02 00:00:00.000
         clock.setInstant(new Date(1391295600000L).toInstant());
         m2 = inboxMessageManager.appendMessage(
             ClassLoader.getSystemResourceAsStream("eml/mail1.eml"),
@@ -203,8 +201,6 @@ public abstract class AbstractMessageSearchIndexTest {
             session,
             RECENT,
             new Flags(Flags.Flag.ANSWERED)).getId();
-        // sentDate: Thu, 4 Jun 2015 09:27:37 +0000
-        // Internal date : 2014/03/02 00:00:00.000
         clock.setInstant(new Date(1393714800000L).toInstant());
         m3 = inboxMessageManager.appendMessage(
             ClassLoader.getSystemResourceAsStream("eml/mail2.eml"),
@@ -212,8 +208,6 @@ public abstract class AbstractMessageSearchIndexTest {
             session,
             RECENT,
             new Flags(Flags.Flag.DRAFT)).getId();
-        // sentDate: Tue, 2 Jun 2015 08:16:19 +0000
-        // Internal date : 2014/05/02 00:00:00.000
         clock.setInstant(new Date(1398981600000L).toInstant());
         m4 = inboxMessageManager.appendMessage(
             ClassLoader.getSystemResourceAsStream("eml/mail3.eml"),
@@ -221,8 +215,6 @@ public abstract class AbstractMessageSearchIndexTest {
             session,
             RECENT,
             new Flags(Flags.Flag.RECENT)).getId();
-        // sentDate: Fri, 15 May 2015 06:35:59 +0000
-        // Internal date : 2014/04/02 00:00:00.000
         clock.setInstant(new Date(1396389600000L).toInstant());
         m5 = inboxMessageManager.appendMessage(
             ClassLoader.getSystemResourceAsStream("eml/mail4.eml"),
@@ -230,8 +222,6 @@ public abstract class AbstractMessageSearchIndexTest {
             session,
             RECENT,
             new Flags(Flags.Flag.FLAGGED)).getId();
-        // sentDate: Wed, 03 Jun 2015 19:14:32 +0000
-        // Internal date : 2014/06/02 00:00:00.000
         clock.setInstant(new Date(1401660000000L).toInstant());
         m6 = inboxMessageManager.appendMessage(
             ClassLoader.getSystemResourceAsStream("eml/pgpSignedMail.eml"),
@@ -239,8 +229,6 @@ public abstract class AbstractMessageSearchIndexTest {
             session,
             RECENT,
             new Flags(Flags.Flag.SEEN)).getId();
-        // sentDate: Thu, 04 Jun 2015 07:36:08 +0000
-        // Internal date : 2014/07/02 00:00:01.000
         clock.setInstant(new Date(1404252001000L).toInstant());
         m7 = inboxMessageManager.appendMessage(
             ClassLoader.getSystemResourceAsStream("eml/htmlMail.eml"),
@@ -248,8 +236,6 @@ public abstract class AbstractMessageSearchIndexTest {
             session,
             NOT_RECENT,
             new Flags()).getId();
-        // sentDate: Thu, 4 Jun 2015 06:08:41 +0200
-        // Internal date : 2014/08/02 00:00:00.000
         clock.setInstant(new Date(1406930400000L).toInstant());
         m8 = inboxMessageManager.appendMessage(
             ClassLoader.getSystemResourceAsStream("eml/mail.eml"),
@@ -257,8 +243,6 @@ public abstract class AbstractMessageSearchIndexTest {
             session,
             RECENT,
             new Flags("Hello")).getId();
-        // sentDate: Thu, 4 Jun 2015 06:08:41 +0200
-        // Internal date : 2014/08/02 00:00:00.000
         mOther = myFolderMessageManager.appendMessage(
             ClassLoader.getSystemResourceAsStream("eml/mail.eml"),
             new Date(1406930400000L),
@@ -472,7 +456,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     void bodyContainsShouldReturnUidOfMessageContainingTheGivenText() throws MailboxException {
-        /* Only mail4.eml contains word MAILET-94 */
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.bodyContains("MAILET-94"));
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
@@ -481,8 +464,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     protected void bodyContainsShouldReturnUidOfMessageContainingBothTerms() throws MailboxException {
-        /* mail1.eml contains words created AND summary
-           mail.eml contains created and thus matches the query with a low score */
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.bodyContains("created summary"));
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
@@ -689,7 +670,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     protected void flagIsSetShouldReturnUidOfMessageMarkedAsRecentWhenUsedWithFlagRecent() throws MailboxException {
-        // Only message 7 is not marked as RECENT
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.flagIsSet(Flags.Flag.RECENT));
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
@@ -706,7 +686,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     void flagIsSetShouldReturnUidOfMessageMarkedAsSeenWhenUsedWithFlagSeen() throws MailboxException {
-        // Only message 6 is marked as read.
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.flagIsSet(Flags.Flag.SEEN));
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
@@ -723,7 +702,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.flagIsSet(Flags.Flag.SEEN));
 
-        //m5 & m6 now both have SEEN flag in INBOX mailbox
         awaitMessageCount(ImmutableList.of(mailbox.getMailboxId()), searchQuery, 2);
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
@@ -793,7 +771,6 @@ public abstract class AbstractMessageSearchIndexTest {
             searchQuery,
             SearchOptions.limit(Limit.limit(Math.toIntExact(limit))))
             .collectList().block();
-        // Two messages matches this query : mOther and m6
 
         assertThat(actual).hasSize(1);
     }
@@ -858,7 +835,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     protected void flagIsUnSetShouldReturnUidOfMessageNotMarkedAsRecentWhenUsedWithFlagRecent() throws MailboxException {
-        // Only message 7 is not marked as RECENT
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.flagIsUnSet(Flags.Flag.RECENT));
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
@@ -875,7 +851,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     void flagIsUnSetShouldReturnUidOfMessageNotMarkedAsSeenWhenUsedWithFlagSeen() throws MailboxException {
-        // Only message 6 is marked as read.
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.flagIsUnSet(Flags.Flag.SEEN));
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
@@ -895,7 +870,6 @@ public abstract class AbstractMessageSearchIndexTest {
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.internalDateAfter(
             new Date(1404252000000L),
             DateResolution.Day));
-        // Date : 2014/07/02 00:00:00.000 ( Paris time zone )
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsOnly(m8.getUid(), m9.getUid());
@@ -906,7 +880,6 @@ public abstract class AbstractMessageSearchIndexTest {
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.internalDateBefore(
             new Date(1391295600000L),
             DateResolution.Day));
-        // Date : 2014/02/02 00:00:00.000 ( Paris time zone )
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsOnly(m1.getUid());
@@ -917,7 +890,6 @@ public abstract class AbstractMessageSearchIndexTest {
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.internalDateOn(
             new Date(1393714800000L),
             DateResolution.Day));
-        // Date : 2014/03/02 00:00:00.000 ( Paris time zone )
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsOnly(m3.getUid());
@@ -928,7 +900,6 @@ public abstract class AbstractMessageSearchIndexTest {
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.saveDateAfter(
             new Date(1404252000000L),
             DateResolution.Day));
-        // Date : 2014/07/02 00:00:00.000 ( Paris time zone )
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsOnly(m8.getUid(), m9.getUid());
@@ -939,7 +910,6 @@ public abstract class AbstractMessageSearchIndexTest {
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.saveDateBefore(
             new Date(1391295600000L),
             DateResolution.Day));
-        // Date : 2014/02/02 00:00:00.000 ( Paris time zone )
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsOnly(m1.getUid());
@@ -950,7 +920,6 @@ public abstract class AbstractMessageSearchIndexTest {
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.saveDateOn(
             new Date(1393714800000L),
             DateResolution.Day));
-        // Date : 2014/03/02 00:00:00.000 ( Paris time zone )
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsOnly(m3.getUid());
@@ -1059,7 +1028,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     protected void saveDateSearchShouldBeDifferentFromInternalDateSearch() throws Exception {
-        // set a message with internalDate in 2014 and saveDate is now
         Date now = new Date();
         clock.setInstant(now.toInstant());
         ComposedMessageId message = quanInboxMessageManager.appendMessage(ClassLoader.getSystemResourceAsStream("eml/frnog.eml"), new Date(1391295600000L),
@@ -1067,7 +1035,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
         awaitMessageCount(ImmutableList.of(), SearchQuery.matchAll(), 14);
 
-        // find message with saveDate between
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.saveDateAfter(Date.from(now.toInstant().minus(2, ChronoUnit.DAYS)), DateResolution.Day));
 
         assertThat(messageSearchIndex.search(quanSession, quanMailbox, searchQuery).toStream())
@@ -1076,7 +1043,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     void sentDateAfterShouldReturnMessagesAfterAGivenDate() throws Exception {
-        // Date : 2015/06/04 11:00:00.000 ( Paris time zone )
         SearchQuery searchQuery = SearchQuery.builder()
             .andCriteria(SearchQuery.sentDateAfter(new Date(1433408400000L), DateResolution.Second))
             .sorts(new Sort(SortClause.Arrival, Order.REVERSE))
@@ -1088,7 +1054,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     void sentDateBeforeShouldReturnMessagesBeforeAGivenDate() throws Exception {
-        // Date : 2015/06/01 00:00:00.000 ( Paris time zone )
         SearchQuery searchQuery = SearchQuery.builder()
             .andCriteria(SearchQuery.sentDateBefore(new Date(1433109600000L), DateResolution.Day))
             .sorts(new Sort(SortClause.Arrival, Order.REVERSE))
@@ -1100,7 +1065,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     void sentDateOnShouldReturnMessagesOfTheGivenDate() throws Exception {
-        // Date : 2015/06/02 08:00:00.000 ( Paris time zone )
         SearchQuery searchQuery = SearchQuery.builder()
             .andCriteria(SearchQuery.sentDateOn(new Date(1433224800000L), DateResolution.Day))
             .sorts(new Sort(SortClause.Arrival, Order.REVERSE))
@@ -1136,7 +1100,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     void sizeGreaterThanShouldReturnUidsOfMessageExceedingTheSpecifiedSize() throws Exception {
-        // Only message 6 is over 6.8 KB
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.sizeGreaterThan(6800L));
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
@@ -1145,7 +1108,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     void sizeLessThanShouldReturnUidsOfMessageNotExceedingTheSpecifiedSize() throws Exception {
-        // Only message 2 3 4 5 7 9 are under 5 KB
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.sizeLessThan(5000L));
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
@@ -1413,7 +1375,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     protected void headerDateAfterShouldWork() throws Exception {
-        // Date : 2015/06/04 11:00:00.000 ( Paris time zone )
         SearchQuery searchQuery = SearchQuery.builder()
             .andCriteria(SearchQuery.headerDateAfter("sentDate", new Date(1433408400000L), DateResolution.Second))
             .sorts(new Sort(SortClause.Arrival, Order.REVERSE))
@@ -1425,7 +1386,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     protected void headerDateBeforeShouldWork() throws Exception {
-        // Date : 2015/06/01 00:00:00.000 ( Paris time zone )
         SearchQuery searchQuery = SearchQuery.builder()
             .andCriteria(SearchQuery.headerDateBefore("sentDate", new Date(1433109600000L), DateResolution.Day))
             .sorts(new Sort(SortClause.Arrival, Order.REVERSE))
@@ -1437,7 +1397,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     protected void headerDateOnShouldWork() throws Exception {
-        // Date : 2015/06/02 08:00:00.000 ( Paris time zone )
         SearchQuery searchQuery = SearchQuery.builder()
             .andCriteria(SearchQuery.headerDateOn("sentDate", new Date(1433224800000L), DateResolution.Day))
             .sorts(new Sort(SortClause.Arrival, Order.REVERSE))
@@ -1464,13 +1423,11 @@ public abstract class AbstractMessageSearchIndexTest {
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsExactly(m3.getUid(), m5.getUid(), m4.getUid(), m2.getUid());
-        // 2 : No cc
         // 3 : Cc : abc@abc.org
         // 4 : zzz@bcd.org
         // 5 : monkey@any.com
     }
 
-    // TODO fix
     @Test
     protected void sortOnFromShouldWork() throws Exception {
         SearchQuery searchQuery = SearchQuery.builder()
@@ -1510,10 +1467,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsExactly(m4.getUid(), m3.getUid(), m2.getUid(), m5.getUid());
-        // 2 : [jira] [Created] (MAILBOX-234) Convert Message into JSON
-        // 3 : [jira] [Closed] (MAILBOX-217) We should index attachment in elastic search
-        // 4 : [jira] [Closed] (MAILBOX-11) MailboxQuery ignore namespace
-        // 5 : [jira] [Resolved] (MAILET-94) James Mailet should use latest version of other James subprojects
     }
 
     @Test
@@ -1526,10 +1479,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsExactly(m2.getUid(), m3.getUid(), m5.getUid(), m4.getUid());
-        // 2 : 3210 o
-        // 3 : 3647 o
-        // 4 : 4360 o
-        // 5 : 3653 o
     }
 
     @Test
@@ -1542,10 +1491,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsExactly(m5.getUid(), m4.getUid(), m2.getUid(), m3.getUid());
-        // 2 : 4 Jun 2015 09:23:37
-        // 3 : 4 Jun 2015 09:27:37
-        // 4 : 2 Jun 2015 08:16:19
-        // 5 : 15 May 2015 06:35:59
     }
 
     @Test
@@ -1747,7 +1692,6 @@ public abstract class AbstractMessageSearchIndexTest {
     @Test
     void searchShouldRetrieveExactlyMatchingMimeMessageID() throws Exception {
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.mimeMessageID("<JIRA.12781874.1426269127000.9353.1433410057953@Atlassian.JIRA>"));
-        // Correspond to mail.eml
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsOnly(m3.getUid());
@@ -1838,7 +1782,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     void givenTwoDistinctThreadsThenGetThreadShouldNotReturnUnrelatedMails() throws MailboxException {
-        // given message1 and message2 in thread1, message3 in thread2
         ThreadId threadId1 = ThreadId.fromBaseMessageId(newBasedMessageId);
         ThreadId threadId2 = ThreadId.fromBaseMessageId(otherBasedMessageId);
         MailboxMessage message1 = createMessage(quanMailbox, threadId1);
@@ -1851,7 +1794,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
         awaitMessageCount(ImmutableList.of(), SearchQuery.matchAll(), 16);
 
-        // then get thread2 should not return unrelated message1 and message2
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.threadId(threadId2));
         List<MessageId> actual = messageSearchIndex.search(quanSession, ImmutableList.of(quanMailbox.getMailboxId()), searchQuery, LIMIT)
             .collectList().block();
@@ -1861,10 +1803,8 @@ public abstract class AbstractMessageSearchIndexTest {
 
     @Test
     void givenNonThreadThenGetThreadShouldReturnEmptyListMessageId() throws MailboxException {
-        // given non messages in thread1
         ThreadId threadId1 = ThreadId.fromBaseMessageId(newBasedMessageId);
 
-        // then get thread1 should return empty list messageId
         SearchQuery searchQuery = SearchQuery.of(SearchQuery.threadId(threadId1));
         List<MessageId> actual = messageSearchIndex.search(quanSession, ImmutableList.of(quanMailbox.getMailboxId()), searchQuery, LIMIT)
             .collectList().block();
@@ -1882,8 +1822,6 @@ public abstract class AbstractMessageSearchIndexTest {
         MailboxMessage message2 = createMessage(quanMailbox, threadId1);
         MailboxMessage message3 = createMessage(quanMailbox, threadId2);
 
-        // Thread 1: message1 and message2
-        // Thread 2: message3
         appendMessageThenDispatchAddedEvent(quanMailbox, message1);
         appendMessageThenDispatchAddedEvent(quanMailbox, message2);
         appendMessageThenDispatchAddedEvent(quanMailbox, message3);
@@ -1909,7 +1847,6 @@ public abstract class AbstractMessageSearchIndexTest {
         ThreadId threadId2 = ThreadId.fromBaseMessageId(otherBasedMessageId);
         ThreadId threadId3 = ThreadId.fromBaseMessageId(messageIdFactory.generate());
 
-        // Thread1 has two messages; thread2 and thread3 have one each.
         MailboxMessage thread1Older = createMessage(quanMailbox, threadId1, new Date(1000));
         MailboxMessage thread1Newer = createMessage(quanMailbox, threadId1, new Date(3000));
         MailboxMessage thread2Message = createMessage(quanMailbox, threadId2, new Date(2000));
@@ -1934,11 +1871,8 @@ public abstract class AbstractMessageSearchIndexTest {
                 ImmutableList.of(quanMailbox.getMailboxId()), collapseThreadsQuery, SearchOptions.of(Offset.from(1), Limit.limit(2)))
             .collectList().block();
 
-        // With Arrival sort descending, the collapsed list should be ordered by:
-        // 1) thread1 (newest at date=3000), 2) thread2 (date=2000), 3) thread3 (date=500).
         assertThat(allCollapsedMessages).containsExactly(thread1Newer.getMessageId(), thread2Message.getMessageId(), thread3Message.getMessageId());
 
-        // Request offset=1, limit=2 to fetch from the second message (thread2, thread3).
         assertThat(paginatedCollapsedMessages).containsExactly(thread2Message.getMessageId(), thread3Message.getMessageId());
     }
 

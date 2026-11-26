@@ -74,13 +74,11 @@ trait WebSocketWithPingIntervalContract {
   @Timeout(180)
   def apiRequestsShouldBeProcessedWhenClientPingInterval(): Unit = {
     val server = setUpJmapServer()
-    // Given client sends PING frame interval 2s
     val intervalDurationInMillis = 2000
     val backend: SttpBackend[Identity, WebSockets] = OkHttpSyncBackend.usingClient(new OkHttpClient.Builder()
       .pingInterval(intervalDurationInMillis, java.util.concurrent.TimeUnit.MILLISECONDS)
       .build())
 
-    // The websocket connection is keep alive during client ping interval
     val response: Either[String, WebSocketFrame] = authenticatedRequest(server)
       .response(asWebSocket[Identity, WebSocketFrame] { ws: WebSocket[Identity] =>
         sendEchoTextFrame(ws)
@@ -112,7 +110,6 @@ trait WebSocketWithPingIntervalContract {
   @Test
   @Timeout(180)
   def apiRequestsShouldBeProcessedWhenConfigurePingIntervalResponse(): Unit = {
-    // Given a server with configured ping interval of 2s
     val server = setUpJmapServer(Map("websocket.ping.interval" -> "2s"))
 
     val requestId1 = UUID.randomUUID().toString

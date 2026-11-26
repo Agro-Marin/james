@@ -61,9 +61,9 @@ public abstract class IMAPSharingAccessTest implements ImapTestConstants {
             .withRights(MailboxPath.forUser(OTHER_USER_NAME, "mailbox-lrk"), USER, MailboxACL.Rfc4314Rights.fromSerializedRfc4314Rights("lrk"))
             .withFilledMailbox(MailboxPath.forUser(OTHER_USER_NAME, "mailbox-lrx"))
             .withRights(MailboxPath.forUser(OTHER_USER_NAME, "mailbox-lrx"), USER, MailboxACL.Rfc4314Rights.fromSerializedRfc4314Rights("lrx"))
-            .withFilledMailbox(MailboxPath.forUser(OTHER_USER_NAME, "mailbox-lrt")) // todo
+            .withFilledMailbox(MailboxPath.forUser(OTHER_USER_NAME, "mailbox-lrt"))
             .withRights(MailboxPath.forUser(OTHER_USER_NAME, "mailbox-lrt"), USER, MailboxACL.Rfc4314Rights.fromSerializedRfc4314Rights("lrt"))
-            .withFilledMailbox(MailboxPath.forUser(OTHER_USER_NAME, "mailbox-lrte")) // todo
+            .withFilledMailbox(MailboxPath.forUser(OTHER_USER_NAME, "mailbox-lrte"))
             .withRights(MailboxPath.forUser(OTHER_USER_NAME, "mailbox-lrte"), USER, MailboxACL.Rfc4314Rights.fromSerializedRfc4314Rights("lrte"))
             .withFilledMailbox(MailboxPath.forUser(OTHER_USER_NAME, "mailbox-lra"))
             .withRights(MailboxPath.forUser(OTHER_USER_NAME, "mailbox-lra"), USER, MailboxACL.Rfc4314Rights.fromSerializedRfc4314Rights("lra"));

@@ -1,9 +1,4 @@
 #!/usr/bin/env bash
-# Builds the deployable James: the postgres-app jar, its libraries, and its configuration (the app's sample
-# configuration, sample-configuration-single, then marin/conf) in one tarball named after the commit. The
-# configuration takes every site value and secret from ${env:...}: agromarin-infra's mail role supplies them.
-#
-#   marin/release.sh <output dir>       -> <output dir>/james-<commit>.tar.gz
 set -euo pipefail
 
 MARIN=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)

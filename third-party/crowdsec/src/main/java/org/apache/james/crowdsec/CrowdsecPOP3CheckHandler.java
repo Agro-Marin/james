@@ -43,7 +43,6 @@ public class CrowdsecPOP3CheckHandler implements ConnectHandler<POP3Session> {
 
     @Override
     public Response onConnect(POP3Session session) {
-        // rely on the Netty transport layer to get the real client IP, and just be application layer agnostic
         String realClientIp = session.getLocalAddress().getAddress().getHostAddress();
 
         return crowdsecHttpClient.getCrowdsecDecisions()

@@ -82,7 +82,7 @@ public class CassandraNotificationRegistryDAO {
 
     public Mono<Void> register(AccountId accountId, RecipientId recipientId, Optional<Integer> ttl) {
         return cassandraAsyncExecutor.executeVoid(
-            ttl.filter(value -> value <= 630720000) // Maximum value for Cassandra's TTL
+            ttl.filter(value -> value <= 630720000)
                 .map(value -> registerWithTTLStatement.bind().setInt(TTL, value))
                 .orElse(registerStatement.bind())
                 .setString(CassandraNotificationTable.ACCOUNT_ID, accountId.getIdentifier())

@@ -179,9 +179,6 @@ class AuthenticateTest {
         assertThat(authenticationResponse.responseType()).isEqualTo(ManageSieveClient.ResponseType.NO);
     }
 
-    // The SASL PLAIN standard (https://datatracker.ietf.org/doc/html/rfc4616) defines the following message:
-    // message = [authzid] UTF8NUL authcid UTF8NUL passwd
-    // The current code is more lenient and accepts the message without the first null byte.
     @Test
     void plainLoginWithoutLeadingNullByteShouldSucceed() throws IOException {
         String initialClientResponse = ManageSieveServerTestSystem.USERNAME.asString() + "\0" + ManageSieveServerTestSystem.PASSWORD;
@@ -190,8 +187,6 @@ class AuthenticateTest {
         assertThat(authenticationResponse.responseType()).isEqualTo(ManageSieveClient.ResponseType.OK);
     }
 
-    // The SASL PLAIN standard defines UTF8NUL as separator. To stay compatible with older versions of James,
-    // James is more lenient and also supports a space as the delimiter if the message is not base64-encoded.
     @Test
     void plainLoginWithSpaceAsDelimiterShouldSucceed() throws IOException {
         String initialClientResponse = " " + ManageSieveServerTestSystem.USERNAME.asString() + " " + ManageSieveServerTestSystem.PASSWORD;
@@ -200,7 +195,6 @@ class AuthenticateTest {
         assertThat(authenticationResponse.responseType()).isEqualTo(ManageSieveClient.ResponseType.OK);
     }
 
-    // This tests the combination of both lenient behaviors above.
     @Test
     void plainLoginWithSpaceAsDelimiterWithoutLeadingSpaceShouldSucceed() throws IOException {
         String initialClientResponse = ManageSieveServerTestSystem.USERNAME.asString() + " " + ManageSieveServerTestSystem.PASSWORD;
@@ -335,9 +329,6 @@ class AuthenticateTest {
         assertThat(loggedOutResponse.responseType()).isEqualTo(ManageSieveClient.ResponseType.NO);
     }
 
-    // The server actually disconnects but isConnected still returns True.
-    // Even when adding a delay, it still returns True.
-    // There is probably something else broken with this test.
     @Disabled
     @Test
     void logoutShouldWorkInUnauthenticatedState() throws IOException, InterruptedException {
@@ -347,9 +338,6 @@ class AuthenticateTest {
         assertThat(this.client.isConnected()).isFalse();
     }
 
-    // The server actually disconnects but isConnected still returns True.
-    // Even when adding a delay, it still returns True.
-    // There is probably something else broken with this test.
     @Disabled
     @Test
     void logoutShouldWorkInAuthenticatedState() throws IOException, InterruptedException {

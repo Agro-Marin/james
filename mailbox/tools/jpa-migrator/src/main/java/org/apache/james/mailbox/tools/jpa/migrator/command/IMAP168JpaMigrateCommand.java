@@ -72,9 +72,6 @@ public class IMAP168JpaMigrateCommand implements JpaMigrateCommand {
 
     }
 
-    /**
-     *
-     */
     private static class MailboxPath {
 
         protected String namespace;
@@ -102,7 +99,6 @@ public class IMAP168JpaMigrateCommand implements JpaMigrateCommand {
                 userName = name.substring(0, secondDotIndex);
                 mailboxName = name.substring(userName.length() + 1);
             } else {
-                // We don't have a mailbox name...
                 userName = name;
                 mailboxName = "";
             }

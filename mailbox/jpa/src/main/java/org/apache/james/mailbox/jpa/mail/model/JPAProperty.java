@@ -34,29 +34,24 @@ import org.apache.openjpa.persistence.jdbc.Index;
 @Table(name = "JAMES_MAIL_PROPERTY")
 public class JPAProperty {
 
-    /** The system unique key */
     @Id
     @GeneratedValue
     @Column(name = "PROPERTY_ID", nullable = true)
     private long id;
 
-    /** Order within the list of properties */
     @Basic(optional = false)
     @Column(name = "PROPERTY_LINE_NUMBER", nullable = false)
     @Index(name = "INDEX_PROPERTY_LINE_NUMBER")
     private int line;
 
-    /** Local part of the name of this property */
     @Basic(optional = false)
     @Column(name = "PROPERTY_LOCAL_NAME", nullable = false, length = 500)
     private String localName;
 
-    /** Namespace part of the name of this property */
     @Basic(optional = false)
     @Column(name = "PROPERTY_NAME_SPACE", nullable = false, length = 500)
     private String namespace;
 
-    /** Value of this property */
     @Basic(optional = false)
     @Column(name = "PROPERTY_VALUE", nullable = false, length = 1024)
     private String value;

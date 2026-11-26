@@ -56,7 +56,6 @@ public class Scenario {
 
         Behavior EXECUTE_NORMALLY = ReactiveSession::executeReactive;
 
-        // Hack. We rely on version key unicity (because UUID) to create an empty ResultSet
         Behavior RETURN_EMPTY = (session, statement) -> session.executeReactive(
             "SELECT value FROM schemaVersion WHERE key=49128560-bb80-11ea-bad6-e3b96c9cd431;");
 
@@ -94,13 +93,9 @@ public class Scenario {
 
         @Override
         public void subscribe(Subscriber<? super ReactiveRow> s) {
-            //JAMES-3289 add a delay in the throwing behavior to avoid the reactor bug defined in https://github.com/reactor/reactor-core/issues/1941
-            //which cause flacky tests.
-            //once this bug is solved this delay could be removed.
             try {
                 Thread.sleep(50);
             } catch (InterruptedException e) {
-                //DO NOTHING
             }
             s.onSubscribe(new Subscription() {
                 @Override
@@ -145,10 +140,6 @@ public class Scenario {
 
         @Override
         public void subscribe(Subscriber<? super ReactiveRow> s) {
-            // Might be called from the Cassandra driver event loop.
-            // If synchronisation is attempted on request B and code looks like A.then(B)
-            // Then the event loop will be blocked.
-            // Switch the blocking synchronization to another thread to not starve the driver.
             Mono.fromRunnable(() -> {
                 barrier.call();
                 delegate.subscribe(s);
@@ -319,9 +310,6 @@ public class Scenario {
             this.validity = validity;
         }
 
-        /**
-         * Returns the behaviour of this hook if it should be applied
-         */
         Stream<Behavior> asBehavior(Statement statement) {
             if (statementPredicate.test(statement)) {
                 if (validity.isApplicable()) {

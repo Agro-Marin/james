@@ -24,13 +24,6 @@ import jakarta.mail.MessagingException;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMailet;
 
-/**
- * Propagates the error to the calling context.
- *
- * <code>&lt;mailet match=&quot;All&quot; class=&quot;PropagateError&quot;&gt;
- *     &lt;onMailetException&gt;propagate&lt;/onMailetException&gt;
- * &lt;/mailet&gt;</code>
- */
 public class PropagateError extends GenericMailet {
     @Override
     public void service(Mail mail) throws MessagingException {

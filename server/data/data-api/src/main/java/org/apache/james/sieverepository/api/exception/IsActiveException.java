@@ -21,16 +21,10 @@
 package org.apache.james.sieverepository.api.exception;
 
 public class IsActiveException extends SieveRepositoryException {
-    /**
-     * Creates a new instance of IsActiveException.
-     */
     public IsActiveException() {
         super();
     }
 
-    /**
-     * Creates a new instance of IsActiveException.
-     */
     public IsActiveException(String message) {
         super(message);
     }

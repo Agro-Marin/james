@@ -141,13 +141,11 @@ public class PerSenderRateLimitIntegrationTest {
                 .sender(SENDER)
                 .recipient(RECIPIENT1));
 
-        // await first message
         testIMAPClient.connect(LOCALHOST_IP, jamesServer.getProbe(ImapGuiceProbe.class).getImapPort())
             .login(RECIPIENT1, PASSWORD)
             .select(TestIMAPClient.INBOX)
             .awaitMessage(awaitAtMostOneMinute);
 
-        // send second message should exceed count limit
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -195,7 +193,6 @@ public class PerSenderRateLimitIntegrationTest {
 
     @Test
     void sendMessageShouldSucceedWhenSizeLimitIsAcceptable() throws Exception {
-        // send a message with size 5420 bytes
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -216,7 +213,6 @@ public class PerSenderRateLimitIntegrationTest {
 
     @Test
     void sendMessageShouldFailWhenSizeLimitExceeded() throws Exception {
-        // send a message with size 7420 bytes
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -237,7 +233,6 @@ public class PerSenderRateLimitIntegrationTest {
 
     @Test
     void sendMessageShouldSucceedWhenTotalSizeLimitIsAcceptable() throws Exception {
-        // send mail with totalSize 10766 bytes < 11 KB
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -264,7 +259,6 @@ public class PerSenderRateLimitIntegrationTest {
 
     @Test
     void sendMessageShouldFailWhenTotalSizeLimitExceeded() throws Exception {
-        // send mail with totalSize 12766 bytes > 11 KB
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()

@@ -54,7 +54,6 @@ import reactor.core.scheduler.Schedulers;
 
 @SuppressWarnings("checkstyle:membername")
 class IMAPServerLiteralCleanupTest extends AbstractIMAPServerTest {
-    // imapServerNoLimits.xml sets inMemorySizeLimit to 64 KB and no APPEND limit.
     private static final int OVERSIZED = 70 * 1024;
     private static final Duration AWAIT_TIMEOUT = Duration.ofSeconds(30);
 
@@ -142,7 +141,6 @@ class IMAPServerLiteralCleanupTest extends AbstractIMAPServerTest {
 
         write(channel, "a1 APPEND INBOX {" + message.length() + "+}\r\n");
         write(channel, message.substring(0, message.length() / 2));
-        // Wait for the server to actually start spilling to disk before pulling the plug.
         await().atMost(AWAIT_TIMEOUT)
             .until(() -> !Sets.difference(bufferedLiterals(), literalsBefore).isEmpty());
 
@@ -170,10 +168,8 @@ class IMAPServerLiteralCleanupTest extends AbstractIMAPServerTest {
         assertThat(firstAppendReached.await(30, TimeUnit.SECONDS)).isTrue();
 
         writeAppend(channel, "a2", message);
-        // a2 is decoded while a1 is still running
         await().atMost(AWAIT_TIMEOUT).until(() -> metricFactory.countFor("imapCommands") >= 3);
 
-        // a2 will never run: we close the channel before it gets the chance to.
         channel.close();
         await().atMost(AWAIT_TIMEOUT).until(() -> metricFactory.countFor("imapConnections") == 0);
         releaseFirstAppend.countDown();

@@ -111,7 +111,6 @@ public class AliasRoutes implements Routes {
         try {
             recipientRewriteTable.addAliasMapping(source, aliasSourceAddress.asString());
         } catch (MappingAlreadyExistsException e) {
-            // ignore
         } catch (SameSourceAndDestinationException | SourceDomainIsNotInDomainListException e) {
             throw ErrorResponder.builder()
                 .statusCode(HttpStatus.BAD_REQUEST_400)

@@ -34,10 +34,6 @@ import org.apache.james.protocols.api.sasl.SaslInitialRequest;
 import org.apache.james.protocols.api.sasl.SaslMechanism;
 import org.apache.james.protocols.api.sasl.SaslStep;
 
-/**
- * OIDC bearer-token SASL mechanism. OAUTHBEARER and XOAUTH2 share the same exchange and only differ by
- * their advertised name, so a single implementation is parameterized with the mechanism name.
- */
 public class OAuthSaslMechanism implements SaslMechanism {
     private final String name;
     private final OidcJwtTokenVerifier verifier;

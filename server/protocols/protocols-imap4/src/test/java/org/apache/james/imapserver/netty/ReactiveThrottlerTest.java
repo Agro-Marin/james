@@ -50,29 +50,23 @@ class ReactiveThrottlerTest {
 
     @Test
     void throttleShouldExecuteSubmittedTasks() {
-        // Given a throttler
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 2);
 
-        // When I submit a task
         AtomicBoolean executed = new AtomicBoolean(false);
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(50)).then(Mono.fromRunnable(() -> executed.getAndSet(true))), NO_IMAP_MESSAGE)).block();
 
-        // Then that task is executed
         assertThat(executed.get()).isTrue();
     }
 
     @Test
     void throttleShouldNotExecuteQueuedTasksLogicRightAway() {
-        // Given a throttler
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 2);
 
-        // When I submit many tasks task
         AtomicBoolean executed = new AtomicBoolean(false);
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(200)).then(), NO_IMAP_MESSAGE)).subscribe();
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(200)).then(), NO_IMAP_MESSAGE)).subscribe();
         Mono.from(testee.throttle(Mono.fromRunnable(() -> executed.getAndSet(true)), NO_IMAP_MESSAGE)).subscribe();
 
-        // Then that task is not executed straight away
         assertThat(executed.get()).isFalse();
     }
 
@@ -81,9 +75,7 @@ class ReactiveThrottlerTest {
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 5);
         CountDownLatch latch = new CountDownLatch(1);
 
-        // Given a throttler
 
-        // When I submit many tasks task - they will get queued
         AtomicBoolean executed = new AtomicBoolean(false);
         Disposable disposable1 = Mono.from(testee.throttle(Mono.fromRunnable(Throwing.runnable(latch::await)).subscribeOn(Schedulers.boundedElastic()).then(), NO_IMAP_MESSAGE)).subscribe();
         Disposable disposable2 = Mono.from(testee.throttle(Mono.fromRunnable(Throwing.runnable(latch::await)).subscribeOn(Schedulers.boundedElastic()).then(), NO_IMAP_MESSAGE)).subscribe();
@@ -104,7 +96,6 @@ class ReactiveThrottlerTest {
 
         Mono.from(testee.throttle(Mono.fromRunnable(() -> executed.getAndSet(true)), NO_IMAP_MESSAGE)).block();
 
-        // Then that task is not executed straight away
         assertThat(executed.get()).isTrue();
     }
 
@@ -113,9 +104,7 @@ class ReactiveThrottlerTest {
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 5);
         CountDownLatch latch = new CountDownLatch(1);
 
-        // Given a throttler
 
-        // When I submit many tasks task - they will get queued
         AtomicBoolean executed = new AtomicBoolean(false);
         Disposable disposable1 = Mono.from(testee.throttle(Mono.fromRunnable(Throwing.runnable(latch::await)).subscribeOn(Schedulers.boundedElastic()).then(), NO_IMAP_MESSAGE)).subscribe();
         Disposable disposable2 = Mono.from(testee.throttle(Mono.fromRunnable(Throwing.runnable(latch::await)).subscribeOn(Schedulers.boundedElastic()).then(), NO_IMAP_MESSAGE)).subscribe();
@@ -136,66 +125,53 @@ class ReactiveThrottlerTest {
 
         Mono.from(testee.throttle(Mono.fromRunnable(() -> executed.getAndSet(true)), NO_IMAP_MESSAGE)).block();
 
-        // Then that task is not executed straight away
         assertThat(executed.get()).isTrue();
     }
 
     @Test
     void throttleShouldEventuallyExecuteQueuedTasks() {
-        // Given a throttler
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 2);
 
-        // When I submit many tasks task
         AtomicBoolean executed = new AtomicBoolean(false);
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(50)).then(), NO_IMAP_MESSAGE)).subscribe();
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(50)).then(), NO_IMAP_MESSAGE)).subscribe();
         Mono.from(testee.throttle(Mono.fromRunnable(() -> executed.getAndSet(true)), NO_IMAP_MESSAGE)).subscribe();
 
-        // Then that task is eventually executed
         Awaitility.await().atMost(Duration.ofSeconds(10))
             .untilAsserted(() -> assertThat(executed.get()).isTrue());
     }
 
     @Test
     void throttleShouldCompleteWhenSubmittedTaskCompletes() {
-        // Given a throttler
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 2);
 
-        // When I await a submitted task execution and it is queued
         AtomicBoolean executed = new AtomicBoolean(false);
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(50)).then(), NO_IMAP_MESSAGE)).subscribe();
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(50)).then(), NO_IMAP_MESSAGE)).subscribe();
         Mono.from(testee.throttle(Mono.fromRunnable(() -> executed.getAndSet(true)), NO_IMAP_MESSAGE)).block();
 
-        // Then when done that task have been executed
         assertThat(executed.get()).isTrue();
     }
 
     @Test
     void throttleShouldRejectTasksWhenTheQueueIsFull() {
-        // Given a throttler
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 2);
 
-        // When I submit too many tasks task
         AtomicBoolean executed = new AtomicBoolean(false);
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(50)).then(), NO_IMAP_MESSAGE)).subscribe();
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(50)).then(), NO_IMAP_MESSAGE)).subscribe();
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(50)).then(), NO_IMAP_MESSAGE)).subscribe();
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(50)).then(), NO_IMAP_MESSAGE)).subscribe();
 
-        // Then extra tasks are rejected
         assertThatThrownBy(() -> Mono.from(testee.throttle(Mono.fromRunnable(() -> executed.getAndSet(true)), NO_IMAP_MESSAGE)).block())
             .isInstanceOf(ReactiveThrottler.RejectedException.class);
-        // And the task is not executed
         assertThat(executed.get()).isFalse();
     }
 
     @Test
     void throttleShouldRecoverFromABurst() throws Exception {
-        // Given a throttler
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 2);
 
-        // When I submit too many tasks task
         AtomicBoolean executed = new AtomicBoolean(false);
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(50)).then(), NO_IMAP_MESSAGE)).subscribe();
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(50)).then(), NO_IMAP_MESSAGE)).subscribe();
@@ -213,16 +189,13 @@ class ReactiveThrottlerTest {
 
         Thread.sleep(500);
         Mono.from(testee.throttle(Mono.fromRunnable(() -> executed.getAndSet(true)), NO_IMAP_MESSAGE)).block();
-        // And the task is executed
         assertThat(executed.get()).isTrue();
     }
 
     @Test
     void throttleShouldHandleDisposal() throws Exception {
-        // Given a throttler
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 2);
 
-        // When I submit too many tasks task
         AtomicBoolean executed = new AtomicBoolean(false);
         Disposable subscribe1 = Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(50)).then(), NO_IMAP_MESSAGE)).subscribe();
         Disposable subscribe2 = Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(50)).then(), NO_IMAP_MESSAGE)).subscribe();
@@ -244,13 +217,11 @@ class ReactiveThrottlerTest {
         Thread.sleep(100);
 
         Mono.from(testee.throttle(Mono.fromRunnable(() -> executed.getAndSet(true)), NO_IMAP_MESSAGE)).block();
-        // And the task is executed
         assertThat(executed.get()).isTrue();
     }
 
     @RepeatedTest(10)
     void throttleShouldBeConcurrentFriendly() throws Exception {
-        // Given a throttler
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 2);
 
         ConcurrentTestRunner.builder()
@@ -265,16 +236,13 @@ class ReactiveThrottlerTest {
 
         AtomicBoolean executed = new AtomicBoolean(false);
         Mono.from(testee.throttle(Mono.fromRunnable(() -> executed.getAndSet(true)), NO_IMAP_MESSAGE)).block();
-        // And the task is executed
         assertThat(executed.get()).isTrue();
     }
 
     @Test
     void throttleShouldNotAwaitOtherTasks() throws Exception {
-        // Given a throttler
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 2);
 
-        // When I submit a short and a long task
         AtomicBoolean executed = new AtomicBoolean(false);
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(100)).then(), NO_IMAP_MESSAGE))
             .then(Mono.fromRunnable(() -> executed.getAndSet(true)))
@@ -282,7 +250,6 @@ class ReactiveThrottlerTest {
             .subscribe();
         Mono.from(testee.throttle(Mono.delay(Duration.ofSeconds(2)).then(), NO_IMAP_MESSAGE)).subscribe();
 
-        // Then extra tasks are rejected
         Thread.sleep(200);
         assertThat(executed.get()).isTrue();
     }
@@ -292,7 +259,6 @@ class ReactiveThrottlerTest {
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 10);
         CountDownLatch blocker = new CountDownLatch(1);
 
-        // Fill both concurrent slots with tasks that block until we say so
         Mono.from(testee.throttle(
             Mono.fromRunnable(Throwing.runnable(blocker::await)).subscribeOn(Schedulers.boundedElastic()).then(),
             NO_IMAP_MESSAGE)).subscribe();
@@ -300,19 +266,16 @@ class ReactiveThrottlerTest {
             Mono.fromRunnable(Throwing.runnable(blocker::await)).subscribeOn(Schedulers.boundedElastic()).then(),
             NO_IMAP_MESSAGE)).subscribe();
 
-        // Queue 5 tasks then cancel each one before it is dispatched
         for (int i = 0; i < 5; i++) {
             Mono.from(testee.throttle(Mono.delay(Duration.ofSeconds(10)).then(), NO_IMAP_MESSAGE))
                 .subscribe()
                 .dispose();
         }
-        Thread.sleep(100); // Let cancellation callbacks propagate
+        Thread.sleep(100);
 
-        // Release the blocking tasks
         blocker.countDown();
         Thread.sleep(200);
 
-        // Submit new tasks and verify parallelism never exceeds maxConcurrentRequests = 2
         AtomicInteger concurrent = new AtomicInteger(0);
         ConcurrentLinkedDeque<Integer> snapshots = new ConcurrentLinkedDeque<>();
         Mono<Void> measured = Mono.fromRunnable(() -> snapshots.add(concurrent.incrementAndGet()))
@@ -335,7 +298,6 @@ class ReactiveThrottlerTest {
     void queuedTaskErrorShouldPropagateToOuterSubscriber() {
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 5);
 
-        // Fill both concurrent slots so the next task is queued
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(200)).then(), NO_IMAP_MESSAGE)).subscribe();
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(200)).then(), NO_IMAP_MESSAGE)).subscribe();
 
@@ -348,28 +310,23 @@ class ReactiveThrottlerTest {
             .onErrorResume(e -> Mono.empty())
             .subscribe();
 
-        // The outer subscriber must receive either onComplete or onError within a reasonable time
         Awaitility.await().atMost(Duration.ofSeconds(5))
             .untilAsserted(() -> assertThat(signalReceived.get()).isTrue());
     }
 
     @Test
     void queuedTaskErrorShouldFreeThrottlerSlotForSubsequentTasks() {
-        // A queued task that errors must still release its concurrency slot via doFinally,
-        // so the tasks behind it in the queue are not permanently stalled.
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 5);
 
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(100)).then(), NO_IMAP_MESSAGE)).subscribe();
         Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(100)).then(), NO_IMAP_MESSAGE)).subscribe();
 
-        // A queued task that will fail when dispatched
         Mono.from(testee.throttle(
                 Mono.error(new RuntimeException("task error")),
                 NO_IMAP_MESSAGE))
             .onErrorResume(e -> Mono.empty())
             .subscribe();
 
-        // A normal task queued after the failing one
         AtomicBoolean executed = new AtomicBoolean(false);
         Mono.from(testee.throttle(Mono.fromRunnable(() -> executed.set(true)), NO_IMAP_MESSAGE))
             .subscribe();
@@ -380,8 +337,6 @@ class ReactiveThrottlerTest {
 
     @Test
     void cancelledQueuedTaskShouldNotPreventSubsequentTaskExecution() throws Exception {
-        // Verifies that a mix of cancelled and completed queued tasks does not leave
-        // the throttler in a state where later tasks are permanently stalled.
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 20);
         CountDownLatch blocker = new CountDownLatch(1);
 
@@ -392,8 +347,6 @@ class ReactiveThrottlerTest {
             Mono.fromRunnable(Throwing.runnable(blocker::await)).subscribeOn(Schedulers.boundedElastic()).then(),
             NO_IMAP_MESSAGE)).subscribe();
 
-        // Mix: some queued tasks cancelled, some left to run normally.
-        // Short delay so non-cancelled tasks complete well within the test timeout.
         for (int i = 0; i < 8; i++) {
             Disposable d = Mono.from(testee.throttle(Mono.delay(Duration.ofMillis(100)).then(), NO_IMAP_MESSAGE))
                 .subscribe();
@@ -403,7 +356,7 @@ class ReactiveThrottlerTest {
         }
 
         blocker.countDown();
-        Thread.sleep(1000); // Enough for all 4 non-cancelled 100ms tasks to drain (2 concurrent max → 200ms min)
+        Thread.sleep(1000);
 
         AtomicInteger executionCount = new AtomicInteger(0);
         for (int i = 0; i < 4; i++) {
@@ -436,7 +389,6 @@ class ReactiveThrottlerTest {
         };
         ReactiveThrottler testee = new ReactiveThrottler(capturingRegistry, 2, 10);
 
-        // Stress the counter: fill slots, queue tasks, cancel them all
         CountDownLatch blocker = new CountDownLatch(1);
         Mono.from(testee.throttle(
             Mono.fromRunnable(Throwing.runnable(blocker::await)).subscribeOn(Schedulers.boundedElastic()).then(),
@@ -452,17 +404,14 @@ class ReactiveThrottlerTest {
         Thread.sleep(100);
         blocker.countDown();
 
-        // Wait for the throttler to fully drain
         Awaitility.await().atMost(Duration.ofSeconds(5))
             .untilAsserted(() -> assertThat(concurrentCountGauge.get().get()).isZero());
     }
 
     @Test
     void throttleShouldNotExceedItsConcurrency() {
-        // Given a throttler
         ReactiveThrottler testee = new ReactiveThrottler(new NoopGaugeRegistry(), 2, 2);
 
-        // When I submit many tasks task
         AtomicInteger concurrentTasks = new AtomicInteger(0);
         ConcurrentLinkedDeque<Integer> concurrentTasksCountSnapshots = new ConcurrentLinkedDeque<>();
 
@@ -479,7 +428,6 @@ class ReactiveThrottlerTest {
         Mono.from(testee.throttle(operation, NO_IMAP_MESSAGE)).subscribe();
         Mono.from(testee.throttle(operation, NO_IMAP_MESSAGE)).subscribe();
 
-        // Then maximum parallelism is not exceeded
         Awaitility.await().untilAsserted(() -> assertThat(concurrentTasksCountSnapshots.size()).isEqualTo(8));
         assertThat(concurrentTasksCountSnapshots)
             .allSatisfy(i -> assertThat(i).isBetween(0, 2));

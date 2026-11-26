@@ -23,9 +23,6 @@ import org.apache.james.core.MailAddress;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Interface for managing email droplists.
- */
 public interface DropList {
 
     /**

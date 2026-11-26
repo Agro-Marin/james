@@ -45,9 +45,6 @@ public class MailProcessorManagement extends StandardMBean implements MailProces
         this.processorName = processorName;
     }
 
-    /**
-     * Update the stats
-     */
     public void update(long processTime, boolean success) {
         long fastest = fastestProcessing.get();
 

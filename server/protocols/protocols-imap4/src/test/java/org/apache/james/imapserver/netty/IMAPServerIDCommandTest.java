@@ -66,9 +66,6 @@ class IMAPServerIDCommandTest extends AbstractIMAPServerTest {
         imapServer = createImapServer("imapServer.xml");
         int port = imapServer.getListenAddresses().getFirst().getPort();
 
-        // One client per thread: a single TestIMAPClient wraps one socket and one
-        // reader, so sharing it across threads interleaves the replies and a thread
-        // can read an empty string that belongs to nobody.
         ConcurrentTestRunner.builder()
             .operation((threadNumber, step) -> {
                 try (TestIMAPClient client = new TestIMAPClient()) {

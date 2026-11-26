@@ -52,9 +52,6 @@ import org.slf4j.LoggerFactory;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 
-/**
- * JMX managmenent for Mailboxes
- */
 public class MailboxManagerManagement extends StandardMBean implements MailboxManagerManagementMBean {
     private static final Logger LOGGER = LoggerFactory.getLogger(MailboxManagerManagement.class);
 

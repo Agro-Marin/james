@@ -54,25 +54,6 @@ public class SpecialAddressesUtils {
         this.mailet = genericMailet;
     }
 
-    /**
-     * Returns a new Collection built over <i>mailAddresses</i> replacing special
-     * addresses with real <code>MailAddress</code>-es.<br>
-     * Manages <code>SpecialAddress.SENDER</code>,
-     * <code>SpecialAddress.REVERSE_PATH</code>,
-     * <code>SpecialAddress.FROM</code>, <code>SpecialAddress.REPLY_TO</code>,
-     * <code>SpecialAddress.RECIPIENTS</code>, <code>SpecialAddress.TO</code>,
-     * <code>SpecialAddress.NULL</code> and
-     * <code>SpecialAddress.UNALTERED</code>.<br>
-     * <code>SpecialAddress.FROM</code> is made equivalent to
-     * <code>SpecialAddress.SENDER</code>; <code>SpecialAddress.TO</code> is
-     * made equivalent to <code>SpecialAddress.RECIPIENTS</code>.<br>
-     * <code>SpecialAddress.REPLY_TO</code> uses the ReplyTo header if
-     * available, otherwise the From header if available, otherwise the Sender
-     * header if available, otherwise the return-path.<br>
-     * <code>SpecialAddress.NULL</code> and
-     * <code>SpecialAddress.UNALTERED</code> are ignored.<br>
-     * Any other address is not replaced.
-     */
     public List<MailAddress> replaceSpecialAddresses(Mail mailWithReplacementAddresses, List<MailAddress> mailAddresses) {
         ImmutableList.Builder<MailAddress> builder = ImmutableList.builder();
         for (MailAddress mailAddress : mailAddresses) {
@@ -140,25 +121,6 @@ public class SpecialAddressesUtils {
         return builder.build();
     }
 
-    /**
-     * Returns a new Collection built over <i>list</i> replacing special
-     * addresses with real <code>InternetAddress</code>-es.<br>
-     * Manages <code>SpecialAddress.SENDER</code>,
-     * <code>SpecialAddress.REVERSE_PATH</code>,
-     * <code>SpecialAddress.FROM</code>, <code>SpecialAddress.REPLY_TO</code>,
-     * <code>SpecialAddress.RECIPIENTS</code>, <code>SpecialAddress.TO</code>,
-     * <code>SpecialAddress.NULL</code> and
-     * <code>SpecialAddress.UNALTERED</code>.<br>
-     * <code>SpecialAddress.RECIPIENTS</code> is made equivalent to
-     * <code>SpecialAddress.TO</code>.<br>
-     * <code>SpecialAddress.FROM</code> uses the From header if available,
-     * otherwise the Sender header if available, otherwise the return-path.<br>
-     * <code>SpecialAddress.REPLY_TO</code> uses the ReplyTo header if
-     * available, otherwise the From header if available, otherwise the Sender
-     * header if available, otherwise the return-path.<br>
-     * <code>SpecialAddress.UNALTERED</code> is ignored.<br>
-     * Any other address is not replaced.<br>
-     */
     public List<MailAddress> replaceInternetAddresses(Mail mailWithReplacementAddresses, List<InternetAddress> internetAddresses) throws MessagingException {
         ImmutableList.Builder<MailAddress> builder = ImmutableList.builder();
         for (InternetAddress internetAddress : internetAddresses) {
@@ -238,10 +200,6 @@ public class SpecialAddressesUtils {
         }
     }
 
-    /**
-     * If the givenAddress matches one of the allowedSpecials SpecialAddresses, then it's returned
-     * else the givenAddress is returned.
-     */
     public Optional<MailAddress> getFirstSpecialAddressIfMatchingOrGivenAddress(Optional<String> givenAddress, List<String> allowedSpecials) throws MessagingException {
         List<MailAddress> extractAddresses = AddressExtractor
                 .withContext(mailet.getMailetContext())

@@ -23,16 +23,8 @@ import java.util.List;
 import org.apache.james.core.Domain;
 import org.reactivestreams.Publisher;
 
-/**
- * This interface should be implemented by services which offer domains for
- * which email will accepted.
- */
 public interface DomainList {
 
-    /**
-     * Return list of domains which should be used as localdomains. Return empty
-     * if no domain is found.
-     */
     List<Domain> getDomains() throws DomainListException;
 
     /**

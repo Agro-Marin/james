@@ -67,16 +67,8 @@ import com.google.common.collect.ImmutableList;
 public class UseHeaderRecipients extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(UseHeaderRecipients.class);
 
-    /**
-     * Controls certain log messages
-     */
     private boolean isDebug = false;
 
-    /**
-     * Initialize the mailet
-     * <p/>
-     * initializes the DEBUG flag
-     */
     @Override
     public void init() {
         isDebug = (getInitParameter("debug") == null) ? false : Boolean.parseBoolean(getInitParameter("debug"));
@@ -100,7 +92,6 @@ public class UseHeaderRecipients extends GenericMailet {
             LOGGER.debug("Reprocessing mail using recipients in message headers");
         }
 
-        // Return email to the "root" process.
         getMailetContext().sendMail(mail.duplicate());
         mail.setState(Mail.GHOST);
     }

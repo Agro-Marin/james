@@ -209,8 +209,6 @@ public class DSNBounce extends GenericMailet implements RedirectNotify {
             LOGGER.debug("Initializing");
         }
 
-        // check that all init parameters have been declared in
-        // allowedInitParameters
         checkInitParameters(getAllowedInitParameters());
 
         if (getInitParameters().isStatic() && getInitParameters().isDebug()) {
@@ -341,7 +339,6 @@ public class DSNBounce extends GenericMailet implements RedirectNotify {
             MailImpl newMail = newMailBuilder.build();
             newMail.setMessageNoCopy(bounceMessage);
 
-            // Set additional headers
             MailModifier mailModifier = MailModifier.builder()
                 .mailet(this)
                 .mail(newMail)

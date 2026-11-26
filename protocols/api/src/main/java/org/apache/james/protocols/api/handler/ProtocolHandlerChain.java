@@ -24,9 +24,6 @@ package org.apache.james.protocols.api.handler;
 import java.util.LinkedList;
 import java.util.Optional;
 
-/**
- * Chain which can be used to get all Handlers for a given Class.
- */
 public interface ProtocolHandlerChain {
 
     /**

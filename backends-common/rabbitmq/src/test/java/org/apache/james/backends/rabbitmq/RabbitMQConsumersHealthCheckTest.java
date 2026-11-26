@@ -74,10 +74,6 @@ class RabbitMQConsumersHealthCheckTest {
     private MonitoredRabbitMQConsumers first;
     private MonitoredRabbitMQConsumers second;
 
-    /**
-     * The second consumers' queue only exists in the second vhost: checking it with the connection pool of the first
-     * consumers fails.
-     */
     @BeforeEach
     void setUp() throws Exception {
         DockerRabbitMQ rabbitMQ = rabbitMQExtension.getRabbitMQ();
@@ -197,7 +193,6 @@ class RabbitMQConsumersHealthCheckTest {
         CompletableFuture<Void> bothDetectionsDone = new CompletableFuture<>();
         Supplier<List<String>> firstQueue = () -> listQueue(FIRST_QUEUE, listedQueues, bothDetectionsDone);
         Supplier<List<String>> secondQueue = () -> listQueue(SECOND_QUEUE, listedQueues, bothDetectionsDone);
-        // Completes on a non-blocking thread once both detections are done: the second restart then starts from there
         Function<Connection, Publisher<Void>> asynchronousRestart = connection -> Mono.fromRunnable(
                 () -> restartsStartedOnNonBlockingThread.add(Schedulers.isInNonBlockingThread()))
             .then(Mono.fromFuture(bothDetectionsDone))

@@ -18,7 +18,6 @@
   under the License.                                           
  -->
 
-<!-- Read https://james.apache.org/server/config-listeners.html for further details -->
 
 <listeners>
   <executeGroupListeners>true</executeGroupListeners>
@@ -26,11 +25,4 @@
     <class>org.apache.james.mailbox.cassandra.MailboxOperationLoggingListener</class>
   </listener>
 
-  <!-- Enable to populate JMAP EmailQueryView -->
-  <!--
-  <listener>
-    <class>org.apache.james.jmap.event.PopulateEmailQueryViewListener</class>
-    <async>true</async>
-  </listener>
-  -->
 </listeners>

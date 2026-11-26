@@ -65,7 +65,6 @@ class ManageSieveSaslProcessor {
             }
             return startExchange(session, request, selectedMechanism);
         } catch (NotEnoughDataException e) {
-            // RFC 5804 section 2.1 permits an initial SASL response as a literal spanning multiple network frames.
             throw e;
         } catch (SyntaxException e) {
             resetAuthentication(session);
@@ -90,7 +89,6 @@ class ManageSieveSaslProcessor {
             byte[] clientResponse = parseClientResponse(session, active, suppliedData);
             return handleSaslStep(session, onResponse(session, active.exchange(), clientResponse));
         } catch (NotEnoughDataException e) {
-            // Keep both the channel cumulation and the active exchange until the complete literal arrives.
             throw e;
         } catch (SyntaxException e) {
             closeAndReset(session);

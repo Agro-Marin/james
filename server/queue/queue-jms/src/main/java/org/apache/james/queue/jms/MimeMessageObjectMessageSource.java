@@ -72,7 +72,6 @@ public class MimeMessageObjectMessageSource implements MimeMessageSource, Dispos
         try {
             in.close();
         } catch (IOException e) {
-            //ignore exception during close
         }
         LifecycleUtil.dispose(in);
 

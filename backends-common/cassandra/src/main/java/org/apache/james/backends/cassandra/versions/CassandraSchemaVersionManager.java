@@ -72,7 +72,6 @@ public class CassandraSchemaVersionManager {
 
     public Mono<Boolean> isBefore(SchemaVersion minimum) {
         if (initialSchemaVersion.isBefore(minimum)) {
-            // If we started with a legacy james then maybe schema version had been updated since then
             return computeVersion()
                 .map(computedVersion -> computedVersion.isBefore(minimum));
         }

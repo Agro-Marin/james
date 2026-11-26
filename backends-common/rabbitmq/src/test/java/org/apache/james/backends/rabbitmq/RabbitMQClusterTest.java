@@ -189,14 +189,11 @@ class RabbitMQClusterTest {
 
         @Test
         void connectionShouldBeRecoveredWhenConnectedNodeIsDown(DockerRabbitMQCluster cluster) throws Exception {
-            // find the connected node and shutdown the node
             DockerRabbitMQ connectedNode = getConnectedNode(cluster, resilientChannel);
             connectedNode.stop();
 
-            // give sometime to the connection recovered
             Thread.sleep(100L);
 
-            // make sure the connection can be recovered (to other nodes)
             resilientChannel.exchangeDeclare(EXCHANGE_NAME, DIRECT_EXCHANGE, DURABLE);
             resilientChannel.queueDeclare(QUEUE, DURABLE, !EXCLUSIVE, !AUTO_DELETE, ImmutableMap.of()).getQueue();
             resilientChannel.queueBind(QUEUE, EXCHANGE_NAME, ROUTING_KEY);
@@ -341,7 +338,6 @@ class RabbitMQClusterTest {
         try {
             closeable.close();
         } catch (Exception e) {
-            //ignore error
         }
     }
 

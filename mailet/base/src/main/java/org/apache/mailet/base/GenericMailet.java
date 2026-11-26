@@ -99,9 +99,6 @@ public abstract class GenericMailet implements Mailet, MailetConfig {
         return Optional.of(value);
     }
 
-    /**
-     * Gets a boolean valued init parameter that matches 'false', 'no', 'true' or 'yes' string values.
-     */
     public boolean getBooleanParameter(String value, boolean defaultValue) {
         if (defaultValue) {
             return !isFalseOrNo(value);
@@ -239,7 +236,6 @@ public abstract class GenericMailet implements Mailet, MailetConfig {
      *          if an exception occurs that interrupts the mailet's normal operation
      */
     public void init() throws MessagingException {
-        //Do nothing... can be overridden
     }
 
     /**

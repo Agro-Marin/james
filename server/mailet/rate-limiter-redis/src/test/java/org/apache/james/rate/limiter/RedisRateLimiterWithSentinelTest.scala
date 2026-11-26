@@ -73,18 +73,13 @@ class RedisRateLimiterWithSentinelTest {
 
   @Test
   def rateLimitShouldWorkNormallyAfterFailoverComplete(redisClusterContainer: RedisSentinelCluster): Unit = {
-    // Before failover, the rate limit should be working normally
     assertThat(SMono(rateLimiter.rateLimit(TestKey("key" + UUID.randomUUID().toString), 5)).block())
       .isEqualTo(RateExceeded)
 
-    // Pause first sentinel node
     redisClusterContainer.redisSentinelContainerList().pauseFirstNode()
-    // Give stop redis-master node
     redisClusterContainer.redisMasterReplicaContainerList.pauseMasterNode()
-    // Sleep for a while to let sentinel detect the failover. Here is 5 seconds
     Thread.sleep(5000)
 
-    // After failover, the rate limit should be working normally
     Awaitility.await()
       .pollInterval(2, TimeUnit.SECONDS)
       .atMost(100, TimeUnit.SECONDS)

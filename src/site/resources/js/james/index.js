@@ -19,7 +19,6 @@
 
 function initIndexPage() {
       
-//    $('#james-logo-slideshow').galleria();
 
     $('#tabs').tabs();
 
@@ -30,15 +29,6 @@ function initIndexPage() {
     $('#james-logo-0-preview').click(function() {
       switchLogo('images/james-project-logo.gif');
     });
-/*    
-     // This should work, but it does not...
-     // So we explicitelly repeat ourself...
-     for (var i=0; i < 9; i++) {
-      $('#james-logo-' + i + '-preview').click(function() {
-        switchLogo('logo-call/james-logo-'+ i + '.png');
-      });
-    }
-*/  
     $('#james-logo-1-preview').click(function() {
         switchLogo('logo-call/james-logo-1.png');
     });

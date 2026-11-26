@@ -93,7 +93,7 @@ public class JPAMail {
 
     @Basic(optional = false)
     @Column(name = "RECIPIENTS", nullable = false)
-    private String recipients; // CRLF delimited
+    private String recipients;
 
     @Basic(optional = false)
     @Column(name = "REMOTE_HOST", nullable = false, length = 255)
@@ -115,7 +115,7 @@ public class JPAMail {
     @Basic(optional = false, fetch = FetchType.LAZY)
     @Column(name = "MESSAGE_BODY", nullable = false, length = 1048576000)
     @Lob
-    private byte[] messageBody; // TODO: support streaming body where possible (see e.g. JPAStreamingMailboxMessage)
+    private byte[] messageBody;
 
     @Basic(optional = true)
     @Column(name = "MESSAGE_ATTRIBUTES", nullable = true, length = 10485760)

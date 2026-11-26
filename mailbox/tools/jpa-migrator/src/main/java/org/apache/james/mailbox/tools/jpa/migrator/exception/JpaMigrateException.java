@@ -18,15 +18,8 @@
  ****************************************************************/
 package org.apache.james.mailbox.tools.jpa.migrator.exception;
 
-/**
- * Exception to be thrown when a problem occurs in the migration process.
- *
- */
 public class JpaMigrateException extends Exception {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = 1L;
 
     public JpaMigrateException() {

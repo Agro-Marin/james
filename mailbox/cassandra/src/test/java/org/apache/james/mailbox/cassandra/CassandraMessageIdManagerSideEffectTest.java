@@ -56,7 +56,6 @@ class CassandraMessageIdManagerSideEffectTest extends AbstractMessageIdManagerSi
 
     @Test
     void setInMailboxesShouldLimitMailboxReads(CassandraCluster cassandra) throws Exception {
-        // Ensure the right schema version
         CassandraSchemaVersionDAO schemaVersionDAO = new CassandraSchemaVersionDAO(cassandra.getConf());
         schemaVersionDAO.truncateVersion().block();
         schemaVersionDAO.updateVersion(new SchemaVersion(12)).block();
@@ -71,7 +70,7 @@ class CassandraMessageIdManagerSideEffectTest extends AbstractMessageIdManagerSi
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(statementRecorder.listExecutedStatements(
                 StatementRecorder.Selector.preparedStatement("SELECT id,mailboxbase,uidvalidity,name FROM mailbox WHERE id=:id")))
-                .hasSize(3); // an extra read is still performed
+                .hasSize(3);
             softly.assertThat(statementRecorder.listExecutedStatements(
                 StatementRecorder.Selector.preparedStatement("SELECT * FROM aclv2 WHERE id=:id")))
                 .hasSize(2);

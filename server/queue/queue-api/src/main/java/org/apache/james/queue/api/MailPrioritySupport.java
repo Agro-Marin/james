@@ -22,28 +22,16 @@ import org.apache.mailet.Attribute;
 import org.apache.mailet.AttributeName;
 import org.apache.mailet.AttributeValue;
 
-/**
- * Supports Mail Priority handling
- */
 public interface MailPrioritySupport {
 
-    /**
-     * Attribute name for support if priority. If the attribute is set and
-     * priority handling is enabled it will take care of move the Mails with
-     * higher priority to the head of the queue (so the mails are faster
-     * handled).
-     */
     AttributeName MAIL_PRIORITY = AttributeName.of("MAIL_PRIORITY");
 
-    /** Handle mail with the lowest priority */
     int LOW_PRIORITY = -9;
     Attribute LOW_PRIORITY_ATTRIBUTE = new Attribute(MAIL_PRIORITY, AttributeValue.of(LOW_PRIORITY));
 
-    /** Handle mail with normal priority (this is the default) */
     int NORMAL_PRIORITY = 0;
     Attribute NORMAL_PRIORITY_ATTRIBUTE = new Attribute(MAIL_PRIORITY, AttributeValue.of(NORMAL_PRIORITY));
 
-    /** Handle mail with the highest priority */
     int HIGH_PRIORITY = 9;
     Attribute HIGH_PRIORITY_ATTRIBUTE = new Attribute(MAIL_PRIORITY, AttributeValue.of(HIGH_PRIORITY));
 }

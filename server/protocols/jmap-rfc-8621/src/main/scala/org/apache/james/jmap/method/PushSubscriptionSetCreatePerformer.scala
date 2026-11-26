@@ -112,7 +112,6 @@ class PushSubscriptionSetCreateProcessor @Inject()(webPushClient: WebPushClient)
       .map(clearPayload => keys.map(keysValue => keysValue.encrypt(clearPayload)).getOrElse(clearPayload))
       .flatMap(payload => SMono.fromPublisher(webPushClient.push(pushSubscriptionServerURL, PushRequest(
         ttl = PushTTL.ONE_WEEK,
-        // Without it the client cannot tell that the payload is encrypted, nor read it
         contentCoding = keys.map(_ => Aes128gcm),
         payload = payload))))
 }

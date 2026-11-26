@@ -143,19 +143,11 @@ public class ProtocolSessionImpl implements ProtocolSession {
         return sessionState;
     }
 
-    /**
-     * This implementation just returns <code>null</code>. Sub-classes should
-     * overwrite this if needed
-     */
     @Override
     public Response newLineTooLongResponse() {
         return null;
     }
 
-    /**
-     * This implementation just returns <code>null</code>. Sub-classes should
-     * overwrite this if needed
-     */
     @Override
     public Response newFatalErrorResponse() {
         return null;
@@ -166,10 +158,6 @@ public class ProtocolSessionImpl implements ProtocolSession {
         return null;
     }
 
-    /**
-     * This implementation just clears the sessions state. Sub-classes should
-     * overwrite this if needed
-     */
     @Override
     public void resetState() {
         sessionState.clear();
@@ -212,17 +200,11 @@ public class ProtocolSessionImpl implements ProtocolSession {
         }
     }
 
-    /**
-     * Returns a Charset for US-ASCII
-     */
     @Override
     public Charset getCharset() {
         return US_ASCII;
     }
 
-    /**
-     * Returns "\r\n";
-     */
     @Override
     public String getLineDelimiter() {
         return DELIMITER;

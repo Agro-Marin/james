@@ -38,14 +38,6 @@ import com.google.common.collect.ImmutableList;
 
 import reactor.core.publisher.Mono;
 
-/**
- * This matcher that checks if a mail sender is permitted based on their status in the DropList.
- *
- * <p>Implements the match method to check if the sender of the incoming mail is not listed in the DropList.
- * If the sender is not found in the DropList, the matcher will return all recipients of the mail for which the sender is allowed.</p>
- * </p>Note:</p>
- * managing DropLists can be accomplished through <a href="http://james.apache.org/server/manage-webadmin.html">WebAdmin</a>.
- **/
 public class IsInDropList extends GenericMatcher {
 
     private final DropList dropList;

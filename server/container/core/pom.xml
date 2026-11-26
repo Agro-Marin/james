@@ -44,7 +44,6 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <!-- RFC2822Headers constants imported from mailet-base (undetected by bytecode analyzers because constants are inlined) -->
             <groupId>${james.groupId}</groupId>
             <artifactId>apache-mailet-base</artifactId>
         </dependency>

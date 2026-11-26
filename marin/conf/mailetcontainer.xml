@@ -19,7 +19,6 @@
   under the License.
  -->
 
-<!-- Read https://james.apache.org/server/config-mailetcontainer.html for further details -->
 
 <mailetcontainer enableJmx="true">
 
@@ -90,7 +89,6 @@
             <mailet match="All" class="RecipientRewriteTable">
                 <errorProcessor>rrt-error</errorProcessor>
             </mailet>
-            <!-- What Rspamd rejects never got here (RspamdSMTPHook); what it only marks goes to the Spam folder. -->
             <mailet match="inbound-to-mailbox" class="org.apache.james.rspamd.RspamdScanner">
                 <onMailetException>ignore</onMailetException>
             </mailet>

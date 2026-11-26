@@ -37,7 +37,6 @@ object VapidTestFixture {
   val CLOCK: Clock = Clock.fixed(NOW, ZoneOffset.UTC)
 
   val KEY_PAIR: KeyPair = generateKeyPair()
-  // As push libraries and browsers handle them: the uncompressed point, and the private value, base64url encoded
   val PUBLIC_KEY: String = encodePublicKey(KEY_PAIR)
   val PRIVATE_KEY: String = encodePrivateKey(KEY_PAIR)
   val SUBJECT: String = "mailto:postmaster@example.com"
@@ -74,9 +73,6 @@ object VapidTestFixture {
   val SIGNING_PUSH_CLIENT: DefaultWebPushClient = pushClient(Some(CONFIGURATION))
   val UNSIGNED_PUSH_CLIENT: DefaultWebPushClient = pushClient(None)
 
-  /**
-   * The claims of the token as the push service reads them: its JSON payload.
-   */
   def payload(authorization: String, at: Instant = NOW): String = {
     parse(authorization, at = at)
     val token: String = authorization.stripPrefix("vapid t=").takeWhile(_ != ',')
@@ -85,9 +81,6 @@ object VapidTestFixture {
 
   def subject(authorization: String): String = parse(authorization).getPayload.getSubject
 
-  /**
-   * The token of a `vapid t=<token>, k=<key>` header, verified with the public key of the fixture at the time of the fixture.
-   */
   def parse(authorization: String, keyPair: KeyPair = KEY_PAIR, at: Instant = NOW): Jws[Claims] = {
     val token: String = authorization.stripPrefix("vapid t=").takeWhile(_ != ',')
     Jwts.parser()

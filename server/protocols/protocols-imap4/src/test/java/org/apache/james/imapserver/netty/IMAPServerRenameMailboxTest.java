@@ -72,12 +72,10 @@ class IMAPServerRenameMailboxTest extends AbstractIMAPServerTest {
 
     @Test
     void renameShouldFailWhenInsufficientRightsOnSharedMailbox() throws Exception {
-        // Create a mailbox for another user
         memoryIntegrationResources.getMailboxManager()
             .createMailbox(MailboxPath.forUser(USER2, "sharedMailbox.child1"),
                 memoryIntegrationResources.getMailboxManager().createSystemSession(USER2));
 
-        // Ensure the current user does not have the "delete mailbox" right on the shared mailbox
         memoryIntegrationResources.getMailboxManager()
             .applyRightsCommand(MailboxPath.forUser(USER2, "sharedMailbox"),
                 MailboxACL.command()
@@ -97,12 +95,10 @@ class IMAPServerRenameMailboxTest extends AbstractIMAPServerTest {
                     .asAddition(),
                 memoryIntegrationResources.getMailboxManager().createSystemSession(USER2));
 
-        // Connect and attempt to rename the shared mailbox
         testIMAPClient.connect("127.0.0.1", port)
             .login(USER.asString(), USER_PASS);
         String response = testIMAPClient.sendCommand("RENAME #user.bobo.sharedMailbox.child1 #user.bobo.sharedMailbox.newChild");
 
-        // Assert that the operation fails due to insufficient rights
         assertThat(response).contains("NO RENAME failed. Insufficient rights.");
     }
 }

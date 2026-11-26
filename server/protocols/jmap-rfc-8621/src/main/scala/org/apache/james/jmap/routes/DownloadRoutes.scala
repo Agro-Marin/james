@@ -423,7 +423,6 @@ class DownloadRoutes @Inject()(@Named(InjectionKeys.RFC_8621) val authenticator:
     val name = Name.normalize(rawName)
     if (CharMatcher.ascii.matchesAllOf(name)) {
       Try(resp.header("Content-Disposition", "attachment; filename=\"" + name + "\""))
-        // Can fail if the file name contains valid ascii character that are invalid in a contentDisposition header
         .getOrElse(resp.header("Content-Disposition", encodedFileName(name)))
     } else {
       resp.header("Content-Disposition", encodedFileName(name))
@@ -444,7 +443,6 @@ class DownloadRoutes @Inject()(@Named(InjectionKeys.RFC_8621) val authenticator:
 
   private def respondDetails(httpServerResponse: HttpServerResponse, details: ProblemDetails): SMono[Unit] =
     if (httpServerResponse.hasSentHeaders) {
-      // Download after sending headers. It is impossible to rewrite the status (and fails msking the error). Swallow error to avoid log noise.
       SMono.empty
     } else {
       SMono.fromCallable(() => ResponseSerializer.serialize(details))

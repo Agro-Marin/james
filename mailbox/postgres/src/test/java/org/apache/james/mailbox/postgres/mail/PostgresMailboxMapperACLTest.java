@@ -44,9 +44,6 @@ class PostgresMailboxMapperACLTest extends MailboxMapperACLTest {
 
     @Test
     void findNonPersonalMailboxesShouldSupportUsernamesContainingSingleQuote() {
-        // findMailboxesByUsername used to inline the username into the SQL text. A username
-        // containing a single quote then broke the query (SQL injection / syntax error). The
-        // username is now a bind parameter, so such usernames must be handled correctly.
         Username trickyUser = Username.of("o'brien@domain.tld");
         MailboxACL.EntryKey key = MailboxACL.EntryKey.createUserEntryKey(trickyUser);
         MailboxACL.Rfc4314Rights rights = new MailboxACL.Rfc4314Rights(MailboxACL.Right.Lookup);

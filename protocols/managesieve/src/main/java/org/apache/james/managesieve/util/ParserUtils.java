@@ -31,28 +31,13 @@ public class ParserUtils {
     private static final char QUOTE = '"';
     private static final char ESCAPE = '\\';
 
-    /**
-     * States of the automaton splitting a ManageSieve command line into its arguments.
-     */
     private enum SplitState {
-        /** Between two arguments: white spaces are the only thing expected here. */
         BETWEEN_ARGUMENTS,
-        /** Within an argument that is not enclosed in quotes: the next white space ends it. */
         WITHIN_ATOM,
-        /** Within an argument enclosed in quotes: white spaces belong to it, only the closing quote ends it. */
         WITHIN_QUOTES,
-        /** Right after a backslash within quotes: the next character is taken literally, be it a quote or a backslash. */
         AFTER_ESCAPE
     }
 
-    /**
-     * Splits a ManageSieve command line into its arguments.
-     *
-     * Contrary to a plain whitespace split, the quoted-string syntax of RFC 5804 section 4 is honoured: an argument
-     * enclosed in double quotes may contain spaces, and both '"' and '\' can be escaped with a leading '\'.
-     *
-     * Returned arguments are unquoted.
-     */
     public static List<String> splitArguments(String line) throws ArgumentException {
         ImmutableList.Builder<String> arguments = ImmutableList.builder();
         StringBuilder pending = new StringBuilder();
@@ -113,10 +98,6 @@ public class ParserUtils {
         return value;
     }
 
-    /**
-     * Renders a value as a ManageSieve quoted string, escaping the QUOTED-SPECIALS of RFC 5804 section 4 so that
-     * user supplied data can safely be echoed back within a response.
-     */
     public static String quote(String value) {
         return QUOTE + value
             .replace(String.valueOf(ESCAPE), "\\\\")

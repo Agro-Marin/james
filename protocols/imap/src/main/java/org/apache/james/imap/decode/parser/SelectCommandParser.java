@@ -29,9 +29,6 @@ import org.apache.james.imap.message.request.AbstractMailboxSelectionRequest;
 import org.apache.james.imap.message.request.AbstractMailboxSelectionRequest.ClientSpecifiedUidValidity;
 import org.apache.james.imap.message.request.SelectRequest;
 
-/**
- * Parse SELECT commands
- */
 public class SelectCommandParser extends AbstractSelectionCommandParser {
 
     @Inject

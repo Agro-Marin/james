@@ -23,9 +23,6 @@ import jakarta.mail.MessagingException;
 
 import org.apache.mailet.Mail;
 
-/**
- * Experimental interface.
- */
 public interface Poster {
     
     /**

@@ -31,10 +31,6 @@ import org.reactivestreams.Publisher;
 import reactor.core.publisher.Flux;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * IMAP needs to know the size of the content before it starts to write it out.
- * This interface allows direct writing whilst exposing total size.
- */
 public interface Content {
     int BUFFER_SIZE = 16384;
 

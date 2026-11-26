@@ -26,9 +26,6 @@ import org.apache.james.protocols.smtp.SMTPResponse;
 import org.apache.james.protocols.smtp.SMTPRetCode;
 import org.apache.james.protocols.smtp.SMTPSession;
 
-/**
- * This ConnectHandler print the greeting on connecting
- */
 public class WelcomeMessageHandler implements ConnectHandler<SMTPSession> {
 
     private static final String SERVICE_TYPE = "SMTP";
@@ -39,9 +36,7 @@ public class WelcomeMessageHandler implements ConnectHandler<SMTPSession> {
     }
 
     private SMTPResponse computeGreetings(SMTPSession session, String smtpGreeting) {
-        // if no greeting was configured use a default
         if (smtpGreeting == null) {
-            // Initially greet the connector
             return new SMTPResponse(SMTPRetCode.SERVICE_READY,
                 new StringBuilder(256)
                     .append(session.getConfiguration().getHelloName())

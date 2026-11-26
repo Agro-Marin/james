@@ -19,9 +19,6 @@
 
 package org.apache.james.dnsservice.api;
 
-/**
- * JMX MBean to manage the DNSService
- */
 public interface DNSServiceMBean {
 
     /**
@@ -45,8 +42,5 @@ public interface DNSServiceMBean {
      */
     int getCurrentCacheSize();
 
-    /**
-     * Clear the cache of the service
-     */
     void clearCache();
 }

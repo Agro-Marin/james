@@ -29,10 +29,6 @@ import org.apache.james.core.MailAddress;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * Checks if a mail is smime encrypted.
- * 
- */
 public class IsSMIMEEncrypted extends GenericMatcher {
 
     @Override

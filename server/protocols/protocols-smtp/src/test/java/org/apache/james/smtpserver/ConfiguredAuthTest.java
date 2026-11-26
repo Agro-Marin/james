@@ -101,7 +101,6 @@ class ConfiguredAuthTest {
 
         smtpProtocol.quit();
 
-        // mail was propagated by SMTPServer
         assertThat(smtpServerTestSystem.queue.getLastMail().getAttribute(AttributeName.of("technicaluser")))
             .isPresent();
     }

@@ -24,10 +24,6 @@ import java.io.Serializable;
 import org.apache.james.core.Username;
 import org.apache.james.user.api.model.User;
 
-/**
- * Implementation of User Interface. Instances of this class do not allow the
- * the user name to be reset.
- */
 public class DefaultUser implements User, Serializable {
 
     private static final long serialVersionUID = 5178048915868531270L;

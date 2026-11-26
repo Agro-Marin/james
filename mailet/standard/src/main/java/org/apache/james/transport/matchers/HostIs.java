@@ -27,9 +27,6 @@ import org.apache.james.core.Domain;
 import org.apache.james.core.MailAddress;
 import org.apache.mailet.base.GenericRecipientMatcher;
 
-/**
- * Matches mail to given hosts.
- */
 public class HostIs extends GenericRecipientMatcher {
 
     private Collection<Domain> hosts;

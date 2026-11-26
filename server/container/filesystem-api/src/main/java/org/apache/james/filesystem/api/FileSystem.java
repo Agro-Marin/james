@@ -33,29 +33,14 @@ import java.nio.file.Path;
  */
 public interface FileSystem {
 
-    /**
-     * Prefix for loading of a filesystem based on the current directory
-     */
     String FILE_PROTOCOL = "file://";
 
-    /**
-     * Prefix for loading of a filesystem using the absolute path
-     */
     String FILE_PROTOCOL_ABSOLUTE = "file:///";
 
-    /**
-     * Prefix for loading of the config directory
-     */
     String FILE_PROTOCOL_AND_CONF = "file://conf/";
 
-    /**
-     * Prefix for loading of the var directory
-     */
     String FILE_PROTOCOL_AND_VAR = "file://var/";
 
-    /**
-     * Prefix for loading of the classpath
-     */
     String CLASSPATH_PROTOCOL = "classpath:";
 
     /**
@@ -82,9 +67,6 @@ public interface FileSystem {
      */
     File getFile(String fileURL) throws FileNotFoundException;
 
-    /**
-     * Similar to getFile but enforces the file to be within baseDir
-     */
     default File getFileWithinBaseDir(String fileURL) throws FileNotFoundException, IOException {
         Path path = getFile(fileURL).toPath().normalize();
         if (path.startsWith(getBasedir().toPath().normalize())) {
@@ -93,9 +75,6 @@ public interface FileSystem {
         throw new IOException(fileURL + " -> " + path.toFile().getCanonicalPath() + " jail break outside of " + getBasedir().getCanonicalPath());
     }
 
-    /**
-     * Return the base folder used by the application
-     */
     File getBasedir() throws FileNotFoundException;
 
 }

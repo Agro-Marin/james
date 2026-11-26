@@ -63,19 +63,8 @@ import reactor.core.scheduler.Schedulers;
 import reactor.util.function.Tuple2;
 
 public interface MessageStorer {
-    /**
-     * If supported by the underlying implementation, this method will parse the messageContent to retrieve associated
-     * attachments and will store them.
-     * <p>
-     * Otherwize an empty optional will be returned on the right side of the pair.
-     */
     Mono<Pair<MessageMetaData, Optional<List<MessageAttachmentMetadata>>>> appendMessageToStore(Mailbox mailbox, Date internalDate, int size, int bodyStartOctet, Content content, Flags flags, Optional<Message> maybeMessage, MailboxSession session, HeaderImpl headers) throws MailboxException;
 
-    /**
-     * MessageStorer parsing, storing and returning AttachmentMetadata
-     * <p>
-     * To be used with implementation that supports attachment content storage
-     */
     class WithAttachment implements MessageStorer {
         private static final Logger LOGGER = LoggerFactory.getLogger(WithAttachment.class);
 
@@ -172,11 +161,6 @@ public interface MessageStorer {
         }
     }
 
-    /**
-     * MessageStorer that does not parse, store, nor return Attachment metadata
-     * <p>
-     * To be used when the underlying implementation does not support attachment storage.
-     */
     class WithoutAttachment implements MessageStorer {
         private final MailboxSessionMapperFactory mapperFactory;
         private final MessageId.Factory messageIdFactory;

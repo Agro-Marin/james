@@ -126,13 +126,6 @@ public class CassandraMailRepository implements MailRepository {
             .orElse(null);
     }
 
-    /**
-     * Reads the content of a mail, auto-healing the keys that are no longer backed by any content.
-     *
-     * Such 'lonely' keys can be encountered when a key deletion gets resurrected - the keys table relies on a
-     * zero gc_grace_seconds in order not to accumulate tombstones. Leaving them behind would make the repository
-     * report mails that can not be read anymore.
-     */
     private Mono<MailDTO> readMail(MailKey key) {
         return mailDAO.read(url, key)
             .handle(publishIfPresent())

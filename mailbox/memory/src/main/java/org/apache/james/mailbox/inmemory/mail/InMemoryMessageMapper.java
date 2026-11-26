@@ -75,7 +75,6 @@ public class InMemoryMessageMapper extends AbstractMessageMapper {
         return mailboxByUid.computeIfAbsent(id, any -> new ConcurrentHashMap<>(INITIAL_SIZE));
     }
 
-    // Taking the UID and storing under the mailbox's lock makes concurrent adds visible in UID order.
     @Override
     public MessageMetaData add(Mailbox mailbox, MailboxMessage message) throws MailboxException {
         synchronized (getMembershipByUidForMailbox(mailbox)) {
@@ -90,7 +89,6 @@ public class InMemoryMessageMapper extends AbstractMessageMapper {
         }
     }
 
-    // Finding and clearing the recent messages under the mailbox's lock: two resets at once must not both claim one.
     @Override
     public List<UpdatedFlags> resetRecent(Mailbox mailbox) throws MailboxException {
         synchronized (getMembershipByUidForMailbox(mailbox)) {
@@ -151,7 +149,6 @@ public class InMemoryMessageMapper extends AbstractMessageMapper {
     public Iterator<MailboxMessage> findInMailbox(Mailbox mailbox, MessageRange set, FetchType ftype, int max) {
         Map<MessageUid, MailboxMessage> membershipByUid = getMembershipByUidForMailbox(mailbox);
         List<MailboxMessage> results;
-        // Iterating while adds go on can pass a UID's empty slot and still reach a higher one added after it.
         synchronized (membershipByUid) {
             results = new ArrayList<>(membershipByUid.values());
         }
@@ -228,7 +225,6 @@ public class InMemoryMessageMapper extends AbstractMessageMapper {
         message.setModSeq(modSeq);
         Flags flags = original.createFlags();
 
-        // Mark message as recent as it is a copy
         flags.add(Flag.RECENT);
         message.setFlags(flags);
         return save(mailbox, message);

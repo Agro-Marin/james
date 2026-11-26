@@ -121,7 +121,6 @@ public class GroupsRoutes implements Routes {
         try {
             recipientRewriteTable.addGroupMapping(source, userAddress.asString());
         } catch (MappingAlreadyExistsException e) {
-            // do nothing
         } catch (MappingConflictException | LoopDetectedException e) {
             throw ErrorResponder.builder()
                 .statusCode(HttpStatus.CONFLICT_409)

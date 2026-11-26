@@ -32,29 +32,18 @@ import org.apache.james.imap.decode.base.AbstractImapCommandParser;
 
 import com.google.common.collect.ImmutableMap;
 
-/**
- * A factory for ImapCommand instances, provided based on the command name.
- * Command instances are created on demand, when first accessed.
- */
 public class ImapParserFactory implements ImapCommandParserFactory {
     private final Map<String, ImapCommandParser> imapCommands;
 
     public ImapParserFactory(StatusResponseFactory statusResponseFactory) {
         Stream<AbstractImapCommandParser> parsers = Stream.of(
-            // Commands valid in any state
-            // CAPABILITY, NOOP, and LOGOUT
             new CapabilityCommandParser(statusResponseFactory),
             new NoopCommandParser(statusResponseFactory),
             new LogoutCommandParser(statusResponseFactory),
 
-            // Commands valid in NON_AUTHENTICATED state.
-            // AUTHENTICATE and LOGIN
             new AuthenticateCommandParser(statusResponseFactory),
             new LoginCommandParser(statusResponseFactory),
 
-            // Commands valid in AUTHENTICATED or SELECTED state.
-            // RFC2060: SELECT, EXAMINE, CREATE, DELETE, RENAME, SUBSCRIBE,
-            // UNSUBSCRIBE, LIST, LSUB, STATUS, and APPEND
             new SelectCommandParser(statusResponseFactory),
             new ExamineCommandParser(statusResponseFactory),
             new ReplaceCommandParser(statusResponseFactory, Clock.systemDefaultZone()),
@@ -69,18 +58,14 @@ public class ImapParserFactory implements ImapCommandParserFactory {
             new StatusCommandParser(statusResponseFactory),
             new AppendCommandParser(statusResponseFactory, Clock.systemDefaultZone()),
 
-            // RFC2342 NAMESPACE
             new NamespaceCommandParser(statusResponseFactory),
 
-            // RFC4314 GETACL, SETACL, DELETEACL, LISTRIGHTS, MYRIGHTS
             new GetACLCommandParser(statusResponseFactory),
             new SetACLCommandParser(statusResponseFactory),
             new DeleteACLCommandParser(statusResponseFactory),
             new ListRightsCommandParser(statusResponseFactory),
             new MyRightsCommandParser(statusResponseFactory),
 
-            // Commands only valid in SELECTED state.
-            // CHECK, CLOSE, EXPUNGE, SEARCH, FETCH, STORE, COPY, UID and IDLE
             new CheckCommandParser(statusResponseFactory),
             new CloseCommandParser(statusResponseFactory),
             new ExpungeCommandParser(statusResponseFactory),
@@ -94,22 +79,16 @@ public class ImapParserFactory implements ImapCommandParserFactory {
             new IDCommandParser(statusResponseFactory),
             new StartTLSCommandParser(statusResponseFactory),
 
-            // RFC3691
             new UnselectCommandParser(statusResponseFactory),
 
-            // RFC4978
             new CompressCommandParser(statusResponseFactory),
 
             new EnableCommandParser(statusResponseFactory),
 
-            // RFC2087
-            // GETQUOTAROOT, GETQUOTA, SETQUOTA
             new GetQuotaRootCommandParser(statusResponseFactory),
             new GetQuotaCommandParser(statusResponseFactory),
             new SetQuotaCommandParser(statusResponseFactory),
 
-            //RFC5464
-            //SETMETADATA, GETMETADATA
             new SetAnnotationCommandParser(statusResponseFactory),
             new GetMetadataCommandParser(statusResponseFactory));
 

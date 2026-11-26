@@ -29,10 +29,6 @@ import org.apache.james.mailbox.exception.MailboxException;
 import org.apache.james.user.api.UsersRepository;
 import org.apache.james.user.api.UsersRepositoryException;
 
-/**
- * Authenticator which use an UsersRepository to check if the user and password
- * match
- */
 public class UserRepositoryAuthenticator implements Authenticator {
 
     private final UsersRepository repos;

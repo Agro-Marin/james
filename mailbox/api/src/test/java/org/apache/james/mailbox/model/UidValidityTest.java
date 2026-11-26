@@ -105,7 +105,6 @@ class UidValidityTest {
             .doesNotThrowAnyException();
     }
 
-    // Sampling test
     @RepeatedTest(10000)
     void randomShouldGenerateValidValues() {
         assertThatCode(UidValidity::generate)

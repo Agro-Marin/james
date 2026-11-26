@@ -44,9 +44,6 @@ import org.apache.mailet.base.GenericMatcher;
  */
 public class SMTPAuthUserIs extends GenericMatcher {
     
-    /**
-     * The mail attribute holding the SMTP AUTH user name, if any.
-     */
     private Collection<String> users;
 
     @Override

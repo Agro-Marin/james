@@ -31,10 +31,6 @@ import org.apache.mailet.base.GenericMailet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Debugging purpose Mailet.  Sends the message to System.err
- *
- */
 public class DumpSystemErr extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(DumpSystemErr.class);
 

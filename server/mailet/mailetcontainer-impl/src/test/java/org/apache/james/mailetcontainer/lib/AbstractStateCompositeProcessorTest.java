@@ -46,7 +46,6 @@ public abstract class AbstractStateCompositeProcessorTest {
                 return new MockMailProcessor("") {
                     @Override
                     public void service(Mail mail) {
-                        // check if the right processor wasAbstractStateMailetProcessorTest selected depending on the state
                         assertThat(mail.getState()).isEqualTo(state);
                         super.service(mail);
                     }
@@ -85,7 +84,6 @@ public abstract class AbstractStateCompositeProcessorTest {
 
         fail("ghost processor should not be allowed");
     } catch (ConfigurationException e) {
-        // expected
     } finally {
         if (processor != null) {
         processor.dispose();
@@ -101,7 +99,6 @@ public abstract class AbstractStateCompositeProcessorTest {
         processor = createProcessor(createConfig(Arrays.asList("test", "error")));
         fail("root processor is needed");
     } catch (ConfigurationException e) {
-        // expected
     } finally {
         if (processor != null) {
         processor.dispose();
@@ -116,7 +113,6 @@ public abstract class AbstractStateCompositeProcessorTest {
         processor = createProcessor(createConfig(Arrays.asList("test", "root")));
         fail("error processor is needed");
     } catch (ConfigurationException e) {
-        // expected
     } finally {
         if (processor != null) {
         processor.dispose();

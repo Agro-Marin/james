@@ -53,7 +53,6 @@ class RabbitMQWorkQueuePersistenceTest {
         worker = spy(new ImmediateWorker());
         serializer = JsonTaskSerializer.of(TestTaskDTOModules.COMPLETED_TASK_MODULE, TestTaskDTOModules.MEMORY_REFERENCE_TASK_MODULE.apply(new MemoryReferenceTaskStore()));
         testee = new RabbitMQWorkQueue(worker, rabbitMQExtension.getSender(), rabbitMQExtension.getReceiverProvider(), serializer, RabbitMQWorkQueueConfiguration$.MODULE$.enabled(), CancelRequestQueueName.generate(), rabbitMQExtension.getRabbitMQ().getConfiguration());
-        //declare the queue but do not start consuming from it
         testee.declareQueue();
     }
 
@@ -62,12 +61,6 @@ class RabbitMQWorkQueuePersistenceTest {
         testee.close();
     }
 
-    /**
-     * submit on a workqueue which do not consume
-     * restart rabbit
-     * start a workqueue which consume messages
-     * verify that the message is treated
-     */
     @Test
     void submittedMessageShouldSurviveRabbitMQRestart() throws Exception {
         Task task = new MemoryReferenceTask(() -> Task.Result.COMPLETED);
@@ -75,7 +68,6 @@ class RabbitMQWorkQueuePersistenceTest {
 
         testee.submit(taskWithId);
 
-        //wait for submit to be effective
         Thread.sleep(500);
         testee.close();
 

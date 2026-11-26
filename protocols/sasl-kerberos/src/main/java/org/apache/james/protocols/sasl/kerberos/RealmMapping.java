@@ -107,7 +107,6 @@ public record RealmMapping(Map<String, Domain> domainByRealm) {
     private Optional<Domain> domain(String realm) {
         if (domainByRealm.isEmpty()) {
             Domain domain = Domain.of(realm);
-            // Case folding is intentional; reject any additional normalization that could collapse distinct realms.
             if (!domain.asString().equals(realm.toLowerCase(Locale.US))) {
                 throw new IllegalArgumentException("Kerberos realm " + realm + " cannot be used as a mail domain without normalization");
             }

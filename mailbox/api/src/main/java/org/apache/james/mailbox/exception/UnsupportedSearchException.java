@@ -20,9 +20,6 @@
 package org.apache.james.mailbox.exception;
 
 
-/**
- * Indicates that the requested search is not supported by this implementation.
- */
 public class UnsupportedSearchException extends MailboxException {
 
     private static final long serialVersionUID = -7442949630563672557L;

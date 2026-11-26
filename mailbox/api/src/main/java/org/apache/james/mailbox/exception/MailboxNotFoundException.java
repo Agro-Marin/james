@@ -22,10 +22,6 @@ package org.apache.james.mailbox.exception;
 import org.apache.james.mailbox.model.MailboxId;
 import org.apache.james.mailbox.model.MailboxPath;
 
-/**
- * Indicates that the failure is caused by a reference to a mailbox which does
- * not exist.
- */
 public class MailboxNotFoundException extends MailboxException {
 
     private static final long serialVersionUID = -8493370806722264915L;

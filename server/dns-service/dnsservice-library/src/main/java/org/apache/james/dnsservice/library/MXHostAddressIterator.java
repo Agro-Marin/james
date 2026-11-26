@@ -38,10 +38,6 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 
-/**
- *
- *
- */
 @SuppressWarnings("deprecation")
 public class MXHostAddressIterator implements Iterator<HostAddress> {
     private static final Logger LOGGER = LoggerFactory.getLogger(MXHostAddressIterator.class);
@@ -79,9 +75,6 @@ public class MXHostAddressIterator implements Iterator<HostAddress> {
                         "smtp://" + addr.getHostAddress() + ":" + hostAndPort.getValue().orElse("25")));
                 }
             } catch (UnknownHostException uhe) {
-                // this should never happen, since we just got
-                // this host from mxHosts, which should have
-                // already done this check.
                 String logBuffer = "Couldn't resolve IP address for discovered host " + hostAndPort.getKey() + ".";
                 LOGGER.error(logBuffer);
             }

@@ -29,12 +29,6 @@ import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * <p>
- * Helper class for managing common JDBC tasks.
- * </p>
- *
- */
 public class JDBCUtil {
     private static final Logger LOGGER = LoggerFactory.getLogger(JDBCUtil.class);
 
@@ -133,7 +127,6 @@ public class JDBCUtil {
                 conn.close();
             }
         } catch (SQLException sqle) {
-            // Log exception and continue
             LOGGER.error("Unexpected exception while closing database connection.", sqle);
         }
     }
@@ -150,7 +143,6 @@ public class JDBCUtil {
                 stmt.close();
             }
         } catch (SQLException sqle) {
-            // Log exception and continue
             LOGGER.error("Unexpected exception while closing database statement.", sqle);
         }
     }
@@ -167,7 +159,6 @@ public class JDBCUtil {
                 aResultSet.close();
             }
         } catch (SQLException sqle) {
-            // Log exception and continue
             LOGGER.error("Unexpected exception while closing database result set.", sqle);
         }
     }

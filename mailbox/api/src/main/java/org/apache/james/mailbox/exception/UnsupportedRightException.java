@@ -22,10 +22,6 @@ package org.apache.james.mailbox.exception;
 
 import org.apache.james.mailbox.model.MailboxACL.Right;
 
-/**
- * Thrown when the current system does not support the given right.
- * 
- */
 public class UnsupportedRightException extends MailboxSecurityException {
 
     private static final char INVALID_RIGHT = 0;

@@ -30,14 +30,6 @@ import org.apache.mailet.base.GenericMatcher;
 
 import com.google.common.base.Objects;
 
-/**
- * Matches mail with a header set by Fetchpop X-fetched-from <br>
- * fetchpop sets X-fetched-by to the "name" of the fetchpop fetch task.<br>
- * This is used to match all mail fetched from a specific pop account.
- * Once the condition is met the header is stripped from the message to prevent looping if the mail is re-inserted into the spool.
- * 
- * $Id$
- */
 
 public class FetchedFrom extends GenericMatcher {
 

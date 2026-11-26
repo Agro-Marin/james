@@ -51,7 +51,6 @@ public abstract class AbstractHeaderComparator implements Comparator<MailboxMess
             }
         } catch (IOException e) {
             LOGGER.warn("Exception encountered, skipping header line", e);
-            // skip the header
         }
         return "";
     }

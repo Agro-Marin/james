@@ -49,9 +49,6 @@ import org.apache.james.smtpserver.JamesWelcomeMessageHandler;
 import org.apache.james.smtpserver.SendMailHandler;
 import org.apache.james.smtpserver.SenderAuthIdentifyVerificationHook;
 
-/**
- * This class copies CoreCmdHandlerLoader adding support for MYNOOP command
- */
 public class MyCmdHandlerLoader implements HandlersPackage {
 
     private static final List<String> commands = List.of(
@@ -81,7 +78,6 @@ public class MyCmdHandlerLoader implements HandlersPackage {
             UnknownCmdHandler.class.getName(),
             CommandHandlerResultLogger.class.getName(),
             HookResultLogger.class.getName(),
-            // Support MYNOOP
             MyNoopCmdHandler.class.getName()
     );
 

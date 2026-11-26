@@ -63,7 +63,6 @@ public class HookResultJMXMonitor implements HookResultHook, ExtensibleHandler, 
     public void wireExtensions(Class<?> interfaceName, List<?> extension) throws WiringException {
         if (interfaceName.equals(Hook.class)) {
 
-            // add stats for all hooks
             for (Object hook : extension) {
                 if (!equals(hook)) {
                     String hookName = hook.getClass().getName();

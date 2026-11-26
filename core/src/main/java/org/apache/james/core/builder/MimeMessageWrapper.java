@@ -36,14 +36,12 @@ public class MimeMessageWrapper extends MimeMessage {
         try {
             return new MimeMessageWrapper(mimeMessage);
         } catch (MessagingException e) {
-            // Copying a mime message fails when the body is empty
-            // Copying manually the headers is the best alternative...
 
             MimeMessageWrapper result = new MimeMessageWrapper();
             ThrowingConsumer<Header> consumer = header -> result.addHeader(header.getName(), header.getValue());
             Collections.list(mimeMessage.getAllHeaders())
                 .forEach(Throwing.consumer(consumer).sneakyThrow());
-            result.setText(""); // Avoid future body reads to fail
+            result.setText("");
             return result;
         }
     }
@@ -56,11 +54,6 @@ public class MimeMessageWrapper extends MimeMessage {
         super(mimeMessage);
     }
 
-    /**
-     * Overrides default javamail behaviour by not altering the Message-ID by
-     * default, see <a href="https://issues.apache.org/jira/browse/JAMES-875">JAMES-875</a> and
-     * <a href="https://issues.apache.org/jira/browse/JAMES-1010">JAMES-1010</a>
-     */
     @Override
     protected void updateMessageID() throws MessagingException {
         if (getMessageID() == null) {

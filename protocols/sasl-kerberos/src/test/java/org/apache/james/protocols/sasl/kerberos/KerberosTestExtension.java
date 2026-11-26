@@ -33,9 +33,6 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 
 import com.google.common.collect.ImmutableMap;
 
-/**
- * Runs an embedded Apache Kerby KDC and provisions principals and keytabs for Kerberos tests.
- */
 public class KerberosTestExtension implements BeforeAllCallback, AfterAllCallback {
     public static final String SERVER_NAME = "localhost";
 

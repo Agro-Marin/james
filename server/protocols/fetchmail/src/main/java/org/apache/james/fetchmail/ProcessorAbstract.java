@@ -30,40 +30,11 @@ import org.apache.james.dnsservice.api.DNSService;
 import org.apache.james.queue.api.MailQueue;
 import org.apache.james.user.api.UsersRepository;
 
-/**
- * <p>
- * Class <code>ProcessorAbstract</code> is an abstract class that provides
- * support for JavaMail processors. Concrete implementations are required to
- * implement the abstract method <code>void process()</code> to process a
- * JavaMail element.
- * </p>
- * 
- * <p>
- * Typically, processors are chained. A Store processor delegates to a Folder
- * processor that delegates to a Message processor.
- * </p>
- * 
- * <p>
- * <code>ProcessorAbstract</code> wraps an Account - see
- * <code>org.apache.james.fetchmail.Account</code> - providing contextual
- * information about the environment for the processor.
- * </p>
- */
 public abstract class ProcessorAbstract {
-    /**
-     * The prefix to place in front of any mail attributes used by this
-     * Processor.
-     */
     private String fieldAttributePrefix;
 
-    /**
-     * The Account for this task
-     */
     private Account fieldAccount;
 
-    /**
-     * Constructor for ProcessorAbstract.
-     */
     private ProcessorAbstract() {
         super();
     }
@@ -94,7 +65,6 @@ public abstract class ProcessorAbstract {
      * @return String
      */
     protected String getDefaultLocalPart() {
-        // TODO Consider making this configurable
         return "FETCHMAIL-SERVICE";
     }
 
@@ -460,9 +430,6 @@ public abstract class ProcessorAbstract {
         return getConfiguration().isRecurse();
     }
 
-    /**
-     * Process the mail elements of the receiver
-     */
     public abstract void process() throws MessagingException;
 
     /**
@@ -526,9 +493,6 @@ public abstract class ProcessorAbstract {
         fieldAttributePrefix = attributePrefix;
     }
 
-    /**
-     * Updates the attributePrefix.
-     */
     protected void updateAttributePrefix() {
         setAttributePrefix(computeAttributePrefix());
     }

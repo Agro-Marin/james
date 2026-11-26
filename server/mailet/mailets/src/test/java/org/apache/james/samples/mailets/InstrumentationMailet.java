@@ -39,10 +39,6 @@ import org.apache.mailet.MailetConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Mailet just prints out the details of a message. Sometimes Useful for
- * debugging.
- */
 public class InstrumentationMailet implements Mailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(InstrumentationMailet.class);
 

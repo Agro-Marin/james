@@ -23,14 +23,6 @@ import jakarta.mail.MessagingException;
 
 import org.apache.mailet.Mail;
 
-/**
- * The <code>service</code> perform all needed work on the Mail object. Whatever
- * remains at the end of the service is considered to need futher processing and
- * will go to the next Mailet if there is one configured or will go to the error
- * processor if not. Setting a Mail state (setState(String)) to Mail.GHOST or
- * cleaning its recipient list has the same meaning that s no more processing is
- * needed.
- */
 public interface MailProcessor {
     /**
      * <p>

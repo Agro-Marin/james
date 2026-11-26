@@ -36,9 +36,6 @@ import org.apache.james.imap.decode.ImapRequestLineReader.StringMatcherCharacter
 import org.apache.james.imap.message.request.StoreRequest;
 import org.apache.james.mailbox.MessageManager;
 
-/**
- * Parse STORE commands
- */
 public class StoreCommandParser extends AbstractUidCommandParser {
 
     private static final String UNCHANGEDSINCE = "UNCHANGEDSINCE";
@@ -54,7 +51,6 @@ public class StoreCommandParser extends AbstractUidCommandParser {
         long unchangedSince = -1;
         char next = request.nextWordChar();
         if (next == '(') {
-            // Seems like we have a CONDSTORE parameter
             request.consume();
 
             request.consumeWord(StringMatcherCharacterValidator.ignoreCase(UNCHANGEDSINCE));
@@ -74,8 +70,6 @@ public class StoreCommandParser extends AbstractUidCommandParser {
     }
 
     private Flags parseFlags(ImapRequestLineReader request) throws DecodingException {
-        // Handle all kind of "store-att-flags"
-        // See IMAP-281
         Flags flags = new Flags();
         if (request.nextWordChar() == '(') {
             flags.add(request.flagList());
@@ -86,7 +80,6 @@ public class StoreCommandParser extends AbstractUidCommandParser {
                 try {
                     request.consumeChar(' ');
                 } catch (DecodingException e) {
-                    // seems like no more flags were found
                     moreFlags = false;
                 }
             }

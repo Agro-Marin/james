@@ -68,7 +68,7 @@ public class ResilientClusterProvider implements Provider<CqlSession> {
         return () -> {
             CqlSession cluster = ClusterFactory.create(configuration, keyspaceConfiguration);
             try {
-                keyspaceExist(cluster, "any"); // plays a sample query to ensure we can contact the cluster
+                keyspaceExist(cluster, "any");
                 return cluster;
             } catch (Exception e) {
                 cluster.close();

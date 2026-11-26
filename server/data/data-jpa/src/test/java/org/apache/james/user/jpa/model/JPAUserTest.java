@@ -27,7 +27,6 @@ class JPAUserTest {
 
     @Test
     void hashPasswordShouldBeNoopWhenNone() {
-        //I doubt the expected result was the author intent
         Assertions.assertThat(JPAUser.hashPassword(RANDOM_PASSWORD, null, "NONE")).isEqualTo("baeMiqu7");
     }
 

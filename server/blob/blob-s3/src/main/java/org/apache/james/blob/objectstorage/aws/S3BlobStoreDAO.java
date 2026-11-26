@@ -365,15 +365,6 @@ public class S3BlobStoreDAO implements BlobStoreDAO {
         return Mono.just(baseBuilder);
     }
 
-    /**
-     * `If-None-Match: *` is the only precondition this DAO ever sets, and it only sets it upon upload when conditional
-     * writes are enabled. A `412 PreconditionFailed` answer to such an upload thus means one thing only: the object is
-     * already stored. As blob ids are content addressed it already holds the very same content, hence the write is a
-     * no-op rather than a failure.
-     *
-     * Both the flag and the error code are part of the check: absent the `If-None-Match` header no precondition can
-     * have failed, and a `412` would then denote something we do not understand, which must be reported.
-     */
     private boolean isAlreadyStored(Throwable throwable) {
         return s3RequestOption.ifNoneMatch()
             && Throwables.getCausalChain(throwable)
@@ -420,8 +411,6 @@ public class S3BlobStoreDAO implements BlobStoreDAO {
                         .onErrorResume(BucketAlreadyOwnedByYouException.class, e -> Mono.empty())
                         .then();
                 } else if (isConditionalRequestConflict(retrySignal.failure())) {
-                    // Completing this hook lets retryWhen retry, as AWS recommends for PutObject 409 responses:
-                    // https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
                     return Mono.empty();
                 } else {
                     return Mono.error(retrySignal.failure());

@@ -63,19 +63,10 @@ public interface Message {
         }
     }
 
-    /**
-     * The number of octets contained in the body of this document.
-     */
     long getBodyOctets();
 
-    /**
-     * The number of octets contained in the full content of this document.
-     */
     long getFullContentOctets();
 
-    /**
-     * The number of octets contained in the header content of this document.
-     */
     long getHeaderOctets();
 
     /**

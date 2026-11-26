@@ -94,51 +94,40 @@ trait ImapSetMessagesMailboxesUpdatesCompatibilityContract {
 
   @Test
   def messageMovedByJmapIsSeenMovedByImap(server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" with subject "My awesome subject", content "This is the content"
     val messageId: MessageId = appendMessageToInbox(server)
 
-    // When the user moves "m1" to user mailbox "archive"
     moveMessageFromInboxToArchive(server, messageId)
 
-    // Then the user has a IMAP message in mailbox "archive"
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(DefaultMailboxes.ARCHIVE)
       .awaitMessageCount(awaitAtMostOneMinute, 1)
 
-    // And the user does not have a IMAP message in mailbox "inbox"
     imapClient.select(DefaultMailboxes.INBOX)
       .awaitMessageCount(awaitAtMostOneMinute, 0)
   }
 
   @Test
   def messageCopiedByJmapIsSeenAsCopiedByImap(server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" with subject "My awesome subject", content "This is the content"
     val messageId: MessageId = appendMessageToInbox(server)
 
-    // When the user copies "m1" from mailbox "inbox" to mailbox "archive"
     copyMessageFromInboxToArchive(server, messageId)
 
-    // Then the user has a IMAP message in mailbox "archive"
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(DefaultMailboxes.ARCHIVE)
       .awaitMessageCount(awaitAtMostOneMinute, 1)
 
-    // And the user has a IMAP message in mailbox "inbox"
     imapClient.select(DefaultMailboxes.INBOX)
       .awaitMessageCount(awaitAtMostOneMinute, 1)
   }
 
   @Test
   def imapClientShouldBeNotifiedWhenSelectingMailboxWhereMessageMovedByJmap(server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" mailbox with subject "My awesome subject", content "This is the content"
     val messageId: MessageId = appendMessageToInbox(server)
 
-    // When the user moves "m1" to user mailbox "archive"
     moveMessageFromInboxToArchive(server, messageId)
 
-    // Then the user has a IMAP notification about 1 new message when selecting mailbox "archive"
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(DefaultMailboxes.ARCHIVE)
@@ -149,36 +138,28 @@ trait ImapSetMessagesMailboxesUpdatesCompatibilityContract {
 
   @Test
   def imapClientShouldBeNotifiedOnCurrentMailboxWhenMessageMovedByJmapToTheSameMailbox(server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" mailbox with subject "My awesome subject", content "This is the content"
     val messageId: MessageId = appendMessageToInbox(server)
 
-    // Given the user has an open IMAP connection with mailbox "archive" selected
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(DefaultMailboxes.ARCHIVE)
 
-    // When the user moves "m1" to user mailbox "archive"
     moveMessageFromInboxToArchive(server, messageId)
 
-    // Then mailbox "archive" contains 1 messages
     awaitAtMostOneMinute.until(() => listMessageIdsArchive(server).size == 1)
 
-    // Then the user has a IMAP RECENT and a notification about 1 new messages on connection for mailbox "archive"
     assertThat(imapClient.userGetNotifiedForNewMessages(1))
       .isTrue
   }
 
   @Test
   def whenMessageCopiedByImapShouldBeSeenByJmapAndNotifiedOnImapWithDestinationMailboxAlreadySelected(server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" mailbox with subject "My awesome subject", content "This is the content"
     appendMessageToInbox(server)
 
-    // Given the user has an open IMAP connection with mailbox "archive" selected
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(DefaultMailboxes.ARCHIVE)
 
-    // When the user copy by IMAP first message of "inbox" to mailbox "archive"
     val imapClientCopy: TestIMAPClient = new TestIMAPClient
     imapClientCopy.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername.asString, BOB_PASSWORD)
@@ -186,29 +167,23 @@ trait ImapSetMessagesMailboxesUpdatesCompatibilityContract {
       .copyFirstMessage(DefaultMailboxes.ARCHIVE)
     imapClientCopy.close()
 
-    // Then mailbox "archive" contains 1 messages
     awaitAtMostOneMinute.until(() => listMessageIdsArchive(server).size == 1)
 
-    // Then the user has a IMAP RECENT and a notification about 1 new messages on connection for mailbox "mailbox"
     assertThat(imapClient.userGetNotifiedForNewMessages(1))
       .isTrue
   }
 
   @Test
   def whenMessageMovedByJmapThemImapClientWithSourceMailboxSelectedWillNotBeNotified(server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" mailbox with subject "My awesome subject", content "This is the content"
     val messageId: MessageId = appendMessageToInbox(server)
 
-    // Given the user has an open IMAP connection with mailbox "inbox" selected
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(DefaultMailboxes.INBOX)
 
-    // When the user moves "m1" to user mailbox "archive"
     moveMessageFromInboxToArchive(server, messageId)
     awaitAtMostOneMinute.until(() => listMessageIdsArchive(server).size == 1)
 
-    // Then the user has IMAP EXPUNGE and a notification for 1 message sequence number on connection for mailbox "inbox"
     assertThat(imapClient.userGetNotifiedForDeletion(1)).isTrue
   }
 

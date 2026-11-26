@@ -24,9 +24,6 @@ import org.apache.james.imap.api.Tag;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * GETQUOTA Request
- */
 public class GetQuotaRequest extends AbstractImapRequest {
     private final String quotaRoot;
 

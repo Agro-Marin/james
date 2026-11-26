@@ -44,7 +44,6 @@ public class DockerCassandraSingleton {
         testsPlayedCount += 1;
     }
 
-    // Call this method to ensure that cassandra is restarted every MAX_TEST_PLAYED tests
     public static void restartAfterMaxTestsPlayed(BeforeHook before, AfterHook after) throws Exception {
         if (testsPlayedCount > MAX_TEST_PLAYED) {
             testsPlayedCount = 0;
@@ -54,7 +53,6 @@ public class DockerCassandraSingleton {
         }
     }
 
-    // Call this method to ensure that cassandra is restarted every MAX_TEST_PLAYED tests
     public static void restartAfterMaxTestsPlayed() throws Exception {
         restartAfterMaxTestsPlayed(() -> { }, () -> { });
     }
@@ -64,5 +62,4 @@ public class DockerCassandraSingleton {
         singleton.start();
     }
 
-    // Cleanup will be performed by test container resource reaper
 }

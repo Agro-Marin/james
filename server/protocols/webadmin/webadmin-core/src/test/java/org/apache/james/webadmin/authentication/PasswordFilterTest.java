@@ -46,7 +46,6 @@ class PasswordFilterTest {
     @Test
     void handleShouldDoNothingOnOptions() throws Exception {
         Request request = mock(Request.class);
-        //Ensure we don't take OPTIONS string from the constant pool
         when(request.requestMethod()).thenReturn(new String("OPTIONS"));
         Response response = mock(Response.class);
 

@@ -18,7 +18,6 @@
   under the License.                                           
  -->
 
-<!-- Read https://james.apache.org/server/config-users.html for further details -->
 
 <usersrepository name="LocalUsers">
     <algorithm>PBKDF2-SHA512</algorithm>
@@ -30,7 +29,6 @@
     </administratorIds>
 </usersrepository>
 
-        <!-- LDAP support example-->
         <!--
         <usersrepository name="LocalUsers" class="org.apache.james.user.ldap.ReadOnlyUsersLDAPRepository"
             ldapHost="ldap://myldapserver:389"
@@ -48,7 +46,6 @@
         </usersrepository>
         -->
 
-        <!-- Multiple LDAP servers support example-->
         <!--
         <usersrepository name="LocalUsers" class="org.apache.james.user.ldap.ReadOnlyUsersLDAPRepository"
             ldapHosts="ldap://ldapServer1:389,ldaps://ldapServer2:636"

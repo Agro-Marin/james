@@ -49,9 +49,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
 
-/**
- * handles DATA command
- */
 public class DataCmdHandler implements CommandHandler<SMTPSession>, ExtensibleHandler {
 
     private static final Response NO_RECIPIENT = new SMTPResponse(SMTPRetCode.BAD_SEQUENCE, DSNStatus.getStatus(DSNStatus.PERMANENT,DSNStatus.DELIVERY_OTHER) + " No recipients specified").immutable();
@@ -64,7 +61,6 @@ public class DataCmdHandler implements CommandHandler<SMTPSession>, ExtensibleHa
 
         @Override
         public SMTPResponse onLine(SMTPSession session, byte[] line) {
-            // Discard everything until the end of DATA session
             if (line.length == 3 && line[0] == 46) {
                 session.popLineHandler();
             }
@@ -99,9 +95,6 @@ public class DataCmdHandler implements CommandHandler<SMTPSession>, ExtensibleHa
 
     private LineHandler<SMTPSession> lineHandler;
 
-    /**
-     * process DATA command
-     */
     @Override
     public Response onCommand(SMTPSession session, Request request) {
         TimeMetric timeMetric = metricFactory.timer("SMTP-" + request.getCommand());

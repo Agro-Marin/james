@@ -36,9 +36,6 @@ import org.apache.james.util.MDCBuilder;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles RETR command
- */
 public class RetrCmdHandler extends AbstractPOP3CommandHandler {
     private static final Collection<String> COMMANDS = ImmutableSet.of("RETR");
 
@@ -58,10 +55,6 @@ public class RetrCmdHandler extends AbstractPOP3CommandHandler {
         };
     }
 
-    /**
-     * Handler method called upon receipt of a RETR command. This command
-     * retrieves a particular mail message from the mailbox.
-     */
     @Override
     @SuppressWarnings("unchecked")
     public Response onCommand(POP3Session session, Request request) {

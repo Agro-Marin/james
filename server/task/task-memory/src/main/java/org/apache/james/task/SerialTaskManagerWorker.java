@@ -121,16 +121,6 @@ public class SerialTaskManagerWorker implements TaskManagerWorker {
         }
     }
 
-    /**
-     * Polls the progress of a task until it terminates.
-     *
-     * Computing the additional information of a task can fail - typically when it is backed by the very data
-     * the task is struggling with. Such a failure needs to be swallowed: it would otherwise terminate this
-     * Flux, silently depriving the task of any progress reporting for the rest of its execution.
-     *
-     * Note that the delay needs to be applied upon subscription rather than upon emission: an errored, hence
-     * empty, poll would otherwise complete right away and have `repeat` resubscribe in a tight loop.
-     */
     private Flux<TaskExecutionDetails.AdditionalInformation> pollAdditionalInformation(TaskWithId taskWithId) {
         return Mono.from(taskWithId.getTask().detailsReactive())
             .onErrorResume(e -> {

@@ -19,9 +19,6 @@
 
 package org.apache.james.protocols.api.sasl;
 
-/**
- * Result of protocol-neutral James authentication or authorization performed for a SASL mechanism.
- */
 public sealed interface SaslAuthenticationResult permits SaslAuthenticationResult.Success, SaslAuthenticationResult.Failure {
 
     record Success(SaslIdentity identity) implements SaslAuthenticationResult {

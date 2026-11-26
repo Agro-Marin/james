@@ -197,10 +197,8 @@ class ReadOnlyUsersLDAPRepositoryWithLDAPFailoverTest {
         usersLDAPRepository.configure(configuration);
         usersLDAPRepository.init();
 
-        // request to Master LDAP
         assertThat(usersLDAPRepository.countUsers()).isEqualTo(1);
 
-        // request to Slave LDAPS
         masterLdap.pause();
         assertThat(usersLDAPRepository.countUsers()).isEqualTo(1);
     }

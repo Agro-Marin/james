@@ -54,7 +54,7 @@ class RedisClusterHealthCheckTest {
   def checkShouldReturnDegradedWhenRedisIsDown(redis: RedisClusterContainer): Unit = {
     redis.pauseOne()
 
-    Thread.sleep(4000) // cluster-node-timeout 3000
+    Thread.sleep(4000)
 
     Awaitility.await()
       .pollInterval(2, TimeUnit.SECONDS)
@@ -66,7 +66,7 @@ class RedisClusterHealthCheckTest {
   def checkShouldReturnHealthyWhenRedisIsRecovered(redis: RedisClusterContainer): Unit = {
     redis.pauseOne()
 
-    Thread.sleep(4000) // cluster-node-timeout 3000
+    Thread.sleep(4000)
     redis.unPauseOne()
 
     Awaitility.await()

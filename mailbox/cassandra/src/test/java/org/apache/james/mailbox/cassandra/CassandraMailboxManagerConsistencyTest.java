@@ -425,7 +425,6 @@ class CassandraMailboxManagerConsistencyTest {
 
             @Test
             @Tag(Unstable.TAG)
-            //see https://builds.apache.org/blue/organizations/jenkins/james%2FApacheJames/detail/PR-268/32/tests
             void deleteMailboxByPathShouldBeConsistentWhenMailboxPathDaoFails(CassandraCluster cassandra) throws Exception {
                 MailboxId inboxId = testee.createMailbox(inboxPath, mailboxSession)
                     .get();
@@ -801,7 +800,6 @@ class CassandraMailboxManagerConsistencyTest {
         try {
             runnable.run();
         } catch (Throwable th) {
-            // ignore
         }
     }
 }

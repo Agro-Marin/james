@@ -101,7 +101,6 @@ class SmtpSaslMechanismIntegrationTest {
 
     @Test
     void explicitlyConfiguredPlainSaslMechanismShouldAuthenticateOverClearTextWhenRequireSSLIsTrue(@TempDir File temporaryFolder) throws Exception {
-        // SMTP keeps accepting AUTH PLAIN on clear-text connections even when auth.requireSSL controls capability announcement.
         startJamesServer(temporaryFolder, "PlainSaslMechanismFactory");
 
         SMTPClient smtpClient = new SMTPClient();

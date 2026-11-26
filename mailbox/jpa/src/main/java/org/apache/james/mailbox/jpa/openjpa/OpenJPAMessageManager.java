@@ -49,9 +49,6 @@ import com.github.fge.lambdas.Throwing;
 
 import reactor.core.publisher.Mono;
 
-/**
- * OpenJPA implementation of Mailbox
- */
 public class OpenJPAMessageManager extends StoreMessageManager {
     private final MailboxSessionMapperFactory mapperFactory;
     private final StoreRightManager storeRightManager;
@@ -72,9 +69,6 @@ public class OpenJPAMessageManager extends StoreMessageManager {
         this.mailbox = mailbox;
     }
 
-    /**
-     * Support user flags
-     */
     @Override
     public Flags getPermanentFlags(MailboxSession session) {
         Flags flags =  super.getPermanentFlags(session);

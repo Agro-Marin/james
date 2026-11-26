@@ -864,8 +864,6 @@ trait MailboxGetMethodContract {
       .createMailbox(andreMailboxPath)
       .serialize
 
-    // Bob holds a raw positive Administer right negated by an IMAP-style negative ACL entry:
-    // his effective Administer is false, so he must not be granted full-ACL visibility.
     server.getProbe(classOf[ACLProbeImpl])
       .replaceRights(andreMailboxPath, bobUsername.asString, new MailboxACL.Rfc4314Rights(Right.Lookup, Right.Administer))
     server.getProbe(classOf[ACLProbeImpl])
@@ -896,8 +894,6 @@ trait MailboxGetMethodContract {
       .body
       .asString
 
-    // The mailbox is visible to Bob (he keeps the Lookup right), but Bob (no effective Administer)
-    // must only see his own ACL entry, not the other sharee's entry.
     assertThatJson(response)
       .withOptions(Option.IGNORING_ARRAY_ORDER)
       .inPath("methodResponses[0][1].list[0].rights")
@@ -906,9 +902,6 @@ trait MailboxGetMethodContract {
 
   @Test
   def getMailboxesShouldReturnNotFoundWhenLookupRightIsRemovedByANegativeAclEntry(server: GuiceJamesServer): Unit = {
-    // Regression guard: a mailbox is exposed only when the user effectively keeps Lookup.
-    // Bob holds raw positive Lookup+Read negated by IMAP-style negative ACL entries, so the
-    // delegated mailbox must no longer be visible to him.
     val mailboxName: String = "AndreShared"
     val andreMailboxPath = MailboxPath.forUser(andreUsername, mailboxName)
     val mailboxId: String = server.getProbe(classOf[MailboxProbeImpl])
@@ -946,9 +939,6 @@ trait MailboxGetMethodContract {
 
   @Test
   def getMailboxesShouldNotDiscloseCountsWhenReadRightIsRemovedByANegativeAclEntry(server: GuiceJamesServer): Unit = {
-    // Regression guard: mailbox counts are disclosed only when the user effectively keeps Read.
-    // Bob keeps Lookup (the mailbox stays visible) but his Read is negated by an IMAP-style
-    // negative ACL entry, so total/unread counts must be hidden (reported as 0).
     val mailboxName: String = "AndreShared"
     val andreMailboxPath = MailboxPath.forUser(andreUsername, mailboxName)
     val mailboxId: String = server.getProbe(classOf[MailboxProbeImpl])
@@ -1163,7 +1153,6 @@ trait MailboxGetMethodContract {
       .post
     .`then`
       .statusCode(SC_OK)
-      // Only system mailboxes are included
       .body(s"$ARGUMENTS.list", hasSize(DefaultMailboxes.DEFAULT_MAILBOXES.size()))
   }
 
@@ -1520,7 +1509,7 @@ trait MailboxGetMethodContract {
       .appendMessage(bobUsername.asString, MailboxPath.forUser(bobUsername, DefaultMailboxes.INBOX),
         new ByteArrayInputStream("Subject: test\r\n\r\ntestmail".getBytes()), new Date(), false, new Flags(Flags.Flag.SEEN))
 
-    Thread.sleep(1000) //dirty fix for distributed integration test...
+    Thread.sleep(1000)
 
     `given`
       .header(ACCEPT.toString, ACCEPT_RFC8621_VERSION_HEADER)
@@ -2011,7 +2000,6 @@ trait MailboxGetMethodContract {
       .body()
       .asString()
 
-    // No changes as Mailbox/get state property is the latest one
     assertThatJson(response)
       .withOptions(Option.IGNORING_ARRAY_ORDER)
       .whenIgnoringPaths("methodResponses[1][1].oldState", "methodResponses[1][1].newState")

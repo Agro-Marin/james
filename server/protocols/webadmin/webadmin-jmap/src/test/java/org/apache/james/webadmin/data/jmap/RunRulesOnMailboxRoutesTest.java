@@ -186,7 +186,7 @@ public class RunRulesOnMailboxRoutesTest {
 
         RestAssured.requestSpecification = WebAdminUtils.buildRequestSpecification(webAdminServer)
             .setBasePath(path)
-            .setUrlEncodingEnabled(false) // no further automatically encoding by Rest Assured client. rf: https://issues.apache.org/jira/projects/JAMES/issues/JAMES-3936
+            .setUrlEncodingEnabled(false)
             .build();
     }
 
@@ -1293,7 +1293,6 @@ public class RunRulesOnMailboxRoutesTest {
 
             MessageManager messageManager = mailboxManager.getMailbox(mailboxPath, systemSession);
 
-            // Add 20 matching messages, which exceeds the max actions of 2
             IntStream.range(0, 20)
                 .forEach(Throwing.intConsumer(i -> messageManager.appendMessage(
                     MessageManager.AppendCommand.builder()
@@ -1381,7 +1380,6 @@ public class RunRulesOnMailboxRoutesTest {
 
             MessageManager messageManager = mailboxManager.getMailbox(mailboxPath, systemSession);
 
-            // Add 2 matching messages, reach the limit of 2
             IntStream.range(0, 2)
                 .forEach(Throwing.intConsumer(i -> messageManager.appendMessage(
                     MessageManager.AppendCommand.builder()
@@ -1427,7 +1425,6 @@ public class RunRulesOnMailboxRoutesTest {
 
             MessageManager messageManager = mailboxManager.getMailbox(mailboxPath, systemSession);
 
-            // Add 2 matching messages, < the limit of 10
             IntStream.range(0, 2)
                 .forEach(Throwing.intConsumer(i -> messageManager.appendMessage(
                     MessageManager.AppendCommand.builder()

@@ -129,7 +129,7 @@ class Enqueuer {
 
         if (configuration.isMailQueuePublishConfirmEnabled()) {
             return sender.sendWithPublishConfirms(Mono.just(data))
-                .subscribeOn(Schedulers.boundedElastic()) // channel.confirmSelect is synchronous
+                .subscribeOn(Schedulers.boundedElastic())
                 .next()
                 .handle((result, sink) -> {
                     if (!result.isAck()) {
@@ -138,12 +138,10 @@ class Enqueuer {
                         sink.complete();
                     }
                 })
-                // AutoRecoveringConnection blocks this forever
                 .timeout(Duration.ofSeconds(10), Mono.error(() -> new MailQueue.MailQueueException("Timeout enqueueing " + mailReference.getMail().getName())))
                 .then();
         } else {
             return sender.send(Mono.just(data))
-                // AutoRecoveringConnection blocks this forever
                 .timeout(Duration.ofSeconds(10), Mono.error(() -> new MailQueue.MailQueueException("Timeout enqueueing " + mailReference.getMail().getName())));
         }
     }

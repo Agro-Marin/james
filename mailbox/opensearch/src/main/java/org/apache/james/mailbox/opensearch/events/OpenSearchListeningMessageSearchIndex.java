@@ -306,7 +306,6 @@ public class OpenSearchListeningMessageSearchIndex extends ListeningMessageSearc
 
     @Override
     public void postReindexing() {
-        // no need to explicitly commit after reindexing
     }
 
     @Override

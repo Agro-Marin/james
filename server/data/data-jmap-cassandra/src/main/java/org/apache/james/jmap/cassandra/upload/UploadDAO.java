@@ -134,7 +134,7 @@ public class UploadDAO {
         }
     }
 
-    public static final Instant UPLOAD_DATE_FALLBACK = Instant.EPOCH; // 1970-01-01T00:00:00Z
+    public static final Instant UPLOAD_DATE_FALLBACK = Instant.EPOCH;
     private final CassandraAsyncExecutor executor;
     private final BlobId.Factory blobIdFactory;
     private final PreparedStatement insert;

@@ -205,49 +205,22 @@ public class ClamAVScan extends GenericMailet {
 
     protected static final String INFECTED_HEADER_NAME = "X-MessageIsInfected";
 
-    /**
-     * Holds value of property debug.
-     */
     private boolean debug;
 
-    /**
-     * Holds value of property host.
-     */
     private String host;
 
-    /**
-     * Holds value of property port.
-     */
     private int port;
 
-    /**
-     * Holds value of property maxPings.
-     */
     private int maxPings;
 
-    /**
-     * Holds value of property pingIntervalMilli.
-     */
     private int pingIntervalMilli;
 
-    /**
-     * Holds value of property socketTimeout.
-     */
     private int socketTimeoutMilli;
 
-    /**
-     * Holds value of property streamBufferSize.
-     */
     private int streamBufferSize;
 
-    /**
-     * Holds value of property addresses.
-     */
     private InetAddress[] addresses;
 
-    /**
-     * Holds the index of the next address to connect to
-     */
     private int nextAddressIndex;
 
     @Override
@@ -255,12 +228,8 @@ public class ClamAVScan extends GenericMailet {
         return "Antivirus Check using ClamAV (CLAMD)";
     }
 
-    /**
-     * Gets the expected init parameters.
-     */
     protected Set<String> getAllowedInitParameters() {
         return ImmutableSet.of(
-                //            "static",
                 "debug",
                 "host",
                 "port",
@@ -270,9 +239,6 @@ public class ClamAVScan extends GenericMailet {
         );
     }
 
-    /**
-     * Initializer for property debug.
-     */
     protected void initDebug() {
         String debugParam = getInitParameter("debug");
         this.debug = Boolean.parseBoolean(debugParam);
@@ -325,9 +291,6 @@ public class ClamAVScan extends GenericMailet {
         nextAddressIndex = 0;
     }
 
-    /**
-     * Initializer for property port.
-     */
     protected void initPort() {
         String portParam = getInitParameter("port");
         setPort((portParam == null) ? DEFAULT_PORT : Integer.parseInt(portParam));
@@ -356,9 +319,6 @@ public class ClamAVScan extends GenericMailet {
         this.port = port;
     }
 
-    /**
-     * Initializer for property maxPings.
-     */
     protected void initMaxPings() {
         String maxPingsParam = getInitParameter("maxPings");
         setMaxPings((maxPingsParam == null) ? DEFAULT_MAX_PINGS : Integer.parseInt(maxPingsParam));
@@ -387,9 +347,6 @@ public class ClamAVScan extends GenericMailet {
         this.maxPings = maxPings;
     }
 
-    /**
-     * Initializer for property pingIntervalMilli.
-     */
     protected void initPingIntervalMilli() {
         setPingIntervalMilli(Optional.ofNullable(getInitParameter("pingIntervalMilli"))
             .map(string -> (int) DurationParser.parse(string, ChronoUnit.MILLIS).toMillis())
@@ -426,9 +383,6 @@ public class ClamAVScan extends GenericMailet {
         this.pingIntervalMilli = pingIntervalMilli;
     }
 
-    /**
-     * Initializer for property streamBufferSize.
-     */
     protected void initStreamBufferSize() {
         String streamBufferSizeParam = getInitParameter("streamBufferSize");
         setStreamBufferSize((streamBufferSizeParam == null) ? DEFAULT_STREAM_BUFFER_SIZE : Integer.parseInt(streamBufferSizeParam));
@@ -532,9 +486,6 @@ public class ClamAVScan extends GenericMailet {
 
         Set<InetAddress> usedAddresses = new HashSet<>(getAddressesCount());
         for (; ; ) {
-            // this do-while loop is needed because other threads could in the meantime
-            // calling getNextAddress(), and because of that the current thread may skip
-            // some working address
             do {
                 if (usedAddresses.size() >= getAddressesCount()) {
                     String logText = "Unable to connect to CLAMD. All addresses failed.";
@@ -544,12 +495,10 @@ public class ClamAVScan extends GenericMailet {
                 address = getNextAddress();
             } while (!usedAddresses.add(address));
             try {
-                // get the socket
                 return new Socket(address, getPort());
             } catch (IOException ioe) {
                 LOGGER.error("Exception caught acquiring main socket to CLAMD on {} on port {}: {}", address, getPort(), ioe.getMessage());
                 getNextAddress();
-                // retry
             }
         }
     }
@@ -557,7 +506,6 @@ public class ClamAVScan extends GenericMailet {
     @Override
     public void init() throws MessagingException {
 
-        // check that all init parameters have been declared in allowedInitParameters
         checkInitParameters(getAllowedInitParameters());
 
         try {
@@ -573,7 +521,6 @@ public class ClamAVScan extends GenericMailet {
             initSocketTimeout();
             initStreamBufferSize();
 
-            // If "maxPings is > ping the CLAMD server to check if it is up
             if (getMaxPings() > 0) {
                 ping();
             }
@@ -594,7 +541,6 @@ public class ClamAVScan extends GenericMailet {
     @Override
     public void service(Mail mail) throws MessagingException {
 
-        // if already checked no action
         if (mail.getAttribute(INFECTED_MAIL_ATTRIBUTE_NAME).isPresent()) {
             return;
         }
@@ -622,10 +568,8 @@ public class ClamAVScan extends GenericMailet {
 
                 LOGGER.info("Detected mail {} containing virus, adding infected header/attribute.", mail);
 
-                // mark the mail with a mail attribute to check later on by other matchers/mailets
                 mail.setAttribute(makeInfectedAttribute(true));
 
-                // mark the message with a header string
                 mimeMessage.setHeader(INFECTED_HEADER_NAME, "true");
             } else {
                 AuditTrail.entry()
@@ -639,7 +583,6 @@ public class ClamAVScan extends GenericMailet {
                         "infected", "false")))
                     .log("Mail scanned with ClamAV.");
                 mail.setAttribute(makeInfectedAttribute(false));
-                // mark the message with a header string
                 mimeMessage.setHeader(INFECTED_HEADER_NAME, "false");
             }
             saveChanges(mimeMessage);
@@ -652,10 +595,6 @@ public class ClamAVScan extends GenericMailet {
         return new Attribute(INFECTED_MAIL_ATTRIBUTE_NAME, AttributeValue.of(value));
     }
 
-    /**
-     * Tries to "ping" all the CLAMD daemons to
-     * check if they are up and accepting requests.
-     */
 
     protected void ping() throws Exception {
 
@@ -693,13 +632,11 @@ public class ClamAVScan extends GenericMailet {
             }
         }
 
-        // if 'socket' is still null then 'maxPings' has been exceeded
         if (socket == null) {
             throw new ConnectException("maxPings exceeded: " + getMaxPings() + ". Giving up. The clamd daemon seems not to be running");
         }
 
         try {
-            // get the reader and writer to ping and receive pong
             BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.US_ASCII));
             PrintWriter writer = new PrintWriter(new BufferedWriter(new OutputStreamWriter(socket.getOutputStream())), true);
 

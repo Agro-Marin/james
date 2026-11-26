@@ -364,7 +364,7 @@ class AutomaticallySentMailDetectorImplTest {
             .addHeaders()
             .setMultipartWithBodyParts(
                 MimeMessageBuilder.bodyPartBuilder()
-                    .data("12345678\r\n".repeat(150 * 1024)), // ~ 1.5 MB
+                    .data("12345678\r\n".repeat(150 * 1024)),
                 MimeMessageBuilder.bodyPartBuilder()
                     .data("12345678\r\n"));
 
@@ -393,7 +393,7 @@ class AutomaticallySentMailDetectorImplTest {
                     "message/disposition-notification;")
             ));
         scriptPart.setHeader("Content-Type", "message/disposition-notification");
-        BodyPart bigBody = MimeMessageBuilder.bodyPartBuilder() // ~3MB
+        BodyPart bigBody = MimeMessageBuilder.bodyPartBuilder()
             .data("12345678\r\n".repeat(300 * 1024))
             .build();
         multipart.addBodyPart(bigBody);

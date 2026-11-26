@@ -50,9 +50,6 @@ import com.github.fge.lambdas.Throwing;
 
 import reactor.core.publisher.Mono;
 
-/**
- * MYRIGHTS Processor.
- */
 public class MyRightsProcessor extends AbstractMailboxProcessor<MyRightsRequest> implements CapabilityImplementingProcessor {
     private static final Logger LOGGER = LoggerFactory.getLogger(MyRightsProcessor.class);
 
@@ -76,19 +73,6 @@ public class MyRightsProcessor extends AbstractMailboxProcessor<MyRightsRequest>
         return Mono.from(mailboxManager.getMailboxReactive(mailboxPath, mailboxSession))
             .doOnNext(Throwing.consumer(mailbox -> {
                 Rfc4314Rights myRights = mailboxManager.myRights(mailbox.getMailboxEntity(), mailboxSession);
-                /*
-                 * RFC 4314 section 6. An implementation MUST make sure the ACL
-                 * commands themselves do not give information about mailboxes with
-                 * appropriately restricted ACLs. For example, when a user agent
-                 * executes a GETACL command on a mailbox that the user has no
-                 * permission to LIST, the server would respond to that request with
-                 * the same error that would be used if the mailbox did not exist,
-                 * thus revealing no existence information, much less the mailbox’s
-                 * ACL.
-                 *
-                 * RFC 4314 section 4. * MYRIGHTS - any of the following rights is
-                 * required to perform the operation: "l", "r", "i", "k", "x", "a".
-                 */
                 if (!myRights.contains(MailboxACL.Right.Lookup)
                     && !myRights.contains(MailboxACL.Right.Read)
                     && !myRights.contains(MailboxACL.Right.Insert)

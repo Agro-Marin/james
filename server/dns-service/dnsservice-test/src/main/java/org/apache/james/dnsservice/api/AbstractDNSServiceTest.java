@@ -31,14 +31,7 @@ import org.junit.jupiter.api.Test;
 import com.google.common.collect.ImmutableList;
 
 
-/**
- * Basic tests for AbstractDNSServer. The goal is to verify that the interface
- * remains constants and that the built platform has access to the Internet.
- */
 class AbstractDNSServiceTest {
-    /**
-     * Simple Mock DNSService relaying on InetAddress.
-     */
     private static final DNSService DNS_SERVER = new MockDNSService() {
 
         @Override
@@ -62,27 +55,18 @@ class AbstractDNSServiceTest {
         }
     };
 
-    /**
-     * Simple localhost resolution.
-     */
     @Test
     void testLocalhost() throws UnknownHostException {
 
         assertThat(DNS_SERVER.getByName("localhost").toString()).isEqualTo("localhost/127.0.0.1");
 
         String localHost = DNS_SERVER.getHostName(InetAddress.getByName("127.0.0.1"));
-        // We only can check if the returned localhost is not empty. Its value
-        // depends on the hosts file.
         assertThat(localHost.length() > 0).isTrue();
     }
 
-    /**
-     * Simple apache.org resolution.
-     */
     @Test
     @Disabled(value = "It requires internet connection!")
     void testApache() throws UnknownHostException {
-        //TODO: move to some sort of Live tests
         assertThat(DNS_SERVER.getByName("www.apache.org").toString().startsWith("www.apache.org")).isTrue();
     }
 }

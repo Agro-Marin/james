@@ -37,11 +37,11 @@ import software.amazon.awssdk.metrics.MetricPublisher;
 public class JamesS3MetricPublisher implements MetricPublisher {
     public static final String DEFAULT_S3_METRICS_PREFIX = "s3";
 
-    private final GaugeRegistry.SettableGauge<Integer> availableConcurrency; // The number of remaining concurrent requests that can be supported by the HTTP client without needing to establish another connection.
-    private final GaugeRegistry.SettableGauge<Integer> leasedConcurrency; // The number of request currently being executed by the HTTP client.
-    private final GaugeRegistry.SettableGauge<Integer> pendingConcurrencyAcquires; // The number of requests that are blocked, waiting for another TCP connection or a new stream to be available from the connection pool.
-    private final TimeMetric concurrencyAcquireDuration; // The time taken to acquire a channel from the connection pool.
-    private final TimeMetric apiCallDuration; // The total time taken to finish a request (inclusive of all retries).
+    private final GaugeRegistry.SettableGauge<Integer> availableConcurrency;
+    private final GaugeRegistry.SettableGauge<Integer> leasedConcurrency;
+    private final GaugeRegistry.SettableGauge<Integer> pendingConcurrencyAcquires;
+    private final TimeMetric concurrencyAcquireDuration;
+    private final TimeMetric apiCallDuration;
 
     public JamesS3MetricPublisher(MetricFactory metricFactory, GaugeRegistry gaugeRegistry,
                                   String metricPrefix) {
@@ -58,7 +58,6 @@ public class JamesS3MetricPublisher implements MetricPublisher {
     }
 
     private void extractS3ClientMetrics(MetricCollection s3ClientMetrics) {
-        // Extract useful metrics from https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/metrics-list.html
         s3ClientMetrics.stream().forEach(metricRecord -> {
             if (metricRecord.metric().equals(AVAILABLE_CONCURRENCY)) {
                 availableConcurrency.setValue((Integer) metricRecord.value());

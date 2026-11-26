@@ -29,10 +29,6 @@ import org.apache.james.mailbox.model.MailboxACL;
 import org.apache.james.mailbox.model.MailboxACL.EntryKey;
 import org.apache.james.mailbox.model.MailboxACL.Rfc4314Rights;
 
-/**
- * ACL Response.
- * 
- */
 public final class ACLResponse implements ImapResponseMessage {
     private final MailboxACL acl;
     private final MailboxName mailboxName;

@@ -40,11 +40,6 @@ import org.jooq.Condition;
 import org.jooq.Field;
 import org.jooq.impl.DSL;
 
-/**
- * Narrows a search by its text criteria: each is a LIKE on the column holding the strings its matcher compares, so the
- * candidates hold every match. An AND narrows by the criteria that can, an OR only when all its criteria can, and a NOT
- * never: the complement of a superset is no superset.
- */
 public class PostgresSearchCandidates implements SearchCandidates {
     private final PostgresSearchTextDAO.Factory daoFactory;
 

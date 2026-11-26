@@ -114,7 +114,7 @@ class CrowdsecIntegrationTest {
 
     private Path createHaProxyConfigFile(GuiceJamesServer server, Path tempDir) throws IOException {
         String jamesServerWithProxySupportIp = crowdsecExtension.getCrowdsecContainer().getContainerInfo().getNetworkSettings()
-            .getGateway(); // James server listens at the docker bridge network's gateway IP
+            .getGateway();
         int smtpWithProxySupportPort = server.getProbe(SmtpGuiceProbe.class).getSmtpAuthRequiredPort().getValue();
         int imapWithProxySupportPort = server.getProbe(ImapGuiceProbe.class)
             .getPort(asyncServer -> asyncServer.getHelloName().equals("imapServerWithProxyEnabled"))
@@ -171,7 +171,6 @@ class CrowdsecIntegrationTest {
     class IMAP {
         @Test
         void ipShouldBeBannedByCrowdSecWhenFailingToImapLoginThreeTimes(GuiceJamesServer server) {
-            // GIVEN an IP failed to log in 3 consecutive times in a short period
             IntStream.range(0, 3)
                 .forEach(any ->
                     assertThatThrownBy(() -> testIMAPClient.connect("127.0.0.1", server.getProbe(ImapGuiceProbe.class).getImapPort())
@@ -179,7 +178,6 @@ class CrowdsecIntegrationTest {
                         .isInstanceOf(IOException.class)
                         .hasMessage("Login failed"));
 
-            // THEN connection from the IP would be blocked. CrowdSec takes time to processing the ban decision therefore the await below.
             CALMLY_AWAIT.atMost(Durations.TEN_SECONDS)
                 .untilAsserted(() -> assertThatThrownBy(() -> testIMAPClient.connect("127.0.0.1", server.getProbe(ImapGuiceProbe.class).getImapPort()))
                     .isInstanceOf(EOFException.class)
@@ -188,7 +186,6 @@ class CrowdsecIntegrationTest {
 
         @Test
         void imapConnectionShouldRejectedAfterThreeFailedIMAPAuthenticationsViaProxy() {
-            // GIVEN a client connected via proxy failed to log in 3 consecutive times in a short period
             IntStream.range(0, 3)
                 .forEach(Throwing.intConsumer(any -> {
                     assertThatThrownBy(() -> testIMAPClient.connect(LOCALHOST_IP, haProxyExtension.getProxiedImapPort())
@@ -197,7 +194,6 @@ class CrowdsecIntegrationTest {
                         .hasMessage("Login failed");
                 }));
 
-            // THEN IMAP connection from the client would be blocked.
             CALMLY_AWAIT.atMost(Durations.TEN_SECONDS)
                 .untilAsserted(() -> assertThatThrownBy(() -> testIMAPClient.connect(LOCALHOST_IP, haProxyExtension.getProxiedImapPort())
                     .login(BOB, BOB_PASSWORD))
@@ -207,7 +203,6 @@ class CrowdsecIntegrationTest {
 
         @Test
         void shouldBanRealClientIpAndNotProxyIp() {
-            // GIVEN a client connected via proxy failed to log in 3 consecutive times in a short period
             IntStream.range(0, 3)
                 .forEach(Throwing.intConsumer(any -> {
                     assertThatThrownBy(() -> testIMAPClient.connect(LOCALHOST_IP, haProxyExtension.getProxiedImapPort())
@@ -222,9 +217,8 @@ class CrowdsecIntegrationTest {
                     .isInstanceOf(EOFException.class)
                     .hasMessage("Connection closed without indication."));
 
-            // THEN real client IP must be banned, not proxy IP
             String realClientIp = haProxyExtension.getHaproxyContainer().getContainerInfo().getNetworkSettings()
-                .getGateway(); // client connect to HAProxy container via the docker bridge network's gateway IP
+                .getGateway();
             String haProxyIp = haProxyExtension.getHaproxyContainer().getContainerInfo().getNetworkSettings()
                 .getIpAddress();
 
@@ -241,7 +235,6 @@ class CrowdsecIntegrationTest {
     class SMTP {
         @Test
         void ehloShouldRejectAfterThreeFailedSMTPAuthentications(GuiceJamesServer server) {
-            // GIVEN a client failed to log in 3 consecutive times in a short period
             IntStream.range(0, 3)
                 .forEach(Throwing.intConsumer(any -> {
                     smtpProtocol.connect(LOCALHOST_IP, server.getProbe(SmtpGuiceProbe.class).getSmtpPort().getValue());
@@ -252,7 +245,6 @@ class CrowdsecIntegrationTest {
                         .contains("535 Authentication Failed");
                 }));
 
-            // THEN SMTP usage from the IP would be blocked upon the EHLO command. CrowdSec takes time to processing the ban decision therefore the await below.
             CALMLY_AWAIT.atMost(Durations.TEN_SECONDS)
                 .untilAsserted(() -> {
                     smtpProtocol.connect(LOCALHOST_IP, server.getProbe(SmtpGuiceProbe.class).getSmtpPort().getValue());
@@ -264,7 +256,6 @@ class CrowdsecIntegrationTest {
 
         @Test
         void ehloShouldRejectAfterThreeFailedSMTPAuthenticationsViaProxy() {
-            // GIVEN a client connected via proxy failed to log in 3 consecutive times in a short period
             IntStream.range(0, 3)
                 .forEach(Throwing.intConsumer(any -> {
                     smtpProtocol.connect(LOCALHOST_IP, haProxyExtension.getProxiedSmtpPort());
@@ -275,7 +266,6 @@ class CrowdsecIntegrationTest {
                         .contains("535 Authentication Failed");
                 }));
 
-            // THEN SMTP usage from the client would be blocked upon the EHLO command.
             CALMLY_AWAIT.atMost(Durations.TEN_SECONDS)
                 .untilAsserted(() -> {
                     smtpProtocol.connect(LOCALHOST_IP, haProxyExtension.getProxiedSmtpPort());
@@ -287,7 +277,6 @@ class CrowdsecIntegrationTest {
 
         @Test
         void shouldBanRealClientIpAndNotProxyIp() {
-            // GIVEN a client connected via proxy failed to log in 3 consecutive times in a short period
             IntStream.range(0, 3)
                 .forEach(Throwing.intConsumer(any -> {
                     smtpProtocol.connect(LOCALHOST_IP, haProxyExtension.getProxiedSmtpPort());
@@ -306,9 +295,8 @@ class CrowdsecIntegrationTest {
                         .contains("554 Email rejected");
                 });
 
-            // THEN real client IP must be banned, not proxy IP
             String realClientIp = haProxyExtension.getHaproxyContainer().getContainerInfo().getNetworkSettings()
-                .getGateway(); // client connect to HAProxy container via the docker bridge network's gateway IP
+                .getGateway();
             String haProxyIp = haProxyExtension.getHaproxyContainer().getContainerInfo().getNetworkSettings()
                 .getIpAddress();
 
@@ -374,9 +362,8 @@ class CrowdsecIntegrationTest {
                     .isInstanceOf(EOFException.class)
                     .hasMessage("Connection closed without indication."));
 
-            // THEN real client IP must be banned, not proxy IP
             String realClientIp = haProxyExtension.getHaproxyContainer().getContainerInfo().getNetworkSettings()
-                .getGateway(); // client connect to HAProxy container via the docker bridge network's gateway IP
+                .getGateway();
             String haProxyIp = haProxyExtension.getHaproxyContainer().getContainerInfo().getNetworkSettings()
                 .getIpAddress();
 

@@ -237,10 +237,10 @@ public class HasHeaderTest {
     public void matchShouldReturnAddressesWhenAllValueConditionsMatchGlobalAndSpecific() throws MessagingException {
         matcher.init(FakeMatcherConfig.builder().matcherName("HasHeader").condition(HEADER_NAME_1 + "=" + HEADER_VALUE_1 + "+" + HEADER_NAME_2).build());
 
-        Mail mail = FakeMail.builder() //
-                .name(MailUtil.newId()) //
-                .mimeMessage(MimeMessageBuilder.mimeMessageBuilder().build()) //
-                .recipients(new MailAddress("test@james.apache.org"), new MailAddress("test2@james.apache.org"), new MailAddress("test3@james.apache.org")) //
+        Mail mail = FakeMail.builder()
+                .name(MailUtil.newId())
+                .mimeMessage(MimeMessageBuilder.mimeMessageBuilder().build())
+                .recipients(new MailAddress("test@james.apache.org"), new MailAddress("test2@james.apache.org"), new MailAddress("test3@james.apache.org"))
                 .build();
         mail.addSpecificHeaderForRecipient(Header.builder().name(HEADER_NAME_1).value("wrong value").build(), new MailAddress("test@james.apache.org"));
         mail.addSpecificHeaderForRecipient(Header.builder().name(HEADER_NAME_1).value(HEADER_VALUE_1).build(), new MailAddress("test2@james.apache.org"));

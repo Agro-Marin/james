@@ -73,16 +73,9 @@ public class MailboxUsernameChangeTaskStep implements UsernameChangeTaskStep {
             .build();
 
         // A single random suffix is generated for the whole rename operation so that temporary
-        // mailboxes never collide with a leftover from a previous run (we thus do not loose the
-        // previous content) while staying recognizable.
         int renameOperationId = ThreadLocalRandom.current().nextInt(1000);
 
         return mailboxManager.search(queryUser, MailboxManager.MailboxSearchFetchType.Minimal, fromSession)
-            // Process the deepest mailboxes first. As renameMailbox is recursive (it also renames
-            // sub mailboxes), handling a mailbox only once all of its descendants have already been
-            // migrated guarantees it is effectively a leaf at that point: the rename then carries no
-            // sub mailbox along, which lets us migrate every node individually - including when the
-            // destination mailbox already exists and a plain rename is therefore not possible.
             .sort(Comparator.comparingInt(
                 (MailboxMetaData mailbox) -> mailbox.getPath().getHierarchyLevels(fromSession.getPathDelimiter()).size())
                 .reversed())
@@ -111,11 +104,6 @@ public class MailboxUsernameChangeTaskStep implements UsernameChangeTaskStep {
             .then();
     }
 
-    // The destination mailbox already exists: a plain rename is impossible, so we bring the source
-    // mailbox into the destination account under a temporary name, MOVE its messages into the
-    // destination, then drop the emptied temporary mailbox. Sub mailboxes are not handled here: as
-    // mailboxes are migrated deepest first, the source mailbox no longer has any descendant when we
-    // reach this point.
     private Mono<Void> moveWhenMailboxExist(MailboxSession fromSession, MailboxSession toSession, MailboxMetaData mailbox, MailboxPath renamedPath, int renameOperationId) {
         MailboxPath temporaryPath = new MailboxPath(renamedPath.getNamespace(), renamedPath.getUser(), renamedPath.getName() + "-tmp-" + renameOperationId);
         return mailboxManager.renameMailboxReactive(mailbox.getPath(), temporaryPath,

@@ -20,9 +20,6 @@
 package org.apache.james.mailbox.exception;
 
 
-/**
- * Indicates that the credentials for this operation were not acceptable.
- */
 public class BadCredentialsException extends MailboxException {
 
     private static final long serialVersionUID = -8055692887730696513L;

@@ -25,9 +25,6 @@ import org.apache.james.protocols.api.ProtocolSession;
 import org.apache.james.protocols.pop3.mailbox.Mailbox;
 import org.apache.james.protocols.pop3.mailbox.MessageMetaData;
 
-/**
- * All the handlers access this interface to communicate with POP3Handler object
- */
 
 public interface POP3Session extends ProtocolSession {
 
@@ -37,15 +34,8 @@ public interface POP3Session extends ProtocolSession {
     AttachmentKey<List<String>> DELETED_UID_LIST = AttachmentKey.of("DELETED_UID_LIST", (Class<List<String>>) (Object) List.class);
     AttachmentKey<String> APOP_TIMESTAMP = AttachmentKey.of("APOP_TIMESTAMP", String.class);
 
-    // Authentication states for the POP3 interaction
-    /** Waiting for user id */
     int AUTHENTICATION_READY = 0;
-    /** User id provided, waiting for password */
     int AUTHENTICATION_USERSET = 1;
-    /**
-     * A valid user id/password combination has been provided. In this state the
-     * client can access the mailbox of the specified user.
-     */
     int TRANSACTION = 2;
 
     /**

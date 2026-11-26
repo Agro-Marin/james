@@ -92,12 +92,11 @@ public class MailDelivrerToHost {
 
     private ObjectPool<Session> createSessionPool(Properties defaultConfiguration) {
         GenericObjectPoolConfig<Session> poolConfig = new GenericObjectPoolConfig<>();
-        poolConfig.setMaxTotal(-1); // unbounded pool, scales to match peak delivery thread concurrency
+        poolConfig.setMaxTotal(-1);
         poolConfig.setJmxEnabled(false);
         return new GenericObjectPool<>(new BasePooledObjectFactory<>() {
             @Override
             public Session create() {
-                // Since we modify session properties per delivery, each session must have its own properties
                 return Session.getInstance(new Properties(defaultConfiguration));
             }
 
@@ -108,7 +107,7 @@ public class MailDelivrerToHost {
 
             @Override
             public void passivateObject(PooledObject<Session> p) {
-                p.getObject().getProperties().clear(); // reset to default configuration
+                p.getObject().getProperties().clear();
             }
         }, poolConfig);
     }
@@ -120,11 +119,6 @@ public class MailDelivrerToHost {
                 mail.getName(), getMessageId(mail), outgoingMailServer.getHostName(),
                 outgoingMailServer.getHost(), props.get(inContext(session, "mail.smtp.from")));
 
-        // Many of these properties are only in later JavaMail versions
-        // "mail.smtp.ehlo"           //default true
-        // "mail.smtp.auth"           //default false
-        // "mail.smtp.dsn.ret"        //default to nothing... appended as RET= after MAIL FROM line.
-        // "mail.smtp.dsn.notify"     //default to nothing... appended as NOTIFY= after RCPT TO line.
 
         SMTPTransport transport = null;
         try {
@@ -304,7 +298,7 @@ public class MailDelivrerToHost {
         } else if (configuration.isConnectByHostname()) {
             transport.connect(getHostName(outgoingMailServer), null, null);
         } else {
-            transport.connect(); // connect via IP address instead of host name
+            transport.connect();
         }
     }
 
@@ -329,22 +323,13 @@ public class MailDelivrerToHost {
     }
 
     private boolean shouldAdapt(SMTPTransport transport) {
-        // If the transport is a SMTPTransport (from sun) some performance enhancement can be done.
-        // If the transport is not the one developed by Sun we are not sure of how it handles the 8 bit mime stuff, so I
-        // convert the message to 7bit.
         return !transport.getClass().getName().endsWith(".SMTPTransport")
                 || !transport.supportsExtension(BIT_MIME_8);
-        // if the message is already 8bit or binary and the server doesn't support the 8bit extension it has to be converted
-        // to 7bit. Javamail api doesn't perform that conversion, but it is required to be a rfc-compliant smtp server.
     }
 
     private void closeTransport(Mail mail, HostAddress outgoingMailServer, SMTPTransport transport) {
         if (transport != null) {
             try {
-                // James-899: transport.close() sends QUIT to the server; if that fails
-                // (e.g. because the server has already closed the connection) the message
-                // should be considered to be delivered because the error happened outside
-                // of the mail transaction (MAIL, RCPT, DATA).
                 transport.close();
             } catch (MessagingException e) {
                 LOGGER.error("Warning: could not close the SMTP transport after sending mail ({}) to {} at {} for {}; " +

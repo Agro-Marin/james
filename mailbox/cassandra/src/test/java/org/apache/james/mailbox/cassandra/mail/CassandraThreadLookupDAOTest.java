@@ -119,7 +119,6 @@ class CassandraThreadLookupDAOTest {
 
         testee.deleteOneRow(ThreadId.fromBaseMessageId(messageId2), messageId2).block();
 
-        // message1's data should remain
         assertThat(testee.selectOneRow(ThreadId.fromBaseMessageId(messageId1), messageId1).block())
             .isEqualTo(new ThreadTablePartitionKey(ALICE, hashMimeMessagesIds(Set.of(mimeMessageId1, mimeMessageId2))));
     }

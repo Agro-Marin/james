@@ -36,8 +36,6 @@
 
     <properties>
 
-        <!-- For more details see -->
-        <!-- http://java.sun.com/products/javamail/javadocs/javax/mail/internet/package-summary.html -->
         <javamail.system-property1>-Dmail.mime.multipart.ignoremissingendboundary=true</javamail.system-property1>
         <javamail.system-property2>-Dmail.mime.multipart.ignoremissingboundaryparameter=true</javamail.system-property2>
         <javamail.system-property3>-Dmail.mime.ignoreunknownencoding=true</javamail.system-property3>
@@ -56,22 +54,16 @@
             ${javamail.system-property9} ${javamail.system-property10} ${javamail.system-property11}
             ${javamail.system-property12}</javamail.system-properties>
 
-        <!-- JMX system properties -->
-        <!-- For more details see -->
-        <!-- http://download.oracle.com/javase/1.5.0/docs/guide/management/agent.html -->
         <jmx.system-property1>-Dcom.sun.management.jmxremote=true</jmx.system-property1>
         <jmx.system-property2>-Dcom.sun.management.jmxremote.authenticate=false</jmx.system-property2>
         <jmx.system-properties>${jmx.system-property1} ${jmx.system-property2}</jmx.system-properties>
 
         <jvm.system-property1>-XX:+HeapDumpOnOutOfMemoryError</jvm.system-property1>
 
-        <!-- Use filesystem to copy message by default -->
         <james.system-property1>-Djames.message.usememorycopy=false</james.system-property1>
-        <!-- Prevents Logjam (CVE-2015-4000) -->
         <james.system-property2>-Djdk.tls.ephemeralDHKeySize=2048</james.system-property2>
         <james.system-property3>-Dopenjpa.Multithreaded=true</james.system-property3>
         <james.system-properties>${james.system-property1} ${james.system-property2} ${james.system-property3}</james.system-properties>
-        <!-- this name is used for James's folders on Debian systems and james user -->
         <james.debian.user>apache-james</james.debian.user>
 
     </properties>
@@ -547,7 +539,6 @@
                 <artifactId>appassembler-maven-plugin</artifactId>
                 <version>2.1.0</version>
                 <configuration>
-                    <!-- Include etc/ in the beginning of the classpath declaration in the bin scripts -->
                     <includeConfigurationDirectoryInClasspath>true</includeConfigurationDirectoryInClasspath>
                     <configurationDirectory>conf</configurationDirectory>
                     <target>${project.build.directory}/appassembler</target>
@@ -555,39 +546,30 @@
                     <repositoryName>lib</repositoryName>
                     <includeConfigurationDirectoryInClasspath>true</includeConfigurationDirectoryInClasspath>
                     <environmentSetupFileName>setenv</environmentSetupFileName>
-                    <!-- set some sane defaults for memory -->
                     <extraJvmArguments>${jvm.system-property1} -Xms128m -Xmx512m ${jmx.system-properties}
                         ${javamail.system-properties} ${james.system-properties}</extraJvmArguments>
-                    <!-- Generate bin scripts for windows and unix per default -->
                     <platforms>
                         <platform>windows</platform>
                         <platform>unix</platform>
                     </platforms>
-                    <!-- use .sh on unix instead of .bin -->
                     <binFileExtensions>
                         <unix>.sh</unix>
                     </binFileExtensions>
-                    <!-- use *.jar instead of every single jar file in classpath -->
                     <useWildcardClassPath>true</useWildcardClassPath>
                     <repositoryLayout>flat</repositoryLayout>
                     <programs>
                         <program>
                             <mainClass>org.apache.james.app.spring.JamesAppSpringMain</mainClass>
-                            <!-- call it only "run" because appassemble will add the extension -->
                             <name>run</name>
-                            <!-- Only generate windows bat script and unix sh for this application -->
                             <platforms>
                                 <platform>windows</platform>
                                 <platform>unix</platform>
                             </platforms>
                         </program>
 
-                        <!-- This create the scripts for the command line administration client. Maybe this should better be moved to the cli module, but I'm not sure yet -->
                         <program>
                             <mainClass>org.apache.james.cli.ServerCmd</mainClass>
-                            <!-- call it only "james-cli" because appassemble will add the extension -->
                             <name>james-cli</name>
-                            <!-- Only generate windows bat script and unix sh for this application -->
                             <platforms>
                                 <platform>windows</platform>
                                 <platform>unix</platform>
@@ -684,7 +666,6 @@
                                     </includes>
 
                                     <configuration>
-                                        <!-- add to to the classpath in this order: config files, james jars, user jars.-->
                                         <property>
                                             <name>configuration.directory.in.classpath.first</name>
                                             <value>../conf</value>
@@ -803,22 +784,14 @@
                         <configuration>
 
                             <target>
-                                <!-- this is only needed because windows freak out on long cmd lines, so we strip of the absolute path
-                                    from the lib dir to make windows happy again
-                                -->
                                 <replace file="${project.build.directory}/appassembler/bin/run.bat" token="%BASEDIR%\lib" value="..\lib"/>
                                 <replace file="${project.build.directory}/appassembler/bin/run.sh" token="setenv" value="setenv.sh"/>
 
-                                <!-- this is needed because appassembler is not really smart on some settings -->
                                 <replace file="${project.build.directory}/appassembler/jsw/james/conf/wrapper.conf" token="lib/wrapper.jar" value="%REPO_DIR%/wrapper.jar"/>
                                 <replace file="${project.build.directory}/appassembler/jsw/james/bin/james" token="logs" value="var"/>
                                 <replace file="${project.build.directory}/appassembler/jsw/james/bin/james" token="setenv" value="setenv.sh"/>
 
-                                <!-- copy the linux wrapper-linux-x86-32 to wrapper, so use it as default if no matching wrapper was found -->
                                 <copy file="${project.build.directory}/appassembler/jsw/james/bin/wrapper-linux-x86-32" tofile="${project.build.directory}/appassembler/jsw/james/bin/wrapper"/>
-                                <!-- this is only needed because windows freak out on long cmd lines, so we strip of the absolute path
-                                    from the lib dir to make windows happy again
-                                -->
                                 <replace file="${project.build.directory}/appassembler/bin/james-cli.bat" token="%BASEDIR%\lib" value="..\lib"/>
                                 <replace file="${project.build.directory}/appassembler/bin/james-cli.sh" token="setenv" value="setenv.sh"/>
                             </target>
@@ -843,7 +816,6 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- Copy runtime dependency log4j-core to appassembler/lib -->
             <plugin>
                 <artifactId>maven-dependency-plugin</artifactId>
                 <configuration>

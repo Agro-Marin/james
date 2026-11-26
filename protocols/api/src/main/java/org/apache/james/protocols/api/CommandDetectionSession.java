@@ -19,7 +19,6 @@
 
 package org.apache.james.protocols.api;
 
-// https://nostarttls.secvuln.info/
 public interface CommandDetectionSession {
     boolean needsCommandInjectionDetection();
 

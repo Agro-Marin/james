@@ -105,9 +105,6 @@ public interface ImapSession extends CommandDetectionSession {
         return responder;
     }
 
-    /**
-     * Logs out the session. Marks the connection for closure;
-     */
     Mono<Void> logout();
 
     default void cancelOngoingProcessing() {
@@ -123,7 +120,6 @@ public interface ImapSession extends CommandDetectionSession {
      *                            is no longer needed.
      */
     default boolean backpressureNeeded(Runnable restoreBackpressure) {
-        // Naive implementation: never backpressure
         return false;
     }
 

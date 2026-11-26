@@ -640,7 +640,6 @@ public class CassandraMailboxManagerTest extends MailboxManagerTest<CassandraMai
 
         @Test
         void deleteMailboxShouldCleanUpThreadData(CassandraCluster cassandraCluster) throws Exception {
-            // append a message
             MessageManager.AppendResult message = inboxManager.appendMessage(MessageManager.AppendCommand.from(Message.Builder.of()
                 .setSubject("Test")
                 .setMessageId("Message-ID")
@@ -672,7 +671,6 @@ public class CassandraMailboxManagerTest extends MailboxManagerTest<CassandraMai
 
         @Test
         void deleteMailboxShouldCleanUpThreadDataWhenFailure(CassandraCluster cassandraCluster) throws Exception {
-            // append a message
             MessageManager.AppendResult message = inboxManager.appendMessage(MessageManager.AppendCommand.from(Message.Builder.of()
                 .setSubject("Test")
                 .setMessageId("Message-ID")
@@ -711,7 +709,6 @@ public class CassandraMailboxManagerTest extends MailboxManagerTest<CassandraMai
 
         @Test
         void deleteMessageShouldCleanUpThreadData(CassandraCluster cassandraCluster) throws Exception {
-            // append a message
             MessageManager.AppendResult message = inboxManager.appendMessage(MessageManager.AppendCommand.from(Message.Builder.of()
                 .setSubject("Test")
                 .setMessageId("Message-ID")
@@ -743,7 +740,6 @@ public class CassandraMailboxManagerTest extends MailboxManagerTest<CassandraMai
 
         @Test
         void deleteMessageShouldCleanUpThreadDataWhenFailure(CassandraCluster cassandraCluster) throws Exception {
-            // append a message
             MessageManager.AppendResult message = inboxManager.appendMessage(MessageManager.AppendCommand.from(Message.Builder.of()
                 .setSubject("Test")
                 .setMessageId("Message-ID")
@@ -901,7 +897,6 @@ public class CassandraMailboxManagerTest extends MailboxManagerTest<CassandraMai
             IntStream.range(0, 64)
                 .forEach(Throwing.intConsumer(i -> inboxManager.appendMessage(appendCommand, session)));
 
-            // Would OOM if message streaming is badly implemented
             Flux.from(inboxManager.getMessagesReactive(MessageRange.all(), FetchGroup.FULL_CONTENT, session))
                 .blockLast();
         }
@@ -932,7 +927,7 @@ public class CassandraMailboxManagerTest extends MailboxManagerTest<CassandraMai
 
             Thread.sleep(1000);
             assertThat(statementRecorder.listExecutedStatements(StatementRecorder.Selector.preparedStatement("SELECT * FROM blobs WHERE id=:id")))
-                .hasSizeLessThanOrEqualTo(30); // times 2 for header and blob, 10 skipped 5 prefetch.
+                .hasSizeLessThanOrEqualTo(30);
             cassandra.getCassandraCluster().getConf().stopPrintingStatements();
         }
 

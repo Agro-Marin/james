@@ -74,7 +74,6 @@ public class MoveProcessor extends AbstractMessageRangeProcessor<MoveRequest> im
         return "Move";
     }
 
-    // RFC 6851 4.3: the COPYUID of a MOVE comes in an untagged OK, before the EXPUNGE responses for the moved messages
     @Override
     protected Mono<Void> respond(MoveRequest request, Optional<StatusResponse.ResponseCode> copyUid, ImapSession session, Responder responder) {
         return Mono.fromRunnable(() -> copyUid.ifPresent(code -> responder.respond(getStatusResponseFactory().untaggedOk(HumanReadableText.MOVED_UIDS, code))))

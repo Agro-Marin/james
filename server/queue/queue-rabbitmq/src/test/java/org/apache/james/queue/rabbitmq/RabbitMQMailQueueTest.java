@@ -230,7 +230,6 @@ class RabbitMQMailQueueTest {
             enqueueSomeMails(namePatternForSlice(3), emailCount);
             dequeueMails(emailCount);
 
-            // The actual rate of update should actually be lower than the update probability.
             assertThat(statementRecorder.listExecutedStatements(selector))
                 .hasSizeBetween(2, 12);
         }
@@ -262,7 +261,6 @@ class RabbitMQMailQueueTest {
             enqueueSomeMails(namePatternForSlice(3), emailCount);
             dequeueMails(emailCount);
 
-            // The actual rate of update should actually be lower than the update probability.
             assertThat(statementRecorder.listExecutedStatements(selector))
                 .hasSizeBetween(2, 12);
         }
@@ -397,7 +395,6 @@ class RabbitMQMailQueueTest {
             dequeueMails(emailCount);
             dequeueMails(emailCount);
 
-            // ensure slice 1 was cleaned
             EnqueuedMailsDAO mailsDAO = new EnqueuedMailsDAO(cassandraCluster.getCassandraCluster().getConf(), new PlainBlobId.Factory());
             MailQueueName queueName = MailQueueName.fromString(mailQueue.getName().asString());
             Slice slice = Slice.of(currentSliceStartInstant(IN_SLICE_1));
@@ -439,7 +436,7 @@ class RabbitMQMailQueueTest {
 
         @Test
         void enQueueShouldNotThrowOnMailNameWithNegativeHash() {
-            String negativehashedString = "this sting will have a negative hash"; //hash value: -1256871313
+            String negativehashedString = "this sting will have a negative hash";
 
             assertThatCode(() -> getMailQueue().enQueue(defaultMail().name(negativehashedString).build()))
                 .doesNotThrowAnyException();
@@ -476,7 +473,6 @@ class RabbitMQMailQueueTest {
                     .name(name2)
                     .build());
             } catch (Exception e) {
-                // Expected
             } finally {
                 rabbitMQExtension.getRabbitMQ().unpause();
                 Thread.sleep(100);
@@ -502,7 +498,6 @@ class RabbitMQMailQueueTest {
                         .name(name)
                         .build());
             } catch (Exception e) {
-                // Ignore
             }
             rabbitMQExtension.managementAPI().purgeQueue(rabbitMQExtension.getRabbitMQ().getConfiguration().getVhost().orElse("/"),
                     "JamesMailQueue-workqueue-spool");
@@ -555,7 +550,6 @@ class RabbitMQMailQueueTest {
             String name3 = "myMail3";
             Flux<MailQueue.MailQueueItem> dequeueFlux = Flux.from(getMailQueue().deQueue());
 
-            // Avoid early processing and prefetching
             Sender sender = rabbitMQExtension.getSender();
 
             suspendDequeuing(sender);
@@ -594,7 +588,6 @@ class RabbitMQMailQueueTest {
             String name3 = "myMail3";
             Flux<MailQueue.MailQueueItem> dequeueFlux = Flux.from(getMailQueue().deQueue());
 
-            // Avoid early processing and prefetching
             Sender sender = rabbitMQExtension.getSender();
 
             suspendDequeuing(sender);
@@ -634,7 +627,6 @@ class RabbitMQMailQueueTest {
             String name3 = "myMail3";
             Flux<MailQueue.MailQueueItem> dequeueFlux = Flux.from(getMailQueue().deQueue());
 
-            // Avoid early processing and prefetching
             Sender sender = rabbitMQExtension.getSender();
 
             suspendDequeuing(sender);
@@ -678,17 +670,14 @@ class RabbitMQMailQueueTest {
             String name3 = "myMail3";
             Flux<MailQueue.MailQueueItem> dequeueFlux = Flux.from(getMailQueue().deQueue());
 
-            // Avoid early processing and prefetching
             Sender sender = rabbitMQExtension.getSender();
 
             suspendDequeuing(sender);
-            //mail send when rabbit down
             getMailQueue().enQueue(defaultMail()
                 .name(name1)
                 .build());
             resumeDequeuing(sender);
 
-            //mail send when rabbit is up again and before rebuild
             clock.setInstant(Instant.now());
             getMailQueue().enQueue(defaultMail()
                 .name(name3)
@@ -696,7 +685,6 @@ class RabbitMQMailQueueTest {
 
             Flux.merge(
                 Mono.fromCallable(() -> {
-                    //mail send concurently with rebuild
                     getMailQueue().enQueue(defaultMail()
                         .name(name2)
                         .build());
@@ -818,18 +806,14 @@ class RabbitMQMailQueueTest {
                 .subscribeOn(Schedulers.fromExecutor(EXECUTOR))
                 .subscribe();
 
-            // One second should be enough to attempt dequeues while we fail to load blobs
             Thread.sleep(1000);
 
-            // Restore normal behaviour
             cassandra.getConf().registerScenario(executeNormally()
                 .forever()
                 .whenQueryStartsWith("SELECT * FROM blobs WHERE id=:id"));
 
-            // Let one second to check if the queue is empty
             Thread.sleep(1000);
 
-            // We expect content missing blob references to be purged from the queue
             assertThat(dequeuedNames).isEmpty();
         }
 

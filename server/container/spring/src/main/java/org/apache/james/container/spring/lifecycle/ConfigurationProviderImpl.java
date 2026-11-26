@@ -35,29 +35,13 @@ import org.springframework.context.ResourceLoaderAware;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 
-/**
- * Register Configuration and act as Configuration Provider.
- */
 public class ConfigurationProviderImpl implements ConfigurationProvider, ResourceLoaderAware, InitializingBean {
     private static final String CONFIGURATION_FILE_SUFFIX = ".xml";
 
-    /**
-     * A map of loaded configuration per bean.
-     */
     private final Map<String, HierarchicalConfiguration<ImmutableNode>> configurations = new HashMap<>();
 
-    /**
-     * Mappings for bean names associated with their related
-     * "resourceName.configPart" pattern.<br>
-     * The resourceName is the XML configuration file name, the configPart is
-     * the tag within the XML to look for.
-     */
     private Map<String, String> configurationMappings;
 
-    /**
-     * The Spring Resource Loader. Injected via setResourceLoader because this
-     * class implements ResourceLoaderAware.
-     */
     private ResourceLoader loader;
 
     /**
@@ -74,10 +58,6 @@ public class ConfigurationProviderImpl implements ConfigurationProvider, Resourc
         configurations.put(beanName, conf);
     }
 
-    /**
-     * Responsible to register additional configurations for the injected
-     * configurationMappings.
-     */
     @Override
     public void afterPropertiesSet() throws Exception {
         if (configurationMappings != null) {
@@ -93,14 +73,10 @@ public class ConfigurationProviderImpl implements ConfigurationProvider, Resourc
 
         HierarchicalConfiguration<ImmutableNode> conf = configurations.get(name);
 
-        // Simply return the configuration if it is already loaded.
         if (conf != null) {
             return conf;
         } else {
-            // Load the configuration.
 
-            // Compute resourceName and configPart (if any, configPart can
-            // remain null).
             int i = name.indexOf(".");
             String resourceName;
             String configPart = null;
@@ -129,7 +105,6 @@ public class ConfigurationProviderImpl implements ConfigurationProvider, Resourc
             }
         }
 
-        // Configuration was not loaded, throw exception.
         throw new ConfigurationException("Unable to load configuration for component " + name);
 
     }

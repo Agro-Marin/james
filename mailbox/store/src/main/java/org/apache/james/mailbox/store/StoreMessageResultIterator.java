@@ -105,7 +105,6 @@ public class StoreMessageResultIterator implements MessageResultIterator {
         switch (type) {
         default:
         case ALL:
-            // In case of all, we start on cursor and don't specify a to
             range = MessageRange.from(cursor);
             break;
         case FROM:

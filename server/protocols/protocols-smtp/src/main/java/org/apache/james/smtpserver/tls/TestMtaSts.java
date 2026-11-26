@@ -27,15 +27,6 @@ import org.apache.james.util.MDCStructuredLogger;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * CF https://datatracker.ietf.org/doc/html/rfc8461
- *
- * SMTP MTA Strict Transport Security (MTA-STS)
- *
- * Aimed at enforcing mode testing. The goal of this SMTP hook is to
- * allow administrator to evaluate the impact of enforcing MTA-STS
- * by logging the taffic that would be blocked.
- */
 public class TestMtaSts implements MailHook {
     private static final Logger LOGGER = LoggerFactory.getLogger(TestMtaSts.class);
 

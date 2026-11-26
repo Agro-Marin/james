@@ -26,16 +26,6 @@ import org.apache.james.core.MailAddress;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * Checks the sender's displayed domain name against a the hosts serviced by
- * this mail context. <br>
- * <br>
- * Sample Configuration: <br>
- * <br>
- * &lt;mailet match="SenderHostIsLocal" class="SpamAssassin"&gt; &lt;/mailet&gt;
- * <br>
- * <br>
- */
 public class SenderHostIsLocal extends GenericMatcher {
     @Override
     public Collection<MailAddress> match(Mail mail) {

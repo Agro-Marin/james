@@ -17,7 +17,4 @@
  * under the License.                                           *
  ****************************************************************/
 
-/**
- * DLP stands for Data Leak Prevention
- */
 package org.apache.james.dlp.api;

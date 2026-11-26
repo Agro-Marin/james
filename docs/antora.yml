@@ -4,10 +4,7 @@ version: '3.10.0'
 prerelease: SNAPSHOT
 asciidoc:
   attributes:
-    # Latest released version, as published on Maven central and Docker Hub. Bump on release.
     james-version: '3.9.1@'
-    # Third party versions James is built, shipped and tested against.
-    # Bump them together with the docker-compose files of server/apps/*.
     java-version: '21@'
     cassandra-version: '5.0.9@'
     opensearch-version: '2.19.2@'

@@ -43,7 +43,6 @@ public class CoreCmdHandlerLoader implements HandlersPackage {
 
 
     private static final List<String> commands = List.of(
-            // Insert the base commands in the Map
             WelcomeMessageHandler.class.getName(),
             Pop3CommandDispatcher.class.getName(),
             CapaCmdHandler.class.getName(),
@@ -60,9 +59,7 @@ public class CoreCmdHandlerLoader implements HandlersPackage {
             StatCmdHandler.class.getName(),
             QuitCmdHandler.class.getName(),
             UnknownCmdHandler.class.getName(),
-            // add STARTTLS support to the core. See JAMES-1224
             StlsCmdHandler.class.getName(),
-            // Add logging stuff
             CommandHandlerResultLogger.class.getName()
     );
 

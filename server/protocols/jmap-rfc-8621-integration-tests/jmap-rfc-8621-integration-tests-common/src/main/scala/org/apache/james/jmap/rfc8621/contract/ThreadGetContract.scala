@@ -175,7 +175,6 @@ trait ThreadGetContract {
     val bobPath = MailboxPath.inbox(bobUsername)
     server.getProbe(classOf[MailboxProbeImpl]).createMailbox(bobPath)
 
-    // given 3 mails with related Subject and related Mime Message-ID fields
     val message1: MessageManager.AppendResult = server.getProbe(classOf[MailboxProbeImpl])
       .appendMessageAndGetAppendResult(bobUsername.asString(), bobPath,
         MessageManager.AppendCommand.from(Message.Builder.of.setSubject("Test")
@@ -183,7 +182,6 @@ trait ThreadGetContract {
           .setBody("testmail", StandardCharsets.UTF_8)))
     awaitMessageCount(ImmutableList.of, SearchQuery.matchAll, 1)
 
-    // message2 reply to message1
     val message2: MessageManager.AppendResult = server.getProbe(classOf[MailboxProbeImpl])
       .appendMessageAndGetAppendResult(bobUsername.asString(), bobPath,
         MessageManager.AppendCommand.from(Message.Builder.of.setSubject("Re: Test")
@@ -192,7 +190,6 @@ trait ThreadGetContract {
           .setBody("testmail", StandardCharsets.UTF_8)))
     awaitMessageCount(ImmutableList.of, SearchQuery.matchAll, 2)
 
-    // message3 related to message1 through Subject and References message1's Message-ID
     val message3: MessageManager.AppendResult = server.getProbe(classOf[MailboxProbeImpl])
       .appendMessageAndGetAppendResult(bobUsername.asString(), bobPath,
         MessageManager.AppendCommand.from(Message.Builder.of.setSubject("Fwd: Re: Test")
@@ -261,7 +258,6 @@ trait ThreadGetContract {
     val bobPath = MailboxPath.inbox(bobUsername)
     server.getProbe(classOf[MailboxProbeImpl]).createMailbox(bobPath)
 
-    // given 2 mails with related Subject and related Mime Message-ID fields in threadA
     val message1: MessageManager.AppendResult = server.getProbe(classOf[MailboxProbeImpl])
       .appendMessageAndGetAppendResult(bobUsername.asString(), bobPath,
         MessageManager.AppendCommand.from(Message.Builder.of.setSubject("Test")
@@ -269,7 +265,6 @@ trait ThreadGetContract {
           .setBody("testmail", StandardCharsets.UTF_8)))
     awaitMessageCount(ImmutableList.of, SearchQuery.matchAll, 1)
 
-    // message2 reply to message1
     val message2: MessageManager.AppendResult = server.getProbe(classOf[MailboxProbeImpl])
       .appendMessageAndGetAppendResult(bobUsername.asString(), bobPath,
         MessageManager.AppendCommand.from(Message.Builder.of.setSubject("Re: Test")
@@ -278,7 +273,6 @@ trait ThreadGetContract {
           .setBody("testmail", StandardCharsets.UTF_8)))
     val threadA = message1.getThreadId.serialize()
 
-    // message3 in threadB
     val message3: MessageManager.AppendResult = server.getProbe(classOf[MailboxProbeImpl])
       .appendMessageAndGetAppendResult(bobUsername.asString(), bobPath,
         MessageManager.AppendCommand.from(Message.Builder.of.setSubject("Message3-SubjectLine")
@@ -329,13 +323,11 @@ trait ThreadGetContract {
     val bobPath = MailboxPath.inbox(bobUsername)
     server.getProbe(classOf[MailboxProbeImpl]).createMailbox(bobPath)
 
-    // given 2 mails with related Subject and related Mime Message-ID fields in threadA
     val message1: MessageManager.AppendResult = server.getProbe(classOf[MailboxProbeImpl])
       .appendMessageAndGetAppendResult(bobUsername.asString(), bobPath,
         MessageManager.AppendCommand.from(Message.Builder.of.setSubject("Test")
           .setMessageId("Message-ID-1")
           .setBody("testmail", StandardCharsets.UTF_8)))
-    // message2 reply to message1
     val message2: MessageManager.AppendResult = server.getProbe(classOf[MailboxProbeImpl])
       .appendMessageAndGetAppendResult(bobUsername.asString(), bobPath,
         MessageManager.AppendCommand.from(Message.Builder.of.setSubject("Re: Test")
@@ -411,7 +403,6 @@ trait ThreadGetContract {
           .setMessageId("Message-ID-1")
           .setBody("testmail", StandardCharsets.UTF_8)))
 
-    // message2 have related subject with message1 but non identical Mime Message-ID
     val message2: MessageManager.AppendResult = server.getProbe(classOf[MailboxProbeImpl])
       .appendMessageAndGetAppendResult(bobUsername.asString(), bobPath,
         MessageManager.AppendCommand.from(Message.Builder.of.setSubject("Re: Test")
@@ -419,7 +410,6 @@ trait ThreadGetContract {
           .setField(new RawField("In-Reply-To", "Random-InReplyTo"))
           .setBody("testmail", StandardCharsets.UTF_8)))
 
-    // message3 have related subject with message1 but non identical Mime Message-ID
     val message3: MessageManager.AppendResult = server.getProbe(classOf[MailboxProbeImpl])
       .appendMessageAndGetAppendResult(bobUsername.asString(), bobPath,
         MessageManager.AppendCommand.from(Message.Builder.of.setSubject("Fwd: Re: Test")
@@ -492,7 +482,6 @@ trait ThreadGetContract {
           .setMessageId("Message-ID-1")
           .setBody("testmail", StandardCharsets.UTF_8)))
 
-    // message2 have identical Mime Message-ID with message1 through In-Reply-To field but have non related subject
     val message2: MessageManager.AppendResult = server.getProbe(classOf[MailboxProbeImpl])
       .appendMessageAndGetAppendResult(bobUsername.asString(), bobPath,
         MessageManager.AppendCommand.from(Message.Builder.of.setSubject("Test2")
@@ -500,7 +489,6 @@ trait ThreadGetContract {
           .setField(new RawField("In-Reply-To", "Message-ID-1"))
           .setBody("testmail", StandardCharsets.UTF_8)))
 
-    // message2 have identical Mime Message-ID with message1 through References field but have non related subject
     val message3: MessageManager.AppendResult = server.getProbe(classOf[MailboxProbeImpl])
       .appendMessageAndGetAppendResult(bobUsername.asString(), bobPath,
         MessageManager.AppendCommand.from(Message.Builder.of.setSubject("Test3")

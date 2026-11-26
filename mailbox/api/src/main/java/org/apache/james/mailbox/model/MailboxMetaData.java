@@ -24,39 +24,15 @@ import java.util.Objects;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * Returned by the list method of MailboxRepository and others
- */
 public class MailboxMetaData implements Comparable<MailboxMetaData> {
-    /** RFC3501 Selectability flag */
     public enum Selectability {
         NONE, MARKED, UNMARKED, NOSELECT
     }
 
-    /**
-     * Indicates whether this mailbox allows children and - if so - whether it
-     * has any.
-     *
-     * See <code>\Noinferiors</code> as per RFC3501.
-     */
     public enum Children {
-        /**
-         * No children allowed.
-         */
         NO_INFERIORS,
-        /**
-         * Children allowed by this mailbox but it is unknown whether this
-         * mailbox has children.
-         */
         CHILDREN_ALLOWED_BUT_UNKNOWN,
-        /**
-         * Indicates that this mailbox has children.
-         */
         HAS_CHILDREN,
-        /**
-         * Indicates that this mailbox allows interiors but currently has no
-         * children.
-         */
         HAS_NO_CHILDREN
     }
 
@@ -103,24 +79,15 @@ public class MailboxMetaData implements Comparable<MailboxMetaData> {
         return inferiors;
     }
 
-    /**
-     * Gets the RFC3501 Selectability flag.
-     */
     public final Selectability getSelectability() {
         return selectability;
     }
 
-    /**
-     * Return the delimiter
-     */
     public char getHierarchyDelimiter() {
         return delimiter;
     }
 
 
-    /**
-     * Return the MailboxPath
-     */
     public MailboxPath getPath() {
         return path;
     }

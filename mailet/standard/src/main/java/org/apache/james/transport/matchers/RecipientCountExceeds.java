@@ -30,13 +30,6 @@ import org.apache.mailet.base.GenericMatcher;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Matches mail with more recipients than the configured limit.
- *
- * Eg:
- *
- * <mailet match="RecipientCountExceeds=36" class="Null"/>
- */
 public class RecipientCountExceeds extends GenericMatcher {
     private static final int DEFAULT_RECIPIENT_COUNT = 50;
 

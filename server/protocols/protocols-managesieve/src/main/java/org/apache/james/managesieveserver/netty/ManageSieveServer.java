@@ -100,7 +100,6 @@ public class ManageSieveServer extends AbstractConfigurableAsyncServer implement
                     pipeline.addLast(HandlerConstants.PROXY_HANDLER, new HAProxyMessageDecoder());
                 }
 
-                // See also AbstractSSLAwareChannelPipelineFactory.
                 Encryption secure = getEncryption();
                 if (secure != null && secure.supportsEncryption() && !secure.isStartTLS()) {
                     if (proxyRequired && proxyFirst) {
@@ -113,9 +112,6 @@ public class ManageSieveServer extends AbstractConfigurableAsyncServer implement
                 connectionLimitUpstreamHandler.ifPresent(handler -> pipeline.addLast(HandlerConstants.CONNECTION_LIMIT_HANDLER, handler));
                 connectionPerIpLimitUpstreamHandler.ifPresent(handler -> pipeline.addLast(HandlerConstants.CONNECTION_LIMIT_PER_IP_HANDLER, handler));
 
-                // Add the text line decoder which limit the max line length,
-                // don't strip the delimiter and use CRLF as delimiter
-                // Use a SwitchableDelimiterBasedFrameDecoder, see JAMES-1436
                 pipeline.addLast(getExecutorGroup(), HandlerConstants.FRAMER, getFrameHandlerFactory().create(pipeline));
                 pipeline.addLast(getExecutorGroup(), HandlerConstants.CHUNK_HANDLER, new ChunkedWriteHandler());
 

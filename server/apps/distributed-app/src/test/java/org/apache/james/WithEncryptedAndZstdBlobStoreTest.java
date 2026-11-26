@@ -116,17 +116,13 @@ public class WithEncryptedAndZstdBlobStoreTest implements MailsShouldBeWellRecei
         BlobSnapshot blobSnapshot = server.getProbe(EncryptedZstdBlobStoreProbe.class).saveAndRead(COMPRESSIBLE_PAYLOAD);
 
         assertSoftly(softly -> {
-            // read should round trip to the original saving payload
             softly.assertThat(blobSnapshot.readPayload()).isEqualTo(blobSnapshot.originalPayload());
 
-            // The intermediate encryption layer returns bytes that were zstd-compressed:
-            // they differ from the original payload, keep zstd metadata, and round-trip through zstd decompression back to the original payload.
             softly.assertThat(blobSnapshot.encryptionLayerBlob().payload()).isNotEqualTo(blobSnapshot.originalPayload());
             softly.assertThat(blobSnapshot.encryptionLayerBlob().metadata().contentEncoding()).contains(ZSTD);
             softly.assertThat(Zstd.decompress(blobSnapshot.encryptionLayerBlob().payload(), blobSnapshot.originalPayload().length))
                 .isEqualTo(blobSnapshot.originalPayload());
 
-            // Raw S3 storage must therefore be the encrypted form of those compressed bytes.
             softly.assertThat(blobSnapshot.rawS3StoredBlob().payload()).isNotEqualTo(blobSnapshot.originalPayload());
             softly.assertThat(blobSnapshot.rawS3StoredBlob().payload()).isNotEqualTo(blobSnapshot.encryptionLayerBlob().payload());
             softly.assertThat(blobSnapshot.rawS3StoredBlob().metadata().contentEncoding()).contains(ZSTD);

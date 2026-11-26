@@ -22,7 +22,6 @@
 #          named setenv.sh in the ../conf directory as the files in the
 #          bin directory should generally not be changed.
 
-# Add every needed extra jar to this
 CLASSPATH_PREFIX=../conf/lib/*
 export CLASSPATH_PREFIX
 

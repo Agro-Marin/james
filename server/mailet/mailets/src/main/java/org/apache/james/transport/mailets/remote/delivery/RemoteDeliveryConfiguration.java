@@ -48,7 +48,6 @@ public class RemoteDeliveryConfiguration {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(RemoteDeliveryConfiguration.class);
 
-    // TrustManager qui accepte tout
     TrustManager[] trustAllCerts = new TrustManager[] {
         new X509TrustManager() {
             public java.security.cert.X509Certificate[] getAcceptedIssuers() {
@@ -162,7 +161,6 @@ public class RemoteDeliveryConfiguration {
 
     private Properties computeJavaxProperties(MailetConfig mailetConfig) {
         Properties result = new Properties();
-        // deal with <mail.*> attributes, passing them to javamail
         result.putAll(
             ImmutableList.copyOf(mailetConfig.getInitParameterNames())
                 .stream()
@@ -218,7 +216,6 @@ public class RemoteDeliveryConfiguration {
     }
 
     private String computeGatewayUser(MailetConfig mailetConfig) {
-        // backward compatibility with 2.3.x
         String user = mailetConfig.getInitParameter(GATEWAY_USERNAME);
         if (user == null) {
             return mailetConfig.getInitParameter(GATEWAY_USERNAME_COMPATIBILITY);
@@ -262,8 +259,6 @@ public class RemoteDeliveryConfiguration {
     private Properties createFinalJavaxProperties(String protocol) {
         Properties props = new Properties();
         props.put("mail.debug", "false");
-        // Reactivated: javamail 1.3.2 should no more have problems with "250 OK" messages
-        // (WAS "false": Prevents problems encountered with 250 OK Messages)
         props.put("mail." + protocol + ".ehlo", "true");
         props.put("mail." + protocol + ".timeout", String.valueOf(smtpTimeout));
         props.put("mail." + protocol + ".connectiontimeout", String.valueOf(connectionTimeout));

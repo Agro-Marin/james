@@ -33,18 +33,6 @@ import com.github.fge.lambdas.Throwing;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableMap;
 
-/**
- * <p>Convert attributes of type String to headers</p>
- *
- * <p>Sample configuration:</p>
- * <pre><code>
- * &lt;mailet match="All" class="MailAttributesToMimeHeaders"&gt;
- * &lt;simplemapping&gt;org.apache.james.attribute1;
- * headerName1&lt;/simplemapping&gt;
- * &lt;simplemapping&gt;org.apache.james.attribute2;
- * headerName2&lt;/simplemapping&gt; &lt;/mailet&gt;
- * </code></pre>
- */
 public class MailAttributesToMimeHeaders extends GenericMailet {
 
     private ImmutableMap<AttributeName, String> mappings;

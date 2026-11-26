@@ -83,7 +83,7 @@ public class RabbitMQDeadLetterQueuesHealthCheck implements HealthCheck {
                 LOGGER.warn("Error checking RabbitMQ dead letter queue {}", deadLetterQueue.queue(), e);
                 return Mono.just(Result.unhealthy(COMPONENT_NAME, "Error checking RabbitMQ dead letter queue " + deadLetterQueue.queue(), e));
             })
-            .subscribeOn(Schedulers.boundedElastic()); // Reading the management API is blocking: each queue on its own thread
+            .subscribeOn(Schedulers.boundedElastic());
     }
 
     private long queueLength(MonitoredDeadLetterQueue deadLetterQueue) {

@@ -388,25 +388,17 @@
                         <mainClass>org.apache.james.CassandraRabbitMQJamesServerMain</mainClass>
                         <ports>
                             <port>80</port>
-                            <!-- JMAP -->
                             <port>143</port>
-                            <!-- IMAP -->
                             <port>993</port>
-                            <!-- IMAPS -->
                             <port>25</port>
-                            <!-- SMTP -->
                             <port>465</port>
-                            <!-- SMTP + STARTTLS -->
                             <port>587</port>
-                            <!-- SMTPS -->
                             <port>8000</port>
-                            <!-- WEBADMIN -->
                         </ports>
                         <appRoot>/root</appRoot>
                         <jvmFlags>
                             <jvmFlag>-Dlogback.configurationFile=/root/conf/logback.xml</jvmFlag>
                             <jvmFlag>-Dworking.directory=/root/</jvmFlag>
-                            <!-- Prevents Logjam (CVE-2015-4000) -->
                             <jvmFlag>-Djdk.tls.ephemeralDHKeySize=2048</jvmFlag>
                             <jvmFlag>-Dextra.props=/root/conf/jvm.properties</jvmFlag>
                         </jvmFlags>
@@ -440,7 +432,6 @@
                             <permission>
                                 <file>/usr/bin/james-cli</file>
                                 <mode>755</mode>
-                                <!-- Read/write/execute for owner, read/execute for group/other -->
                             </permission>
                         </permissions>
                     </extraDirectories>
@@ -463,7 +454,6 @@
                         -Xms512m -Xmx2048m</argLine>
                     <reuseForks>true</reuseForks>
                     <forkCount>2</forkCount>
-                    <!-- Fail tests longer than 30 minutes, prevent form random locking tests -->
                     <forkedProcessTimeoutInSeconds>1800</forkedProcessTimeoutInSeconds>
                     <excludedGroups>unstable</excludedGroups>
                 </configuration>

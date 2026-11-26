@@ -47,7 +47,6 @@ class DecoderUtilsLocaleDateTest {
     }
 
     static Stream<Arguments> decodeDateTimeWithVariousDefaultLocale() {
-        //(explicit type arguments speedup compilation and analysis time)
         return
             Stream.<Tuple2<String, String>>of(
                 Tuples.of("21-Oct-1972 20:00:00 +0000", "21 Oct 1972 20:00:00 GMT"),

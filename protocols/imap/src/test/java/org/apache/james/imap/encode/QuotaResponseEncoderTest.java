@@ -31,9 +31,6 @@ import org.apache.james.imap.message.response.QuotaResponse;
 import org.apache.james.mailbox.model.Quota;
 import org.junit.jupiter.api.Test;
 
-/**
- * QUOTA Response encoder test
- */
 class QuotaResponseEncoderTest {
     @Test
     void quotaMessageResponseShouldBeWellFormatted() throws Exception {

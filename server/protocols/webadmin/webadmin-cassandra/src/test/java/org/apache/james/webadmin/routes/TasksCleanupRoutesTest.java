@@ -320,7 +320,6 @@ public class TasksCleanupRoutesTest {
     @ParameterizedTest
     @MethodSource(value = "inProgressStatus")
     void tasksCleanupShouldRemoveStaleUnfinishedTask(TaskManager.Status status) {
-        // Not updated since the cleanup horizon: the node running it is gone.
         TaskExecutionDetails taskExecutionDetail = new TaskExecutionDetails(TaskId.generateTaskId(),
             TaskType.of("type"),
             status,
@@ -361,8 +360,6 @@ public class TasksCleanupRoutesTest {
 
     @Test
     void tasksCleanupShouldRemoveUnfinishedTaskWhenEventsAreMissing() {
-        // Still recently active, yet the event store holds no history for it: the entry can not be
-        // running, and neither cancelling nor deleting it individually gets rid of it.
         TaskExecutionDetails taskExecutionDetail = new TaskExecutionDetails(TaskId.generateTaskId(),
             TaskType.of("type"),
             TaskManager.Status.IN_PROGRESS,
@@ -401,7 +398,6 @@ public class TasksCleanupRoutesTest {
 
     @Test
     void tasksCleanupShouldNotRemoveInProgressTask() {
-        // Started recently: the task is genuinely being executed, whatever the age of its submission.
         TaskExecutionDetails taskExecutionDetail = new TaskExecutionDetails(TaskId.generateTaskId(),
             TaskType.of("type"),
             TaskManager.Status.IN_PROGRESS,

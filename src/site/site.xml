@@ -41,14 +41,7 @@
 
     <body>
 
-        <!--
-            Breadcrumbs are desactivated as they give strange results.
-            <breadcrumbs>
-            <item name="Home" />
-            </breadcrumbs>
-        -->
 
-        <!-- Project -->
 
         <links>
             <item

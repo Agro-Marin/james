@@ -152,7 +152,6 @@ public abstract class MailboxSessionMapperFactory implements RequestAware, Mailb
 
     @Override
     public void startProcessingRequest(MailboxSession session) {
-        // Do nothing
         
     }
 

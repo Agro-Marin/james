@@ -19,34 +19,12 @@
 
 package org.apache.james.imap.api;
 
-/**
- * Enumerates 
- * <a href='http://james.apache.org/server/rfclist/imap4/rfc2060.txt' rel='tag'>RFC2060</a>
- * session states.
- */
 public enum ImapSessionState {
-    /** 
-     * <a href='http://james.apache.org/server/rfclist/imap4/rfc2060.txt' rel='tag'>RFC2060</a>
-     * <code>3.1 Non-Authenticated State</code>
-     */
     NON_AUTHENTICATED("Non Authenticated State"),
-    /** 
-     * <a href='http://james.apache.org/server/rfclist/imap4/rfc2060.txt' rel='tag'>RFC2060</a>
-     * <code>3.2 Authenticated State</code>
-     */
     AUTHENTICATED("Authenticated State"),
-    /** 
-     * <a href='http://james.apache.org/server/rfclist/imap4/rfc2060.txt' rel='tag'>RFC2060</a>
-     * <code>3.3 Selected State</code>
-     */
     SELECTED("Selected State"),
-    /** 
-     * <a href='http://james.apache.org/server/rfclist/imap4/rfc2060.txt' rel='tag'>RFC2060</a>
-     * <code>3.4 Logout State</code>
-     */
     LOGOUT("Logged Out State");
 
-    /** To aid debugging */
     private final String name;
 
     ImapSessionState(String name) {

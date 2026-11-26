@@ -32,10 +32,6 @@ import org.apache.james.filesystem.api.FileSystem;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Embedded Artemis broker replacing the legacy ActiveMQ embedded broker.
- * Uses Apache ActiveMQ Artemis (Jakarta JMS) as the underlying message broker.
- */
 public class EmbeddedActiveMQ {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(EmbeddedActiveMQ.class);

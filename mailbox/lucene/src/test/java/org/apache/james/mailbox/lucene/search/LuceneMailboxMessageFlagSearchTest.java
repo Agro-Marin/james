@@ -340,7 +340,6 @@ class LuceneMailboxMessageFlagSearchTest {
         assertThat(messageSearchIndex.search(session, mailbox, SearchQuery.of(SearchQuery.flagIsUnSet(Flags.Flag.SEEN))).toStream().count()).isZero();
         assertThat(messageSearchIndex.search(session, mailbox, SearchQuery.of(SearchQuery.flagIsUnSet(Flags.Flag.SEEN))).toStream()).isEmpty();
 
-        // checking internal Lucene state
         try (IndexReader reader = DirectoryReader.open(luceneMessageSearchIndex.writer)) {
             final List<Document> allDocumentsFromRepository = getAllDocumentsFromRepository(reader);
             log.trace("Lucene repository final state after updating all messages, size: {}, docs {}", allDocumentsFromRepository.size(), allDocumentsFromRepository.stream().map(documentStringFormatter).toList());
@@ -363,9 +362,6 @@ class LuceneMailboxMessageFlagSearchTest {
             scoreDocs = searcher.search(queryBuilder.build(), 50).scoreDocs;
             assertThat(scoreDocs.length).isEqualTo(1);
 
-            // we should only have 8 documents in the repository in the end
-            // TODO: this fails but I have no idea why… regular searches return correct number of messages
-            // assertThat(allDocumentsFromRepository.size()).isEqualTo(8);
 
 
         }

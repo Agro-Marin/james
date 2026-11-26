@@ -22,10 +22,6 @@ package org.apache.james.repository.file;
 import java.io.File;
 import java.io.FilenameFilter;
 
-/**
- * This filters files based on the extension and is tailored to provide
- * backwards compatibility of the numbered repositories that Avalon does.
- */
 public class NumberedRepositoryFileFilter implements FilenameFilter {
     private final String postfix;
     private final String prefix;
@@ -43,25 +39,17 @@ public class NumberedRepositoryFileFilter implements FilenameFilter {
 
     @Override
     public boolean accept(File file, String name) {
-        // System.out.println("check: " + name);
-        // System.out.println("post: " + postfix);
         if (!name.endsWith(postfix)) {
             return false;
         }
-        // Look for a couple of digits next
         int pos = name.length() - postfix.length();
-        // We have to find at least one digit... if not then this isn't what we
-        // want
         if (!Character.isDigit(name.charAt(pos - 1))) {
             return false;
         }
         pos--;
         while (pos >= 1 && Character.isDigit(name.charAt(pos - 1))) {
-            // System.out.println("back one");
             pos--;
         }
-        // System.out.println("sub: " + name.substring(0, pos));
-        // Now want to check that we match the rest
         return name.substring(0, pos).endsWith(prefix);
     }
 }

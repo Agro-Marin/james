@@ -133,7 +133,6 @@ class FetchPartPathDecoderTest {
             decoder.decode("1.34.BOGUS");
             fail("Expected protocol exception to be thrown");
         } catch (DecodingException e) {
-            // expected
         }
     }
 
@@ -143,7 +142,6 @@ class FetchPartPathDecoderTest {
             decoder.decode("1.34.BOGUS.44.34234.324");
             fail("Expected protocol exception to be thrown");
         } catch (DecodingException e) {
-            // expected
         }
     }
 

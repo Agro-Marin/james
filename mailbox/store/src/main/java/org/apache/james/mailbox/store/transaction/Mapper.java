@@ -28,16 +28,10 @@ import reactor.core.publisher.Mono;
  */
 public interface Mapper {
     
-    /**
-     * IMAP Request was complete. Cleanup all Request scoped stuff
-     */
     default void endRequest() {
 
     }
     
-    /**
-     * Execute the given Transaction
-     */
     default <T> T execute(Transaction<T> transaction) throws MailboxException {
         return transaction.run();
     }
@@ -46,15 +40,8 @@ public interface Mapper {
         return transaction;
     }
 
-    /**
-     * Unit of work executed in a Transaction
-     *
-     */
     interface Transaction<T> {
         
-        /**
-         * Run unit of work in a Transaction and return a value
-         */
         T run() throws MailboxException;
     }
 

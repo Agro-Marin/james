@@ -49,8 +49,6 @@ public class ProcessRedirectNotify {
 
     public void process(Mail originalMail) throws MessagingException {
 
-        // duplicates the Mail object, to be able to modify the new mail keeping
-        // the original untouched
         String originalMessageId = originalMail.getMessage().getMessageID();
         MailImpl newMail = MailImpl.duplicate(originalMail);
         try {
@@ -67,7 +65,6 @@ public class ProcessRedirectNotify {
                         newMail.getMaybeSender(), newMail.getRecipients(), newMail.getName(), newMail.getRemoteHost(), newMail.getRemoteAddr(), newMail.getState(), newMail.getLastUpdated(), newMail.getErrorMessage());
             }
 
-            // Create the message
             boolean keepMessageId = keepMessageId();
             if (!keepMessageId) {
                 createAlterMessage(originalMail, newMail);
@@ -75,7 +72,6 @@ public class ProcessRedirectNotify {
                 createUnalteredMessage(originalMail, newMail);
             }
 
-            // Set additional headers
 
             mailModifier.setRecipients(mailet.getRecipients(originalMail));
 
@@ -92,7 +88,6 @@ public class ProcessRedirectNotify {
             finalizeMail(newMail);
 
             if (senderDomainIsValid(newMail)) {
-                // Send it off...
                 if (!newMail.getRecipients().isEmpty()) {
                     mailet.getMailetContext().sendMail(newMail);
                 }
@@ -135,8 +130,6 @@ public class ProcessRedirectNotify {
     }
 
     private void createUnalteredMessage(Mail originalMail, MailImpl newMail) throws MessagingException {
-        // if we need the original, create a copy of this message to
-        // redirect
         if (mailet.getInitParameters().getPassThrough()) {
             newMail.setMessage(new CopiedMimeMessage(originalMail.getMessage()));
         }

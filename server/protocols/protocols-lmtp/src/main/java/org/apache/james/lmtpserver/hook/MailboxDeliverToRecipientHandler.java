@@ -78,7 +78,6 @@ public class MailboxDeliverToRecipientHandler implements DeliverToRecipientHook 
 
             mailboxManager.startProcessingRequest(mailboxSession);
 
-            // create inbox if not exist
             if (Boolean.FALSE.equals(Mono.from(mailboxManager.mailboxExists(inbox, mailboxSession)).block())) {
                 Optional<MailboxId> mailboxId = mailboxManager.createMailbox(inbox, mailboxSession);
                 LOGGER.info("Provisioning INBOX. {} created.", mailboxId);

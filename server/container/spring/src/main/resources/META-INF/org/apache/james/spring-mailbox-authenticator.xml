@@ -23,9 +23,6 @@
        xsi:schemaLocation="
           http://www.springframework.org/schema/beans classpath:org/springframework/beans/factory/xml/spring-beans.xsd">
 
-    <!-- 
-      Mailbox Authenticator
-     -->
 
     <bean id="authenticator" class="org.apache.james.adapter.mailbox.UserRepositoryAuthenticator"/>
 

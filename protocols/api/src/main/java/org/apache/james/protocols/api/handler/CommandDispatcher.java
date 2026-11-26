@@ -42,9 +42,6 @@ import org.slf4j.LoggerFactory;
  */
 public class CommandDispatcher<SessionT extends ProtocolSession> implements ExtensibleHandler, LineHandler<SessionT> {
     private static final Logger LOGGER = LoggerFactory.getLogger(CommandDispatcher.class);
-    /**
-     * The list of available command handlers
-     */
     private final HashMap<String, List<CommandHandler<SessionT>>> commandHandlerMap = new HashMap<>();
 
     private final List<ProtocolHandlerResultHandler<Response, SessionT>> rHandlers = new ArrayList<>();
@@ -154,7 +151,6 @@ public class CommandDispatcher<SessionT extends ProtocolSession> implements Exte
     protected Response dispatchCommandHandlers(SessionT session, Request request) {
         LOGGER.debug("{} received: {}", getClass().getName(), request.getCommand());
         List<CommandHandler<SessionT>> commandHandlers = getCommandHandlers(request.getCommand(), session);
-        // fetch the command handlers registered to the command
 
         if (commandHandlers == null) {
             return session.newCommandNotFoundErrorResponse();
@@ -166,7 +162,6 @@ public class CommandDispatcher<SessionT extends ProtocolSession> implements Exte
             if (response != null) {
                 long executionTime = System.currentTimeMillis() - start;
 
-                // now process the result handlers
                 response = executeResultHandlers(session, response, executionTime, commandHandler, rHandlers.iterator());
                 if (response != null) {
                     return response;
@@ -179,11 +174,9 @@ public class CommandDispatcher<SessionT extends ProtocolSession> implements Exte
     }
 
     private Response executeResultHandlers(final SessionT session, Response responseFuture, final long executionTime, final CommandHandler<SessionT> cHandler, final Iterator<ProtocolHandlerResultHandler<Response, SessionT>> resultHandlers) {
-        // Check if the there is a ResultHandler left to execute if not just return the response
         if (resultHandlers.hasNext()) {
             responseFuture = resultHandlers.next().onResponse(session, responseFuture, executionTime, cHandler);
 
-            // call the next ResultHandler
             return executeResultHandlers(session, responseFuture, executionTime, cHandler, resultHandlers);
         }
         return responseFuture;
@@ -195,7 +188,6 @@ public class CommandDispatcher<SessionT extends ProtocolSession> implements Exte
     protected Request parseRequest(SessionT session, byte[] line) throws Exception {
         String curCommandName;
         String curCommandArgument = null;
-        // This should be changed once we move to java6
         String cmdString = new String(line, session.getCharset().name()).trim();
         int spaceIndex = cmdString.indexOf(" ");
         if (spaceIndex > 0) {

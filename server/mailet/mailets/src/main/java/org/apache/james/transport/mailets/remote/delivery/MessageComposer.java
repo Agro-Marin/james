@@ -52,7 +52,6 @@ public class MessageComposer {
         } else if (e instanceof SendFailedException) {
             SendFailedException exception = (SendFailedException) e;
 
-            // No error
             if (exception.getInvalidAddresses().length == 0 && exception.getValidUnsentAddresses().length == 0) {
                 return null;
             }
@@ -71,10 +70,7 @@ public class MessageComposer {
                             sb.append(" ( ").append(ia).append(" - [").append(ex.getMessage().replace("\\n", "")).append("] )");
                             smtpExFound = true;
                         } catch (IllegalStateException ise) {
-                            // Error invoking the getAddress method
                         } catch (ClassCastException cce) {
-                            // The getAddress method returned something
-                            // different than InternetAddress
                         }
                     }
                 }

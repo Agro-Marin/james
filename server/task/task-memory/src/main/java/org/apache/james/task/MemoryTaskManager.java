@@ -85,7 +85,6 @@ public class MemoryTaskManager implements TaskManager {
 
         @Override
         public Publisher<Void> updated(TaskId taskId, Publisher<TaskExecutionDetails.AdditionalInformation> additionalInformationPublisher) {
-            //The memory task manager doesn't need polling to update its additionalInformation.
             return Mono.empty();
         }
     }
@@ -163,7 +162,6 @@ public class MemoryTaskManager implements TaskManager {
         try {
             workQueue.close();
         } catch (IOException ignored) {
-            //avoid noise when closing the workqueue
         }
     }
 

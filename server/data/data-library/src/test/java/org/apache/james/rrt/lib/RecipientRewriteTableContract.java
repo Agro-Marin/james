@@ -38,11 +38,6 @@ import org.junit.jupiter.api.Test;
 
 import com.github.fge.lambdas.Throwing;
 
-/**
- * The abstract test for the virtual user table. Contains tests related to
- * simple, regexp, wildcard, error,... Extend this and instantiate the needed
- * virtualUserTable implementation.
- */
 public interface RecipientRewriteTableContract {
 
     String USER = "test";

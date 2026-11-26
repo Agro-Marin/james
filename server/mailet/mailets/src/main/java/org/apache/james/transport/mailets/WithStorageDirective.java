@@ -37,40 +37,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 
-/**
- * WithStorageDirective position storage directive for the recipients of this email.
- *
- * These directives are used by <strong>LocalDelivery</strong> mailet when adding the email to the recipients mailboxes.
- *
- * The following storage directives can be set:
- *  - targetFolderNames: the folders to append the email in. Defaults to none (INBOX). Coma separated list of folder names.
- *    Fallback to targetFolderName.
- *  - targetFolderName: the folder to append the email in. Defaults to none (INBOX).
- *  - seen: boolean, whether the message should be automatically marked as seen. Defaults to false.
- *  - important: boolean, whether the message should be automatically marked as important. Defaults to false.
- *  - keywords: set of string, encoded as a string (value are coma separated). IMAP user flags to set for the message. Defaults to none.
- *
- *  At least one of the storage directives should be set.
- *
- *  Example:
- *
- *  <mailet match="IsMarkedAsSpam" class="WithStorageDirective">
- *      <targetFolderName>Spam</targetFolderName>
- *      <seen>true</seen>
- *      <important>true</important>
- *      <keywords>keyword1,keyword2</keywords>
- *  </mailet>
- *
- *  Alternatively, several target folders can be specified:
- *
- *  <mailet match="IsMarkedAsSpam" class="WithStorageDirective">
- *    <targetFolderNames>Important, INBOX</targetFolderNames>
- *    <seen>true</seen>
- *    <important>true</important>
- *    <keywords>keyword1,keyword2</keywords>
- *  </mailet>
- *
- */
 public class WithStorageDirective extends GenericMailet {
     static final String TARGET_FOLDER_NAME = "targetFolderName";
     static final String TARGET_FOLDER_NAMES = "targetFolderNames";

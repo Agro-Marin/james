@@ -115,7 +115,6 @@ public class DataRoutesModules extends AbstractModule {
         return DeleteUserDataTaskAdditionalInformationDTO.module();
     }
 
-    // delete all users data of a domain DTO modules
     @ProvidesIntoSet
     public TaskDTOModule<? extends Task, ? extends TaskDTO> deleteUsersDataOfDomainTaskDTO(DeleteUserDataService service, UsersRepository usersRepository) {
         return DeleteUsersDataOfDomainTaskDTO.module(service, usersRepository);

@@ -55,22 +55,18 @@ class AuthHookSaslMechanismTest {
 
     @Test
     void shouldDelegatePlainAvailabilityToWrappedMechanism() {
-        // GIVEN a PLAIN mechanism disabled by the SMTP configuration
         AuthHookSaslMechanism mechanism = new AuthHookSaslMechanism(
             new PlainSaslMechanism(false, true),
             ImmutableList.of(mock(AuthHook.class)),
             ImmutableList.of(),
             session);
 
-        // WHEN checking whether it is available on either transport
-        // THEN the legacy adapter preserves the configured policy
         assertThat(mechanism.isAvailableOnTransport(false)).isFalse();
         assertThat(mechanism.isAvailableOnTransport(true)).isFalse();
     }
 
     @Test
     void shouldFailWhenAllAuthHooksDecline() {
-        // GIVEN a legacy hook declining the provided credentials
         AuthHook authHook = mock(AuthHook.class);
         when(authHook.doAuth(any(SMTPSession.class), eq(USERNAME), eq("password"))).thenReturn(HookResult.DECLINED);
         AuthHookSaslMechanism mechanism = new AuthHookSaslMechanism(
@@ -79,12 +75,10 @@ class AuthHookSaslMechanismTest {
             ImmutableList.of(),
             session);
 
-        // WHEN authenticating through the adapter
         SaslStep step = mechanism
             .start(initialRequest("\0user@domain.tld\0password"), authenticator)
             .firstStep();
 
-        // THEN the legacy terminal failure is preserved without a fallback login
         assertThat(step).isEqualTo(new SaslStep.Failure(SaslFailure.invalidCredentials(
             USERNAME,
             Optional.empty(),
@@ -93,7 +87,6 @@ class AuthHookSaslMechanismTest {
 
     @Test
     void shouldDelegateEmptyPasswordToAuthHooks() {
-        // GIVEN the legacy empty-password delegation form
         AuthHook authHook = mock(AuthHook.class);
         when(authHook.doDelegation(eq(session), eq(USERNAME))).thenReturn(HookResult.builder()
             .hookReturnCode(HookReturnCode.ok())
@@ -104,12 +97,10 @@ class AuthHookSaslMechanismTest {
             ImmutableList.of(),
             session);
 
-        // WHEN authenticating through the adapter
         SaslStep step = mechanism
             .start(initialRequest("\0user@domain.tld\0"), authenticator)
             .firstStep();
 
-        // THEN the legacy hook receives the delegation call
         assertThat(step).isEqualTo(new SaslStep.Success(
             new SaslIdentity(USERNAME, USERNAME),
             Optional.empty()));
@@ -118,7 +109,6 @@ class AuthHookSaslMechanismTest {
 
     @Test
     void shouldPreserveCustomDeniedResponseAndDisconnect() {
-        // GIVEN a legacy hook denying authentication with a custom response and disconnect policy
         AuthHook authHook = mock(AuthHook.class);
         when(authHook.doAuth(eq(session), eq(USERNAME), eq("password"))).thenReturn(HookResult.builder()
             .hookReturnCode(HookReturnCode.disconnected(HookReturnCode.Action.DENY))
@@ -131,12 +121,10 @@ class AuthHookSaslMechanismTest {
             ImmutableList.of(),
             session);
 
-        // WHEN the adapter processes the PLAIN credentials
         AuthHookSaslMechanism.Exchange exchange = (AuthHookSaslMechanism.Exchange) mechanism
             .start(initialRequest("\0user@domain.tld\0password"), authenticator);
         SaslStep step = exchange.firstStep();
 
-        // THEN the SASL failure keeps the legacy SMTP response for the protocol driver
         assertThat(step).isInstanceOf(SaslStep.Failure.class);
         Response response = exchange.terminalResponse().orElseThrow();
         assertThat(response.getRetCode()).isEqualTo("421");
@@ -146,7 +134,6 @@ class AuthHookSaslMechanismTest {
 
     @Test
     void shouldKeepConnectionOpenForSuccessfulAuthHookResponse() {
-        // GIVEN a legacy hook accepting authentication while requesting the connection to close
         AuthHook authHook = mock(AuthHook.class);
         when(authHook.doAuth(eq(session), eq(USERNAME), eq("password"))).thenReturn(HookResult.builder()
             .hookReturnCode(HookReturnCode.disconnected(HookReturnCode.Action.OK))
@@ -159,12 +146,10 @@ class AuthHookSaslMechanismTest {
             ImmutableList.of(),
             session);
 
-        // WHEN the adapter processes the PLAIN credentials
         AuthHookSaslMechanism.Exchange exchange = (AuthHookSaslMechanism.Exchange) mechanism
             .start(initialRequest("\0user@domain.tld\0password"), authenticator);
         SaslStep step = exchange.firstStep();
 
-        // THEN SMTP success keeps the connection open
         assertThat(step).isInstanceOf(SaslStep.Success.class);
         assertThat(exchange.terminalResponse().orElseThrow().isEndSession()).isFalse();
     }

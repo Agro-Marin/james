@@ -30,13 +30,6 @@ import org.apache.james.core.MailAddress;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * Checks whether the message (entire message, not just content) is greater
- * than a certain number of bytes.  You can use 'k' and 'm' as optional postfixes.
- * In other words, "1m" is the same as writing "1024k", which is the same as
- * "1048576".
- *
- */
 public class SizeGreaterThan extends GenericMatcher {
 
     int cutoff = 0;

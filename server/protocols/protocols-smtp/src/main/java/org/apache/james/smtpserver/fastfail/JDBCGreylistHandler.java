@@ -54,9 +54,6 @@ import org.apache.james.util.sql.SqlResources;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * GreylistHandler which can be used to activate Greylisting
- */
 public class JDBCGreylistHandler extends AbstractGreylistHandler implements ProtocolHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(JDBCGreylistHandler.class);
 
@@ -74,15 +71,10 @@ public class JDBCGreylistHandler extends AbstractGreylistHandler implements Prot
 
     private String updateQuery;
 
-    /**
-     * Contains all of the sql strings for this component.
-     */
     private final SqlResources sqlQueries = new SqlResources();
 
-    /** The sqlFileUrl */
     private String sqlFileUrl;
 
-    /** Holds value of property sqlParameters. */
     private final Map<String, String> sqlParameters = new HashMap<>();
 
     private DNSService dnsService;
@@ -274,9 +266,6 @@ public class JDBCGreylistHandler extends AbstractGreylistHandler implements Prot
         }
     }
 
-    /**
-     * The JDBCUtil helper class
-     */
     private final JDBCUtil theJDBCUtil = new JDBCUtil();
 
     /**
@@ -333,7 +322,6 @@ public class JDBCGreylistHandler extends AbstractGreylistHandler implements Prot
 
             DatabaseMetaData dbMetaData = conn.getMetaData();
 
-            // Try UPPER, lower, and MixedCase, to see if the table is there.
             if (theJDBCUtil.tableExists(dbMetaData, tableName)) {
                 return false;
             }
@@ -395,7 +383,6 @@ public class JDBCGreylistHandler extends AbstractGreylistHandler implements Prot
             LOGGER.info("Whitelisted addresses: {}", getWhiteListedNetworks());
         }
 
-        // Get the SQL file location
         String sFile = handlerConfiguration.getString("sqlFile", null);
         if (sFile != null) {
 
@@ -410,7 +397,6 @@ public class JDBCGreylistHandler extends AbstractGreylistHandler implements Prot
         try {
             initSqlQueries(datasource.getConnection(), sqlFileUrl);
 
-            // create table if not exist
             createTable("greyListTableName", "createGreyListTable");
         } catch (Exception e) {
             throw new RuntimeException("Unable to init datasource", e);

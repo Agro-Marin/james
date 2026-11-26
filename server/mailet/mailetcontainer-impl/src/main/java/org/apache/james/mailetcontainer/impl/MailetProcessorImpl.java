@@ -139,17 +139,11 @@ public class MailetProcessorImpl extends AbstractStateMailetProcessor {
 
         lastStep.ghostInFlight(nonGhostedTerminalMail -> {
             if (!(Mail.ERROR.equals(mail.getState()))) {
-                // Don't complain if we fall off the end of the error processor. That is currently the
-                // normal situation for James, and the message will show up in the error store.
                 LOGGER.warn("Message {} reached the end of this processor, and is automatically deleted. " +
                     "This may indicate a configuration error.", mail.getName());
-                // Set the mail to ghost state
                 mail.setState(Mail.GHOST);
             }
         });
-        // The matcher splits creates intermediate emails, we need
-        // to be sure to release allocated resources
-        // Non ghosted emails emails are handled by other processors
         lastStep.disposeGhostedEncounteredMails();
     }
 
@@ -181,11 +175,6 @@ public class MailetProcessorImpl extends AbstractStateMailetProcessor {
         return ImmutableList.copyOf(pairs);
     }
 
-    /**
-     * Return the endpoint for the processorname.
-     * 
-     * This will return a "direct" endpoint.
-     */
     protected String getEndpoint() {
         return "direct:processor." + getState();
     }

@@ -191,8 +191,6 @@ public class FetchProcessor extends AbstractMailboxProcessor<FetchRequest> {
         public void onNext(FetchResponse fetchResponse) {
             AtomicBoolean mustRequestOne = new AtomicBoolean(true);
             responder.respond(fetchResponse);
-            // Flush iff a literal was deferred, while the message content is still live; keeps the backpressure
-            // check below on an up-to-date writability, without penalizing literal-free responses.
             responder.flushIfNeeded();
             Runnable requestOne = () -> {
                 if (mustRequestOne.getAndSet(false)) {
@@ -295,7 +293,6 @@ public class FetchProcessor extends AbstractMailboxProcessor<FetchRequest> {
                 boolean constoreCommand = fetch.getChangedSince() != -1 || fetch.contains(Item.MODSEQ);
                 Set<Capability> enabled = EnableProcessor.getEnabledCapabilities(session);
                 if (constoreCommand && !enabled.contains(ImapConstants.SUPPORTS_CONDSTORE)) {
-                    // Enable CONDSTORE as this is a CONDSTORE enabling command
                     return mailbox.getMetaDataReactive(IGNORE, mailboxSession, EnumSet.of(MailboxMetaData.Item.HighestModSeq))
                         .doOnNext(metaData -> condstoreEnablingCommand(session, responder, metaData, true))
                         .flatMap(Throwing.<MailboxMetaData, Mono<Void>>function(
@@ -321,20 +318,15 @@ public class FetchProcessor extends AbstractMailboxProcessor<FetchRequest> {
         }
 
         if (fetch.getVanished()) {
-            // TODO: From the QRESYNC RFC it seems ok to send the VANISHED responses after the FETCH Responses.
-            //       If we do so we could prolly save one mailbox access which should give use some more speed up
             respondVanished(selected, ranges, responder);
         }
         boolean omitExpunged = (!request.isUseUids());
         return processMessageRanges(selected, mailbox, ranges, fetch, mailboxSession, responder, session)
-            // Don't send expunge responses if FETCH is used to trigger this
-            // processor. See IMAP-284
             .then(unsolicitedResponses(session, responder, omitExpunged, request.isUseUids()))
             .then(Mono.fromRunnable(() -> okComplete(request, responder)));
     }
 
     private FetchData computeFetchData(FetchRequest request, ImapSession session) {
-        // if QRESYNC is enable its necessary to also return the UID in all cases
         if (EnableProcessor.getEnabledCapabilities(session).contains(ImapConstants.SUPPORTS_QRESYNC)) {
             return FetchData.Builder.from(request.getFetch())
                 .fetch(Item.UID)
@@ -427,16 +419,10 @@ public class FetchProcessor extends AbstractMailboxProcessor<FetchRequest> {
         try {
             return new FetchResponseBuilder(new EnvelopeBuilder()).build(fetch, result, mailbox, selected, mailboxSession);
         } catch (MessageRangeException e) {
-            // we can't for whatever reason find the message so
-            // just skip it and log it to debug
             LOGGER.debug("Unable to find message with uid {}", result.getComposedMessageId().getUid(), e);
             return ReactorUtils.logAsMono(() -> LOGGER.debug("Unable to find message with uid {}", result.getComposedMessageId().getUid(), e))
                 .then(Mono.empty());
         } catch (MailboxException e) {
-            // we can't for whatever reason find parse all requested parts of the message. This may because it was deleted while try to access the parts.
-            // So we just skip it
-            //
-            // See IMAP-347
             return ReactorUtils.logAsMono(() -> LOGGER.error("Unable to fetch message with uid {}, so skip it", result.getComposedMessageId().getUid(), e))
                 .then(Mono.empty());
         }
@@ -446,15 +432,9 @@ public class FetchProcessor extends AbstractMailboxProcessor<FetchRequest> {
         try {
             return new FetchResponseBuilder(new EnvelopeBuilder()).build(fetch, result, mailbox, selected, mailboxSession);
         } catch (MessageRangeException e) {
-            // we can't for whatever reason find the message so
-            // just skip it and log it to debug
             return ReactorUtils.logAsMono(() -> LOGGER.debug("Unable to find message with uid {}", result.getUid(), e))
                 .then(Mono.empty());
         } catch (MailboxException e) {
-            // we can't for whatever reason find parse all requested parts of the message. This may because it was deleted while try to access the parts.
-            // So we just skip it
-            //
-            // See IMAP-347
             return ReactorUtils.logAsMono(() -> LOGGER.error("Unable to fetch message with uid {}, so skip it", result.getUid(), e))
                 .then(Mono.empty());
         }

@@ -48,9 +48,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles MAIL command
- */
 public class MailCmdHandler extends AbstractHookableCmdHandler<MailHook> {
     private static final Collection<String> COMMANDS = ImmutableSet.of("MAIL");
     private static final Logger LOGGER = LoggerFactory.getLogger(MailCmdHandler.class);
@@ -72,9 +69,6 @@ public class MailCmdHandler extends AbstractHookableCmdHandler<MailHook> {
             DSNStatus.getStatus(DSNStatus.PERMANENT,
                     DSNStatus.ADDRESS_SYNTAX_SENDER)
                     + " Syntax error in sender address").immutable();
-    /**
-     * A map of parameterHooks
-     */
     private Map<String, MailParametersHook> paramHooks;
 
     @Inject
@@ -85,9 +79,7 @@ public class MailCmdHandler extends AbstractHookableCmdHandler<MailHook> {
     @Override
     public Response onCommand(SMTPSession session, Request request) {
         Response response = super.onCommand(session, request);
-        // Check if the response was not ok
         if (response.getRetCode().equals(SMTPRetCode.MAIL_OK) == false) {
-            // cleanup the session
             session.removeAttachment(SMTPSession.SENDER, State.Transaction);
         }
 
@@ -159,16 +151,11 @@ public class MailCmdHandler extends AbstractHookableCmdHandler<MailHook> {
             return SYNTAX_ERROR_ARG;
         } else {
             sender = sender.trim();
-            // the next gt after the first lt ... AUTH may add more <>
             int lastChar = sender.indexOf('>', sender.indexOf('<'));
-            // Check to see if any options are present and, if so, whether they
-            // are correctly formatted
-            // (separated from the closing angle bracket by a ' ').
             if ((lastChar > 0) && (sender.length() > lastChar + 2)
                     && (sender.charAt(lastChar + 1) == ' ')) {
                 String mailOptionString = sender.substring(lastChar + 2);
 
-                // Remove the options from the sender
                 sender = sender.substring(0, lastChar + 1);
 
                 StringTokenizer optionTokenizer = new StringTokenizer(
@@ -184,7 +171,6 @@ public class MailCmdHandler extends AbstractHookableCmdHandler<MailHook> {
                         mailOptionValue = mailOption.substring(equalIndex + 1);
                     }
 
-                    // Handle the SIZE extension keyword
 
                     if (paramHooks.containsKey(mailOptionName)) {
                         MailParametersHook hook = paramHooks.get(mailOptionName);
@@ -193,7 +179,6 @@ public class MailCmdHandler extends AbstractHookableCmdHandler<MailHook> {
                             return res;
                         }
                     } else {
-                        // Unexpected option attached to the Mail command
                         LOGGER.debug("MAIL command had unrecognized/unexpected option {} with value {}", mailOptionName, mailOptionValue);
                     }
                 }
@@ -205,7 +190,6 @@ public class MailCmdHandler extends AbstractHookableCmdHandler<MailHook> {
             }
             try {
                 MaybeSender senderAddress = toMaybeSender(removeBrackets(sender));
-                // Store the senderAddress in session map
                 session.setAttachment(SMTPSession.SENDER, senderAddress, State.Transaction);
             } catch (Exception pe) {
                 LOGGER.info("Error parsing sender address: {}", sender, pe);
@@ -217,7 +201,6 @@ public class MailCmdHandler extends AbstractHookableCmdHandler<MailHook> {
 
     private MaybeSender toMaybeSender(String senderAsString) throws AddressException {
         if (senderAsString.length() == 0) {
-            // This is the <> case.
             return MaybeSender.nullSender();
         }
         if (senderAsString.equals("@")) {
@@ -229,7 +212,6 @@ public class MailCmdHandler extends AbstractHookableCmdHandler<MailHook> {
 
     private String removeBrackets(String input) {
         if (input.startsWith("<") && input.endsWith(">")) {
-            // Remove < and >
             return input.substring(1, input.length() - 1);
         }
         return input;

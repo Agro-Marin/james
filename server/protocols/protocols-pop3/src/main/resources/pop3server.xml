@@ -18,7 +18,6 @@
   under the License.                                           
  -->
 
-<!-- See http://james.apache.org/server/3/config.html for usage -->
 
 <pop3servers>
   <pop3server enabled="true">
@@ -34,12 +33,8 @@
     <connectionLimit> 0 </connectionLimit>
     <connectionLimitPerIP> 0 </connectionLimitPerIP>
     <auth>
-      <!-- PLAIN through AUTH and legacy USER/PASS are available only after TLS by default. -->
       <requireSSL>true</requireSSL>
-      <!-- Controls AUTH PLAIN only. Legacy USER/PASS remains enabled. -->
       <plainAuthEnabled>true</plainAuthEnabled>
-      <!-- Guice applications can configure built-in simple names or extension factory FQCNs. -->
-      <!-- <saslMechanisms>PlainSaslMechanismFactory,OauthBearerSaslMechanismFactory,XOauth2SaslMechanismFactory</saslMechanisms> -->
     </auth>
     <handlerchain enableJmx="true">
       <handler class="org.apache.james.pop3server.core.CoreCmdHandlerLoader"/>

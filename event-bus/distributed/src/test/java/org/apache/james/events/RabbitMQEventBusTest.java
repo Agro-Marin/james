@@ -191,7 +191,6 @@ class RabbitMQEventBusTest implements GroupContract.SingleEventBusGroupContract,
 
     @Test
     void groupQueuesNameShouldRemainUnchanged() {
-        // to detect breaking change on Group queues name
         assertThat(new DefaultNamingStrategy(new EventBusName("mailboxEvent"))
             .workQueue(GroupRegistrationHandler.GROUP)
             .asString())
@@ -324,7 +323,7 @@ class RabbitMQEventBusTest implements GroupContract.SingleEventBusGroupContract,
         void rabbitMQEventBusShouldHandleBulksGracefully() throws Exception {
             EventListenerCountingSuccessfulExecution countingListener1 = newCountingListener();
             eventBus().register(countingListener1, new GroupA());
-            int totalGlobalRegistrations = 1; // GroupA
+            int totalGlobalRegistrations = 1;
 
             int threadCount = 10;
             int operationCount = 10000;
@@ -455,7 +454,6 @@ class RabbitMQEventBusTest implements GroupContract.SingleEventBusGroupContract,
                     .autoDelete(!AUTO_DELETE)
                     .arguments(NO_ARGUMENTS))
                 .block();
-            // Group dispatches are the ones published with the empty routing key
             sender.bind(BindingSpecification.binding()
                     .exchange(TEST_NAMING_STRATEGY.exchange())
                     .queue(probeQueueName)
@@ -495,7 +493,6 @@ class RabbitMQEventBusTest implements GroupContract.SingleEventBusGroupContract,
 
         @Test
         void dispatchShouldPublishToGroupsWithoutRegistrationWhenOptionIsEnabled() {
-            // eventBus runs with the default configuration: `eventbus.publishOnNoGroups` is true
             eventBus.dispatch(EVENT, NO_KEYS).block();
 
             assertThat(dequeueEventWithin(Duration.ofSeconds(10))).contains(EVENT);
@@ -1111,7 +1108,6 @@ class RabbitMQEventBusTest implements GroupContract.SingleEventBusGroupContract,
             try {
                 runnable.run();
             } catch (Exception e) {
-                // ignore
             }
         }
     }

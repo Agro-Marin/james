@@ -44,9 +44,6 @@ import spark.embeddedserver.jetty.websocket.WebSocketServletContextHandlerFactor
 import spark.http.matching.MatcherFilter;
 import spark.ssl.SslStores;
 
-/**
- * Fork from spark.embeddedserver.jetty.EmbeddedJettyServer
- */
 public class EmbeddedJettyServer extends VirtualThreadAware.Proxy implements EmbeddedServer {
 
     private static final int SPARK_DEFAULT_PORT = 4567;
@@ -63,7 +60,7 @@ public class EmbeddedJettyServer extends VirtualThreadAware.Proxy implements Emb
     private Optional<Long> webSocketIdleTimeoutMillis;
 
     private ThreadPool threadPool = null;
-    private boolean trustForwardHeaders = true; // true by default
+    private boolean trustForwardHeaders = true;
 
     public EmbeddedJettyServer(JettyServerFactory serverFactory, boolean httpOnly, MatcherFilter matcherFilter) {
         super(serverFactory);
@@ -108,7 +105,6 @@ public class EmbeddedJettyServer extends VirtualThreadAware.Proxy implements Emb
             }
         }
 
-        // Create instance of jetty server with either default or supplied queued thread pool
         if (threadPool == null) {
             server = serverFactory.create(maxThreads, minThreads, threadIdleTimeoutMillis);
         } else {

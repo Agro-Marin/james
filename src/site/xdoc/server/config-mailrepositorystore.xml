@@ -52,8 +52,6 @@
       
       <p>All repository types (mail, spool, user, and news) have file-based implementations.  No special configuration is required to enable file-based repositories</p>
     
-    <!-- File based repositories.  These repositories store all message data -->
-        <!-- in the file system. -->
         
     </subsection>
     

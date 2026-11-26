@@ -475,7 +475,6 @@ public class PostgresMailboxMessageDAO {
                 .set(MOD_SEQ, newModSeq.asLong())
                 .where(MAILBOX_ID.eq(mailboxId.asUuid()))
                 .and(MESSAGE_UID.in(uidsMatching.stream().map(MessageUid::asLong).toArray(Long[]::new)))
-                // a row a concurrent reset cleared first is re-checked after its lock and left out: one claim each
                 .and(IS_RECENT.eq(true))
                 .and(MOD_SEQ.notEqual(newModSeq.asLong()))
                 .returning(MESSAGE_METADATA_FIELDS_REQUIRE)))
@@ -511,7 +510,6 @@ public class PostgresMailboxMessageDAO {
             .set(SAVE_DATE, mailboxMessage.getSaveDate().map(DATE_TO_LOCAL_DATE_TIME).orElse(null))));
     }
 
-    // One statement: the mailbox row stays locked until the insert commits, so concurrent inserts become visible in UID order.
     public Mono<Pair<MessageUid, ModSeq>> insertWithNextUidAndModSeq(MailboxMessage mailboxMessage, PostgresMailboxId mailboxId) {
         return postgresExecutor.executeRow(dslContext -> {
                 CommonTableExpression<Record> next = DSL.name("next_uid_and_modseq").as(dslContext.update(PostgresMailboxTable.TABLE_NAME)

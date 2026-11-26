@@ -33,9 +33,6 @@ public class FutureReleaseParameters {
     public static final String HOLDUNTIL_PARAMETER = "HOLDUNTIL";
     public static final Duration MAX_HOLD_FOR_SUPPORTED = Duration.ofDays(1);
 
-    /**
-     * A mail queue ignoring delays would send delayed mails right away: refuse to start instead.
-     */
     static void checkMailQueueSupportsDelays(MailQueueFactory<?> mailQueueFactory) throws ConfigurationException {
         if (!mailQueueFactory.supportsDelays()) {
             throw new ConfigurationException("FUTURERELEASE hooks are configured but the mail queue does not support delays");

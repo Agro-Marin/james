@@ -593,7 +593,6 @@ public class OIDCTest {
         Assertions.assertThat(errorPayload)
             .contains("\"status\":\"invalid_token\"");
 
-        // RFC 7628 section 3.2.3 requires an acknowledgement before the terminal failure.
         client.sendCommand("\"AQ==\"");
         ManageSieveClient.ServerResponse authenticationResponse = client.readResponse();
         Assertions.assertThat(authenticationResponse.responseType()).isEqualTo(ManageSieveClient.ResponseType.NO);

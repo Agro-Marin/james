@@ -98,8 +98,6 @@ class PostgresExecutorTest {
 
     @Test
     void executeRowsPaginatedShouldNotTimeoutWhenConsumerIsSlowerThanTheReactiveTimeout() {
-        // Consuming a page takes 2 seconds while the reactive timeout is 1 second: the next page must not wait
-        // for downstream demand while holding its connection
         List<Integer> ids = postgresExecutor.executeRowsPaginated((dslContext, lastRecord) -> dslContext.select(ID)
                     .from(DSL.table("paginated"))
                     .where(lastRecord.map(record -> ID.greaterThan(record.get(ID))).orElseGet(DSL::noCondition))

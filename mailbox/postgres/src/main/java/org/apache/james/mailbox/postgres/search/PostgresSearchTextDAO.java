@@ -78,7 +78,6 @@ public class PostgresSearchTextDAO {
             .onErrorResume(PostgresSearchTextDAO::isMessageGone, e -> Mono.empty());
     }
 
-    // A message expunged and deleted while its text was read has nothing left to index
     private static boolean isMessageGone(Throwable throwable) {
         return Throwables.getCausalChain(throwable).stream()
             .anyMatch(cause -> cause instanceof R2dbcException exception && FOREIGN_KEY_VIOLATION.equals(exception.getSqlState()));
@@ -91,10 +90,6 @@ public class PostgresSearchTextDAO {
             .hasElement();
     }
 
-    /**
-     * The UIDs of the mailbox's messages whose text matches the condition, and of those with no text yet: a message not
-     * indexed yet may match too.
-     */
     public Flux<MessageUid> candidates(PostgresMailboxId mailboxId, Condition textCondition) {
         return postgresExecutor.executeRows(dslContext -> Flux.from(dslContext.select(MessageToMailboxTable.MESSAGE_UID)
                 .from(MessageToMailboxTable.TABLE_NAME)

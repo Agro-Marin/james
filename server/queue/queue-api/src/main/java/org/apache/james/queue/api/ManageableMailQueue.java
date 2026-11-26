@@ -108,10 +108,6 @@ public interface ManageableMailQueue extends MailQueue {
      */
     interface MailQueueIterator extends Iterator<MailQueueItemView>, AutoCloseable {
 
-        /**
-         * Close the iterator. After this was called the iterator MUST NOT be
-         * used again
-         */
         @Override
         void close();
     }

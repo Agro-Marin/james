@@ -117,7 +117,6 @@ class MailboxesRestoreRequestToTaskTest {
     private byte[] emptyZip() throws Exception {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         try (ZipOutputStream zos = new ZipOutputStream(baos)) {
-            // empty zip
         }
         return baos.toByteArray();
     }

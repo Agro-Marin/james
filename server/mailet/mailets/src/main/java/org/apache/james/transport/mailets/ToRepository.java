@@ -30,11 +30,6 @@ import org.apache.mailet.base.GenericMailet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Stores incoming Mail in the specified Repository.<br>
- * If the "passThrough" in conf is true the mail will be returned untouched in
- * the pipe and may be processed by additional mailets. If false will be destroyed.
- */
 public class ToRepository extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(ToRepository.class);
 

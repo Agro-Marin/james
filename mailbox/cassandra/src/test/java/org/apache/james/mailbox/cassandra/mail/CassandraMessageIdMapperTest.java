@@ -108,13 +108,6 @@ class CassandraMessageIdMapperTest extends MessageIdMapperTest {
 
     @Test
     @Tag(Unstable.TAG)
-    /*
-    https://builds.apache.org/blue/organizations/jenkins/james%2FApacheJames/detail/PR-264/5/tests
-    Error
-    Could not send request, session is closed
-    Stacktrace
-    java.lang.IllegalStateException: Could not send request, session is closed
-     */
     void setFlagsShouldMinimizeMessageReads(CassandraCluster cassandra) throws Exception {
         CassandraMessageId.Factory messageIdFactory = new CassandraMessageId.Factory();
         CassandraMailboxSessionMapperFactory mapperFactory = TestCassandraMailboxSessionMapperFactory.forTests(
@@ -156,7 +149,6 @@ class CassandraMessageIdMapperTest extends MessageIdMapperTest {
                 message1.setModSeq(mapperProvider.generateModSeq(benwaInboxMailbox));
                 sut.save(message1);
             } catch (Exception e) {
-                // ignoring expected error
             }
 
             CassandraMessageIdDAO messageIdDAO = new CassandraMessageIdDAO(cassandra.getConf(), new PlainBlobId.Factory());
@@ -180,7 +172,6 @@ class CassandraMessageIdMapperTest extends MessageIdMapperTest {
                 message1.setModSeq(mapperProvider.generateModSeq(benwaInboxMailbox));
                 sut.save(message1);
             } catch (Exception e) {
-                // ignoring expected error
             }
 
             CassandraMessageIdDAO messageIdDAO = new CassandraMessageIdDAO(cassandra.getConf(), new PlainBlobId.Factory());
@@ -204,7 +195,6 @@ class CassandraMessageIdMapperTest extends MessageIdMapperTest {
                 message1.setModSeq(mapperProvider.generateModSeq(benwaInboxMailbox));
                 sut.save(message1);
             } catch (Exception e) {
-                // ignoring expected error
             }
 
             CassandraMessageIdDAO messageIdDAO = new CassandraMessageIdDAO(cassandra.getConf(), new PlainBlobId.Factory());
@@ -228,7 +218,6 @@ class CassandraMessageIdMapperTest extends MessageIdMapperTest {
                 message1.setModSeq(mapperProvider.generateModSeq(benwaInboxMailbox));
                 sut.save(message1);
             } catch (Exception e) {
-                // ignoring expected error
             }
 
             CassandraMessageIdDAO messageIdDAO = new CassandraMessageIdDAO(cassandra.getConf(), new PlainBlobId.Factory());
@@ -252,7 +241,6 @@ class CassandraMessageIdMapperTest extends MessageIdMapperTest {
                 message1.setModSeq(mapperProvider.generateModSeq(benwaInboxMailbox));
                 sut.save(message1);
             } catch (Exception e) {
-                // ignoring expected error
             }
 
             CassandraMessageIdToImapUidDAO imapUidDAO = new CassandraMessageIdToImapUidDAO(

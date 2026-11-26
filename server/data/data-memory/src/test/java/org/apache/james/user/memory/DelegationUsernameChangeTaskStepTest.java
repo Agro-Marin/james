@@ -59,12 +59,10 @@ class DelegationUsernameChangeTaskStepTest {
 
     @Test
     void shouldRemoveDelegationForOldUser() {
-        // ALICE_OLD delegates BOB to access her account
         Mono.from(delegationStore.addAuthorizedUser(BOB)
             .forUser(ALICE_OLD))
             .block();
 
-        // ALICE_OLD can access ANDRE account
         Mono.from(delegationStore.addAuthorizedUser(ALICE_OLD)
             .forUser(ANDRE))
             .block();
@@ -72,16 +70,12 @@ class DelegationUsernameChangeTaskStepTest {
         Mono.from(testee.changeUsername(ALICE_OLD, ALICE_NEW)).block();
 
         SoftAssertions.assertSoftly(softly -> {
-            // Check delegatees of ALICE_OLD (make sure it is truncated)
             softly.assertThat(Flux.from(delegationStore.authorizedUsers(ALICE_OLD)).collectList().block())
                 .isEmpty();
-            // Check delegators of ALICE_OLD (make sure it is truncated)
             softly.assertThat(Flux.from(delegationStore.delegatedUsers(ALICE_OLD)).collectList().block())
                 .isEmpty();
-            // Check delegatees of ANDRE (make sure ANDRE delegatees do not contain ALICE_OLD)
             softly.assertThat(Flux.from(delegationStore.authorizedUsers(ANDRE)).collectList().block())
                 .doesNotContain(ALICE_OLD);
-            // Check delegators of BOB (make sure BOB delegators do not contain ALICE_OLD)
             softly.assertThat(Flux.from(delegationStore.delegatedUsers(BOB)).collectList().block())
                 .doesNotContain(ALICE_OLD);
         });

@@ -101,7 +101,6 @@ public class ValidSenderDomainHandlerTest {
     }
     
     
-    // Test for JAMES-580
     @Test
     void testNullSenderNotReject() {
         ValidSenderDomainHandler handler = createHandler();

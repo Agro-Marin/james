@@ -37,10 +37,6 @@ import org.eclipse.jetty.util.ssl.SslContextFactory;
 import spark.ssl.SslStores;
 import spark.utils.Assert;
 
-/**
- * Fork from spark.embeddedserver.jetty.SocketConnectorFactory
- * Creates socket connectors.
- */
 public class SocketConnectorFactory {
 
     /**
@@ -63,10 +59,8 @@ public class SocketConnectorFactory {
         return connector;
     }
 
-    // jetty 12 verifies if a resource is readable, that breaks existing ( bad ) behaviour of tests
     public static boolean ENABLE_JETTY_11_COMPATIBILITY = false;
 
-    // a hacky way to insert non existing resource
     static void forceInsertNonExistingResource(SslContextFactory.Server sslContextFactory, String someFieldName, String somePath) {
         try {
             Resource res = ResourceFactory.of(sslContextFactory).newResource(somePath);
@@ -74,11 +68,9 @@ public class SocketConnectorFactory {
             myField.setAccessible(true);
             myField.set(sslContextFactory, res);
         } catch (Throwable ignore) {
-            // ignore
         }
     }
 
-    // run if fails runs the default
     static void runOrDefault(Runnable call, Runnable def) {
         try {
             call.run();
@@ -146,7 +138,6 @@ public class SocketConnectorFactory {
     }
 
     private static void initializeConnector(ServerConnector connector, String host, int port) {
-        // Set some timeout options to make debugging easier.
         connector.setIdleTimeout(TimeUnit.HOURS.toMillis(1));
         connector.setHost(host);
         connector.setPort(port);

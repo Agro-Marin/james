@@ -101,21 +101,17 @@ class SearchUtilTest {
     
     @Test
     void getMessageIdIfSupportedByUnderlyingStorageOrNullForNullMessageIdShouldReturnNull() {
-        //given
         MailboxMessage message = mock(MailboxMessage.class);
         when(message.getMessageId())
             .thenReturn(null);
         
-        //when
         String serialiazedMessageId = SearchUtil.getSerializedMessageIdIfSupportedByUnderlyingStorageOrNull(message);
         
-        //expect
         assertThat(serialiazedMessageId).isNull();
     }
 
     @Test
     void getSerializedMessageIdIfSupportedByUnderlyingStorageOrNullForMessageIdThatSerializeReturnNullShouldReturnNull() {
-        //given
         MessageId invalidMessageIdThatReturnNull = mock(MessageId.class);
         when(invalidMessageIdThatReturnNull.serialize())
             .thenReturn(null);
@@ -124,16 +120,13 @@ class SearchUtilTest {
         when(message.getMessageId())
             .thenReturn(invalidMessageIdThatReturnNull);
 
-        //when
         String serialiazedMessageId = SearchUtil.getSerializedMessageIdIfSupportedByUnderlyingStorageOrNull(message);
 
-        //expect
         assertThat(serialiazedMessageId).isNull();
     }
 
     @Test
     void getSerializedMessageIdIfSupportedByUnderlyingStorageOrNullForValidMessageIdShouldReturnSerializedId() {
-        //given
         String messageIdString = "http://www.labraxeenne.com/#/";
         MessageId messageId = mock(MessageId.class);
         when(messageId.serialize()).thenReturn(messageIdString);
@@ -143,16 +136,13 @@ class SearchUtilTest {
         when(message.getMessageId())
             .thenReturn(messageId);
 
-        //when
         String serialiazedMessageId = SearchUtil.getSerializedMessageIdIfSupportedByUnderlyingStorageOrNull(message);
 
-        //expect
         assertThat(messageIdString).isEqualTo(serialiazedMessageId);
     }
 
     @Test
     void getSerializedMessageIdIfSupportedByUnderlyingStorageOrNullForValidMessageIdShouldReturnNullWhenNotSupported() {
-        //given
         MessageId messageId = mock(MessageId.class);
         when(messageId.isSerializable()).thenReturn(false);
 
@@ -160,10 +150,8 @@ class SearchUtilTest {
         when(message.getMessageId())
             .thenReturn(messageId);
 
-        //when
         String serialiazedMessageId = SearchUtil.getSerializedMessageIdIfSupportedByUnderlyingStorageOrNull(message);
 
-        //expect
         assertThat(serialiazedMessageId).isNull();
     }
 

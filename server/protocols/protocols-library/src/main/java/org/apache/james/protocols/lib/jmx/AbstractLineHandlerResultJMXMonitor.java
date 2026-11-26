@@ -63,7 +63,6 @@ public abstract class AbstractLineHandlerResultJMXMonitor<R extends Response, S 
     public void wireExtensions(Class<?> interfaceName, List<?> extension) throws WiringException {
 
         if (interfaceName.equals(LineHandler.class)) {
-            // add stats for all hooks
             for (Object anExtension : extension) {
                 LineHandler<?> c = (LineHandler<?>) anExtension;
                 if (!equals(c)) {
@@ -90,8 +89,5 @@ public abstract class AbstractLineHandlerResultJMXMonitor<R extends Response, S 
         }
     }
 
-    /**
-     * Return default JMX Name if none is configured
-     */
     protected abstract String getDefaultJMXName();
 }

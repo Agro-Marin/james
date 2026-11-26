@@ -22,9 +22,6 @@ import jakarta.persistence.EntityManager;
 
 import org.apache.james.mailbox.tools.jpa.migrator.exception.JpaMigrateException;
 
-/**
- * A command that apply to James database the needed updates.
- */
 public interface JpaMigrateCommand {
     
     /**

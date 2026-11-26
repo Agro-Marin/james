@@ -33,8 +33,6 @@ public class ResourceUtils {
         try {
             return new File(url.toURI().getSchemeSpecificPart());
         } catch (URISyntaxException ex) {
-            // Fallback for URLs that are not valid URIs (should hardly ever
-            // happen).
             return new File(url.getFile());
         }
     }

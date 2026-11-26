@@ -23,11 +23,6 @@ import org.apache.james.util.MDCStructuredLogger;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * See https://issues.apache.org/jira/browse/MAILBOX-322 for reading about the Ghost mailbox bug.
- *
- * This class intend to introduce a dedicated logger for the ghost mailbox bug.
- */
 public class GhostMailbox {
     private static final Logger LOGGER = LoggerFactory.getLogger(GhostMailbox.class);
 

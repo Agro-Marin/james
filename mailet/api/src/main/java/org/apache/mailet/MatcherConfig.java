@@ -20,14 +20,6 @@
 
 package org.apache.mailet;
 
-/**
- * A matcher configuration object used by the mailet container to pass
- * information to a matcher during initialization.
- * <p>
- * The configuration information consists of the matcher's condition string,
- * and a MailetContext object which allows the matcher to interact with the
- * mailet container.
- */
 public interface MatcherConfig {
 
     /**

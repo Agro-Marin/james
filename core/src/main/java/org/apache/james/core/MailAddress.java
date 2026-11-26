@@ -67,12 +67,6 @@ import org.slf4j.LoggerFactory;
  */
 public class MailAddress implements java.io.Serializable {
     public static final Logger LOGGER = LoggerFactory.getLogger(MailAddress.class);
-    /**
-     * We hardcode the serialVersionUID
-     * This version (2779163542539434916L) retains compatibility back to
-     * Mailet version 1.2 (James 1.2) so that MailAddress will be
-     * deserializable and mail doesn't get lost after an upgrade.
-     */
     public static final long serialVersionUID = 2779163542539434916L;
 
     private static final char[] SPECIAL =
@@ -131,7 +125,6 @@ public class MailAddress implements java.io.Serializable {
         try {
             return new MailAddress(sender);
         } catch (AddressException e) {
-            // Should never happen as long as the user does not modify the header by himself
             LOGGER.error("Unable to parse the sender address {}, so we fallback to a null sender", sender, e);
             return MailAddress.nullSender();
         }
@@ -175,34 +168,24 @@ public class MailAddress implements java.io.Serializable {
         address = address.trim();
         int pos = 0;
 
-        // Test if mail address has source routing information (RFC-821) and get rid of it!!
-        //must be called first!! (or at least prior to updating pos)
         stripSourceRoute(address, pos);
 
         StringBuilder localPartSB = new StringBuilder();
         StringBuilder domainSB = new StringBuilder();
-        //Begin parsing
-        //<mailbox> ::= <local-part> "@" <domain>
 
         try {
-            //parse local-part
-            //<local-part> ::= <dot-string> | <quoted-string>
             if (address.charAt(pos) == '\"') {
                 pos = parseQuotedLocalPartOrThrowException(localPartSB, address, pos);
             } else {
                 pos = parseUnquotedLocalPartOrThrowException(localPartSB, address, pos);
             }
 
-            //find @
             if (pos >= address.length() || address.charAt(pos) != '@') {
                 throw new AddressException("Did not find @ between local-part and domain at position " +
                         (pos + 1) + " in '" + address + "'", address, pos + 1);
             }
             pos++;
 
-            //parse domain
-            //<domain> ::=  <element> | <element> "." <domain>
-            //<element> ::= <name> | "#" <number> | "[" <dotnum> "]"
             while (true) {
                 if (address.charAt(pos) == '#') {
                     pos = parseNumber(domainSB, address, pos);
@@ -243,7 +226,6 @@ public class MailAddress implements java.io.Serializable {
             throw new AddressException("Addresses cannot start end with '.' or contain two consecutive dots");
         }
 
-        // not handle by jakarta.mail
         if (haveBackSlashComma(localPart)) {
             throw new AddressException("Addresses cannot contain \\,");
         }
@@ -373,7 +355,6 @@ public class MailAddress implements java.io.Serializable {
     public Optional<String> getLocalPartDetails(String separatorDelimiterSequence) {
         int separatorPosition = localPart.indexOf(separatorDelimiterSequence);
         if (separatorPosition <= 0) {
-            //after the interpretation of details, localPart cannot be empty
             return Optional.empty();
         }
         return Optional.of(localPart.substring(separatorPosition + separatorDelimiterSequence.length()));
@@ -382,7 +363,6 @@ public class MailAddress implements java.io.Serializable {
     public String getLocalPartWithoutDetails(String separatorDelimiterSequence) {
         int separatorPosition = localPart.indexOf(separatorDelimiterSequence);
         if (separatorPosition <= 0) {
-            //after the interpretation of details, localPart cannot be empty
             return localPart;
         }
         return localPart.substring(0, separatorPosition);
@@ -484,19 +464,15 @@ public class MailAddress implements java.io.Serializable {
     private int parseQuotedLocalPart(StringBuilder lpSB, String address, int pos) throws AddressException {
         lpSB.append('\"');
         pos++;
-        //<quoted-string> ::=  """ <qtext> """
-        //<qtext> ::=  "\" <x> | "\" <x> <qtext> | <q> | <q> <qtext>
         while (true) {
             if (address.charAt(pos) == '\"') {
                 lpSB.append('\"');
-                //end of quoted string... move forward
                 pos++;
                 break;
             }
             if (address.charAt(pos) == '\\') {
                 lpSB.append('\\');
                 pos++;
-                //<x> ::= any one of the 128 ASCII characters (no exceptions)
                 char x = address.charAt(pos);
                 if (x < 0 || x > 127) {
                     throw new AddressException("Invalid \\ syntaxed character at position " +
@@ -505,8 +481,6 @@ public class MailAddress implements java.io.Serializable {
                 lpSB.append(x);
                 pos++;
             } else {
-                //<q> ::= any one of the 128 ASCII characters except <CR>,
-                //<LF>, quote ("), or backslash (\)
                 char q = address.charAt(pos);
                 if (q <= 0 || q == '\n' || q == '\r' || q == '\"' || q == '\\') {
                     throw new AddressException("Unquoted local-part (user account) must be one of the 128 ASCI " +
@@ -521,15 +495,11 @@ public class MailAddress implements java.io.Serializable {
     }
 
     private int parseUnquotedLocalPart(StringBuilder lpSB, String address, int pos) throws AddressException {
-        //<dot-string> ::= <string> | <string> "." <dot-string>
         boolean lastCharDot = false;
         while (true) {
-            //<string> ::= <char> | <char> <string>
-            //<char> ::= <c> | "\" <x>
             if (address.charAt(pos) == '\\') {
                 lpSB.append('\\');
                 pos++;
-                //<x> ::= any one of the 128 ASCII characters (no exceptions)
                 char x = address.charAt(pos);
                 if (x < 0 || x > 127) {
                     throw new AddressException("Invalid \\ syntaxed character at position " + (pos + 1) +
@@ -546,16 +516,8 @@ public class MailAddress implements java.io.Serializable {
                 pos++;
                 lastCharDot = true;
             } else if (address.charAt(pos) == '@') {
-                //End of local-part
                 break;
             } else {
-                //<c> ::= any one of the 128 ASCII characters, but not any
-                //    <special> or <SP>
-                //<special> ::= "<" | ">" | "(" | ")" | "[" | "]" | "\" | "."
-                //    | "," | ";" | ":" | "@"  """ | the control
-                //    characters (ASCII codes 0 through 31 inclusive and
-                //    127)
-                //<SP> ::= the space character (ASCII code 32)
                 char c = address.charAt(pos);
                 if (c <= 31 || c >= 127 || c == ' ') {
                     throw new AddressException("Invalid character in local-part (user account) at position " +
@@ -582,18 +544,13 @@ public class MailAddress implements java.io.Serializable {
     }
 
     private int parseNumber(StringBuilder dSB, String address, int pos) throws AddressException {
-        //<number> ::= <d> | <d> <number>
 
-        // we were passed the string with pos pointing the the # char.
-        // take the first char (#), put it in the result buffer and increment pos
         dSB.append(address.charAt(pos));
         pos++;
-        //We keep the position from the class level pos field
         while (true) {
             if (pos >= address.length()) {
                 break;
             }
-            //<d> ::= any one of the ten digits 0 through 9
             char d = address.charAt(pos);
             if (d == '.') {
                 break;
@@ -613,16 +570,10 @@ public class MailAddress implements java.io.Serializable {
     }
 
     private int parseDomainLiteral(StringBuilder dSB, String address, int pos) throws AddressException {
-        //we were passed the string with pos pointing the the [ char.
-        // take the first char ([), put it in the result buffer and increment pos
         dSB.append(address.charAt(pos));
         pos++;
 
-        //<dotnum> ::= <snum> "." <snum> "." <snum> "." <snum>
         for (int octet = 0; octet < 4; octet++) {
-            //<snum> ::= one, two, or three digits representing a decimal
-            //                      integer value in the range 0 through 255
-            //<d> ::= any one of the ten digits 0 through 9
             StringBuilder snumSB = new StringBuilder();
             for (int digits = 0; digits < 3; digits++) {
                 char currentChar = address.charAt(pos);
@@ -673,21 +624,8 @@ public class MailAddress implements java.io.Serializable {
 
     private int parseDomain(StringBuilder dSB, String address, int pos) throws AddressException {
         StringBuilder resultSB = new StringBuilder();
-        //<name> ::= <a> <ldh-str> <let-dig>
-        //<ldh-str> ::= <let-dig-hyp> | <let-dig-hyp> <ldh-str>
-        //<let-dig> ::= <a> | <d>
-        //<let-dig-hyp> ::= <a> | <d> | "-"
-        //<a> ::= any one of the 52 alphabetic characters A through Z
-        //  in upper case and a through z in lower case
-        //<d> ::= any one of the ten digits 0 through 9
 
-        // basically, this is a series of letters, digits, and hyphens,
-        // but it can't start with a digit or hypthen
-        // and can't end with a hyphen
 
-        // in practice though, we should relax this as domain names can start
-        // with digits as well as letters.  So only check that doesn't start
-        // or end with hyphen.
         while (true) {
             if (pos >= address.length()) {
                 break;

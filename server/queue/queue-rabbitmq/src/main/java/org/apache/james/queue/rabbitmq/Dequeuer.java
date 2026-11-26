@@ -50,8 +50,6 @@ import reactor.rabbitmq.Receiver;
 class Dequeuer {
     private static final Logger LOGGER = LoggerFactory.getLogger(Dequeuer.class);
     private static final boolean REQUEUE = true;
-    // JAMES-3955 RabbitMQ handles timeout by closing channels thus
-    // causing event consumption to halt. We thus need to handle timeout beforehand.
     private static final Duration TIMEOUT = Duration.ofMinutes(15);
 
     private static class RabbitMQMailQueueItem implements MailQueue.MailQueueItem {

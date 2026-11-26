@@ -25,9 +25,6 @@ import org.apache.james.mailbox.model.Quota;
 
 import com.google.common.base.Objects;
 
-/**
- * Quota Response
- */
 public class QuotaResponse implements ImapResponseMessage {
     private final String resourceName;
     private final String quotaRoot;

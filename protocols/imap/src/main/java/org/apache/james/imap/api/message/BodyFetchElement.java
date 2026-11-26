@@ -85,9 +85,6 @@ public class BodyFetchElement {
         return path;
     }
 
-    /**
-     * Gets the type of section.
-     */
     public final SectionType getSectionType() {
         return sectionType;
     }

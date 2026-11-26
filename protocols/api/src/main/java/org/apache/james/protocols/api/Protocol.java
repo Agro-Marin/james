@@ -21,9 +21,6 @@ package org.apache.james.protocols.api;
 
 import org.apache.james.protocols.api.handler.ProtocolHandlerChain;
 
-/**
- * Define a protocol
- */
 public interface Protocol {
     String getName();
 

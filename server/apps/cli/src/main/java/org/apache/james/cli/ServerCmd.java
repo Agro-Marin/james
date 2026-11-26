@@ -69,9 +69,6 @@ import com.google.common.base.Joiner;
 import com.google.common.base.Stopwatch;
 import com.google.common.base.Strings;
 
-/**
- * Command line utility for managing various aspect of the James server.
- */
 public class ServerCmd {
     public static final String HOST_OPT_LONG = "host";
     public static final String HOST_OPT_SHORT = "h";

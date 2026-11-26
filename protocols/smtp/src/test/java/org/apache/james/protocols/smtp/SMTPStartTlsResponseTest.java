@@ -27,9 +27,6 @@ import org.junit.jupiter.api.Test;
 
 public class SMTPStartTlsResponseTest {
 
-    /**
-     * Test for PROTOCOLS-89
-     */
     @Test
     void testImmutable() {
         SMTPStartTlsResponse response = new SMTPStartTlsResponse("554", "Reject");

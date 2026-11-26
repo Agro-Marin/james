@@ -23,9 +23,6 @@ import java.io.IOException;
 import org.apache.james.imap.api.ImapConstants;
 import org.apache.james.imap.message.response.LSubResponse;
 
-/**
- * Encoders IMAP4rev1 <code>List</code> responses.
- */
 public class LSubResponseEncoder implements ImapResponseEncoder<LSubResponse> {
     @Override
     public Class<LSubResponse> acceptableMessages() {

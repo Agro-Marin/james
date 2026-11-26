@@ -32,7 +32,6 @@ public class LoggingRcptHook implements RcptHook {
     public HookResult doRcpt(SMTPSession session, MaybeSender sender, MailAddress rcpt, Map<String, String> parameters) {
         System.out.println("RCPT TO " + rcpt + "with parameters " + parameters);
 
-        // Continue the SMTP transaction
         return HookResult.DECLINED;
     }
 }

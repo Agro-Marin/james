@@ -778,7 +778,6 @@ class SearchCommandParserSearchKeyTest {
             parser.searchKey(null, reader, new Context(), false);
             fail("Expected protocol exception to be throw since input is invalid");
         } catch (DecodingException e) {
-            // expected
         }
     }
 

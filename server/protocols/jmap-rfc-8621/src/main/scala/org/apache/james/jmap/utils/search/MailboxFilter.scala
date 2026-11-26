@@ -40,7 +40,6 @@ case object InMailboxFilter extends MailboxFilter {
   override def toQuery(builder: MultimailboxesSearchQuery.Builder, request: EmailQueryRequest): MultimailboxesSearchQuery.Builder =
     request.filter.flatMap {
       case filterCondition: FilterCondition => Some(filterCondition)
-      // Extract mailbox condition from simple AND
       case filterOperator: FilterOperator if filterOperator.operator == And &&
         filterOperator.countMailboxFilter == 1 =>
         filterOperator.conditions.flatMap {
@@ -55,7 +54,6 @@ case object InMailboxFilter extends MailboxFilter {
         .getOrElse(builder)
     }
 
-  // Extract mailbox conditions from an OR of inMailbox, alone or in a simple AND
   private def inMailboxDisjunction(request: EmailQueryRequest): Option[Seq[MailboxId]] =
     request.filter.flatMap {
       case filterOperator: FilterOperator if filterOperator.inMailboxDisjunction.isDefined =>
@@ -70,7 +68,6 @@ case object NotInMailboxFilter extends MailboxFilter {
   override def toQuery(builder: MultimailboxesSearchQuery.Builder, request: EmailQueryRequest): MultimailboxesSearchQuery.Builder =
     request.filter.flatMap {
       case filterCondition: FilterCondition => Some(filterCondition)
-      // Extract mailbox condition from simple AND
       case filterOperator: FilterOperator if filterOperator.operator == And &&
         filterOperator.countMailboxFilter == 1 =>
         filterOperator.conditions.flatMap {
@@ -117,7 +114,6 @@ object MailboxFilter {
                 converter: List[Criterion] => Criterion,
                 operator: Operator): Either[UnsupportedFilterException, List[Criterion]] =
       filterQuery match {
-        // Already applied as the mailboxes of the MultimailboxesSearchQuery
         case filterOperator: FilterOperator if filterOperator.inMailboxDisjunction.isDefined => Right(Nil)
         case filterOperator: FilterOperator if filterOperator.operator.equals(operator) =>
           filterOperator.conditions

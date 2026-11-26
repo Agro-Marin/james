@@ -35,11 +35,6 @@ import com.google.common.collect.ImmutableMap;
 
 import reactor.core.publisher.Mono;
 
-/**
- * A Max Quota Manager that simply throws exceptions
- *
- * Intended to be used to disactivate Max Quota admin support
- */
 public class NoMaxQuotaManager implements MaxQuotaManager {
 
     @Override

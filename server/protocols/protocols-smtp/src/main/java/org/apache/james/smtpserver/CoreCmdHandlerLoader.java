@@ -40,9 +40,6 @@ import org.apache.james.protocols.smtp.core.esmtp.MailSizeEsmtpExtension;
 import org.apache.james.protocols.smtp.core.esmtp.StartTlsCmdHandler;
 import org.apache.james.protocols.smtp.core.log.HookResultLogger;
 
-/**
- * This class represent the base command handlers which are shipped with james.
- */
 public class CoreCmdHandlerLoader implements HandlersPackage {
 
     private static final List<String> commands = List.of(
@@ -71,7 +68,6 @@ public class CoreCmdHandlerLoader implements HandlersPackage {
             AddDefaultAttributesMessageHook.class.getName(),
             SendMailHandler.class.getName(),
             UnknownCmdHandler.class.getName(),
-            // Add logging stuff
             CommandHandlerResultLogger.class.getName(),
             HookResultLogger.class.getName());
 

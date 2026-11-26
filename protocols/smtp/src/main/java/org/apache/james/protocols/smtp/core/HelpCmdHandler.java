@@ -31,20 +31,11 @@ import org.apache.james.protocols.smtp.dsn.DSNStatus;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
-  * Handles HELP command
-  */
 public class HelpCmdHandler implements CommandHandler<SMTPSession> {
     private static final String COMMAND_NAME = "HELP";
     private static final Response NOT_SUPPORTED =  new SMTPResponse(SMTPRetCode.UNIMPLEMENTED_COMMAND, DSNStatus.getStatus(DSNStatus.PERMANENT,DSNStatus.SYSTEM_NOT_CAPABLE) + " " + COMMAND_NAME + " is not supported").immutable();
-    /**
-     * The name of the command handled by the command handler
-     */
     private static final Collection<String> COMMANDS = ImmutableSet.of(COMMAND_NAME);
 
-    /**
-     * handles HELP command
-    **/
     @Override
     public Response onCommand(SMTPSession session, Request request) {
         return NOT_SUPPORTED;

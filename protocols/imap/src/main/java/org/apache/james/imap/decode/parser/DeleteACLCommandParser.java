@@ -33,9 +33,6 @@ import org.apache.james.imap.message.MailboxName;
 import org.apache.james.imap.message.request.DeleteACLRequest;
 import org.apache.james.mailbox.model.MailboxACL;
 
-/**
- * DELETEACL Parser
- */
 public class DeleteACLCommandParser extends AbstractImapCommandParser {
 
     @Inject

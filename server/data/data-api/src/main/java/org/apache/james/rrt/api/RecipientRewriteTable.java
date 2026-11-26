@@ -33,9 +33,6 @@ import com.google.common.base.Preconditions;
 
 import reactor.core.publisher.Flux;
 
-/**
- * Interface which should be implemented of classes which map recipients.
- */
 public interface RecipientRewriteTable {
     class ErrorMappingException extends Exception {
         public ErrorMappingException(String string) {
@@ -104,10 +101,6 @@ public interface RecipientRewriteTable {
             return getResolvedMappings(user, domain, EnumSet.allOf(Mapping.Type.class));
     }
 
-    /**
-     * Return the Mappings for the given source, only the mapping with the given mapping types are considered during the resolution.
-     * Return empty object if no matched mapping was found
-     */
     Mappings getResolvedMappings(String user, Domain domain, EnumSet<Mapping.Type> mappingTypes) throws ErrorMappingException, RecipientRewriteTableException;
 
     /**

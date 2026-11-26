@@ -36,14 +36,6 @@ import org.apache.mailet.base.GenericMailet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Keep only the text part of a message.
- * <p>If the message is text only then it doesn't touch it, if it is a multipart it
- * transform it a in plain text message with the first text part found.<br>
- * - text/plain<br>
- * - text/html => with a conversion to text only<br>
- * - text/* as is.</p>
- */
 @Experimental
 public class OnlyText extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(OnlyText.class);
@@ -168,7 +160,7 @@ public class OnlyText extends GenericMailet {
 
             if (c == '&' && lastAmp == -1) {
                 lastAmp = buffer.length();
-            } else if (c == ';' && (lastAmp > -1)) { // && (lastAmp > (buffer.length() - 7))) { // max: &#xxxx;
+            } else if (c == ';' && (lastAmp > -1)) {
                 if (charMap.containsKey(buffer.toString())) {
                     res.append(charMap.get(buffer.toString()));
                 } else {
@@ -196,8 +188,6 @@ public class OnlyText extends GenericMailet {
             charMap.put("#" + index, String.valueOf((char) index));
         }
 
-        // A complete reference is here:
-        // http://en.wikipedia.org/wiki/List_of_XML_and_HTML_character_entity_references
 
         charMap.put("#09", "\t");
         charMap.put("#10", "\n");

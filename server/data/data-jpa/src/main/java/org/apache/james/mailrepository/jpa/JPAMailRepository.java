@@ -80,9 +80,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.UnmodifiableIterator;
 
-/**
- * Implementation of a MailRepository on a database via JPA.
- */
 public class JPAMailRepository implements MailRepository, Configurable, Initializable {
     private static final Logger LOGGER = LoggerFactory.getLogger(JPAMailRepository.class);
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
@@ -110,7 +107,6 @@ public class JPAMailRepository implements MailRepository, Configurable, Initiali
         return repositoryName;
     }
 
-    // note: caller must close the returned EntityManager when done using it
     protected EntityManager entityManager() {
         return entityManagerFactory.createEntityManager();
     }
@@ -119,7 +115,7 @@ public class JPAMailRepository implements MailRepository, Configurable, Initiali
     public void configure(HierarchicalConfiguration<ImmutableNode> configuration) throws ConfigurationException {
         LOGGER.debug("{}.configure()", getClass().getName());
         String destination = configuration.getString("[@destinationURL]");
-        MailRepositoryUrl url = MailRepositoryUrl.from(destination); // also validates url and standardizes slashes
+        MailRepositoryUrl url = MailRepositoryUrl.from(destination);
         repositoryName = url.getPath().asString();
         if (repositoryName.isEmpty()) {
             throw new ConfigurationException(
@@ -194,8 +190,6 @@ public class JPAMailRepository implements MailRepository, Configurable, Initiali
     private byte[] getBody(Mail mail) throws MessagingException, IOException {
         ByteArrayOutputStream out = new ByteArrayOutputStream((int)mail.getMessageSize());
         if (mail instanceof MimeMessageWrapper) {
-            // we need to force the loading of the message from the
-            // stream as we want to override the old message
             ((MimeMessageWrapper) mail).loadMessage();
             ((MimeMessageWrapper) mail).writeTo(out, out, null, true);
         } else {
@@ -380,9 +374,6 @@ public class JPAMailRepository implements MailRepository, Configurable, Initiali
         }
     }
 
-    /**
-     * Deletes by batches rather than in one go, so that the caller gets to observe the progress being made.
-     */
     @Override
     public void removeAll(Consumer<MailKey> progressCallback) throws MessagingException {
         UnmodifiableIterator<List<MailKey>> batches = com.google.common.collect.Iterators.partition(list(), DELETION_BATCH_SIZE);

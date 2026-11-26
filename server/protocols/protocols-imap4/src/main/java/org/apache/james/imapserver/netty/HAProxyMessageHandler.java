@@ -52,7 +52,6 @@ public class HAProxyMessageHandler extends ChannelInboundHandlerAdapter {
     public static final AttributeKey<ProxyInformation> PROXY_INFO = AttributeKey.valueOf("proxyInfo");
 
     private final Set<ConnectionCheck> connectionChecks;
-    // What the client sent after its PROXY header, held until the connection check ends; event loop only.
     private final List<Object> heldMessages = new ArrayList<>();
     private boolean checkingConnection;
 
@@ -103,12 +102,8 @@ public class HAProxyMessageHandler extends ChannelInboundHandlerAdapter {
                     new InetSocketAddress(haproxyMsg.destinationAddress(), haproxyMsg.destinationPort())));
 
             LOGGER.info("Connection from {} runs through {} proxy", haproxyMsg.sourceAddress(), haproxyMsg.destinationAddress());
-            // Refresh MDC info to account for proxying
             MDCBuilder boundMDC = IMAPMDCContext.boundMDC(ctx);
 
-            // Pause reading while the connection check is in progress to prevent IMAP
-            // commands from being processed before the check completes. Bytes read along with the PROXY header are
-            // already in the pipeline: they are held, or a banned client's LOGIN would run before its ban.
             ctx.channel().config().setAutoRead(false);
             checkingConnection = true;
             performConnectionCheck(sourceIP)
@@ -120,7 +115,6 @@ public class HAProxyMessageHandler extends ChannelInboundHandlerAdapter {
                 .doFinally(any -> haproxyMsg.release())
                 .subscribe(any -> {
                 }, error -> ctx.executor().execute(() -> {
-                    // Still checking: whatever else arrives is held too, and released with the channel.
                     releaseHeldMessages();
                     ctx.pipeline().fireExceptionCaught(error);
                 }), () -> ctx.executor().execute(Throwing.runnable(() -> replayHeldMessages(ctx))));

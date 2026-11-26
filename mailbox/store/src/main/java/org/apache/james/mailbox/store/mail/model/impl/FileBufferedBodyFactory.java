@@ -49,9 +49,6 @@ import org.slf4j.LoggerFactory;
 import com.google.common.io.CountingOutputStream;
 import com.google.common.io.FileBackedOutputStream;
 
-/**
- * Factory for creating message bodies.
- */
 public class FileBufferedBodyFactory implements BodyFactory, Disposable {
 
     public static final BasicBodyFactory INSTANCE = new BasicBodyFactory();

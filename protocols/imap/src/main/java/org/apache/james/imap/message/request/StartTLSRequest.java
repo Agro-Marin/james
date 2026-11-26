@@ -21,9 +21,6 @@ package org.apache.james.imap.message.request;
 import org.apache.james.imap.api.ImapConstants;
 import org.apache.james.imap.api.Tag;
 
-/**
- * Request for STARTTLS
- */
 public class StartTLSRequest extends AbstractImapRequest {
     public StartTLSRequest(Tag tag) {
         super(tag, ImapConstants.STARTTLS_COMMAND);

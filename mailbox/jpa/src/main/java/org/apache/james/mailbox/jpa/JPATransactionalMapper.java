@@ -27,10 +27,6 @@ import org.apache.james.backends.jpa.EntityManagerUtils;
 import org.apache.james.mailbox.exception.MailboxException;
 import org.apache.james.mailbox.store.transaction.TransactionalMapper;
 
-/**
- * JPA implementation of TransactionMapper. This class is not thread-safe!
- *
- */
 public abstract class JPATransactionalMapper extends TransactionalMapper {
 
     protected EntityManagerFactory entityManagerFactory;
@@ -62,9 +58,6 @@ public abstract class JPATransactionalMapper extends TransactionalMapper {
         }
     }
 
-    /**
-     * Commit the Transaction and close the EntityManager
-     */
     @Override
     protected void commit() throws MailboxException {
         try {
@@ -77,7 +70,6 @@ public abstract class JPATransactionalMapper extends TransactionalMapper {
     @Override
     protected void rollback() throws MailboxException {
         EntityTransaction transaction = entityManager.getTransaction();
-        // check if we have a transaction to rollback
         if (transaction.isActive()) {
             getEntityManager().getTransaction().rollback();
         }

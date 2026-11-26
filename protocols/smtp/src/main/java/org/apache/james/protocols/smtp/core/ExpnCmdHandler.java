@@ -33,22 +33,11 @@ import org.apache.james.protocols.smtp.dsn.DSNStatus;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
-  * Handles EXPN command
-  */
 public class ExpnCmdHandler implements CommandHandler<SMTPSession> {
 
     private static final Response NOT_SUPPORTED = new SMTPResponse(SMTPRetCode.UNIMPLEMENTED_COMMAND, DSNStatus.getStatus(DSNStatus.PERMANENT,DSNStatus.SYSTEM_NOT_CAPABLE) + " EXPN is not supported").immutable();
-    /**
-     * The name of the command handled by the command handler
-     */
     private static final Collection<String> COMMANDS = ImmutableSet.of("EXPN");
     
-    /**
-     * Handler method called upon receipt of a EXPN command.
-     * This method informs the client that the command is
-     * not implemented.
-     */
     @Override
     public Response onCommand(SMTPSession session, Request request) {
         return NOT_SUPPORTED;

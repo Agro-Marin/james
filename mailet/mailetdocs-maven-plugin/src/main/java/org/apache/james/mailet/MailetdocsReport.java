@@ -26,14 +26,6 @@ import org.apache.maven.plugins.annotations.ResolutionScope;
 import org.apache.maven.project.MavenProject;
 
 
-/**
- * <p>Generates catalog and reports on mailets and matchers.</p>
- * <h4>Notes</h4>
- * <ul>
- * <li>Should only used as a report.</li>
- * <li>Mailets are instantiated during report production. </li>
- * </ul>
- */
 @Mojo(name = "mailetdocs", 
     requiresDependencyResolution = ResolutionScope.COMPILE)
 public class MailetdocsReport extends AbstractMailetdocsReport {

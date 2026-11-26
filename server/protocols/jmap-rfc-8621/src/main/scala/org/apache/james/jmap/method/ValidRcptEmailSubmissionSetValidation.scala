@@ -38,14 +38,6 @@ object ValidRcptEmailSubmissionSetValidation {
   val LOGGER: Logger = LoggerFactory.getLogger(classOf[ValidRcptEmailSubmissionSetValidation])
 }
 
-/**
- * Rejects submissions carrying recipients that James knows it cannot deliver to: recipients of a
- * local domain that neither have a mailbox nor are covered by a RecipientRewriteTable entry.
- *
- * The JMAP counterpart of the SMTP `ValidRcptHandler`, sharing its logic through
- * [[org.apache.james.rrt.api.RecipientValidator]]. Recipients of remote domains are left alone as
- * their validity cannot be assessed locally.
- */
 class ValidRcptEmailSubmissionSetValidation(recipientValidator: RecipientValidator,
                                             policy: RecipientValidator.Policy) extends EmailSubmissionSetValidation {
   @Inject
@@ -66,12 +58,9 @@ class ValidRcptEmailSubmissionSetValidation(recipientValidator: RecipientValidat
   private def isValid(recipient: MailAddress): SMono[Boolean] =
     SMono.fromCallable(() => Try(recipientValidator.isValidRecipient(recipient, policy)) match {
         case Success(valid) => valid
-        // Eg the recipient cannot be turned into a username: such a recipient can never be delivered to.
         case Failure(e: IllegalArgumentException) =>
           LOGGER.info("Encountered an error upon recipient validation ({}), rejecting it", recipient.asString(), e)
           false
-        // Storage failures are left to bubble up: they translate into a serverFail, the JMAP
-        // counterpart of the SMTP deny-soft, rather than into a definitive rejection.
         case Failure(e) => throw e
       })
       .subscribeOn(ReactorUtils.BLOCKING_CALL_WRAPPER)

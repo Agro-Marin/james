@@ -25,9 +25,6 @@ import org.apache.james.mailbox.quota.MaxQuotaManager;
 import org.apache.james.mailbox.quota.QuotaManager;
 import org.apache.james.mailbox.quota.QuotaRootResolver;
 
-/**
- * Provides empty resources for integration tests.
- */
 public interface IntegrationResources<T extends MailboxManager> {
 
     T getMailboxManager() throws MailboxException;

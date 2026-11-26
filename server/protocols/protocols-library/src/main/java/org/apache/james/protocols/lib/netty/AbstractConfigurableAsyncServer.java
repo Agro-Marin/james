@@ -63,31 +63,22 @@ import io.netty.util.concurrent.RejectedExecutionHandler;
 import io.netty.util.internal.SystemPropertyUtil;
 
 
-/**
- * Abstract base class for Servers for all James Servers
- */
 public abstract class AbstractConfigurableAsyncServer
         extends AbstractAsyncServer
         implements CertificateReloadable, Configurable, ServerMBean {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractConfigurableAsyncServer.class);
 
-    /** The default value for the connection backlog. */
     public static final int DEFAULT_BACKLOG = 200;
 
-    /** The default value for the connection timeout. */
     public static final int DEFAULT_TIMEOUT = 5 * 60;
 
-    /** The name of the parameter defining the connection timeout. */
     private static final String TIMEOUT_NAME = "connectiontimeout";
 
-    /** The name of the parameter defining the connection backlog. */
     private static final String BACKLOG_NAME = "connectionBacklog";
 
-    /** The name of the parameter defining the service hello name. */
     public static final String HELLO_NAME = "helloName";
 
-    /** The name of the parameter defining the service hello name. */
     public static final String PROXY_REQUIRED = "proxyRequired";
     public static final String PROXY_FIRST = "proxyFirst";
 
@@ -316,7 +307,6 @@ public abstract class AbstractConfigurableAsyncServer
     }
 
     protected void postDestroy() {
-        // override me
     }
     
     
@@ -327,11 +317,9 @@ public abstract class AbstractConfigurableAsyncServer
      * @throws Exception
      */
     protected void preInit() throws Exception {
-        // override me
     }
 
     protected void doConfigure(HierarchicalConfiguration<ImmutableNode> config) throws ConfigurationException {
-        // override me
     }
 
     /**
@@ -481,7 +469,6 @@ public abstract class AbstractConfigurableAsyncServer
     protected void configureBootstrap(ServerBootstrap bootstrap) {
         super.configureBootstrap(bootstrap);
         
-        // enable tcp keep-alives
         bootstrap.childOption(ChannelOption.SO_KEEPALIVE, true);
     }
     

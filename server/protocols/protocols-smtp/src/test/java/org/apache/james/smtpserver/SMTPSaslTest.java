@@ -633,7 +633,6 @@ class SMTPSaslTest {
         assertThat(client.getReplyString()).contains("334 " + base64("challenge"));
         client.disconnect();
 
-        // Disconnect cleanup closes the pending SASL exchange exactly once.
         Awaitility.await().atMost(Duration.ofSeconds(2))
             .untilAsserted(() -> assertThat(closeCount.get()).isEqualTo(1));
     }

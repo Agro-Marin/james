@@ -114,15 +114,12 @@ class ReactorUtilsTest {
                 .collect(ImmutableList.toImmutableList())
                 .block();
 
-            // delayElements also delay the first element
             assertThat(windowMembership)
                 .containsExactly(1L, 1L, 1L, 2L, 2L, 2L, 3L, 3L, 3L, 4L);
         }
 
         @Test
         void largeWindowShouldNotOverrunIntermediateBuffers() {
-            // windowMaxSize exceeds Queues.SMALL_BUFFER_SIZE & Queues.SMALL_BUFFER_SIZE (256 by default)
-            // Combined with slow operations, this ensures we are not filling up intermediate buffers.
             int windowMaxSize = 3_000;
             Duration windowDuration = Duration.ofMillis(100);
 
@@ -269,8 +266,6 @@ class ReactorUtilsTest {
                 .collect(ImmutableList.toImmutableList())
                 .block();
 
-            // We verify that we generate 2 elements by slice and not 3
-            // (as the upstream cannot generate more than 2 element per window)
             assertThat(perWindowCount)
                 .allSatisfy(count -> assertThat(count).isLessThanOrEqualTo(2));
         }
@@ -342,7 +337,6 @@ class ReactorUtilsTest {
             int windowMaxSize = 3;
             Duration windowDuration = Duration.ofMillis(5);
 
-            // 150 ms = 30 * window duration (which is smaller than reactor small buffers)
             Flux<Long> originalFlux = Flux.concat(Flux.just(0L, 1L),
                 Mono.delay(Duration.ofMillis(150)).thenReturn(2L));
 
@@ -363,7 +357,6 @@ class ReactorUtilsTest {
             int windowMaxSize = 3;
             Duration windowDuration = Duration.ofMillis(5);
 
-            // 150 ms = 33 * window duration (which is greater than reactor small buffers)
             Flux<Long> originalFlux = Flux.concat(Flux.just(0L, 1L),
                 Mono.delay(Duration.ofMillis(165)).thenReturn(2L));
 
@@ -384,7 +377,6 @@ class ReactorUtilsTest {
             int windowMaxSize = 3;
             Duration windowDuration = Duration.ofMillis(5);
 
-            // 150 ms = 30 * window duration (which is smaller than reactor small buffers)
             Flux<Long> originalFlux = Flux.concat(Flux.just(0L, 1L),
                 Mono.delay(Duration.ofMillis(150)).thenReturn(2L),
                 Mono.delay(Duration.ofMillis(150)).thenReturn(3L));
@@ -531,7 +523,6 @@ class ReactorUtilsTest {
 
             InputStream inputStream = ReactorUtils.toInputStream(source);
             IOUtils.readFully(inputStream, 41111);
-            // do not close it
             assertThat(canceled.get()).isTrue();
         }
 
@@ -555,7 +546,6 @@ class ReactorUtilsTest {
                 inputStream.read(buffer);
                 inputStream.read(buffer);
             } catch (Exception e) {
-                // expected
             }
 
             assertThat(canceled.get()).isTrue();
@@ -590,7 +580,6 @@ class ReactorUtilsTest {
             byte[] readBytes = IOUtils.readFully(inputStream, 5);
 
             assertThat(readBytes).contains(0, 1, 2, 3, 4);
-            //make sure reactor is done with prefetch
             Thread.sleep(200);
             assertThat(generateElements.get()).isEqualTo(6);
         }
@@ -611,7 +600,6 @@ class ReactorUtilsTest {
             byte[] readBytes = IOUtils.readFully(inputStream, 5);
 
             assertThat(readBytes).contains(0, 1, 2, 3, 4);
-            //make sure reactor is done with prefetch
             Thread.sleep(200);
             assertThat(generateElements.get()).isEqualTo(3);
         }
@@ -651,7 +639,6 @@ class ReactorUtilsTest {
             inputStream.read(readBytes, 0, readBytes.length);
 
             assertThat(readBytes).contains(0, 0, 0, 0, 0);
-            //make sure reactor is done with prefetch
             Thread.sleep(200);
             assertThat(generateElements.get()).isEqualTo(1);
         }

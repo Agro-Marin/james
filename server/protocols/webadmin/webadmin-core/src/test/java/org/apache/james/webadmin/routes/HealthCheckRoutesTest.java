@@ -55,7 +55,7 @@ class HealthCheckRoutesTest {
 
     private static final ComponentName COMPONENT_NAME_1 = new ComponentName(NAME_1);
     private static final ComponentName COMPONENT_NAME_2 = new ComponentName(NAME_2);
-    private static final ComponentName COMPONENT_NAME_3 = new ComponentName(NAME_3); // mind the space
+    private static final ComponentName COMPONENT_NAME_3 = new ComponentName(NAME_3);
     private static final String SAMPLE_CAUSE = "sample cause";
 
     private static HealthCheck healthCheck(Result result) {

@@ -21,30 +21,16 @@ package org.apache.james.mailbox.model;
 
 import java.util.Optional;
 
-/**
- * Constants which are used within the mailbox api and implementations
- */
 public class MailboxConstants {
 
-    /**
-     * The char which is used to prefix a namespace
-     */
     public static final char NAMESPACE_PREFIX_CHAR = '#';
 
-    /** The namespace used for store user inboxes */
     public static final String USER_NAMESPACE = NAMESPACE_PREFIX_CHAR + "private";
 
-    /** The delimiter used to separated parent/child folders */
     public static char FOLDER_DELIMITER = Optional.ofNullable(System.getProperty("james.mailbox.folder.delimiter"))
             .map(MailboxFolderDelimiter::parse).orElse(MailboxFolderDelimiter.DOT).value;
 
     public enum MailboxFolderDelimiter {
-        // NOTE: When changing this list, make sure to adjust the MailboxFolderDelimiterAwareTests as well.
-        // Values currently left-out explicitly:
-        // hash sign '#' (Clashes with namespace prefix character)
-        // backslash '\\' (Anticipated some problems with the PrefixedRegex matching.
-        //                 Also, because it is the escaping character, it can generally be a bit more annoying
-        //                 to deal with in strings)
         DOT('.'),
         SLASH('/'),
         PIPE('|'),
@@ -68,12 +54,9 @@ public class MailboxConstants {
         }
     }
 
-    /** The name of the INBOX */
     public static final String INBOX = "INBOX";
 
-    /** The limitation of annotation data */
     public static final int DEFAULT_LIMIT_ANNOTATION_SIZE = 1024;
 
-    /** The maximum number of annotations on a mailbox */
     public static final int DEFAULT_LIMIT_ANNOTATIONS_ON_MAILBOX = 10;
 }

@@ -183,7 +183,6 @@ class TestingSessionTest {
         try {
             dao.getCurrentSchemaVersion().block();
         } catch (Exception e) {
-            // discard expected exception
         }
 
         assertThatCode(() -> dao.getCurrentSchemaVersion().block())

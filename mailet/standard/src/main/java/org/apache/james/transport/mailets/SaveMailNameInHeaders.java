@@ -26,17 +26,6 @@ import org.apache.mailet.base.GenericMailet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Save Mail name into X-JAMES-Mail-Name header.
- *
- * This allows from mailetcontainer logs to find the mail in user mailbox.
- *
- * Eg:
- *
- * <pre><code>
- * &lt;mailet match="All" class="SaveMailNameInHeaders"/&gt;
- * </code></pre>
- */
 public class SaveMailNameInHeaders extends GenericMailet {
 
     public static final Logger LOGGER = LoggerFactory.getLogger(SaveMailNameInHeaders.class);

@@ -21,9 +21,6 @@ package org.apache.james.mailbox.opensearch.json;
 
 public interface JsonMessageConstants {
 
-    /*
-    Properties defined by JMAP
-     */
     String MESSAGE_ID = "messageId";
     String UID = "uid";
     String MAILBOX_ID = "mailboxId";

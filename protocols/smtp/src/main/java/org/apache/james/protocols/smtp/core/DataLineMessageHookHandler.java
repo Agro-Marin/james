@@ -63,8 +63,6 @@ public class DataLineMessageHookHandler implements DataLineFilter, ExtensibleHan
 
         OutputStream out = getMessageOutputStream(env);
         try {
-            // 46 is "."
-            // Stream terminated
             if (line.length == 3 && line[0] == 46) {
                 out.flush();
                 out.close();
@@ -74,14 +72,9 @@ public class DataLineMessageHookHandler implements DataLineFilter, ExtensibleHan
                 session.resetState();
                 return response;
                 
-            // DotStuffing.
             } else if (line[0] == 46 && line[1] == 46) {
                 out.write(line,1,line.length - 1);
-            // Standard write
             } else {
-                // TODO: maybe we should handle the Header/Body recognition here
-                // and if needed let a filter to cache the headers to apply some
-                // transformation before writing them to output.
                 out.write(line);
             }
             out.flush();
@@ -123,14 +116,11 @@ public class DataLineMessageHookHandler implements DataLineFilter, ExtensibleHan
 
                 SMTPResponse response = AbstractHookableCmdHandler.calcDefaultSMTPResponse(hRes);
 
-                // if the response is received, stop processing of command
-                // handlers
                 if (response != null) {
                     return response;
                 }
             }
 
-            // Not queue the message!
             return AbstractHookableCmdHandler.calcDefaultSMTPResponse(HookResult.DECLINED);
         }
         

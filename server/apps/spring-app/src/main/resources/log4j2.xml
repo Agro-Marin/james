@@ -17,17 +17,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- <OnStartupTriggeringPolicy /> -->
-                <!-- <SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- <TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="openjpa" fileName="${logDir}/openjpa.log"
                      filePattern="${logDir}/openjpa.%d{yyyy-MM-dd}-%i.log.gz"
@@ -35,17 +25,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- <OnStartupTriggeringPolicy /> -->
-                <!-- <SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- <TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="James" fileName="${logDir}/james.log"
                      filePattern="${logDir}/james.%d{yyyy-MM-dd}-%i.log.gz"
@@ -53,17 +33,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- <OnStartupTriggeringPolicy /> -->
-                <!-- <SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- <TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="TransportProtocols" fileName="${logDir}/james_transport-protocols.log"
                      filePattern="${logDir}/james_transport-protocols.%d{yyyy-MM-dd}-%i.log.gz"
@@ -71,17 +41,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- <OnStartupTriggeringPolicy /> -->
-                <!-- <SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- <TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="MAILBOXMANAGER" fileName="${logDir}/james_mailboxmanager.log"
                      filePattern="${logDir}/james_mailboxmanager.%d{yyyy-MM-dd}-%i.log.gz"
@@ -89,17 +49,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="IMAPSERVER" fileName="${logDir}/james_imapserver.log"
                      filePattern="${logDir}/james_imapserver.%d{yyyy-MM-dd}-%i.log.gz"
@@ -107,17 +57,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="MAILETCONTAINER" fileName="${logDir}/james_mailetcontainer.log"
                      filePattern="${logDir}/james_mailetcontainer.%d{yyyy-MM-dd}-%i.log.gz"
@@ -125,17 +65,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="MAILETCONTAINER" fileName="${logDir}/james_mailetcontainer.log"
                      filePattern="${logDir}/james_mailetcontainer.%d{yyyy-MM-dd}-%i.log.gz"
@@ -143,17 +73,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="MAILETCONTAINER" fileName="${logDir}/james_mailetcontainer.log"
                      filePattern="${logDir}/james_mailetcontainer.%d{yyyy-MM-dd}-%i.log.gz"
@@ -161,17 +81,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="MAILETCONTAINER" fileName="${logDir}/james_mailetcontainer.log"
                      filePattern="${logDir}/james_mailetcontainer.%d{yyyy-MM-dd}-%i.log.gz"
@@ -179,17 +89,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="DNSSERVICE" fileName="${logDir}/james_dnsservice.log"
                      filePattern="${logDir}/james_dnsservice.%d{yyyy-MM-dd}-%i.log.gz"
@@ -197,17 +97,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="POP3SERVER" fileName="${logDir}/james_pop3server.log"
                      filePattern="${logDir}/james_pop3server.%d{yyyy-MM-dd}-%i.log.gz"
@@ -215,17 +105,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="SMTPSERVER" fileName="${logDir}/james_smtpserver.log"
                      filePattern="${logDir}/james_smtpserver.%d{yyyy-MM-dd}-%i.log.gz"
@@ -233,17 +113,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="LMTPSERVER" fileName="${logDir}/james_lmtpserver.log"
                      filePattern="${logDir}/james_lmtpserver.%d{yyyy-MM-dd}-%i.log.gz"
@@ -251,17 +121,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="MAILREPOSITORYSTORE" fileName="${logDir}/james_mailrepositorystore.log"
                      filePattern="${logDir}/james_mailrepositorystore.%d{yyyy-MM-dd}-%i.log.gz"
@@ -269,17 +129,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="USERSREPOSITORY" fileName="${logDir}/james_usersrepository.log"
                      filePattern="${logDir}/james_usersrepository.%d{yyyy-MM-dd}-%i.log.gz"
@@ -287,17 +137,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="FETCHMAIL" fileName="${logDir}/james_fetchmail.log"
                      filePattern="${logDir}/james_fetchmail.%d{yyyy-MM-dd}-%i.log.gz"
@@ -305,17 +145,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="DOMAINLIST" fileName="${logDir}/james_domainlist.log"
                      filePattern="${logDir}/james_domainlist.%d{yyyy-MM-dd}-%i.log.gz"
@@ -323,17 +153,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="VIRTUALUSERTABLE" fileName="${logDir}/james_virtualusertable.log"
                      filePattern="${logDir}/james_virtualusertable.%d{yyyy-MM-dd}-%i.log.gz"
@@ -341,17 +161,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
         <RollingFile name="MAILQUEUEFACTORY" fileName="${logDir}/james_mailqueuefactory.log"
                      filePattern="${logDir}/james_mailqueuefactory.%d{yyyy-MM-dd}-%i.log.gz"
@@ -359,17 +169,7 @@
             <PatternLayout pattern="${logLayoutTomcat}"
                            charset="UTF-8" />
             <Policies>
-                <!-- 				<OnStartupTriggeringPolicy /> -->
-                <!-- 				<SizeBasedTriggeringPolicy size="20 MB" /> -->
-                <!-- 				<TimeBasedTriggeringPolicy /> -->
             </Policies>
-            <!-- 			<DefaultRolloverStrategy> -->
-            <!-- 				<Delete basePath="${logDir}" maxDepth="2"> -->
-            <!-- 					<IfFileName -->
-            <!-- 						glob="target/log4j2/roll-by-time-and-size/app.*.log.gz" /> -->
-            <!-- 					<IfLastModified age="20d" /> -->
-            <!-- 				</Delete> -->
-            <!-- 			</DefaultRolloverStrategy> -->
         </RollingFile>
     </Appenders>
     <Loggers>
@@ -476,8 +276,6 @@
 
         <Root level="info">
             <AppenderRef ref="Console" level="info" />
-            <!-- Only events at DIAG level or more specific are sent to the console. -->
-            <!-- <AppenderRef ref="Console" level="diag" /> -->
             <AppenderRef ref="James" level="trace" />
             <AppenderRef ref="openjpa" level="trace" />
         </Root>

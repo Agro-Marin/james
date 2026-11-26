@@ -48,42 +48,6 @@ import com.unboundid.ldap.sdk.SearchResult;
 import com.unboundid.ldap.sdk.SearchResultEntry;
 import com.unboundid.ldap.sdk.SearchScope;
 
-/**
- * Matchers that allow looking up for LDAP attributed for each recipient.
- *
- * To enable this matcher one need first to add the james-server-mailet-ldap.jar in the externals-jars folder of your
- * James installation.
- *
- * In order to match the presence of an attribute:
- *
- * <pre><code>
- * &lt;!-- Matches recipients that have the following attribute regardless of the actual value--&gt;
- * &lt;mailet matcher=&quot;HasLDAPAttibute=description&quot; class=&quot;Null&quot;&gt;
- *
- * &lt;/mailet&gt;
- * </code></pre>
- *
- * And in order to Match a specific value for that attribute:
- *
- * <pre><code>
- * &lt;!-- Matches recipients that have the following attribute with the specified value--&gt;
- * &lt;mailet matcher=&quot;HasLDAPAttribute=description:blocked&quot; class=&quot;Null&quot;&gt;
- *
- * &lt;/mailet&gt;
- * </code></pre>
- *
- * A cache can optionally be turned on in order to reduce LDAP calls:
- *
- *
- * <pre><code>
- * &lt;!-- Matches recipients that have the following attribute with the specified value--&gt;
- * &lt;mailet matcher=&quot;HasLDAPAttribute=description:blocked?cacheEnabled=true&cacheSize=1000&cacheDuration=1hour&quot; class=&quot;Null&quot;&gt;
- *
- * &lt;/mailet&gt;
- * </code></pre>
- *
- * The defaults are cache up to 10_000 entries for 1 day.
- */
 public class HasLDAPAttribute extends GenericMatcher {
 
 

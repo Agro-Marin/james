@@ -25,9 +25,6 @@ import org.junit.jupiter.api.Test;
 
 public class UnwrapTextTest {
 
-    /*
-     * Test method for 'it.voidlabs.elysium.mailgateway.transport.mailets.UnwrapText.unwrap(String)'
-     */
     @Test
     public void testUnwrap() {
         String input;
@@ -178,7 +175,6 @@ public class UnwrapTextTest {
 
         assertThat(UnwrapText.unwrap(input, 79)).isEqualTo(output);
 
-        // Controllo spazi
         input =
                 "Prova per vedere se effettivamente il testo viene wrappato\r\n" +
                         "come dovrebbe. \r\n" +

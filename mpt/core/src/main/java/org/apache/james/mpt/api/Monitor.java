@@ -19,10 +19,6 @@
 
 package org.apache.james.mpt.api;
 
-/**
- * Monitors the conduct of a process.
- * Allows the caller to control the output of the logged information.
- */
 public interface Monitor {
     void note(String message);
     

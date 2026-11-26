@@ -44,7 +44,6 @@ class ImapDateTimeFormatterTest {
 
     @Test
     void parseShouldThrowWhenDayOfWeekIsWrong() {
-        // must be wednesday
         assertThatThrownBy(() -> 
         ZonedDateTime.parse("Mon, 28 Jun 2017 04:35:11 -0700", ImapDateTimeFormatter.rfc5322()))
             .isInstanceOf(DateTimeParseException.class);

@@ -20,10 +20,6 @@
 package org.apache.james.mailbox.exception;
 
 
-/**
- * Exception which should get thrown if an invalid message set was specified via
- * an IMAP command
- */
 public class MessageRangeException extends MailboxException {
 
     private static final long serialVersionUID = 5016914557908202117L;

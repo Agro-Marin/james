@@ -87,10 +87,8 @@ trait BlobCopyContract {
   @Category(Array(classOf[BasicFeature]))
   @Test
   def shouldCopyBlobBetweenAccountsWhenDelegated(server: GuiceJamesServer): Unit = {
-    // Alice delegates Bob to access her account
     server.getProbe(classOf[DataProbeImpl]).addAuthorizedUser(ALICE, BOB)
 
-    // Bob uploads a blob to his account
     val bobBlobId: String = `given`
       .basePath("")
       .header(ACCEPT.toString, ACCEPT_RFC8621_VERSION_HEADER)
@@ -104,7 +102,6 @@ trait BlobCopyContract {
       .jsonPath()
       .getString("blobId")
 
-    // Bob copies the blob from his account to Alice's account
     val request: String =
       s"""{
          |  "using": [ "urn:ietf:params:jmap:core" ],
@@ -130,7 +127,6 @@ trait BlobCopyContract {
       .jsonPath()
       .getString(s"methodResponses[0][1].copied.$bobBlobId")
 
-    // Alice downloads the copied blob from her account
     val downloadResponse: Array[Byte] = `given`
       .auth().basic(ALICE.asString(), ALICE_PASSWORD)
       .basePath("")
@@ -149,10 +145,8 @@ trait BlobCopyContract {
 
   @Test
   def shouldCopyBlobFromAliceToBobWhenBobDelegated(server: GuiceJamesServer): Unit = {
-    // Alice delegates Bob to access her account
     server.getProbe(classOf[DataProbeImpl]).addAuthorizedUser(ALICE, BOB)
 
-    // Alice uploads a blob to her account
     val aliceBlobId: String = `given`
       .auth().preemptive().basic(ALICE.asString(), ALICE_PASSWORD)
       .basePath("")
@@ -167,7 +161,6 @@ trait BlobCopyContract {
       .jsonPath()
       .getString("blobId")
 
-    // Bob copies the blob from Alice's account to his account
     val request: String =
       s"""{
          |  "using": [ "urn:ietf:params:jmap:core" ],
@@ -194,7 +187,6 @@ trait BlobCopyContract {
       .jsonPath()
       .getString(s"methodResponses[0][1].copied.$aliceBlobId")
 
-    // Bob downloads the copied blob from his account
     val downloadResponse: Array[Byte] = `given`
       .basePath("")
       .header(ACCEPT.toString, ACCEPT_RFC8621_VERSION_HEADER)
@@ -212,11 +204,9 @@ trait BlobCopyContract {
 
   @Test
   def transitiveDelegationShouldNotWorkForTargetAccountId(server: GuiceJamesServer): Unit = {
-    // Andre delegates to Alice; Alice delegates to Bob
     server.getProbe(classOf[DataProbeImpl]).addAuthorizedUser(ANDRE, ALICE)
     server.getProbe(classOf[DataProbeImpl]).addAuthorizedUser(ALICE, BOB)
 
-    // Bob uploads a blob to his account
     val bobBlobId: String = `given`
       .auth().preemptive().basic(BOB.asString(), BOB_PASSWORD)
       .basePath("")
@@ -231,7 +221,6 @@ trait BlobCopyContract {
       .jsonPath()
       .getString("blobId")
 
-    // Bob tries to copy from his account to Andre (transitive delegation should not work)
     val request: String =
       s"""{
          |  "using": [ "urn:ietf:params:jmap:core" ],
@@ -265,11 +254,9 @@ trait BlobCopyContract {
 
   @Test
   def transitiveDelegationShouldNotWorkForFromAccountId(server: GuiceJamesServer): Unit = {
-    // Andre delegates to Alice; Alice delegates to Bob
     server.getProbe(classOf[DataProbeImpl]).addAuthorizedUser(ANDRE, ALICE)
     server.getProbe(classOf[DataProbeImpl]).addAuthorizedUser(ALICE, BOB)
 
-    // Andre uploads a blob to his account
     val andreBlobId: String = `given`
       .auth().preemptive().basic(ANDRE.asString(), ANDRE_PASSWORD)
       .basePath("")
@@ -284,7 +271,6 @@ trait BlobCopyContract {
       .jsonPath()
       .getString("blobId")
 
-    // Bob tries to copy blob from Andre to his account (transitive delegation should fail)
     val request: String =
       s"""{
          |  "using": [ "urn:ietf:params:jmap:core" ],
@@ -318,7 +304,6 @@ trait BlobCopyContract {
 
   @Test
   def copyBlobShouldSucceedWhenUploadQuotaExceeded(): Unit = {
-    // Given upload quota is 20KB, upload 2 x 10KB blobs to reach the upload quota
     `given`
       .basePath("")
       .header(ACCEPT.toString, ACCEPT_RFC8621_VERSION_HEADER)
@@ -345,7 +330,6 @@ trait BlobCopyContract {
       .jsonPath()
       .getString("blobId")
 
-    // Upload quota should be reached, now copy 10KB blob to the same account
     val request: String =
       s"""{
          |  "using": [ "urn:ietf:params:jmap:core" ],
@@ -371,7 +355,6 @@ trait BlobCopyContract {
       .jsonPath()
       .getString(s"methodResponses[0][1].copied.$secondBlobId")
 
-    // Download the copied blob should succeed
     val downloadResponse: Array[Byte] = `given`
       .basePath("")
       .header(ACCEPT.toString, ACCEPT_RFC8621_VERSION_HEADER)
@@ -536,9 +519,7 @@ trait BlobCopyContract {
   @Category(Array(classOf[BasicFeature]))
   @Test
   def shouldFailWhenTargetAccountNotDelegated(): Unit = {
-    // Alice does NOT delegate her account to Bob
 
-    // upload a blob to Bob's account
     val bobBlobId: String = `given`
       .basePath("")
       .header(ACCEPT.toString, ACCEPT_RFC8621_VERSION_HEADER)
@@ -552,7 +533,6 @@ trait BlobCopyContract {
       .jsonPath()
       .getString("blobId")
 
-    // Bob tries to copy the blob from his account to Alice's account
     val request: String =
       s"""{
          |  "using": [ "urn:ietf:params:jmap:core" ],
@@ -586,10 +566,8 @@ trait BlobCopyContract {
 
   @Test
   def shouldFailWhenAliceCopiesToBobWithoutDelegation(server: GuiceJamesServer): Unit = {
-    // Alice delegates Bob to access her account
     server.getProbe(classOf[DataProbeImpl]).addAuthorizedUser(ALICE, BOB)
 
-    // Alice uploads a blob to her account
     val aliceBlobId: String = `given`
       .auth().preemptive().basic(ALICE.asString(), ALICE_PASSWORD)
       .basePath("")
@@ -604,7 +582,6 @@ trait BlobCopyContract {
       .jsonPath()
       .getString("blobId")
 
-    // Alice tries to copy the blob to Bob's account (no delegation from Bob to Alice)
     val request: String =
       s"""{
          |  "using": [ "urn:ietf:params:jmap:core" ],

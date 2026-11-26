@@ -97,7 +97,6 @@ public class CoreProcessor implements CoreCommands {
             capabilities.put(Capabilities.OWNER, session.getUser().asString());
         }
         String saslMechanisms = constructSaslSupportedAuthenticationMechanisms(session);
-        // RFC 5804 section 1.7 allows an empty SASL list only when STARTTLS is also advertised.
         if (!saslMechanisms.isEmpty() || capabilities.containsKey(Capabilities.STARTTLS)) {
             capabilities.put(Capabilities.SASL, saslMechanisms);
         }

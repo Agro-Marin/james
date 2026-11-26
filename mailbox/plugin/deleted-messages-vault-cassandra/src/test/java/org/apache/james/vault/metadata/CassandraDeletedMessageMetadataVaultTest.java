@@ -84,7 +84,6 @@ public class CassandraDeletedMessageMetadataVaultTest implements DeletedMessageM
             try {
                 Mono.from(testee.store(DELETED_MESSAGE)).block();
             } catch (Exception e) {
-                // ignored
             }
 
             Stream<DeletedMessageWithStorageInformation> messages = Flux.from(metadataVault().listMessages(BUCKET_NAME, USERNAME)).toStream();
@@ -101,7 +100,6 @@ public class CassandraDeletedMessageMetadataVaultTest implements DeletedMessageM
             try {
                 Mono.from(testee.store(DELETED_MESSAGE)).block();
             } catch (Exception e) {
-                // ignored
             }
 
             Stream<DeletedMessageWithStorageInformation> messages = Flux.from(metadataVault().listMessages(BUCKET_NAME, USERNAME)).toStream();
@@ -118,7 +116,6 @@ public class CassandraDeletedMessageMetadataVaultTest implements DeletedMessageM
             try {
                 Mono.from(testee.store(DELETED_MESSAGE)).block();
             } catch (Exception e) {
-                // ignored
             }
 
             Stream<DeletedMessageWithStorageInformation> messages = Flux.from(metadataVault().listMessages(BUCKET_NAME, USERNAME)).toStream();
@@ -135,7 +132,6 @@ public class CassandraDeletedMessageMetadataVaultTest implements DeletedMessageM
             try {
                 Mono.from(testee.store(DELETED_MESSAGE)).block();
             } catch (Exception e) {
-                // ignored
             }
 
             Optional<StorageInformation> maybeInfo = Mono.from(metadataVault().retrieveStorageInformation(DELETED_MESSAGE.getDeletedMessage().getOwner(),
@@ -156,7 +152,6 @@ public class CassandraDeletedMessageMetadataVaultTest implements DeletedMessageM
             try {
                 Mono.from(testee.store(DELETED_MESSAGE)).block();
             } catch (Exception e) {
-                // ignored
             }
 
             Mono.from(testee.removeMetadataRelatedToBucket(BUCKET_NAME)).block();
@@ -177,7 +172,6 @@ public class CassandraDeletedMessageMetadataVaultTest implements DeletedMessageM
             try {
                 Mono.from(testee.store(DELETED_MESSAGE)).block();
             } catch (Exception e) {
-                // ignored
             }
 
             Mono.from(testee.removeMetadataRelatedToBucket(BUCKET_NAME)).block();
@@ -198,7 +192,6 @@ public class CassandraDeletedMessageMetadataVaultTest implements DeletedMessageM
             try {
                 Mono.from(testee.store(DELETED_MESSAGE)).block();
             } catch (Exception e) {
-                // ignored
             }
 
             Mono.from(testee.store(DELETED_MESSAGE_2)).block();
@@ -221,7 +214,6 @@ public class CassandraDeletedMessageMetadataVaultTest implements DeletedMessageM
             try {
                 Mono.from(testee.store(DELETED_MESSAGE)).block();
             } catch (Exception e) {
-                // ignored
             }
 
             Mono.from(metadataVault().remove(BUCKET_NAME,
@@ -243,7 +235,6 @@ public class CassandraDeletedMessageMetadataVaultTest implements DeletedMessageM
             try {
                 Mono.from(testee.store(DELETED_MESSAGE)).block();
             } catch (Exception e) {
-                // ignored
             }
 
             Mono.from(metadataVault().remove(BUCKET_NAME,
@@ -268,7 +259,6 @@ public class CassandraDeletedMessageMetadataVaultTest implements DeletedMessageM
             try {
                 Mono.from(testee.removeMetadataRelatedToBucket(BUCKET_NAME)).block();
             } catch (Exception e) {
-                // ignored
             }
 
             Mono.from(testee.removeMetadataRelatedToBucket(BUCKET_NAME)).block();
@@ -289,7 +279,6 @@ public class CassandraDeletedMessageMetadataVaultTest implements DeletedMessageM
             try {
                 Mono.from(testee.removeMetadataRelatedToBucket(BUCKET_NAME)).block();
             } catch (Exception e) {
-                // ignored
             }
 
             Mono.from(testee.removeMetadataRelatedToBucket(BUCKET_NAME)).block();
@@ -310,7 +299,6 @@ public class CassandraDeletedMessageMetadataVaultTest implements DeletedMessageM
             try {
                 Mono.from(testee.removeMetadataRelatedToBucket(BUCKET_NAME)).block();
             } catch (Exception e) {
-                // ignored
             }
 
             Mono.from(testee.removeMetadataRelatedToBucket(BUCKET_NAME)).block();

@@ -48,7 +48,7 @@ class JwtTokenVerifierTest {
             "zoZF4vgBYx0VmuJslwIDAQAB\n" +
             "-----END PUBLIC KEY-----";
 
-    public static final String PRIVATE_PEM_KEY_EC = // use to generate tokens for future tests
+    public static final String PRIVATE_PEM_KEY_EC =
             "-----BEGIN EC PRIVATE KEY-----\n" +
             "MHcCAQEEIL3oeBhM7D1DttaWfGUOsurEuFG1XcN1JDLijqTOcTuqoAoGCCqGSM49\n" +
             "AwEHoUQDQgAE35E+lPVu46nAdTySey4ilUxO76RGG62SxqAdZb8B57t1ShzKC8U8\n" +

@@ -32,9 +32,6 @@ import org.apache.james.imap.decode.base.AbstractImapCommandParser;
 import org.apache.james.imap.message.MailboxName;
 import org.apache.james.imap.message.request.MyRightsRequest;
 
-/**
- * MYRIGHTS Parser
- */
 public class MyRightsCommandParser extends AbstractImapCommandParser {
 
     @Inject

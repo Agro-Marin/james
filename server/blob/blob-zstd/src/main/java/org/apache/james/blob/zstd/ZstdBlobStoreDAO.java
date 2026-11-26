@@ -51,7 +51,6 @@ import reactor.core.scheduler.Schedulers;
 public class ZstdBlobStoreDAO implements BlobStoreDAO {
     private record CompressionDecision(long originalSize, long compressedSize) {
         boolean satisfyCompressionMinRatio(float minCompressionRatio) {
-            // minCompressionRatio == 0 means decompress-only mode: never compress on save
             if (minCompressionRatio == 0) {
                 return false;
             }
@@ -409,7 +408,7 @@ public class ZstdBlobStoreDAO implements BlobStoreDAO {
 
     private boolean compressionEnabled() {
         return compressionConfiguration.enabled()
-            && compressionConfiguration.minRatio() > 0; // minRatio == 0 means decompress-only mode: never compress on save
+            && compressionConfiguration.minRatio() > 0;
     }
 
     private CompressionDecision compressionDecision(long originalSize, long compressedSize) {

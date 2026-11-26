@@ -76,7 +76,6 @@ class S3MinioIfNoneMatchTest {
 
     @BeforeEach
     void beforeEach() throws Exception {
-        // Why? https://github.com/apache/james-project/pull/1981#issuecomment-2380396460
         s3ClientFactory.get().createBucket(builder -> builder.bucket(TEST_BUCKET_NAME.asString())).get();
     }
 

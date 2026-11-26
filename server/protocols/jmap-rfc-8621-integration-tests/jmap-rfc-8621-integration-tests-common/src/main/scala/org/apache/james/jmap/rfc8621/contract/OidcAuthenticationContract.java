@@ -102,7 +102,6 @@ public abstract class OidcAuthenticationContract {
                 .fluent()
                 .addUser(BOB().asString(), BOB_PASSWORD());
         } catch (AlreadyExistInUsersRepositoryException e) {
-            // James integration tests reuse the server between methods.
         }
 
         requestSpecification = baseRequestSpecBuilder(server)
@@ -256,7 +255,6 @@ public abstract class OidcAuthenticationContract {
     @Tag(CategoryTags.BASIC_FEATURE)
     @Test
     void shouldRejectRevokedToken() {
-        // A revoked token: userinfo still answers, but introspection reports the token as inactive (RFC 7662)
         mockUserInfo(BOB().asString());
         mockJsonResponse(INTROSPECT_TOKEN_URI_PATH, """
             {

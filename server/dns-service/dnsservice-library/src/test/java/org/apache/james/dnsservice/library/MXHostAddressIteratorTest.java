@@ -30,9 +30,6 @@ import org.junit.jupiter.api.Test;
 import com.google.common.collect.ImmutableList;
 
 public class MXHostAddressIteratorTest {
-    /**
-     * Test case for JAMES-1251
-     */
     @Test
     void testIteratorContainMultipleMX() throws Exception {
         InetAddress address = InetAddress.getLocalHost();
@@ -61,7 +58,6 @@ public class MXHostAddressIteratorTest {
     @Test
     void testIteratorWithInvalidMX() {
 
-        // See JAMES-1271
         MXHostAddressIterator it = new MXHostAddressIterator(Arrays.asList("localhost").iterator(), new InMemoryDNSService(), false);
         assertThat(it.hasNext()).isFalse();
     }

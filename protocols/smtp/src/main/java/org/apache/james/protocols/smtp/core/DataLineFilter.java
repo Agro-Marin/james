@@ -26,14 +26,7 @@ import org.apache.james.protocols.api.handler.LineHandler;
 import org.apache.james.protocols.api.handler.ProtocolHandler;
 import org.apache.james.protocols.smtp.SMTPSession;
 
-/**
- * DataLineFilter are used to check the Data stream while the message is
- * being received.
- */
 public interface DataLineFilter extends ProtocolHandler {
     
-    /**
-     * Handle line processing
-     */
     Response onLine(SMTPSession session, byte[] line, LineHandler<SMTPSession> next);
 }

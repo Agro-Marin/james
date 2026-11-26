@@ -33,13 +33,6 @@ import com.github.fge.lambdas.Throwing;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
 
-/**
- * This is the Xor CompositeMatcher - consider it to be the inequality
- * operator for recipients. If any recipients match other matcher results
- * then the result does not include that recipient.
- *
- * It returns Recipients from the Xor composition of the child matchers.
- */
 public class Xor extends GenericCompositeMatcher {
 
     @Override

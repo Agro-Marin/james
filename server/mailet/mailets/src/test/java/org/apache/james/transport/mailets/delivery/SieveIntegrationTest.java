@@ -183,7 +183,6 @@ class SieveIntegrationTest {
     }
 
 
-    // ANCHOR
     @Test
     void shouldSupportSeveralRecipientsWhenFileInto() throws Exception {
         prepareTestUsingScript("org/apache/james/transport/mailets/delivery/fileinto.script");
@@ -921,14 +920,12 @@ class SieveIntegrationTest {
         FakeMail mail = createMail();
         testee.service(mail);
 
-        // Notification of script interpretation failure
         assertThat(fakeMailContext.getSentMails()).containsExactly(FakeMailContext.sentMailBuilder()
             .recipient(RECEIVER_DOMAIN_COM)
             .sender(new MailAddress(RECEIVER_DOMAIN_COM))
             .fromMailet()
             .attribute(new Attribute(SieveExecutor.SIEVE_NOTIFICATION, AttributeValue.of(true)))
             .build());
-        // No action taken
         assertThat(mail.getAttribute(ATTRIBUTE_NAME)).isEmpty();
     }
 
@@ -1085,7 +1082,6 @@ class SieveIntegrationTest {
         FakeMail mail = createMail();
         mail.setAttribute(new Attribute(SieveExecutor.SIEVE_NOTIFICATION, AttributeValue.of(true)));
         testee.service(mail);
-        // check that the Sieve mailet performs normally, and nothing gets into ATTRIBUTE_NAME
         assertThat(mail.getAttribute(ATTRIBUTE_NAME)).isEmpty();
     }
 

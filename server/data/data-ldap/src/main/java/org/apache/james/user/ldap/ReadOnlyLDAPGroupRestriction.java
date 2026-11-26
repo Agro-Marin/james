@@ -49,18 +49,8 @@ import com.unboundid.ldap.sdk.SearchResultEntry;
  */
 
 public class ReadOnlyLDAPGroupRestriction {
-    /**
-     * The name of the LDAP attribute name which holds the unique names
-     * (distinguished-names/DNs) of the members of the group/role.
-     */
     private String memberAttribute;
 
-    /**
-     * The distinguished-names of the LDAP groups/roles to which James users
-     * must belong. A user who is not a member of at least one of the groups or
-     * roles specified here will not be allowed to authenticate against James.
-     * If the list is empty, group/role restriction will be disabled.
-     */
     private final List<String> groupDNs;
 
     /**

@@ -123,7 +123,6 @@ public abstract class JamesImapHostSystem implements ImapHostSystem, GrantRights
         try {
             mailboxManager.createMailbox(mailboxPath, mailboxSession);
         } catch (MailboxExistsException e) {
-            // ignore
         }
         MessageManager mailbox = mailboxManager.getMailbox(mailboxPath, mailboxSession);
 
@@ -178,7 +177,6 @@ public abstract class JamesImapHostSystem implements ImapHostSystem, GrantRights
 
         @Override
         public void start() throws Exception {
-            // Welcome message handled in the server
             out.write("* OK IMAP4rev1 Server ready\r\n");
         }
 

@@ -82,7 +82,6 @@ public class AESBlobStoreDAO implements BlobStoreDAO {
     }
 
     public InputStream decrypt(InputStream ciphertext) throws IOException {
-        // We break symmetry and avoid allocating resources like files as we are not able, in higher level APIs (mailbox) to do resource cleanup.
         try {
             return ByteStreams.limit(
                 streamingAead.newDecryptingStream(ciphertext, PBKDF2StreamingAeadFactory.EMPTY_ASSOCIATED_DATA),

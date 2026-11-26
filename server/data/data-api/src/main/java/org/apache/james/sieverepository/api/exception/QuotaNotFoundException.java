@@ -23,15 +23,9 @@ package org.apache.james.sieverepository.api.exception;
 public class QuotaNotFoundException extends SieveRepositoryException {
     private static final long serialVersionUID = 6523546952593451503L;
 
-    /**
-     * Creates a new instance of QuotaNotFoundException.
-     */
     public QuotaNotFoundException() {
     }
 
-    /**
-     * Creates a new instance of QuotaNotFoundException.
-     */
     public QuotaNotFoundException(String message) {
         super(message);
     }

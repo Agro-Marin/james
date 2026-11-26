@@ -47,7 +47,6 @@ public class MockSMTPBehaviorInformation {
 
         @Override
         public void decrease() {
-            // do nothing
         }
 
         @Override

@@ -47,10 +47,6 @@ import com.google.common.collect.Iterables;
 
 import reactor.core.publisher.Flux;
 
-/**
- * This mailet handles MDN messages and define a header X-JAMES-MDN-JMAP-MESSAGE-ID referencing
- * the original message (by its Jmap Id) asking for the recipient to send an MDN.
- */
 public class ExtractMDNOriginalJMAPMessageId extends GenericMailet {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ExtractMDNOriginalJMAPMessageId.class);

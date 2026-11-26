@@ -29,11 +29,6 @@ import org.apache.james.repository.api.StreamRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Implementation of a StreamRepository to a File.<br>
- * TODO: -retieve(String key) should return a FilterInputStream to allow
- * mark and reset methods. (working not like BufferedInputStream!!!)
- */
 public class FilePersistentStreamRepository extends AbstractFileRepository implements StreamRepository {
     private static final Logger LOGGER = LoggerFactory.getLogger(FilePersistentStreamRepository.class);
 

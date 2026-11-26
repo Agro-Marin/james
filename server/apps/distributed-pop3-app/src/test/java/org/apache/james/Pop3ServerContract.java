@@ -155,10 +155,8 @@ public interface Pop3ServerContract {
                 BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.US_ASCII))) {
             assertThat(reader.readLine()).startsWith("+OK");
 
-            // WHEN authenticating with an RFC 5034 PLAIN initial response
             send(writer, "AUTH PLAIN " + plainInitialResponse(user, PASSWORD));
 
-            // THEN authentication succeeds and POP3 transaction commands are available
             assertThat(reader.readLine()).isEqualTo("+OK Welcome " + user);
             send(writer, "STAT");
             assertThat(reader.readLine()).matches("\\+OK \\d+ \\d+");
@@ -192,7 +190,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given a message in INBOX
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .sendMessage("bob@" + JMAPTestingConstants.DOMAIN, user);
@@ -201,7 +198,6 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 1).size() == 1);
 
-        // Them I can retrieve it in POP3
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
@@ -222,11 +218,9 @@ public interface Pop3ServerContract {
         server.getProbe(MailboxProbeImpl.class)
             .createMailbox(inbox);
 
-        // Given a dandling view entry with no backing message
         server.getProbe(POP3ViewProbe.class)
             .insertDandlingMetadata(inbox);
 
-        // When I retrieve it a first time it fails
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
@@ -234,7 +228,6 @@ public interface Pop3ServerContract {
         assertThat(pop3MessageInfos).hasSize(1);
         assertThat(pop3Client.retrieveMessage(pop3MessageInfos.get(0).number)).isNull();
 
-        // Then subsequent POP3 session do not encounter the inconsistency
         POP3Client pop3Client2 = new POP3Client();
         pop3Client2.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client2.login(user, PASSWORD);
@@ -251,7 +244,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given 50 messages in INBOX
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
 
@@ -262,13 +254,11 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 50).size() == 50);
 
-        // Them I can retrieve them in POP3
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
         List<POP3MessageInfo> pop3MessageInfos = ImmutableList.copyOf(pop3Client.listUniqueIdentifiers());
         assertThat(pop3MessageInfos).hasSize(50);
-        // And all messages should be retrievable
         IntStream.range(0, 50).forEach(Throwing.intConsumer(i -> {
             Reader message = pop3Client.retrieveMessage(pop3MessageInfos.get(i).number);
             assertThat(CharStreams.toString(message)).contains("subject: test\r\n\r\ncontent");
@@ -284,7 +274,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given 50 messages in INBOX
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
         smtpMessageSender.sendMessageWithHeaders("bob@" + JMAPTestingConstants.DOMAIN, user,
@@ -294,7 +283,6 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 1).size() == 1);
 
-        // Them I can retrieve them in POP3
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
@@ -312,7 +300,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given one message
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
         smtpMessageSender.sendMessageWithHeaders("bob@" + JMAPTestingConstants.DOMAIN, user,
@@ -322,7 +309,6 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 1).size() == 1);
 
-        // Then the advertized size is the downloadable size
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
@@ -340,12 +326,10 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given a TRANSACTION POP3 session
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
 
-        // When a message is received
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
         smtpMessageSender.sendMessageWithHeaders("bob@" + JMAPTestingConstants.DOMAIN, user,
@@ -355,7 +339,6 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 1).size() == 1);
 
-        // Then the message is not shown for existing POP3 sessions
         List<POP3MessageInfo> pop3MessageInfos = ImmutableList.copyOf(pop3Client.listMessages());
         assertThat(pop3MessageInfos).isEmpty();
         pop3Client.disconnect();
@@ -368,12 +351,10 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given a TRANSACTION POP3 session
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
 
-        // When a message is received
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
         smtpMessageSender.sendMessageWithHeaders("bob@" + JMAPTestingConstants.DOMAIN, user,
@@ -383,7 +364,6 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 1).size() == 1);
 
-        // Then the message is not shown for existing POP3 sessions
         pop3Client.reset();
         List<POP3MessageInfo> pop3MessageInfos = ImmutableList.copyOf(pop3Client.listMessages());
         assertThat(pop3MessageInfos).hasSize(1);
@@ -397,7 +377,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given a message is received
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
         smtpMessageSender.sendMessageWithHeaders("bob@" + JMAPTestingConstants.DOMAIN, user,
@@ -407,7 +386,6 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 1).size() == 1);
 
-        // When I delete it in POP3
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
@@ -415,7 +393,6 @@ public interface Pop3ServerContract {
         assertThat(pop3MessageInfos).hasSize(1);
         pop3Client.deleteMessage(pop3MessageInfos.get(0).number);
 
-        // Then RSET should cancen the delete
         pop3Client.reset();
         assertThat(ImmutableList.copyOf(pop3Client.listMessages())).hasSize(1);
         pop3Client.disconnect();
@@ -429,7 +406,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given a message is received
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
         smtpMessageSender.sendMessageWithHeaders("bob@" + JMAPTestingConstants.DOMAIN, user,
@@ -439,7 +415,6 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 1).size() == 1);
 
-        // When I delete it in POP3
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
@@ -447,7 +422,6 @@ public interface Pop3ServerContract {
         assertThat(pop3MessageInfos).hasSize(1);
         pop3Client.deleteMessage(pop3MessageInfos.get(0).number);
 
-        // Then RSET should cancen the delete
         assertThat(ImmutableList.copyOf(pop3Client.listMessages())).isEmpty();
         pop3Client.disconnect();
     }
@@ -459,7 +433,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given a message is received
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
         smtpMessageSender.sendMessageWithHeaders("bob@" + JMAPTestingConstants.DOMAIN, user,
@@ -469,7 +442,6 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 1).size() == 1);
 
-        // When I delete it in POP3
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
@@ -477,7 +449,6 @@ public interface Pop3ServerContract {
         assertThat(pop3MessageInfos).hasSize(1);
         pop3Client.deleteMessage(pop3MessageInfos.get(0).number);
 
-        // Then other sessions can still retrieve them
         POP3Client pop3Client2 = new POP3Client();
         pop3Client2.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client2.login(user, PASSWORD);
@@ -494,7 +465,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given a message is received
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
         smtpMessageSender.sendMessageWithHeaders("bob@" + JMAPTestingConstants.DOMAIN, user,
@@ -504,7 +474,6 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 1).size() == 1);
 
-        // When I delete it in POP3
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
@@ -513,7 +482,6 @@ public interface Pop3ServerContract {
         pop3Client.deleteMessage(pop3MessageInfos.get(0).number);
         pop3Client.disconnect();
 
-        // Then other sessions can still retrieve them
         POP3Client pop3Client2 = new POP3Client();
         pop3Client2.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client2.login(user, PASSWORD);
@@ -529,7 +497,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given one message
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
         String content = "subject: test\r\n" +
@@ -542,7 +509,6 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 1).size() == 1);
 
-        // Then the advertized size is the downloadable size
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
@@ -559,7 +525,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given 50 messages in INBOX
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
         smtpMessageSender.sendMessageWithHeaders("bob@" + JMAPTestingConstants.DOMAIN, user,
@@ -569,7 +534,6 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 1).size() == 1);
 
-        // Them I can retrieve them in POP3
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
@@ -591,7 +555,6 @@ public interface Pop3ServerContract {
             .addUser(user, PASSWORD));
 
 
-        // Given 50 messages in INBOX
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
         smtpMessageSender.sendMessageWithHeaders("bob@" + JMAPTestingConstants.DOMAIN, users,
@@ -602,7 +565,6 @@ public interface Pop3ServerContract {
                 server.getProbe(MailboxProbeImpl.class)
                     .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 1).size() == 1);
 
-            // Them I can retrieve them in POP3
             POP3Client pop3Client = new POP3Client();
             pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
             pop3Client.login(user, PASSWORD);
@@ -619,7 +581,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given a message in INBOX
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .sendMessage("bob@" + JMAPTestingConstants.DOMAIN, user);
@@ -628,14 +589,12 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 1).size() == 1);
 
-        // When I connect in POP3 and delete it
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
         pop3Client.deleteMessage(pop3Client.listUniqueIdentifiers()[0].number);
         pop3Client.logout();
 
-        // Then subsequent POP3 sessions do not read it
         POP3Client pop3Client2 = new POP3Client();
         pop3Client2.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client2.login(user, PASSWORD);
@@ -650,7 +609,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given 50 messages in INBOX
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
 
@@ -661,7 +619,6 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 50).size() == 50);
 
-        // When I delete all of them
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
@@ -670,7 +627,6 @@ public interface Pop3ServerContract {
         pop3MessageInfos.forEach(Throwing.consumer(info -> pop3Client.deleteMessage(info.number)));
         pop3Client.logout();
 
-        // Then subsequent POP3 sessions do not read it
         POP3Client pop3Client2 = new POP3Client();
         pop3Client2.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client2.login(user, PASSWORD);
@@ -685,7 +641,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given 50 messages in INBOX
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
 
@@ -697,7 +652,6 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, mailCount).size() == mailCount);
 
-        // When I delete all of them
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
@@ -706,7 +660,6 @@ public interface Pop3ServerContract {
         pop3Client.deleteMessage(pop3MessageInfos.get(45).number);
         pop3Client.logout();
 
-        // Then subsequent POP3 sessions do not read it
         POP3Client pop3Client2 = new POP3Client();
         pop3Client2.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client2.login(user, PASSWORD);
@@ -721,7 +674,6 @@ public interface Pop3ServerContract {
             .addDomain(DOMAIN)
             .addUser(user, PASSWORD);
 
-        // Given two messages received
         SMTPMessageSender smtpMessageSender = new SMTPMessageSender(JMAPTestingConstants.DOMAIN);
         SMTPMessageSender sender = smtpMessageSender.connect("127.0.0.1", server.getProbe(SmtpGuiceProbe.class).getSmtpPort());
         sender.sendMessageWithHeaders("bob@" + JMAPTestingConstants.DOMAIN, user,
@@ -736,13 +688,11 @@ public interface Pop3ServerContract {
             server.getProbe(MailboxProbeImpl.class)
                 .searchMessage(MultimailboxesSearchQuery.from(SearchQuery.builder().build()).build(), user, 2).size() == 2);
 
-        // When I connect in POP3 and read them
         POP3Client pop3Client = new POP3Client();
         pop3Client.connect("127.0.0.1", server.getProbe(Pop3GuiceProbe.class).getPop3Port());
         pop3Client.login(user, PASSWORD);
         POP3MessageInfo[] pop3MessageInfos = pop3Client.listUniqueIdentifiers();
 
-        // then they are ordered by received at
         assertThat(pop3MessageInfos).hasSize(2);
         Reader message1 = pop3Client.retrieveMessage(pop3MessageInfos[0].number);
         assertThat(CharStreams.toString(message1)).contains("Subject: Message 1");

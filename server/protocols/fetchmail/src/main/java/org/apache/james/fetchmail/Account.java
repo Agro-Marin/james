@@ -28,68 +28,27 @@ import jakarta.mail.internet.ParseException;
 import org.apache.commons.configuration2.ex.ConfigurationException;
 import org.apache.james.core.MailAddress;
 
-/**
- * <p>
- * Class <code>Account</code> encapsulates the account details required to fetch
- * mail from a message store.
- * </p>
- * 
- * <p>
- * Instances are <code>Comparable</code> based on their sequence number.
- * </p>
- */
 class Account implements Comparable<Account> {
     private static final int DEFAULT_INITIAL_SIZE_OF_DEFERRED_RECIPIENT_ARRAY = 16;
 
-    /**
-     * The user password for this account
-     */
     private String fieldPassword;
 
-    /**
-     * The user to send the fetched mail to
-     */
     private MailAddress fieldRecipient;
 
-    /**
-     * The user name for this account
-     */
     private String fieldUser;
 
-    /**
-     * The ParsedConfiguration
-     */
     private ParsedConfiguration fieldParsedConfiguration;
 
-    /**
-     * List of MessageIDs for which processing has been deferred because the
-     * intended recipient could not be found.
-     */
     private List<String> fieldDeferredRecipientNotFoundMessageIDs;
 
-    /**
-     * The sequence number for this account
-     */
     private int fieldSequenceNumber;
 
-    /**
-     * Ignore the recipient deduced from the header and use 'fieldRecipient'
-     */
     private boolean fieldIgnoreRecipientHeader;
 
-    /**
-     * The JavaMail Session for this Account.
-     */
     private Session fieldSession;
 
-    /**
-     * A custom header to be used as the recipient address
-     */
     private String customRecipientHeader;
 
-    /**
-     * Constructor for Account.
-     */
     private Account() {
         super();
     }
@@ -309,9 +268,6 @@ class Account implements Comparable<Account> {
         return new ArrayList<>(DEFAULT_INITIAL_SIZE_OF_DEFERRED_RECIPIENT_ARRAY);
     }
 
-    /**
-     * Updates the deferredRecipientNotFoundMessageIDs.
-     */
     protected void updateDeferredRecipientNotFoundMessageIDs() {
         setDeferredRecipientNotFoundMessageIDs(computeDeferredRecipientNotFoundMessageIDs());
     }

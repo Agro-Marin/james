@@ -42,27 +42,10 @@ import org.apache.mailet.base.GenericMailet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Serialise the email and pass it to an HTTP call
- * 
- * Sample configuration:
- * 
- <mailet match="All" class="HeadersToHTTP">
-   <url>http://192.168.0.252:3000/alarm</url>
-   <parameterKey>Test</parameterKey>
-   <parameterValue>ParameterValue</parameterValue>
-   <passThrough>true</passThrough>
- </mailet>
-
- * 
- */
 @Experimental
 public class HeadersToHTTP extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(HeadersToHTTP.class);
 
-    /**
-     * The name of the header to be added.
-     */
     private String url;
     private String parameterKey = null;
     private String parameterValue = null;
@@ -76,13 +59,10 @@ public class HeadersToHTTP extends GenericMailet {
         parameterKey = getInitParameter("parameterKey");
         parameterValue = getInitParameter("parameterValue");
 
-        // Check if needed config values are used
         if (targetUrl == null || targetUrl.equals("")) {
             throw new MessagingException("Please configure a targetUrl (\"url\")");
         } else {
             try {
-                // targetUrl = targetUrl + ( targetUrl.contains("?") ? "&" :
-                // "?") + parameterKey + "=" + parameterValue;
                 url = new URI(targetUrl).toURL().toExternalForm();
             } catch (MalformedURLException | URISyntaxException e) {
                 throw new MessagingException(
@@ -90,7 +70,6 @@ public class HeadersToHTTP extends GenericMailet {
             }
         }
 
-        // record the result
         if (LOGGER.isDebugEnabled()) {
             LOGGER.debug("I will attempt to deliver serialised messages to "
                     + targetUrl
@@ -153,10 +132,6 @@ public class HeadersToHTTP extends GenericMailet {
 
     private HashSet<NameValuePair> getNameValuePairs(MimeMessage message) throws UnsupportedEncodingException, MessagingException {
 
-        // to_address
-        // from
-        // reply to
-        // subject
 
         HashSet<NameValuePair> pairs = new HashSet<>();
 

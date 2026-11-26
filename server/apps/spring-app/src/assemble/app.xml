@@ -28,7 +28,6 @@ limitations under the License.
     </formats>
 
     <fileSets>
-        <!-- include txt files -->
         <fileSet>
             <directory>.</directory>
             <directoryMode>0755</directoryMode>
@@ -37,16 +36,13 @@ limitations under the License.
                 <include>README*</include>
             </includes>
         </fileSet>
-        <!-- include configs -->
         <fileSet>
             <directory>src/main/resources</directory>
             <directoryMode>0755</directoryMode>
             <outputDirectory>conf</outputDirectory>
-            <!-- set some sane security defaults for config files -->
             <fileMode>0600</fileMode>
         </fileSet>
 
-        <!--  create empty folders by copy a .dummy file -->
         <fileSet>
             <directory>.</directory>
             <directoryMode>0755</directoryMode>
@@ -72,7 +68,6 @@ limitations under the License.
             <directoryMode>0755</directoryMode>
         </fileSet>
 
-        <!-- include stuff from appassembler -->
         <fileSet>
             <directory>target/appassembler/lib</directory>
             <outputDirectory>lib</outputDirectory>
@@ -124,7 +119,6 @@ limitations under the License.
             </includes>
         </fileSet>
 
-        <!-- include stuff from appassembler  daemons-->
         <fileSet>
             <directory>target/appassembler/jsw/james/lib</directory>
             <outputDirectory>lib</outputDirectory>
@@ -135,7 +129,6 @@ limitations under the License.
             <directory>target/appassembler/jsw/james/conf</directory>
             <outputDirectory>conf</outputDirectory>
             <directoryMode>0755</directoryMode>
-            <!-- set some sane security defaults for config files -->
             <fileMode>0600</fileMode>
         </fileSet>
         <fileSet>

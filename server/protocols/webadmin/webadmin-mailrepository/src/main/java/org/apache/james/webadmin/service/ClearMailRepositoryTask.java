@@ -117,8 +117,6 @@ public class ClearMailRepositoryTask implements Task {
         initialCount.set(getRemainingSize().block());
         try {
             removeAllInAllRepositories();
-            // Repositories deleting in bulk do not report any progress: only their completion tells us the
-            // repository is now empty.
             removedCount.set(initialCount.get());
             return Result.COMPLETED;
         } catch (MailRepositoryStore.MailRepositoryStoreException e) {
@@ -142,12 +140,6 @@ public class ClearMailRepositoryTask implements Task {
         return mailRepositoryPath;
     }
 
-    /**
-     * Progress is tracked in memory rather than by counting the remaining mails: counting is a full partition
-     * scan on distributed implementations, and running it upon each and every progress update is prohibitive on
-     * large repositories. Critically, it also used to make the task unable to reach a terminal state whenever
-     * that count failed, as recording completion, failure or cancellation all require these details.
-     */
     @Override
     public Optional<TaskExecutionDetails.AdditionalInformation> details() {
         return Optional.of(new AdditionalInformation(mailRepositoryPath,

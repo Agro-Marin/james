@@ -21,17 +21,10 @@
 package org.apache.james.sieverepository.api.exception;
 
 public class DuplicateException extends SieveRepositoryException {
-    /**
-     * Creates a new instance of DuplicateException.
-     *
-     */
     public DuplicateException() {
         super();
     }
 
-    /**
-     * Creates a new instance of DuplicateException.
-     */
     public DuplicateException(String message) {
         super(message);
     }

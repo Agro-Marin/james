@@ -97,7 +97,6 @@ public class FilteringAggregate {
     private Event generateEvent(DefineRulesCommand storeCommand) {
         EventId nextEventId = history.getNextEventId();
         if (ENABLE_INCREMENTS) {
-            // SNAPSHOT periodically
             if (ENABLE_SNAPSHOTS && history.getEvents().size() >= 100) {
                 return new RuleSetDefined(aggregateId, nextEventId, ImmutableList.copyOf(storeCommand.getRules()));
             }

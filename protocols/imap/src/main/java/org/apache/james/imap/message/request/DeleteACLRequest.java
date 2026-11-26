@@ -26,9 +26,6 @@ import org.apache.james.mailbox.model.MailboxACL;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * DELETEACL Request.
- */
 public class DeleteACLRequest extends AbstractImapRequest {
     private final MailboxACL.EntryKey entryKey;
     private final MailboxName mailboxName;

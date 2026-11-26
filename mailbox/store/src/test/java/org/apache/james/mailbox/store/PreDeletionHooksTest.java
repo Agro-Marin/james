@@ -108,7 +108,6 @@ class PreDeletionHooksTest {
         try {
             testee.runHooks(DELETE_OPERATION).block();
         } catch (Exception e) {
-            // ignored
         }
 
         verifyNoMoreInteractions(hook2);
@@ -130,7 +129,6 @@ class PreDeletionHooksTest {
         try {
             testee.runHooks(DELETE_OPERATION).block();
         } catch (Exception e) {
-            // ignored
         }
 
         verifyNoMoreInteractions(hook2);

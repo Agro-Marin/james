@@ -31,28 +31,6 @@ import org.apache.mailet.MailetException;
 import org.apache.mailet.base.FlowedMessageUtils;
 import org.apache.mailet.base.GenericMailet;
 
-/**
- * <p>Remove (best effort to) the hardcoded wrapping from a message.<br>
- * If the text is  "format=flowed" then deflows the text. Otherwise it forces a dewrap of the text.
- * </p>
- * <p>Parameters:<br> 
- * quotewidth - when we try to dewrap e quoted text it helps knowing the original
- * with, so we can reconstruct "wrapped wraps" created by multiple wrappings by clients with
- * different original width or simply to the add of the heading ">" that increase the line
- * length.<br>
- * The value should be "WIDTH+X" if the original length is known, "-X" otherwise.
- * In the latter case the length of the longer line will be used.
- * X is the tollerance needed for the quoting chars: if the original width is known the suggested
- * value for X is 2 (because of "> " prefix), otherwise it is suggested to increase it to a value 
- * like 10 (-10)</p>
- * 
- * <p>
- * In summary, if the original wrap is known (for example 76, for flowed messages)<br>
- *  <code>quotewidth = 78</code><br>
- * Otherwise<br>
- *  <code>quotewidth = -10</code>
- * </p>
- */
 @Experimental
 public class UnwrapText extends GenericMailet {
     public static final String PARAMETER_NAME_QUOTEWIDTH = "quotewidth";
@@ -72,7 +50,6 @@ public class UnwrapText extends GenericMailet {
     @Override
     public void service(Mail mail) throws MailetException {
         try {
-            // TODO replace non standard quotes (at least "> " with ">", otherwise the widely used  "> > >" will not work.
             
             if (FlowedMessageUtils.isFlowedTextMessage(mail.getMessage())) {
                 FlowedMessageUtils.deflowMessage(mail.getMessage());
@@ -96,13 +73,10 @@ public class UnwrapText extends GenericMailet {
     public static String unwrap(String text, int qwidth) {
         String[] lines = text.split("\r\n|\n", -1);
         
-        //P1: Manage spaces without trims
         Pattern p1 = Pattern.compile("([> ]*)(.*[^ .?!][ ]*)$", 0);
         
-        //P2: Quotation char at the begin of a line and the first word starts with a lowercase char or a number. The word ends with a space, a tab or a lineend. 
         Pattern p2 = Pattern.compile("^([> ]*)(([a-zàèéìòù][^ \t\r\n]*|[0-9][0-9,.]*)([ \t].*$|$))", 0);
         
-        // Width computation
         int width = 0;
         for (int i = 0; i < lines.length - 1; i++) {
             String l = lines[i].trim();
@@ -135,12 +109,9 @@ public class UnwrapText extends GenericMailet {
             Matcher m2 = i < lines.length - 1 ? p2.matcher(lines[i + 1]) : null;
             boolean b;
             int w;
-            // if patterns match, the quote level are identical and if the line length added to the length of the following word is greater than width then it is a wrapped line.
             if (m1.matches() && i < lines.length - 1 && m2.matches() && (
-                    // The following line has the same quoting of the previous.
                     ((b = m1.group(1).trim().equals(m2.group(1).trim())) && l.length() + m2.group(3).length() + 1 > width)
                     ||
-                    // The following line has no quoting (while the previous yes)
                     (!b && m2.group(1).trim().equals("") && (w = l.length() + m2.group(2).trim().length() + 1) > width && w <= qwidth)
                 )) {
                 
@@ -154,7 +125,6 @@ public class UnwrapText extends GenericMailet {
                     
                 } else {
                     lines[i + 1] = l + (l.charAt(l.length() - 1) != ' ' ? " " : "") + m2.group(2).trim();
-                    // Revert the previous append
                     if (prevWrapped != 0) {
                         if (prevWrapped > 0) {
                             result.deleteCharAt(result.length() - 1);

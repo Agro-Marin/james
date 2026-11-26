@@ -50,12 +50,6 @@ class ModifiedUtf7Test {
         assertThat(ModifiedUtf7.decodeModifiedUTF7(ModifiedUtf7.encodeModifiedUTF7(value))).isEqualTo(value);
     }
 
-    /**
-     * Those used to be reported as a java.lang.Error, which would tear down the IMAP connection
-     * rather than being answered a BAD response.
-     *
-     * See https://github.com/linagora/tmail-backend/issues/2611
-     */
     @ParameterizedTest
     @ValueSource(strings = {"&", "&&", "&A", "&AO", "&AOE", "&x-", "test&", "a&b"})
     void decodeShouldThrowMalformedUtf7ExceptionOnInvalidShiftSequence(String input) {

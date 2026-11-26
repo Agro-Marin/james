@@ -43,9 +43,6 @@ import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Iterables;
 
-/**
- * The path to a mailbox.
- */
 public class MailboxPath {
 
     private static final Splitter PART_SPLITTER = Splitter.on(':');
@@ -74,10 +71,6 @@ public class MailboxPath {
         return new MailboxPath(MailboxConstants.USER_NAMESPACE, username, mailboxName);
     }
 
-    /**
-     * Parses a MailboxPath from the result of MailboxPath::asEscapedString thus supporting the use of ':' character
-     * in the serialized form, in the user part.
-     */
     public static Optional<MailboxPath> parseEscaped(String asEscapedString) {
         List<String> parts = PART_SPLITTER.splitToList(asEscapedString);
         if (parts.size() == 2) {
@@ -109,7 +102,6 @@ public class MailboxPath {
     static String INVALID_CHARS = evaluateInvalidChars();
     @VisibleForTesting
     static CharMatcher INVALID_CHARS_MATCHER = CharMatcher.anyOf(INVALID_CHARS);
-    // This is the size that all mailbox backend should support
     public  static final int MAX_MAILBOX_NAME_LENGTH = 200;
 
     private final String namespace;
@@ -132,16 +124,10 @@ public class MailboxPath {
         this(mailboxPath.getNamespace(), mailboxPath.getUser(), name);
     }
 
-    /**
-     * Get the namespace this mailbox is in
-     */
     public String getNamespace() {
         return namespace;
     }
 
-    /**
-     * Get the name of the user who owns the mailbox.
-     */
     public Username getUser() {
         return user;
     }
@@ -150,10 +136,6 @@ public class MailboxPath {
         return new MailboxPath(namespace, username, name);
     }
 
-    /**
-     * Get the name of the mailbox. This is the pure name without user or
-     * namespace, so this is what a user would see in his client.
-     */
     public String getName() {
         return name;
     }

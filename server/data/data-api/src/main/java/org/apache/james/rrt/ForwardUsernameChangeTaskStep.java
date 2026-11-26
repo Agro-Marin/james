@@ -66,7 +66,6 @@ public class ForwardUsernameChangeTaskStep implements UsernameChangeTaskStep {
 
     private Mono<Object> migrateExistingForward(MappingSource oldSource, MappingSource newSource, org.apache.james.rrt.lib.Mapping mapping) {
         if (mapping.getType().equals(Mapping.Type.Forward) && mapping.getMappingValue().equals(oldSource.asString())) {
-            // self redirection to keep a copy
             return Mono.fromRunnable(Throwing.runnable(() -> rrt.addForwardMapping(newSource, newSource.asString())))
                 .then(Mono.fromRunnable(Throwing.runnable(() -> rrt.removeMapping(oldSource, mapping))));
         }

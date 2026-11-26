@@ -21,9 +21,6 @@ package org.apache.james.user.api.model;
 
 import org.apache.james.core.Username;
 
-/**
- * Interface for objects representing users.
- */
 public interface User {
 
     /**

@@ -31,9 +31,6 @@ import org.apache.james.protocols.smtp.hook.RcptHook;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * This handler can be used to just ignore duplicated recipients. 
- */
 public class SupressDuplicateRcptHandler implements RcptHook {
     private static final Logger LOGGER = LoggerFactory.getLogger(SupressDuplicateRcptHandler.class);
 

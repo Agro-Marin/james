@@ -19,9 +19,6 @@
 
 package org.apache.james.onami.lifecycle;
 
-/**
- * Base implementation for stageables.
- */
 public abstract class AbstractStageable<S> extends AbstractBasicStageable<S> {
 
     protected AbstractStageable(S object) {

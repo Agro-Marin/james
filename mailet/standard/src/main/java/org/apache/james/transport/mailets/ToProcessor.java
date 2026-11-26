@@ -35,19 +35,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * <p>This mailet redirects the mail to the named processor</p>
- *
- * <p>Sample configuration:</p>
- * <pre><code
- * >
- * &lt;mailet match="All" class="ToProcessor"&gt;
- *   &lt;processor&gt;spam&lt;/processor&gt;
- *   &lt;notice&gt;Notice attached to the message (optional)&lt;/notice&gt;
- * &lt;/mailet&gt;
- * </code></pre>
- *
- */
 public class ToProcessor extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(ToProcessor.class);
 

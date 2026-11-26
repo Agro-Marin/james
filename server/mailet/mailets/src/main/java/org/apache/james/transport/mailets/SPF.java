@@ -48,27 +48,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.base.Splitter;
 
-/**
- * Check the ip, sender, helo against SPF. Add the following attributes to the
- * mail object:
- * 
- * <pre>
- * <code>
- *  org.apache.james.transport.mailets.spf.explanation
- *  org.apache.james.transport.mailets.spf.result
- * </code>
- * </pre>
- * 
- * Sample configuration:
- * 
- * <pre>
- * &lt;mailet match="All" class="SPF"&gt;
- *   &lt;addHeader&gt;true&lt;/addHeader&gt;
- *   &lt;debug&gt;false&lt;/debug&gt;
- *   &lt;ignoredNetworks&gt;127.0.0.0/8&lt;/ignoredNetworks&gt;
- * &lt;/mailet&gt;
- * </pre>
- */
 @Experimental
 public class SPF extends GenericMailet {
     private static final org.slf4j.Logger LOGGER = LoggerFactory.getLogger(SPF.class);
@@ -84,7 +63,6 @@ public class SPF extends GenericMailet {
     private final DNSService dnsService;
     private NetMatcher netMatcher;
 
-    // should be removed in future (see JAMES-2158)
     private org.apache.james.jspf.core.DNSService spfDnsService;
 
     @Inject
@@ -118,7 +96,6 @@ public class SPF extends GenericMailet {
     }
 
     private void createSPF(org.apache.james.jspf.core.DNSService dnsProbe) {
-        // TODO use once fixed AsynchronousSPFExecutor (see JAMES-3920)
         WiringServiceTable wiringService = new WiringServiceTable();
         wiringService.put(DNSServiceEnabled.class, dnsProbe);
         MacroExpand macroExpand = new MacroExpand(dnsProbe);
@@ -149,7 +126,6 @@ public class SPF extends GenericMailet {
                     msg.addHeader(result.getHeaderName(), result.getHeaderText());
                     msg.saveChanges();
                 } catch (MessagingException e) {
-                    // Ignore not be able to add headers
                 }
             }
         }

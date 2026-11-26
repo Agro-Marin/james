@@ -28,13 +28,7 @@ import org.apache.james.core.Username;
 
 import com.google.common.base.Preconditions;
 
-/**
- * Typed criteria for searching users, allowing implementations to translate them into native queries.
- */
 public sealed interface UsernamePredicate extends Predicate<Username> {
-    /**
-     * Matches users of the given domain.
-     */
     record DomainPredicate(Domain domain) implements UsernamePredicate {
         public DomainPredicate {
             Objects.requireNonNull(domain);
@@ -48,9 +42,6 @@ public sealed interface UsernamePredicate extends Predicate<Username> {
         }
     }
 
-    /**
-     * Matches users whose username starts (case insensitively) with the given prefix.
-     */
     record UsernamePrefixPredicate(String prefix) implements UsernamePredicate {
         public UsernamePrefixPredicate {
             Preconditions.checkArgument(prefix != null && !prefix.isEmpty(), "'prefix' must not be empty");

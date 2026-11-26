@@ -45,9 +45,6 @@ import org.slf4j.LoggerFactory;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 
-/**
- * JPA based UserRepository
- */
 public class JPAUsersDAO implements UsersDAO, Configurable {
     private static final Logger LOGGER = LoggerFactory.getLogger(JPAUsersDAO.class);
 
@@ -103,10 +100,6 @@ public class JPAUsersDAO implements UsersDAO, Configurable {
         }
     }
 
-    /**
-     * Update the repository with the specified user object. A user object with
-     * this username must already exist.
-     */
     @Override
     public void updateUser(User user) throws UsersRepositoryException {
         Preconditions.checkNotNull(user);

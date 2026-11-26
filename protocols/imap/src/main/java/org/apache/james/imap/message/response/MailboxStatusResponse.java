@@ -27,9 +27,6 @@ import org.apache.james.mailbox.ModSeq;
 import org.apache.james.mailbox.model.MailboxId;
 import org.apache.james.mailbox.model.UidValidity;
 
-/**
- * Represents a <code>STATUS</code> response. See <code>RFC3501 7.2.4</code>.
- */
 public class MailboxStatusResponse implements ImapResponseMessage {
     private final Optional<Long> appendLimit;
     private final Long size;

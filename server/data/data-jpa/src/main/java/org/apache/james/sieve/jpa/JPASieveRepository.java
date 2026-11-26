@@ -132,9 +132,6 @@ public class JPASieveRepository implements SieveRepository {
     }
 
 
-    // This operation is not exposed in the interface on purpose.
-    // It only makes sense in the context of a migration tool and
-    // should not be used in normal operations.
     @SuppressWarnings("unchecked")
     public Stream<JPASieveScript> listAllSieveScripts() {
         EntityManager entityManager = entityManagerFactory.createEntityManager();
@@ -143,9 +140,6 @@ public class JPASieveRepository implements SieveRepository {
                 .getResultStream();
     }
 
-    // This operation is not exposed in the interface on purpose.
-    // It only makes sense in the context of a migration tool and
-    // should not be used in normal operations.
     @SuppressWarnings("unchecked")
     public Stream<JPASieveQuota> listAllSieveQuotas() {
         EntityManager entityManager = entityManagerFactory.createEntityManager();

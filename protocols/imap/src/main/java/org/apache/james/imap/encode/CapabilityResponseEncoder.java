@@ -25,11 +25,6 @@ import org.apache.james.imap.api.ImapConstants;
 import org.apache.james.imap.api.message.Capability;
 import org.apache.james.imap.message.response.CapabilityResponse;
 
-/**
- * Encodes <code>CAPABILITY</code> response. See <code>7.2.1</code> of <a
- * href='http://james.apache.org/server/rfclist/imap4/rfc2060.txt'
- * rel='tag'>RFC2060</a>.
- */
 public class CapabilityResponseEncoder implements ImapResponseEncoder<CapabilityResponse> {
     @Override
     public Class<CapabilityResponse> acceptableMessages() {

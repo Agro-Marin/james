@@ -109,7 +109,6 @@ class MessageFastViewProjectionHealthCheckTest {
             hitMetric.increment();
             Result resultWithLessHit = testee.check().block();
 
-            // more hits
             hitMetric.add(10);
             Result resultWithMoreHit = testee.check().block();
 
@@ -128,7 +127,6 @@ class MessageFastViewProjectionHealthCheckTest {
             hitMetric.increment();
             Result resultWithLessHit = testee.check().block();
 
-            // more hits, but not enough
             hitMetric.add(3);
             Result resultWithMoreHit = testee.check().block();
 
@@ -145,12 +143,10 @@ class MessageFastViewProjectionHealthCheckTest {
         @Test
         void checkShouldReturnDegradedAfterMoreMiss() {
             missMetric.increment();
-            // enough of hits
             hitMetric.add(10);
 
             Result resultWithEnoughOfHits = testee.check().block();
 
-            // more miss
             missMetric.increment();
             Result resultWithMoreMiss = testee.check().block();
 
@@ -165,11 +161,9 @@ class MessageFastViewProjectionHealthCheckTest {
         @Test
         void checkShouldKeepBeingHealthyAfterNotEnoughOfMiss() {
             missMetric.increment();
-            // enough of hits
             hitMetric.add(10000);
             Result resultWithEnoughOfHits = testee.check().block();
 
-            // more miss, but not enough
             IntStream.rangeClosed(1, 3)
                 .forEach(counter -> missMetric.increment());
             Result resultWithMoreMiss = testee.check().block();

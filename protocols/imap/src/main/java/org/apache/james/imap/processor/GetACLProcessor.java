@@ -53,9 +53,6 @@ import com.google.common.collect.ImmutableList;
 
 import reactor.core.publisher.Mono;
 
-/**
- * GETACL Processor.
- */
 public class GetACLProcessor extends AbstractMailboxProcessor<GetACLRequest> implements CapabilityImplementingProcessor {
     private static final Logger LOGGER = LoggerFactory.getLogger(GetACLProcessor.class);
 
@@ -81,21 +78,10 @@ public class GetACLProcessor extends AbstractMailboxProcessor<GetACLRequest> imp
         return Mono.from(mailboxManager.getMailboxReactive(mailboxPath, mailboxSession))
             .flatMap(Throwing.function(mailbox -> {
 
-                /*
-                 * RFC 4314 section 6.
-                 * An implementation MUST make sure the ACL commands themselves do
-                 * not give information about mailboxes with appropriately
-                 * restricted ACLs. For example, when a user agent executes a GETACL
-                 * command on a mailbox that the user has no permission to LIST, the
-                 * server would respond to that request with the same error that
-                 * would be used if the mailbox did not exist, thus revealing no
-                 * existence information, much less the mailbox’s ACL.
-                 */
                 if (!mailboxManager.hasRight(mailbox.getMailboxEntity(), MailboxACL.Right.Lookup, mailboxSession)) {
                     no(request, responder, HumanReadableText.MAILBOX_NOT_FOUND);
                     return Mono.empty();
                 } else if (!mailboxManager.hasRight(mailbox.getMailboxEntity(), MailboxACL.Right.Administer, mailboxSession)) {
-                    /* RFC 4314 section 4. */
                     Object[] params = new Object[] {
                         MailboxACL.Right.Administer.toString(),
                         request.getCommand().getName(),

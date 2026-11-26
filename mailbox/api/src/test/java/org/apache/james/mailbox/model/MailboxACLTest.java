@@ -148,7 +148,6 @@ class MailboxACLTest {
     @Test
     void testExceptACLNew() throws UnsupportedRightException {
 
-        /* actually no change expected */
         Map<EntryKey, Rfc4314Rights> expectedEntries = new HashMap<>(u1u2g1g2ACL.getEntries());
 
         MailboxACL toRemove = MailboxACL.OWNER_FULL_ACL;
@@ -162,7 +161,6 @@ class MailboxACLTest {
     @Test
     void testExceptEntryNew() throws UnsupportedRightException {
 
-        /* actually no change expected */
         Map<EntryKey, Rfc4314Rights> expectedEntries = new HashMap<>(u1u2g1g2ACL.getEntries());
 
         MailboxACL result = u1u2g1g2ACL.except(MailboxACL.OWNER_KEY, MailboxACL.FULL_RIGHTS);

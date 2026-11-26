@@ -51,7 +51,6 @@ public class PostgresBlobStoreGCAlgorithmTest implements BloomFilterGCAlgorithmC
 
     @BeforeAll
     static void setUpClass() {
-        // We set the batch size to 10 to test the batching
         System.setProperty("james.postgresql.query.batch.size", "10");
     }
 

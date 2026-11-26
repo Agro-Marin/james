@@ -44,12 +44,6 @@ public class UserService {
         this.usersRepository = usersRepository;
     }
 
-    /**
-     * Users matching all the predicates, sorted alphabetically, strictly after the anchor.
-     *
-     * The condition can not be applied by the repository: when supplied, users are read without limit then
-     * filtered, and the condition is only evaluated until 'limit' users matched.
-     */
     public List<UserResponse> getUsers(List<UsernamePredicate> predicates, Optional<Username> anchor, Optional<Integer> limit,
                                        Optional<? extends Predicate<Username>> condition) {
         Flux<Username> users = condition

@@ -92,7 +92,6 @@ public class MessageParserImpl implements MessageParser {
             Message message = defaultMessageBuilder.parseMessage(fullContent);
             return new ParsingResult(retrieveAttachments(message), bodyFactory::dispose);
         } catch (Exception e) {
-            // Release associated temporary files
             bodyFactory.dispose();
             throw e;
         }
@@ -151,11 +150,9 @@ public class MessageParserImpl implements MessageParser {
                     public InputStream openStream() throws IOException {
                         Body body = entity.getBody();
                         if (body instanceof SingleBody) {
-                            // Avoid copies for BinaryBody / TextBody
                             SingleBody singleBody = (SingleBody) body;
                             return singleBody.getInputStream();
                         }
-                        // Fallback to a memory copy
                         return getContent(body);
                     }
                 })

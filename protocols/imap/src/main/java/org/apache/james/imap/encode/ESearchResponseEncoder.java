@@ -30,9 +30,6 @@ import org.apache.james.mailbox.ModSeq;
 
 import com.github.fge.lambdas.Throwing;
 
-/**
- * Encoders IMAP4rev1 <code>ESEARCH</code> responses.
- */
 public class ESearchResponseEncoder implements ImapResponseEncoder<ESearchResponse> {
     @Override
     public Class<ESearchResponse> acceptableMessages() {
@@ -79,9 +76,6 @@ public class ESearchResponseEncoder implements ImapResponseEncoder<ESearchRespon
             composer.sequenceSet(all);
         }
         
-        // Add the MODSEQ to the response if needed. 
-        //
-        // see RFC4731 3.2.  Interaction with CONDSTORE extension
         if (highestModSeq != null) {
             composer.message(ImapConstants.FETCH_MODSEQ);
             composer.message(highestModSeq.asLong());

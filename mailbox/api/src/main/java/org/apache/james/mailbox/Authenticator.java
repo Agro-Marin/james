@@ -24,9 +24,6 @@ import java.util.Optional;
 import org.apache.james.core.Username;
 import org.apache.james.mailbox.exception.MailboxException;
 
-/**
- * Authenticates user credentials.
- */
 public interface Authenticator {
 
     /**

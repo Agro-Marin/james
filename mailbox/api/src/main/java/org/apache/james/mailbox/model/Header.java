@@ -17,9 +17,6 @@
  * under the License.                                           *
  ****************************************************************/
 
-/**
- * 
- */
 package org.apache.james.mailbox.model;
 
 import static java.nio.charset.StandardCharsets.US_ASCII;
@@ -32,9 +29,6 @@ import org.reactivestreams.Publisher;
 
 import reactor.core.publisher.Flux;
 
-/**
- * A header.
- */
 public final class Header implements Content {
     private final String name;
     private final String value;

@@ -40,25 +40,6 @@ import org.slf4j.LoggerFactory;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 
-/**
- * Mailet to avoid people to receive emails outside working hour.<br/>
- *
- * Working hours are defined by a starting time and an end time, on weekdays from monday to friday.<br/>
- *
- * Emails received outside working hours are to be delayed to next working hours.<br/>
- *
- * Example:<br/>
- *
- * <pre>
- *     <code>
- * &lt;mailet match="all" class="DeconnectionRight"&gt;
- *     &lt;zoneId&gt;Europe/Paris&lt;/zoneId&gt;
- *     &lt;workDayStart&gt;07:00:00&lt;/workDayStart&gt;
- *     &lt;workDayEnd&gt;20:00:00&lt;/metricName&gt;
- * &lt;/mailet&gt;
- *     </code>
- * </pre>
- */
 public class DeconnectionRight extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(DeconnectionRight.class);
     private Clock clock;
@@ -133,7 +114,6 @@ public class DeconnectionRight extends GenericMailet {
                 } catch (MessagingException e) {
                     throw new RuntimeException(e);
                 }
-                // discard this mail and keep the scheduled copy
                 mail.setState(Mail.GHOST);
             });
     }

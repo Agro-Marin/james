@@ -37,9 +37,6 @@ import org.apache.james.util.MDCBuilder;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles LIST command
- */
 public class ListCmdHandler extends AbstractPOP3CommandHandler {
 
     private static final Collection<String> COMMANDS = ImmutableSet.of("LIST");

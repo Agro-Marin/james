@@ -96,7 +96,6 @@ public class MailetContainerHandler extends DataLineJamesMessageHookHandler {
         executeJamesMessageHooks(session, mail);
 
         if (recipients.isEmpty()) {
-            // Return 503 see https://datatracker.ietf.org/doc/html/rfc2033#section-4.2
             AbstractHookableCmdHandler.calcDefaultSMTPResponse(HookResult.builder()
                 .hookReturnCode(HookReturnCode.ok())
                 .smtpReturnCode(SMTPRetCode.BAD_SEQUENCE)

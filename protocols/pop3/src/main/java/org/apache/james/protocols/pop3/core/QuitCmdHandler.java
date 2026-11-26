@@ -39,9 +39,6 @@ import org.slf4j.LoggerFactory;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles QUIT command
- */
 public class QuitCmdHandler extends AbstractPOP3CommandHandler {
     private static final Collection<String> COMMANDS = ImmutableSet.of("QUIT");
     private static final Logger LOGGER = LoggerFactory.getLogger(QuitCmdHandler.class);
@@ -65,10 +62,6 @@ public class QuitCmdHandler extends AbstractPOP3CommandHandler {
         this.metricFactory = metricFactory;
     }
 
-    /**
-     * Handler method called upon receipt of a QUIT command. This method handles
-     * cleanup of the POP3Handler state.
-     */
     @Override
     public Response onCommand(POP3Session session, Request request) {
         return metricFactory.decorateSupplierWithTimerMetric("pop3-quit", () ->
@@ -98,7 +91,6 @@ public class QuitCmdHandler extends AbstractPOP3CommandHandler {
         try {
             mailbox.close();
         } catch (IOException e) {
-            // ignore on close
         }
         return response;
     }

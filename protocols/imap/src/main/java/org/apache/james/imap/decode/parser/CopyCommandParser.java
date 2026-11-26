@@ -26,9 +26,6 @@ import org.apache.james.imap.api.message.IdRange;
 import org.apache.james.imap.api.message.response.StatusResponseFactory;
 import org.apache.james.imap.message.request.CopyRequest;
 
-/**
- * Parse COPY commands
- */
 public class CopyCommandParser extends AbstractMessageRangeCommandParser {
 
     @Inject

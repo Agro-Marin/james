@@ -60,7 +60,6 @@ public class MockFileSystem implements FileSystem {
                     } catch (URISyntaxException e) {
                         throw new FileNotFoundException("Unable to load file");
                     }
-                    // return new File("./src"+fileURL.substring(6));
                 } else {
                     return new File(temporaryFolder.getRoot() + File.separator + fileURL.substring(FileSystem.FILE_PROTOCOL.length()));
                 }

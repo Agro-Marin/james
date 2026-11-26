@@ -42,9 +42,6 @@ public class MailRepositoryProbeImpl implements GuiceProbe {
         this.repositoryStore = repositoryStore;
     }
 
-    /**
-     * Get the count of email currently stored in a given repository
-     */
     public long getRepositoryMailCount(MailRepositoryUrl url) throws Exception {
         return repositoryStore.select(url).size();
     }

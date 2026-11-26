@@ -57,15 +57,15 @@ import javax.security.auth.x500.X500Principal;
 
 public class PemReader {
     private static final Pattern CERT_PATTERN = Pattern.compile(
-        "-+BEGIN\\s+.*CERTIFICATE[^-]*-+(?:\\s|\\r|\\n)+" + // Header
-            "([a-z0-9+/=\\r\\n]+)" +                    // Base64 text
-            "-+END\\s+.*CERTIFICATE[^-]*-+",            // Footer
+        "-+BEGIN\\s+.*CERTIFICATE[^-]*-+(?:\\s|\\r|\\n)+" +
+            "([a-z0-9+/=\\r\\n]+)" +
+            "-+END\\s+.*CERTIFICATE[^-]*-+",
         CASE_INSENSITIVE);
 
     private static final Pattern KEY_PATTERN = Pattern.compile(
-        "-+BEGIN\\s+.*PRIVATE\\s+KEY[^-]*-+(?:\\s|\\r|\\n)+" + // Header
-            "([a-z0-9+/=\\r\\n]+)" +                       // Base64 text
-            "-+END\\s+.*PRIVATE\\s+KEY[^-]*-+",            // Footer
+        "-+BEGIN\\s+.*PRIVATE\\s+KEY[^-]*-+(?:\\s|\\r|\\n)+" +
+            "([a-z0-9+/=\\r\\n]+)" +
+            "-+END\\s+.*PRIVATE\\s+KEY[^-]*-+",
         CASE_INSENSITIVE);
 
     public static KeyStore loadTrustStore(File certificateChainFile) throws IOException, GeneralSecurityException {

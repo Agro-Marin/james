@@ -59,10 +59,6 @@ public class ServerTime extends GenericMailet {
         String textBuffer = "This mail server thinks it's " + (new java.util.Date()).toString() + ".";
         response.setText(textBuffer);
 
-        // Someone manually checking the server time by hand may send
-        // an formatted message, lacking From and To headers.  If the
-        // response fields are null, try setting them from the SMTP
-        // MAIL FROM/RCPT TO commands used to send the inquiry.
 
         if (response.getFrom() == null) {
             mail.getRecipients().iterator().next().toInternetAddress()

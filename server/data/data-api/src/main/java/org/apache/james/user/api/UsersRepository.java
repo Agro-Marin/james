@@ -37,11 +37,6 @@ import com.github.fge.lambdas.Throwing;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Interface for a repository of users. A repository represents a logical
- * grouping of users, typically by common purpose. E.g. the users served by an
- * email server or the members of a mailing list.
- */
 public interface UsersRepository {
 
     String LOCALPART_DETAIL_DELIMITER = "+";
@@ -160,16 +155,8 @@ public interface UsersRepository {
         }
     }
 
-    /**
-     * Returns one of the possible mail addresses to be used to send a mail to that user
-     *
-     * This makes sense as it handles virtual-hosting logic.
-     */
     MailAddress getMailAddressFor(Username username) throws UsersRepositoryException;
     
-    /**
-     * Return true if the user is an admin for this repository
-     */
     boolean isAdministrator(Username username) throws UsersRepositoryException;
 
     /**

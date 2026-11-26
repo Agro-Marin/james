@@ -48,8 +48,6 @@ public final class LenientImapSearchAnalyzer {
                             "tokenSeparator", " ", "fillerToken", "_"
                     ).build();
         } catch (IOException e) {
-            // The IOException comes from the resource files.
-            // If there are no resources, the CustomAnalyzer won't throw UOE, so can be warped with an AssertionError.
             throw new AssertionError("Can't instantiate custom (lenient) analyzer", e);
         }
     }

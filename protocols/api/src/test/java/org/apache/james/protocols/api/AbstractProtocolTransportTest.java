@@ -39,9 +39,6 @@ import org.junit.jupiter.api.Test;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * Test-case for PROTOCOLS-62
- */
 public class AbstractProtocolTransportTest {
 
     private static final String US_ASCII = "US-ASCII";

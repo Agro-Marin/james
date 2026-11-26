@@ -49,7 +49,6 @@ class JMSCacheableMailQueuePropertyNameTest {
 
         @Test
         void shouldEncodeDotsInAttributeNames() {
-            // Dots are common in hierarchical James attribute names e.g. org.apache.james.attribute
             String encoded = JMSCacheableMailQueue.encodeAttributePropertyName("org.apache.james");
             assertThat(encoded)
                 .doesNotContain(".")
@@ -68,8 +67,6 @@ class JMSCacheableMailQueuePropertyNameTest {
         @Test
         void shouldEncodeNonAsciiCharacters() {
             String encoded = JMSCacheableMailQueue.encodeAttributePropertyName("тест");
-            // Cyrillic characters are valid Java identifier parts according to Character.isJavaIdentifierPart
-            // Verify behavior conforms to Character.isJavaIdentifierPart
             StringBuilder expected = new StringBuilder(ATTRIBUTE_PREFIX);
             for (char c : "тест".toCharArray()) {
                 if (Character.isJavaIdentifierPart(c)) {
@@ -99,7 +96,6 @@ class JMSCacheableMailQueuePropertyNameTest {
 
         @Test
         void shouldEncodeEmailSpecialCharacters() {
-            // Recipient addresses contain '@' and '.' and optionally '+', '-'
             String email = "user.name+tag@example-domain.com";
             String encoded = JMSCacheableMailQueue.encodePerRecipientHeaderPropertyName(email);
 
@@ -134,7 +130,6 @@ class JMSCacheableMailQueuePropertyNameTest {
 
         @Test
         void shouldTolerateUnderscoresWithoutValidHex() {
-            // An underscore not followed by a 4-hex pattern should be preserved as-is
             String propertyName = PER_RECIPIENT_PREFIX + "user_name_test";
             assertThat(JMSCacheableMailQueue.decodePerRecipientHeaderPropertyName(propertyName))
                 .isEqualTo("user_name_test");
@@ -188,7 +183,6 @@ class JMSCacheableMailQueuePropertyNameTest {
             String email = "complex.name+tag@sub-domain.example.com";
             String encodedProperty = JMSCacheableMailQueue.encodePerRecipientHeaderPropertyName(email);
 
-            // In JMS, property names must follow Java identifier conventions
             assertThat(Character.isJavaIdentifierStart(encodedProperty.charAt(0))).isTrue();
             for (int i = 1; i < encodedProperty.length(); i++) {
                 assertThat(Character.isJavaIdentifierPart(encodedProperty.charAt(i)))

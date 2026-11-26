@@ -47,15 +47,6 @@ import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 
 
-/**
- * <p>This matcher checks if the content type parameters matches.</p>
- *
- * use: <pre>
- *     <code>
- *         <mailet match="HasMimeTypeParameter=report-type=disposition-notification,report-type=other" class="..." />
- *     </code>
- * </pre>
- */
 public class HasMimeTypeParameter extends GenericMatcher {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(HasMimeTypeParameter.class);

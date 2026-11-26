@@ -27,22 +27,11 @@ import org.apache.james.server.core.MimeMessageSource;
 
 public class MimeMessageStreamRepositorySource implements MimeMessageSource {
 
-    // Define how to get to the data
 
-    /**
-     * The stream repository used by this data source.
-     */
     StreamRepository sr = null;
 
-    /**
-     * The name of the repository
-     */
     String repositoryName = null;
 
-    /**
-     * The key for the particular stream in the stream repository to be used by
-     * this data source.
-     */
     String key = null;
 
     private long size = -1;

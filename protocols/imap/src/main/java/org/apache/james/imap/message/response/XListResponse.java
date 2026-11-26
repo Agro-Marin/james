@@ -23,9 +23,6 @@ import org.apache.james.imap.api.message.response.ImapResponseMessage;
 import org.apache.james.imap.api.process.MailboxType;
 import org.apache.james.mailbox.model.MailboxMetaData;
 
-/**
- * XLIST command response
- */
 public class XListResponse extends AbstractListingResponse implements ImapResponseMessage {
 
     public XListResponse(MailboxMetaData.Children children, MailboxMetaData.Selectability selectability, String name, char hierarchyDelimiter, MailboxType type) {

@@ -19,7 +19,6 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-<!-- Read https://james.apache.org/server/config-imap4.html for further details -->
 
 
 <imapservers>
@@ -28,9 +27,6 @@ under the License.
         <bind>0.0.0.0:143</bind>
         <connectionBacklog>200</connectionBacklog>
         <tls socketTLS="false" startTLS="true">
-            <!-- To create a new keystore execute:
-            keytool -genkey -alias james -keyalg RSA -keystore /path/to/james/conf/keystore
-              -->
             <keystore>file://conf/keystore</keystore>
             <secret>james72laBalle</secret>
             <provider>org.bouncycastle.jce.provider.BouncyCastleProvider</provider>

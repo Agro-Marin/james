@@ -121,7 +121,6 @@ public class RewriteTablesStepdefs {
 
     @Given("recursive mapping is enable")
     public void enableRecursiveMapping() {
-        // default case
     }
 
     @When("user {string} at domain {string} removes a regexp mapping {string}")

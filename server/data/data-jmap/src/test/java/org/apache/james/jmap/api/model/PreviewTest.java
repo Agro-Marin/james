@@ -144,7 +144,6 @@ class PreviewTest {
 
     @Test
     void computeShouldSanitizeBadUtf8Splits() throws Exception {
-        // This value would lead to a split in the middle of an emoji thus leading to an invalid UTF-8 string
 
         String b64 = "DQoNCiAgICANCiAgDQogICAgDQogICAgICANCiAgICAgICAgDQogICAgICAgICAg" +
             "DQogICAgICAgICAgICANCiAgICAgICAgICAgICAgDQogICAgICAgICAgICAgICAgDQogICAgICAgICAgICAgICAgICANCiAgICAgICAgICA" +

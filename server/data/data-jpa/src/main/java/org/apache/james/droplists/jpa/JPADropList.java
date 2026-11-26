@@ -88,9 +88,6 @@ public class JPADropList implements DropList {
             .doFinally(any -> EntityManagerUtils.safelyClose(entityManager));
     }
 
-    // This operation is not exposed in the interface on purpose.
-    // It only makes sense in the context of a migration tool and
-    // should not be used in normal operations.
     public Flux<DropListEntry> listAll() {
         EntityManager entityManager = entityManagerFactory.createEntityManager();
         return Flux.fromStream(() -> getAllDropListEntries(entityManager)

@@ -27,10 +27,6 @@ import org.apache.james.lifecycle.api.StartUpCheck;
 import org.apache.james.queue.api.MailQueue;
 import org.apache.james.queue.api.MailQueueFactory;
 
-/**
- * A mail queue ignoring delays would send delayed mails right away: refuse to start rather than
- * advertising delayed sends we cannot honour.
- */
 @Singleton
 public class DelaySendsStartUpCheck implements StartUpCheck {
     public static final String CHECK_NAME = "DelaySendsForJMAP";

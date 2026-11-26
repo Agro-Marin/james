@@ -400,7 +400,6 @@ class TasksRoutesTest {
             try {
                 inProgressLatch.await();
             } catch (InterruptedException e) {
-                //ignore
             }
             return Task.Result.COMPLETED;
         }));

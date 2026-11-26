@@ -96,7 +96,6 @@ class MalformedUrlRoutesTest {
              BufferedWriter wr = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8));
              BufferedReader rd = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
 
-            // Send request
             wr.write("PUT " + path + " HTTP/1.1\r\n");
             wr.write("Host: " + hostname + "\r\n");
             wr.write("Content-Type: " + "application/json" + "\r\n");
@@ -104,7 +103,6 @@ class MalformedUrlRoutesTest {
             wr.write("\r\n");
             wr.flush();
 
-            // Get response
             StringBuffer response = new StringBuffer();
             rd.lines().forEach(line -> response.append(line + "\r\n"));
 

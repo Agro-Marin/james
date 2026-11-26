@@ -169,11 +169,6 @@ class MessageDenormalizationMigrationTest {
             assertThat(metadata.isComplete()).isFalse());
     }
 
-    /**
-     * Backfilling is an upsert: a message deleted between the read and the write comes back as a row
-     * carrying the denormalized columns alone. Writing one directly is the deterministic way to assert
-     * such a row never surfaces, the race itself not being reproducible.
-     */
     @Test
     void resurrectedMessageIdRowsShouldNotSurface() {
         messageIdDAO.updateDenormalizedFields(MAILBOX_ID, MESSAGE_UID, new Date(), BODY_START,

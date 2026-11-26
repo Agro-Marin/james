@@ -23,13 +23,6 @@ import org.apache.james.core.Username;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
-/**
- * A base class for all tests that have to deal with the mailbox path delimiter.
- * It will make sure to install the delimiter specified by the subclass during the test lifecycle and provides
- * some utility methods for writing tests using the active delimiter.
- * <p>
- * NOTE: If you add a new folder delimiter, make sure to add tests for it in all classes extending this one!
- */
 public abstract class MailboxFolderDelimiterAwareTest {
     public abstract char folderDelimiter();
 
@@ -46,19 +39,7 @@ public abstract class MailboxFolderDelimiterAwareTest {
         MailboxConstants.FOLDER_DELIMITER = initialFolderDelimiter;
     }
 
-    /**
-     * Adjust the given string assumed to contain path delimiter dots ('.') to an equivalent version for a different
-     * delimiter.
-     * For example, a string "folder.subfolder.subsubfolder" would be converted into "folder/subfolder/subsubfolder" when
-     * the active FOLDER_DELIMITER is '/'.
-     * This is used to test that all delimiters are handled correctly in a lot of different scenarios
-     * without having to manually assemble strings with the active path delimiter
-     * (like "folder" + MailboxConstants.FOLDER_DELIMITER + "subfolder" + MailboxConstants.FOLDER_DELIMITER + "subsubfolder")
-     * everywhere, which quickly becomes tedious.
-     */
     public static String adjustToActiveFolderDelimiter(String valueWithDots) {
-        // Because the test setup will configure the desired delimiter to be used,
-        // we do not need to pass it in manually here.
         return valueWithDots.replace('.', MailboxConstants.FOLDER_DELIMITER);
     }
 

@@ -93,7 +93,7 @@ public class DefaultImapDecoder implements ImapDecoder {
             session.cancelOngoingProcessing();
             session.logout()
                 .subscribeOn(Schedulers.boundedElastic())
-                .subscribe(); // Avoid synchronously calling this onto the event loop
+                .subscribe();
             return message;
         }
         session.setAttribute(INVALID_COMMAND_COUNT, count);
@@ -120,7 +120,6 @@ public class DefaultImapDecoder implements ImapDecoder {
         if (count == null || (int) count > 0) {
             session.setAttribute(INVALID_COMMAND_COUNT, 0);
         }
-        // Avoid cost of initializing MDC locally
         if (LOGGER.isTraceEnabled()) {
             new MDCStructuredLogger(LOGGER)
                     .field("username", String.valueOf(session.getUserName()))

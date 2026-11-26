@@ -71,26 +71,12 @@ package org.apache.james.mailbox.store.mail.model;
  * </table>
  */
 public class StandardNames {
-    /**
-     * Namespace for <a href='http://www.faqs.org/rfcs/rfc2045.html'>MIME</a>.
-     */
     public static final String NAMESPACE_RFC_2045 = "http://james.apache.org/rfc2045";
     
-    /**
-     * Namespace for <a href='http://www.faqs.org/rfcs/rfc2045.html'>MIME</a>.
-     */
     public static final String MIME_CONTENT_TYPE_SPACE = NAMESPACE_RFC_2045 + "/Content-Type";
     
-    /**
-     * Namespace for <a href='http://www.faqs.org/rfcs/rfc2045.html'>MIME</a> Content-Type
-     * parameter space.
-     */
     public static final String MIME_CONTENT_TYPE_PARAMETER_SPACE = MIME_CONTENT_TYPE_SPACE + "/params";
     
-    /**
-     * Namespace for <a href='http://www.faqs.org/rfcs/rfc2045.html'>MIME</a> Content-Type
-     * "charset" parameter.
-     */
     public static final String MIME_CONTENT_TYPE_PARAMETER_CHARSET_NAME = "charset";
     
     /**
@@ -101,14 +87,8 @@ public class StandardNames {
      */
     public static final String MIME_MIME_TYPE_SPACE = MIME_CONTENT_TYPE_SPACE;
     
-    /**
-     * Local name for <a href='http://www.faqs.org/rfcs/rfc2045.html'>MIME</a> media type property
-     */
     public static final String MIME_MEDIA_TYPE_NAME = "type";
     
-    /**
-     * Local name for <a href='http://www.faqs.org/rfcs/rfc2045.html'>MIME</a> sub type property
-     */
     public static final String MIME_SUB_TYPE_NAME = "subtype";
     
     /**
@@ -117,9 +97,6 @@ public class StandardNames {
      */
     public static final String MIME_CONTENT_ID_SPACE = NAMESPACE_RFC_2045;
     
-    /**
-     * Local name for <a href='http://www.faqs.org/rfcs/rfc2045.html'>MIME</a> Content-ID property
-     */
     public static final String MIME_CONTENT_ID_NAME = "Content-ID";
     
     /**
@@ -128,9 +105,6 @@ public class StandardNames {
      */
     public static final String MIME_CONTENT_DESCRIPTION_SPACE = NAMESPACE_RFC_2045;
     
-    /**
-     * Local name for <a href='http://www.faqs.org/rfcs/rfc2045.html'>MIME</a> Content-Description property
-     */
     public static final String MIME_CONTENT_DESCRIPTION_NAME = "Content-Description";
     
     /**
@@ -139,14 +113,8 @@ public class StandardNames {
      */
     public static final String MIME_CONTENT_TRANSFER_ENCODING_SPACE = NAMESPACE_RFC_2045;
     
-    /**
-     * Local name for <a href='http://www.faqs.org/rfcs/rfc2045.html'>MIME</a> Content-Transfer-Encoding property
-     */
     public static final String MIME_CONTENT_TRANSFER_ENCODING_NAME = "Content-Transfer-Encoding";
     
-    /**
-     * Namespace for <a href='http://www.faqs.org/rfcs/rfc2557.html'>MIME</a>.
-     */
     public static final String NAMESPACE_RFC_2557 = "http://james.apache.org/rfc2557";
     
     /**
@@ -155,14 +123,8 @@ public class StandardNames {
      */
     public static final String MIME_CONTENT_LOCATION_SPACE = NAMESPACE_RFC_2557;
     
-    /**
-     * Local name for <a href='http://www.faqs.org/rfcs/rfc2557.html'>RFC2557</a> Content-Location property
-     */
     public static final String MIME_CONTENT_LOCATION_NAME = "Content-Location";
    
-   /**
-    * Namespace for <a href='http://www.faqs.org/rfcs/rfc1864.html'>RFC 1864 - The Content-MD5 Header Field</a>.
-    */
    public static final String NAMESPACE_RFC_1864 = "http://james.apache.org/rfc1864";
    
    /**
@@ -171,14 +133,8 @@ public class StandardNames {
     */
    public static final String MIME_CONTENT_MD5_SPACE = NAMESPACE_RFC_1864;
    
-   /**
-    * Local name for <a href='http://www.faqs.org/rfcs/rfc1864.html'>RFC1864</a> Content-MD5 property
-    */
    public static final String MIME_CONTENT_MD5_NAME = "Content-MD5";
    
-   /**
-    * Namespace for <a href='http://www.faqs.org/rfcs/rfc1766.html'>RFC 1766 - Tags for the Identification of Languages</a>.
-    */
    public static final String NAMESPACE_RFC_1766 = "http://james.apache.org/rfc1766";
    
    /**
@@ -187,15 +143,8 @@ public class StandardNames {
     */
    public static final String MIME_CONTENT_LANGUAGE_SPACE = NAMESPACE_RFC_1766;
    
-   /**
-    * Local name for <a href='http://www.faqs.org/rfcs/rfc1864.html'>RFC1864</a> Content-Language property
-    */
    public static final String MIME_CONTENT_LANGUAGE_NAME = "Content-Language";
    
-   /**
-    * Namespace for <a href='http://www.faqs.org/rfcs/rfc2183.html'>RFC 2183- 
-    * Communicating Presentation Information in Internet Messages</a>.
-    */
    public static final String NAMESPACE_RFC_2183 = "http://james.apache.org/rfc2183";
    
    /**
@@ -204,9 +153,6 @@ public class StandardNames {
     */
    public static final String MIME_CONTENT_DISPOSITION_SPACE = NAMESPACE_RFC_2183 + "Content-Disposition";
    
-   /**
-    * Local name for <a href='http://www.faqs.org/rfcs/rfc2183.html'>RFC2183</a> Content-Disposition property
-    */
    public static final String MIME_CONTENT_DISPOSITION_TYPE_NAME = "disposition-type";
    
    /**

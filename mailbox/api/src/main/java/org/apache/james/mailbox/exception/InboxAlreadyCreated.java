@@ -19,9 +19,6 @@
 
 package org.apache.james.mailbox.exception;
 
-/**
- * Indicates that the operation failed since INBOX already exists.
- */
 public class InboxAlreadyCreated extends MailboxExistsException {
 
     private static final long serialVersionUID = -486251759505030366L;

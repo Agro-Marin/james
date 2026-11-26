@@ -95,12 +95,12 @@ class IMAPServerIdleSSLCompressTest extends AbstractIMAPServerTest {
 
         send("a3 IDLE\r\n");
         Awaitility.await().until(() -> responses.stream().anyMatch(s -> s.contains("+ Idling")));
-        assertThat(responses).hasSize(1); // No pollution
+        assertThat(responses).hasSize(1);
         responses.clear();
 
         send("DONE\r\n");
         Awaitility.await().until(() -> responses.stream().anyMatch(s -> s.contains("a3 OK IDLE completed.")));
-        assertThat(responses).hasSize(1); // No pollution
+        assertThat(responses).hasSize(1);
     }
 
     private void send(String format) {

@@ -26,9 +26,6 @@ import java.net.URI;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/**
- * Accepts TCP connections but never answers, as a stalled RabbitMQ server or management API.
- */
 class UnresponsiveServer implements AutoCloseable {
     private final ServerSocket serverSocket;
     private final List<Socket> acceptedSockets = new CopyOnWriteArrayList<>();
@@ -42,7 +39,6 @@ class UnresponsiveServer implements AutoCloseable {
                     acceptedSockets.add(serverSocket.accept());
                 }
             } catch (IOException e) {
-                // the server is closed
             }
         });
         acceptingThread.setDaemon(true);

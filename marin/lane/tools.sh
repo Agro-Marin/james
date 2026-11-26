@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Fetches and builds the lane's tools into $LANE_CACHE, once. Sourced by lane.sh; exports JAVA_HOME, MVN, IMAPTEST, PG_BINDIR.
 set -euo pipefail
 shopt -s inherit_errexit
 
@@ -10,7 +9,7 @@ DL=$LANE_CACHE/dl
 LOGS=$LANE_CACHE/logs
 mkdir -p "$DL" "$LOGS"
 
-logged() {  # name command... : runs it with its output in $LOGS/name.log, shown only if it fails
+logged() {
     local name=$1
     shift
     if ! "$@" >"$LOGS/$name.log" 2>&1; then
@@ -20,7 +19,7 @@ logged() {  # name command... : runs it with its output in $LOGS/name.log, shown
     fi
 }
 
-fetch() {  # url algorithm digest -> path of the verified file
+fetch() {
     local url=$1 algorithm=$2 digest=$3 file
     file=$DL/$(basename "${url%%\?*}")
     file=${file//%2B/+}
@@ -61,7 +60,6 @@ autotools() {
             url=${tool}_URL sha=${tool}_SHA256
             tar -xf "$(fetch "${!url}" sha256 "${!sha}")" -C "$build"
             dir=$(basename "${!url}")
-            # Their gnulib predates GCC 15's C23 default
             logged "build-${tool,,}" bash -c 'cd "$1" && export PATH=$2/bin:$PATH CFLAGS="-O2 -std=gnu17" \
                 && ./configure --prefix="$2" && make -j"$(nproc)" install' _ "$build/${dir%.tar.*}" "$prefix"
         done
@@ -73,7 +71,7 @@ autotools() {
     echo "$prefix"
 }
 
-checkout() {  # repo commit dir
+checkout() {
     rm -rf "$3"
     git clone -q --filter=blob:none --no-checkout "$1" "$3"
     git -C "$3" -c advice.detachedHead=false checkout -q "$2"
@@ -110,7 +108,7 @@ dkimpy() {
     echo "$src"
 }
 
-unpacked() {  # name url sha256 -> path of the unpacked package's usr/bin
+unpacked() {
     local root=$LANE_CACHE/$1
     if [[ ! -x $root/usr/bin/$1 ]]; then
         rm -rf "$root" && mkdir -p "$root"
@@ -119,7 +117,7 @@ unpacked() {  # name url sha256 -> path of the unpacked package's usr/bin
     echo "$root/usr/bin"
 }
 
-rspamd_root() {  # -> the root Rspamd and its libraries are unpacked in; its binary is usr/bin/rspamd
+rspamd_root() {
     local root=$LANE_CACHE/rspamd-3.8.1 deb
     if [[ ! -x $root/usr/bin/rspamd ]]; then
         rm -rf "$root" && mkdir -p "$root"
@@ -130,7 +128,7 @@ rspamd_root() {  # -> the root Rspamd and its libraries are unpacked in; its bin
     echo "$root"
 }
 
-testssl() {  # -> path of testssl.sh
+testssl() {
     local src=$LANE_CACHE/testssl.sh-3.2.4
     if [[ ! -x $src/testssl.sh ]]; then
         tar -xzf "$(fetch "$TESTSSL_URL" sha256 "$TESTSSL_SHA256")" -C "$LANE_CACHE"

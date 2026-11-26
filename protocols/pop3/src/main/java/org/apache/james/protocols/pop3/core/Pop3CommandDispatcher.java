@@ -26,10 +26,6 @@ import org.apache.james.protocols.api.Response;
 import org.apache.james.protocols.api.handler.CommandDispatcher;
 import org.apache.james.protocols.pop3.POP3Session;
 
-/**
- * Preserves the regular POP3 command limit while allowing larger RFC 5034 SASL continuation responses.
- * It also validates the original AUTH command before the shared dispatcher trims trailing whitespace.
- */
 public class Pop3CommandDispatcher extends CommandDispatcher<POP3Session> {
     private static final int CRLF_LENGTH = 2;
     private static final int MAXIMUM_AUTH_COMMAND_LENGTH = 255;
@@ -44,7 +40,6 @@ public class Pop3CommandDispatcher extends CommandDispatcher<POP3Session> {
 
     @Override
     public Response onLine(POP3Session session, byte[] line) {
-        // The Netty decoder admits longer SASL continuations; regular commands retain the previous POP3 limit.
         if (line.length > MAXIMUM_REGULAR_COMMAND_LENGTH + CRLF_LENGTH) {
             return session.newLineTooLongResponse();
         }
@@ -53,8 +48,6 @@ public class Pop3CommandDispatcher extends CommandDispatcher<POP3Session> {
 
     @Override
     protected Request parseRequest(POP3Session session, byte[] line) throws Exception {
-        // RFC 5034 section 4 keeps RFC 2449's 255-octet command limit, including the terminating CRLF,
-        // for the complete AUTH command. Validate before the generic parser trims input.
         if (isAuthCommand(line) && line.length > MAXIMUM_AUTH_COMMAND_LENGTH) {
             throw new IllegalArgumentException("POP3 AUTH command exceeds 255 octets");
         }

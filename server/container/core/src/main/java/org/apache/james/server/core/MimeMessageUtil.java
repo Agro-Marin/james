@@ -29,10 +29,6 @@ import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeUtility;
 
-/**
- * Utility class to provide optimized write methods for the various MimeMessage
- * implementations.
- */
 public class MimeMessageUtil {
 
     /**
@@ -101,7 +97,6 @@ public class MimeMessageUtil {
 
         writeHeadersTo(message, headerOs, ignoreList);
 
-        // Write the body to the output stream
         writeMessageBodyTo(message, bodyOs);
     }
 
@@ -121,30 +116,9 @@ public class MimeMessageUtil {
         InputStream bis;
 
         try {
-            // Get the message as a stream. This will encode
-            // objects as necessary, and we have some input from
-            // decoding an re-encoding the stream. I'd prefer the
-            // raw stream, but see
             bos = MimeUtility.encode(bodyOs, message.getEncoding());
             bis = message.getInputStream();
         } catch (UnsupportedDataTypeException | MessagingException udte) {
-            /*
-             * If we get an UnsupportedDataTypeException try using the raw input
-             * stream as a "best attempt" at rendering a message.
-             * 
-             * WARNING: JavaMail v1.3 getRawInputStream() returns INVALID
-             * (unchanged) content for a changed message. getInputStream() works
-             * properly, but in this case has failed due to a missing
-             * DataHandler.
-             * 
-             * MimeMessage.getRawInputStream() may throw a "no content"
-             * MessagingException. In JavaMail v1.3, when you initially create a
-             * message using MimeMessage APIs, there is no raw content
-             * available. getInputStream() works, but getRawInputStream() throws
-             * an exception. If we catch that exception, throw the UDTE. It
-             * should mean that someone has locally constructed a message part
-             * for which JavaMail doesn't have a DataHandler.
-             */
 
             try {
                 bis = message.getRawInputStream();
@@ -171,7 +145,6 @@ public class MimeMessageUtil {
      * @throws MessagingException
      */
     private static void writeHeadersTo(MimeMessage message, OutputStream headerOs, String[] ignoreList) throws MessagingException {
-        // Write the headers (minus ignored ones)
         Enumeration<String> headers = message.getNonMatchingHeaderLines(ignoreList);
         writeHeadersTo(headers, headerOs);
     }
@@ -207,9 +180,6 @@ public class MimeMessageUtil {
         return new InternetHeadersInputStream(message.getNonMatchingHeaderLines(ignoreList));
     }
 
-    /**
-     * Slow method to calculate the exact size of a message!
-     */
     private static final class SizeCalculatorOutputStream extends OutputStream {
         long size = 0;
 
@@ -241,8 +211,6 @@ public class MimeMessageUtil {
      *             if a problem occours while computing the message size
      */
     public static long getMessageSize(MimeMessage message) throws MessagingException {
-        // If we have a MimeMessageWrapper, then we can ask it for just the
-        // message size and skip calculating it
         long size = -1;
 
         if (message instanceof MimeMessageWrapper) {
@@ -268,9 +236,6 @@ public class MimeMessageUtil {
      */
     public static long calculateMessageSize(MimeMessage message) throws MessagingException {
         long size;
-        // SK: Should probably eventually store this as a locally
-        // maintained value (so we don't have to load and reparse
-        // messages each time).
         size = message.getSize();
         if (size != -1) {
             Enumeration<String> e = message.getAllHeaderLines();
@@ -278,7 +243,6 @@ public class MimeMessageUtil {
                 size += 2;
             }
             while (e.hasMoreElements()) {
-                // add 2 bytes for the CRLF
                 size += e.nextElement().length() + 2;
             }
         }
@@ -288,8 +252,6 @@ public class MimeMessageUtil {
             try {
                 message.writeTo(out);
             } catch (IOException e) {
-                // should never happen as SizeCalculator does not actually throw
-                // IOExceptions.
                 throw new MessagingException("IOException wrapped by getMessageSize", e);
             }
             size = out.getSize();

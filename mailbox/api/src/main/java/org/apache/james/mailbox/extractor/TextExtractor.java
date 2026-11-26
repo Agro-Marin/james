@@ -33,14 +33,8 @@ public interface TextExtractor {
         return true;
     }
 
-    /**
-     * This method will close the InputStream argument.
-     */
     ParsedContent extractContent(InputStream inputStream, ContentType contentType) throws Exception;
 
-    /**
-     * This method will close the InputStream argument.
-     */
     default Mono<ParsedContent> extractContentReactive(InputStream inputStream, ContentType contentType) {
         return Mono.using(() -> inputStream,
                 stream -> Mono.fromCallable(() -> extractContent(stream, contentType)).subscribeOn(Schedulers.boundedElastic()),

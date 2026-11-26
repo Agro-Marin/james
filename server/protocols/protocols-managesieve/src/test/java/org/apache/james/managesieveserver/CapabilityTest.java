@@ -83,7 +83,6 @@ class CapabilityTest {
 
         client.sendCommand("CAPABILITY");
         ManageSieveClient.ServerResponse capabilityResponse = client.readResponse();
-        // RFC 5804 section 1.7 only permits an empty SASL capability when STARTTLS is advertised (which is not the case here)
         assertThat(capabilityResponse.responseLines()).noneMatch(line -> line.startsWith("\"SASL\""));
 
         client.sendCommand("AUTHENTICATE \"PLAIN\"");

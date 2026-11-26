@@ -35,9 +35,6 @@ import org.apache.james.util.Port;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Simple <a href='http://tools.ietf.org/html/rfc863'>RFC 863</a> implementation.
- */
 public class DiscardProtocol {
     private static final int SOCKET_CONNECTION_WAIT_MILLIS = 30;
     
@@ -45,21 +42,12 @@ public class DiscardProtocol {
 
     private static final Logger LOG = LoggerFactory.getLogger(DiscardProtocol.class);
     
-    /** Serve on this port */
     private Port port;
     
-    /** 
-     * Queues requests for recordings.
-     * Also, used as lock.
-     */
     private final Queue<Server> queue;
     
     private final Collection<Server> runningServers;
     
-    /** 
-     * Server socket when started, null otherwise.
-     * Null indicates to the socket serving thread that the server is stopped.
-     */
     private volatile ServerSocketChannel socket;
     
 
@@ -80,7 +68,6 @@ public class DiscardProtocol {
                 socket = ServerSocketChannel.open();
                 socket.socket().bind(new InetSocketAddress(0));
                 port = new Port(socket.socket().getLocalPort());
-                // only going to record a single conversation
                 socket.configureBlocking(false);
                 
                 final Thread socketMonitorThread = new Thread(new SocketMonitor());
@@ -167,13 +154,9 @@ public class DiscardProtocol {
     }
 
     public interface Record {
-        /** Blocks until completion of conversation */
         String complete() throws Exception;
     }
     
-    /**
-     * Basic server.
-     */
     private static final class Server implements Runnable, Record {
 
         private static final int COMPLETION_TIMEOUT = 60000;
@@ -183,14 +166,8 @@ public class DiscardProtocol {
         private static final int INITIAL_BUFFER_CAPACITY = 2048;
         
         private final ByteBuffer buffer;
-        /**
-         * Safe for concurrent access by multiple threads.
-         */
         private final StringBuffer out;
         
-        /**
-         * Initialised by setter 
-         */
         private SocketChannel socketChannel;
         
         private volatile boolean aborted;
@@ -232,7 +209,6 @@ public class DiscardProtocol {
                         LOG.error("Socket communication failed", e);
                         aborted = true;
                         
-                    // Tidy up
                     } finally {
                         try {
                             socketChannel.close();
@@ -243,18 +219,12 @@ public class DiscardProtocol {
                 }
             } finally {
                 synchronized (this) {
-                    // Ensure completion is flagged
                     complete = true;
-                    // Signal to any waiting threads 
                     notifyAll();
                 }
             }
         }
 
-        /**
-         * Transfers all data from buffer to builder
-         *
-         */
         private void decant() {
             buffer.flip();
             final CharBuffer decoded = US_ASCII.decode(buffer);
@@ -267,9 +237,6 @@ public class DiscardProtocol {
             aborted = true;
         }
         
-        /**
-         * Blocks until connection is complete (closed)
-         */
         @Override
         public synchronized String complete() throws Exception {
             if (aborted) {

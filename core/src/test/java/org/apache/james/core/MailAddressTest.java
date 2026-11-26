@@ -96,11 +96,9 @@ class MailAddressTest {
                 "server-dev@[127.0.1.1.1]",
                 "server-dev@[127.0.1.-1]",
                 "test@dom+ain.com",
-                "\"a..b\"@domain.com", // jakarta.mail is unable to handle this so we better reject it
-                "server-dev\\.@james.apache.org", // jakarta.mail is unable to handle this so we better reject it
+                "\"a..b\"@domain.com",
+                "server-dev\\.@james.apache.org",
                 "a..b@domain.com",
-                // According to wikipedia these addresses are valid but as jakarta.mail is unable
-                // to work with them we shall rather reject them (note that this is not breaking retro-compatibility)
                 "Loïc.Accentué@voilà.fr8",
                 "pelé@exemple.com",
                 "δοκιμή@παράδειγμα.δοκιμή",

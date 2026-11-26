@@ -246,7 +246,6 @@ class GatewayRemoteDeliveryIntegrationTest {
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, RECIPIENT);
 
-        // Wait for bounce being sent before checking no email is sent
         testIMAPClient.connect(LOCALHOST_IP, jamesServer.getProbe(ImapGuiceProbe.class).getImapPort())
             .login(FROM, PASSWORD)
             .select(TestIMAPClient.INBOX)

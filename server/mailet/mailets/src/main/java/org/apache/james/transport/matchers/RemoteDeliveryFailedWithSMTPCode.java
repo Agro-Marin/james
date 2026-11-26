@@ -34,11 +34,6 @@ import org.apache.mailet.base.MailetUtil;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 
-/**
- * <p>
- * Checks the SMTP error code attached to remote delivery failures 
- * </p>
- */
 public class RemoteDeliveryFailedWithSMTPCode extends GenericMatcher {
 
     private Integer errorCode;

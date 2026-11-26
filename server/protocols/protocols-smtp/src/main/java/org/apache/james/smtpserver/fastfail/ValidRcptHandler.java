@@ -36,9 +36,6 @@ import org.apache.james.rrt.api.RecipientValidator.RecipientRewriteTableCheck;
 import org.apache.james.user.api.UsersRepository;
 import org.apache.james.user.api.UsersRepositoryException;
 
-/**
- * Handler which reject invalid recipients
- */
 public class ValidRcptHandler extends AbstractValidRcptHandler implements ProtocolHandler {
     private final RecipientValidator recipientValidator;
 

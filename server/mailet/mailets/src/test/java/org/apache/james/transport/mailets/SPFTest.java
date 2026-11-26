@@ -72,31 +72,24 @@ public class SPFTest {
                             case "some.host.local":
                                 return CompletableFuture.completedFuture(l);
                             case "spf1.james.apache.org":
-                                // pass
                                 l.add("v=spf1 +all");
                                 return CompletableFuture.completedFuture(l);
                             case "spf2.james.apache.org":
-                                // fail
                                 l.add("v=spf1 -all");
                                 return CompletableFuture.completedFuture(l);
                             case "spf26.james.apache.org":
-                                // fail
                                 l.add("v=spf1 include:spf27.james.apache.org ~all");
                                 return CompletableFuture.completedFuture(l);
                             case "spf27.james.apache.org":
-                                // fail
                                 l.add("v=spf1 include:spf26.james.apache.org ~all");
                                 return CompletableFuture.completedFuture(l);
                             case "spf3.james.apache.org":
-                                // softfail
                                 l.add("v=spf1 ~all");
                                 return CompletableFuture.completedFuture(l);
                             case "spf4.james.apache.org":
-                                // kpermerror
                                 l.add("v=spf1 badcontent!");
                                 return CompletableFuture.completedFuture(l);
                             case "spf5.james.apache.org":
-                                // temperror
                                 return CompletableFuture.failedFuture(new TimeoutException("TIMEOUT"));
                             default:
                                 return CompletableFuture.failedFuture(new RuntimeException("Unknown record " + req.getHostname()));

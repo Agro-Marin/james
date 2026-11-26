@@ -56,13 +56,11 @@ package object json {
       })
     }
 
-  // code copied from https://github.com/avdv/play-json-refined/blob/master/src/main/scala/de.cbley.refined.play.json/package.scala
   implicit def writeRefined[T, P, F[_, _]](
                                             implicit writesT: Writes[T],
                                             reftype: RefType[F]
                                           ): Writes[F[T, P]] = Writes(value => writesT.writes(reftype.unwrap(value)))
 
-  // code copied from https://github.com/avdv/play-json-refined/blob/master/src/main/scala/de.cbley.refined.play.json/package.scala
   implicit def readRefined[T, P, F[_, _]](
                                            implicit readsT: Reads[T],
                                            reftype: RefType[F],

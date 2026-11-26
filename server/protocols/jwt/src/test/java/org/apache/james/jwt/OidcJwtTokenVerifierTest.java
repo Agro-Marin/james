@@ -131,7 +131,7 @@ class OidcJwtTokenVerifierTest {
 
     private static PrivateKey toPrivateKey(String base64Key) throws NoSuchAlgorithmException, InvalidKeySpecException {
         byte[] keyBytes = Decoders.BASE64.decode(base64Key.replace("\n", ""));
-        KeyFactory kf = KeyFactory.getInstance("RSA"); // or "EC" or whatever
+        KeyFactory kf = KeyFactory.getInstance("RSA");
         return kf.generatePrivate(new PKCS8EncodedKeySpec(keyBytes));
     }
 

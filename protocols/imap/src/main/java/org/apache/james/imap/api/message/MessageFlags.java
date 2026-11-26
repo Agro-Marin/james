@@ -25,14 +25,6 @@ import java.util.Collections;
 
 import jakarta.mail.Flags;
 
-/**
- * The set of flags associated with a message.
- * jakarta.mail.Flags instead of having our own.
- * 
- * <p>
- * Reference: RFC 2060 - para 2.3
- * </p>
- */
 public class MessageFlags {
     public static final String SEEN_OUTPUT_CAPITALISED = "\\Seen";
 
@@ -100,7 +92,6 @@ public class MessageFlags {
             results.add(SEEN_OUTPUT_CAPITALISED);
         }
         
-        // Add user flags
         String[] userFlags = flags.getUserFlags();
         Collections.addAll(results, userFlags);
 

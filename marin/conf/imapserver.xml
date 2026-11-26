@@ -19,7 +19,6 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-<!-- Read https://james.apache.org/server/config-imap4.html for further details -->
 
 
 <imapservers>
@@ -28,9 +27,6 @@ under the License.
         <bind>0.0.0.0:143</bind>
         <connectionBacklog>200</connectionBacklog>
         <tls socketTLS="false" startTLS="true">
-            <!-- To create a new keystore execute:
-              keytool -genkey -alias james -keyalg RSA -storetype PKCS12 -keystore /path/to/james/conf/keystore
-             -->
             <privateKey>${env:JAMES_TLS_KEY}</privateKey>
             <certificates>${env:JAMES_TLS_CERTIFICATES}</certificates>
             <supportedProtocols>
@@ -50,11 +46,6 @@ under the License.
             </supportedCipherSuites>
             <provider>org.bouncycastle.jce.provider.BouncyCastleProvider</provider>
 
-            <!-- Alternatively TLS keys can be supplied via PEM files -->
-            <!-- <privateKey>file://conf/private.key</privateKey> -->
-            <!-- <certificates>file://conf/certs.self-signed.csr</certificates> -->
-            <!-- An optional secret might be specified for the private key -->
-            <!-- <secret>james72laBalle</secret> -->
         </tls>
         <connectionLimit>0</connectionLimit>
         <connectionLimitPerIP>0</connectionLimitPerIP>
@@ -71,9 +62,6 @@ under the License.
         <bind>0.0.0.0:993</bind>
         <connectionBacklog>200</connectionBacklog>
         <tls socketTLS="true" startTLS="false">
-            <!-- To create a new keystore execute:
-              keytool -genkey -alias james -keyalg RSA -storetype PKCS12 -keystore /path/to/james/conf/keystore
-             -->
             <privateKey>${env:JAMES_TLS_KEY}</privateKey>
             <certificates>${env:JAMES_TLS_CERTIFICATES}</certificates>
             <supportedProtocols>
@@ -93,11 +81,6 @@ under the License.
             </supportedCipherSuites>
             <provider>org.bouncycastle.jce.provider.BouncyCastleProvider</provider>
 
-            <!-- Alternatively TLS keys can be supplied via PEM files -->
-            <!-- <privateKey>file://conf/private.key</privateKey> -->
-            <!-- <certificates>file://conf/certs.self-signed.csr</certificates> -->
-            <!-- An optional secret might be specified for the private key -->
-            <!-- <secret>james72laBalle</secret> -->
         </tls>
         <connectionLimit>2000</connectionLimit>
         <connectionLimitPerIP>0</connectionLimitPerIP>

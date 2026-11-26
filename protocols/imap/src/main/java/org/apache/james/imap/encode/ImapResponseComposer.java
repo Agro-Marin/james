@@ -34,7 +34,6 @@ public interface ImapResponseComposer {
 
     void flush() throws IOException;
 
-    /** Flushes iff a literal was deferred (its source may be short-lived), leaving literal-free responses to batch. */
     void flushIfNeeded() throws IOException;
 
     /**
@@ -56,9 +55,6 @@ public interface ImapResponseComposer {
      */
     ImapResponseComposer flags(Flags flags) throws IOException;
 
-    /**
-     * Composes a <code>NIL</code>.
-     */
     ImapResponseComposer nil() throws IOException;
 
     /**
@@ -111,14 +107,8 @@ public interface ImapResponseComposer {
      */
     ImapResponseComposer mailbox(String mailboxName) throws IOException;
 
-    /**
-     * Write the given sequence-set
-     */
     ImapResponseComposer sequenceSet(UidRange[] ranges) throws IOException;
 
-    /**
-     * Write the given sequence-set
-     */
     ImapResponseComposer sequenceSet(IdRange[] ranges) throws IOException;
     
     /**

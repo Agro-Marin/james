@@ -28,10 +28,6 @@ import org.apache.james.mailbox.exception.MailboxException;
 import org.apache.james.mailbox.model.Mailbox;
 import org.apache.james.mailbox.model.SearchQuery;
 
-/**
- * Narrows a scanning search to the messages of a mailbox that may match it: the search still reads and matches each of
- * them, so the candidates must include every message that matches, and may include others.
- */
 @FunctionalInterface
 public interface SearchCandidates {
     SearchCandidates ALL = (session, mailbox, query) -> Optional.empty();

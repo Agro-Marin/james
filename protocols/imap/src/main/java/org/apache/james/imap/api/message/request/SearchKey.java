@@ -78,9 +78,6 @@ import org.apache.james.imap.api.message.UidRange;
 import com.google.common.base.MoreObjects;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Atom key used by a search. Build instances by factory methods.
- */
 public final class SearchKey {
 
     public enum Type {
@@ -160,7 +157,6 @@ public final class SearchKey {
 
     private static final SearchKey ALL = new SearchKey(TYPE_ALL, null, null, 0, null, null, null, null, -1, -1, null, null);
 
-    // NUMBERS
     public static SearchKey buildSequenceSet(IdRange[] ids) {
         return new SearchKey(TYPE_SEQUENCE_SET, null, null, 0, null, null, null, ids, -1, -1, null, null);
     }
@@ -169,7 +165,6 @@ public final class SearchKey {
         return new SearchKey(TYPE_UID, null, null, 0, null, null, ids, null, -1, -1, null, null);
     }
 
-    // NO PARAMETERS
     public static SearchKey buildAll() {
         return ALL;
     }
@@ -226,7 +221,6 @@ public final class SearchKey {
         return UNSEEN;
     }
 
-    // ONE VALUE
     public static SearchKey buildBcc(String value) {
         return new SearchKey(TYPE_BCC, null, null, 0, null, value, null, null, -1, -1, null, null);
     }
@@ -271,7 +265,6 @@ public final class SearchKey {
         return new SearchKey(TYPE_UNKEYWORD, null, null, 0, null, value, null, null, -1, -1, null, null);
     }
     
-    // ONE DATE
     public static SearchKey buildYounger(long seconds) {
         return new SearchKey(TYPE_YOUNGER, null, null, 0, null, null, null, null, seconds, -1, null, null);
     }
@@ -281,7 +274,6 @@ public final class SearchKey {
     }
 
     
-    // ONE DATE
     public static SearchKey buildBefore(DayMonthYear date) {
         return new SearchKey(TYPE_BEFORE, date, null, 0, null, null, null, null, -1, -1, null, null);
     }
@@ -322,12 +314,10 @@ public final class SearchKey {
         return new SearchKey(TYPE_SAVEDATESUPPORTED, null, null, 0, null, null, null, null, -1, -1, null, null);
     }
 
-    // FIELD VALUE
     public static SearchKey buildHeader(String name, String value) {
         return new SearchKey(TYPE_HEADER, null, null, 0, name, value, null, null, -1, -1, null, null);
     }
 
-    // ONE NUMBER
     public static SearchKey buildLarger(long size) {
         return new SearchKey(TYPE_LARGER, null, null, size, null, null, null, null, -1, -1, null, null);
     }
@@ -336,14 +326,12 @@ public final class SearchKey {
         return new SearchKey(TYPE_SMALLER, null, null, size, null, null, null, null, -1, -1, null, null);
     }
 
-    // NOT
     public static SearchKey buildNot(SearchKey key) {
         final List<SearchKey> keys = new ArrayList<>();
         keys.add(key);
         return new SearchKey(TYPE_NOT, null, keys, 0, null, null, null, null, -1, -1, null, null);
     }
 
-    // OR
     public static SearchKey buildOr(SearchKey keyOne, SearchKey keyTwo) {
         final List<SearchKey> keys = new ArrayList<>();
         keys.add(keyOne);

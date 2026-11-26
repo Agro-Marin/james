@@ -33,9 +33,6 @@ import org.apache.james.domainlist.lib.AbstractDomainList;
 import org.apache.james.domainlist.lib.DomainListConfiguration;
 import org.apache.james.lifecycle.api.Configurable;
 
-/**
- * Mimic the old behavior of JAMES
- */
 @Singleton
 public class XMLDomainList extends AbstractDomainList implements Configurable {
 

@@ -23,9 +23,6 @@ import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 
-/**
- * Ignore writes until the given sequence is found.
- */
 public class HeaderSkippingOutputStream extends FilterOutputStream {
 
     private final byte[] skipTo = "\r\n\r\n".getBytes();

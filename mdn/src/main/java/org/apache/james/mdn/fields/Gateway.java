@@ -25,9 +25,6 @@ import java.util.Optional;
 import com.google.common.base.Joiner;
 import com.google.common.base.Preconditions;
 
-/**
- * MDN-Gateway field as specified in https://tools.ietf.org/html/rfc8098#section-3.2.2
- */
 public class Gateway implements Field {
     public static final String FIELD_NAME = "MDN-Gateway";
 

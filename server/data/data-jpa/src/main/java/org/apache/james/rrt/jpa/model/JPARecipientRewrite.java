@@ -37,10 +37,6 @@ import org.apache.james.core.Domain;
 
 import com.google.common.base.Objects;
 
-/**
- * RecipientRewriteTable class for the James Virtual User Table to be used for JPA
- * persistence.
- */
 @Entity(name = "JamesRecipientRewrite")
 @Table(name = JPARecipientRewrite.JAMES_RECIPIENT_REWRITE, indexes = {
     // note: the generated primary key index also includes these 3 fields, but in unuseful alphabetic order
@@ -93,35 +89,18 @@ public class JPARecipientRewrite {
         }
     }
 
-    /**
-     * The name of the user.
-     */
     @Id
     @Column(name = "USER_NAME", nullable = false, length = 100)
     private String user = "";
 
-    /**
-     * The name of the domain. Column name is chosen to be compatible with the
-     * JDBCRecipientRewriteTableList.
-     */
     @Id
     @Column(name = "DOMAIN_NAME", nullable = false, length = 100)
     private String domain = "";
 
-    /**
-     * The target address. column name is chosen to be compatible with the
-     * JDBCRecipientRewriteTableList.
-     */
     @Id
     @Column(name = "TARGET_ADDRESS", nullable = false, length = 100)
     private String targetAddress = "";
     
-    /**
-     * Default no-args constructor for JPA class enhancement.
-     * The constructor need to be public or protected to be used by JPA.
-     * See:  http://docs.oracle.com/javaee/6/tutorial/doc/bnbqa.html
-     * Do not us this constructor, it is for JPA only.
-     */
     protected JPARecipientRewrite() {
     }
 

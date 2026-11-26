@@ -54,9 +54,6 @@ object EmailSubmissionSetValidateRcptContract {
     validateRecipientsOnSend = true)
 }
 
-/**
- * `EmailSubmission/set` behaviour when `send.validate.rcpt` is turned on.
- */
 trait EmailSubmissionSetValidateRcptContract {
   private def bob: Username = EmailSubmissionSetValidateRcptContract.currentContext.get().bobUsername
   private def bobAccountId: String = EmailSubmissionSetValidateRcptContract.currentContext.get().bobAccountId

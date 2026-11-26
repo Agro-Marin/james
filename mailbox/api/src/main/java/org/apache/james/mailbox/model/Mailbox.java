@@ -26,9 +26,6 @@ import org.apache.james.mailbox.MailboxUtil;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * Models long term mailbox data.
- */
 public class Mailbox {
     private final MailboxId id;
     private MailboxPath path;
@@ -116,16 +113,10 @@ public class Mailbox {
         return path;
     }
 
-    /**
-     * Gets the current ACL for this mailbox.
-     */
     public MailboxACL getACL() {
         return acl;
     }
 
-    /**
-     * Sets the current ACL for this mailbox.
-     */
     public void setACL(MailboxACL acl) {
         this.acl = acl;
     }

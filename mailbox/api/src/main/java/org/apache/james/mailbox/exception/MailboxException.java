@@ -19,10 +19,6 @@
 
 package org.apache.james.mailbox.exception;
 
-/**
- * Mailbox services should throw this exception in case of unsuccessfull
- * operation.
- */
 public class MailboxException extends Exception {
 
     private static final long serialVersionUID = 4612761817238115904L;

@@ -83,7 +83,6 @@ public abstract class ThreadIdGuessingAlgorithmContract {
     void setUp() throws Exception {
         CombinationManagerTestSystem testingSystem = createTestingSystem();
         testee = initThreadIdGuessingAlgorithm(testingSystem);
-        // Use reflection to set the actual testee threadIdGuessingAlgorithm in StoreMailboxManager, which was NaiveThreadIdGuessingAlgorithm because of circular dependency
         overrideThreadIdGuessingAlgorithm((StoreMailboxManager) testingSystem.getMailboxManager(), testee);
 
         newBasedMessageId = initNewBasedMessageId();
@@ -102,17 +101,14 @@ public abstract class ThreadIdGuessingAlgorithmContract {
 
     private static Stream<Arguments> givenOldMailWhenAddNewRelatedMailsThenGuessingThreadIdShouldReturnSameThreadIdWithOldMail() {
         return Stream.of(
-            // mails related to old message by subject and Message-ID (but this should not happen in real world cause every mail should have an unique MimeMessageId)
             Arguments.of(Optional.of(new MimeMessageId("Message-ID")), Optional.empty(), Optional.empty(), Optional.of(new Subject("Re: Test"))),
             Arguments.of(Optional.of(new MimeMessageId("someInReplyTo")), Optional.empty(), Optional.empty(), Optional.of(new Subject("Re: Test"))),
             Arguments.of(Optional.of(new MimeMessageId("references1")), Optional.empty(), Optional.empty(), Optional.of(new Subject("Re: Test"))),
 
-            // mails related to old message by subject and In-Reply-To
             Arguments.of(Optional.empty(), Optional.of(new MimeMessageId("Message-ID")), Optional.empty(), Optional.of(new Subject("Re: Test"))),
             Arguments.of(Optional.empty(), Optional.of(new MimeMessageId("someInReplyTo")), Optional.empty(), Optional.of(new Subject("Re: Test"))),
             Arguments.of(Optional.empty(), Optional.of(new MimeMessageId("references2")), Optional.empty(), Optional.of(new Subject("Fwd: Re: Test"))),
 
-            // mails related to old message by subject and References
             Arguments.of(Optional.empty(), Optional.empty(), Optional.of(List.of(new MimeMessageId("Message-ID"))), Optional.of(new Subject("Fwd: Re: Test"))),
             Arguments.of(Optional.empty(), Optional.empty(), Optional.of(List.of(new MimeMessageId("someInReplyTo"))), Optional.of(new Subject("Fwd: Re: Test"))),
             Arguments.of(Optional.empty(), Optional.empty(), Optional.of(List.of(new MimeMessageId("references1"), new MimeMessageId("NonRelated-references2"))), Optional.of(new Subject("Fwd: Re: Test"))),
@@ -124,7 +120,6 @@ public abstract class ThreadIdGuessingAlgorithmContract {
     @ParameterizedTest
     @MethodSource
     void givenOldMailWhenAddNewRelatedMailsThenGuessingThreadIdShouldReturnSameThreadIdWithOldMail(Optional<MimeMessageId> mimeMessageId, Optional<MimeMessageId> inReplyTo, Optional<List<MimeMessageId>> references, Optional<Subject> subject) throws Exception {
-        // given old mail
         MessageManager.AppendResult message = inbox.appendMessage(MessageManager.AppendCommand.from(Message.Builder.of()
             .setSubject("Test")
             .setMessageId("Message-ID")
@@ -133,16 +128,13 @@ public abstract class ThreadIdGuessingAlgorithmContract {
             .addField(new RawField("References", "references2"))
             .setBody("testmail", StandardCharsets.UTF_8)), mailboxSession);
 
-        // add new related mails
         ThreadId threadId = testee.guessThreadIdReactive(newBasedMessageId, mimeMessageId, inReplyTo, references, subject, mailboxSession).block();
 
-        // guessing threadId should return same threadId with old mail
         assertThat(threadId).isEqualTo(message.getThreadId());
     }
 
     private static Stream<Arguments> givenOldMailWhenAddNewMailsWithRelatedSubjectButHaveNonIdenticalMessageIDThenGuessingThreadIdShouldBasedOnGeneratedMessageId() {
         return Stream.of(
-            // mails related to old message by subject but have non same identical Message-ID
             Arguments.of(Optional.of(new MimeMessageId("NonRelated-Message-ID")), Optional.empty(), Optional.empty(), Optional.of(new Subject("Re: Test"))),
             Arguments.of(Optional.empty(), Optional.of(new MimeMessageId("NonRelated-someInReplyTo")), Optional.empty(), Optional.of(new Subject("Re: Test"))),
             Arguments.of(Optional.empty(), Optional.empty(), Optional.of(List.of(new MimeMessageId("NonRelated-references1"), new MimeMessageId("NonRelated-references2"))), Optional.of(new Subject("Re: Test")))
@@ -152,7 +144,6 @@ public abstract class ThreadIdGuessingAlgorithmContract {
     @ParameterizedTest
     @MethodSource
     void givenOldMailWhenAddNewMailsWithRelatedSubjectButHaveNonIdenticalMessageIDThenGuessingThreadIdShouldBasedOnGeneratedMessageId(Optional<MimeMessageId> mimeMessageId, Optional<MimeMessageId> inReplyTo, Optional<List<MimeMessageId>> references, Optional<Subject> subject) throws Exception {
-        // given old mail
         inbox.appendMessage(MessageManager.AppendCommand.from(Message.Builder.of()
             .setSubject("Test")
             .setMessageId("Message-ID")
@@ -161,7 +152,6 @@ public abstract class ThreadIdGuessingAlgorithmContract {
             .addField(new RawField("References", "references2"))
             .setBody("testmail", StandardCharsets.UTF_8)), mailboxSession);
 
-        // add mails related to old message by subject but have non same identical Message-ID
         ThreadId threadId = testee.guessThreadIdReactive(newBasedMessageId, mimeMessageId, inReplyTo, references, subject, mailboxSession).block();
 
         // guessing threadId should based on generated MessageId
@@ -170,7 +160,6 @@ public abstract class ThreadIdGuessingAlgorithmContract {
 
     private static Stream<Arguments> givenOldMailWhenAddNewMailsWithNonRelatedSubjectButHaveSameIdenticalMessageIDThenGuessingThreadIdShouldBasedOnGeneratedMessageId() {
         return Stream.of(
-            // mails related to old message by having identical Message-ID but non related subject
             Arguments.of(Optional.of(new MimeMessageId("Message-ID")), Optional.empty(), Optional.empty(), Optional.of(new Subject("NonRelated-Subject"))),
             Arguments.of(Optional.empty(), Optional.of(new MimeMessageId("someInReplyTo")), Optional.empty(), Optional.of(new Subject("NonRelated-Subject"))),
             Arguments.of(Optional.empty(), Optional.empty(), Optional.of(List.of(new MimeMessageId("references1"), new MimeMessageId("references2"))), Optional.of(new Subject("NonRelated-Subject")))
@@ -180,7 +169,6 @@ public abstract class ThreadIdGuessingAlgorithmContract {
     @ParameterizedTest
     @MethodSource
     void givenOldMailWhenAddNewMailsWithNonRelatedSubjectButHaveSameIdenticalMessageIDThenGuessingThreadIdShouldBasedOnGeneratedMessageId(Optional<MimeMessageId> mimeMessageId, Optional<MimeMessageId> inReplyTo, Optional<List<MimeMessageId>> references, Optional<Subject> subject) throws Exception {
-        // given old mail
         inbox.appendMessage(MessageManager.AppendCommand.from(Message.Builder.of()
             .setSubject("Test")
             .setMessageId("Message-ID")
@@ -189,7 +177,6 @@ public abstract class ThreadIdGuessingAlgorithmContract {
             .addField(new RawField("References", "references2"))
             .setBody("testmail", StandardCharsets.UTF_8)), mailboxSession);
 
-        // add mails related to old message by having identical Message-ID but non related subject
         ThreadId threadId = testee.guessThreadIdReactive(newBasedMessageId, mimeMessageId, inReplyTo, references, subject, mailboxSession).block();
 
         // guess ThreadId should based on generated MessageId
@@ -198,7 +185,6 @@ public abstract class ThreadIdGuessingAlgorithmContract {
 
     private static Stream<Arguments> givenOldMailWhenAddNonRelatedMailsThenGuessingThreadIdShouldBasedOnGeneratedMessageId() {
         return Stream.of(
-            // mails non related to old message by both subject and identical Message-ID
             Arguments.of(Optional.of(new MimeMessageId("NonRelated-Message-ID")), Optional.empty(), Optional.empty(), Optional.of(new Subject("NonRelated-Subject"))),
             Arguments.of(Optional.empty(), Optional.of(new MimeMessageId("NonRelated-someInReplyTo")), Optional.empty(), Optional.of(new Subject("NonRelated-Subject"))),
             Arguments.of(Optional.empty(), Optional.empty(), Optional.of(List.of(new MimeMessageId("NonRelated-references1"), new MimeMessageId("NonRelated-references2"))), Optional.of(new Subject("NonRelated-Subject")))
@@ -208,7 +194,6 @@ public abstract class ThreadIdGuessingAlgorithmContract {
     @ParameterizedTest
     @MethodSource
     void givenOldMailWhenAddNonRelatedMailsThenGuessingThreadIdShouldBasedOnGeneratedMessageId(Optional<MimeMessageId> mimeMessageId, Optional<MimeMessageId> inReplyTo, Optional<List<MimeMessageId>> references, Optional<Subject> subject) throws Exception {
-        // given old mail
         inbox.appendMessage(MessageManager.AppendCommand.from(Message.Builder.of()
             .setSubject("Test")
             .setMessageId("Message-ID")
@@ -217,10 +202,8 @@ public abstract class ThreadIdGuessingAlgorithmContract {
             .addField(new RawField("References", "references2"))
             .setBody("testmail", StandardCharsets.UTF_8)), mailboxSession);
 
-        // add mails non related to old message by both subject and identical Message-ID
         ThreadId threadId = testee.guessThreadIdReactive(newBasedMessageId, mimeMessageId, inReplyTo, references, subject, mailboxSession).block();
 
-        // guess ThreadId should based on generatedMessageId
         assertThat(threadId.getBaseMessageId()).isEqualTo(newBasedMessageId);
     }
 
@@ -257,14 +240,12 @@ public abstract class ThreadIdGuessingAlgorithmContract {
 
     @Test
     void givenTwoDistinctThreadsThenGetThreadShouldNotReturnUnrelatedMails() throws Exception {
-        // given message1 and message2 in thread1, message3 in thread2
         Subject subject1 = new Subject(newBasedMessageId.serialize());
         Subject subject2 = new Subject(otherBasedMessageId.serialize());
         MessageManager.AppendResult message1 = appendMessage(inbox, subject1);
         MessageManager.AppendResult message2 = appendMessage(inbox, subject1);
         MessageManager.AppendResult message3 = appendMessage(inbox, subject2);
 
-        // then get thread2 should not return unrelated message1 and message2
         Flux<MessageId> messageIds = testee.getMessageIdsInThread(message3.getThreadId(), mailboxSession);
 
         assertThat(messageIds.collectList().block())

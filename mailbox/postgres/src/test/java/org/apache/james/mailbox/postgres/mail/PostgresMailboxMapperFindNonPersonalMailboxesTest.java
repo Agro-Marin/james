@@ -60,9 +60,6 @@ class PostgresMailboxMapperFindNonPersonalMailboxesTest {
 
     @Test
     void findNonPersonalMailboxesShouldNotThrowWhenAclEntryForUserIsMissing() {
-        // Reproduces ISSUE-2445: the sliced ACL coming back from Postgres occasionally
-        // does not contain the requested user's entry. The mailbox must then be filtered
-        // out instead of triggering a NullPointerException that would poison the connection.
         PostgresMailbox mailboxWithoutUserEntry = mailboxWithAcl(new MailboxACL());
         when(dao.findMailboxesByUsername(USER)).thenReturn(Flux.just(mailboxWithoutUserEntry));
 

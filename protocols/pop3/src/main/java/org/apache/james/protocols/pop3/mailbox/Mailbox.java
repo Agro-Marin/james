@@ -22,9 +22,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
-/**
- * A Mailbox which is used in POP3 to retrieve messages
- */
 public interface Mailbox {
     /**
      * Return the full message (headers + body) as {@link InputStream}
@@ -48,14 +45,8 @@ public interface Mailbox {
      */
     List<MessageMetaData> getMessages() throws IOException;
 
-    /**
-     * Remove the messages with the given uids
-     */
     void remove(String... uids) throws IOException;
 
-    /**
-     * Return the identifier for the mailbox. This MUST not change
-     */
     String getIdentifier() throws IOException;
 
     /**

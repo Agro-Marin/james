@@ -29,9 +29,6 @@ import org.apache.james.mailbox.ModSeq;
 import org.apache.james.mailbox.model.MailboxId;
 import org.apache.james.mailbox.model.UidValidity;
 
-/**
- * Encodes <code>STATUS</code> responses.
- */
 public class MailboxStatusResponseEncoder implements ImapConstants, ImapResponseEncoder<MailboxStatusResponse> {
     @Override
     public Class<MailboxStatusResponse> acceptableMessages() {

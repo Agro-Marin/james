@@ -371,10 +371,6 @@ public class JPAMessageMapper extends JPATransactionalMapper implements MessageM
 
     protected MessageMetaData save(Mailbox mailbox, MailboxMessage message) throws MailboxException {
         try {
-            // We need to reload a "JPA attached" mailbox, because the provide
-            // mailbox is already "JPA detached"
-            // If we don't this, we will get an
-            // org.apache.openjpa.persistence.ArgumentException.
             JPAId mailboxId = (JPAId) mailbox.getMailboxId();
             JPAMailbox currentMailbox = getEntityManager().find(JPAMailbox.class, mailboxId.getRawId());
 

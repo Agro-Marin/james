@@ -196,7 +196,7 @@ public abstract class AbstractCombinationManagerTest {
     }
 
     @Test
-    void expungeFromMessageManagerShouldWorkWhenSetInMailboxesAMessageWithDeletedFlag() throws Exception { //I can mark as DELETED + expunge an mail with setInMbxs
+    void expungeFromMessageManagerShouldWorkWhenSetInMailboxesAMessageWithDeletedFlag() throws Exception {
         Flags deleted = new Flags(Flag.DELETED);
         ComposedMessageId messageId = messageManager1.appendMessage(
             MessageManager.AppendCommand.builder()

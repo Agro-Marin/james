@@ -46,12 +46,6 @@ import org.apache.james.mime4j.dom.Message;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.Test;
 
-/**
- * Test for quota support upon basic Message manager operation.
- *
- * Tests are performed with sufficient rights to ensure all underlying functions behave well.
- * Quota are adjusted and we check that exceptions are well thrown.
- */
 public interface QuotaMessageManagerContract<T extends MailboxManager> {
 
     IntegrationResources<T> getResources();
@@ -90,7 +84,6 @@ public interface QuotaMessageManagerContract<T extends MailboxManager> {
         try {
             provisionner.fillMailbox();
         } catch (OverQuotaException overQuotaException) {
-            // Silent these exception as we don't want it to disturb the test
         }
         QuotaCountLimit maxMessageCount = QuotaCountLimit.count(15L);
         resources.getMaxQuotaManager().setMaxMessage(resources.getQuotaRootResolver().getQuotaRoot(INBOX), maxMessageCount);
@@ -110,7 +103,6 @@ public interface QuotaMessageManagerContract<T extends MailboxManager> {
         try {
             provisionner.fillMailbox();
         } catch (OverQuotaException overQuotaException) {
-            // Silent these exception as we don't want it to disturb the test
         }
         assertThatThrownBy(() -> resources.getMailboxManager().copyMessages(
                 MessageRange.all(), INBOX, provisionner.getSubFolder(), provisionner.getSession()))
@@ -127,10 +119,8 @@ public interface QuotaMessageManagerContract<T extends MailboxManager> {
         try {
             provisionner.fillMailbox();
         } catch (OverQuotaException overQuotaException) {
-            // We are here over quota
         }
         provisionner.getMessageManager().expunge(MessageRange.all(), provisionner.getSession());
-        // We have suppressed at list one message. Ensure we can add an other message. If is impossible, an exception will be thrown.
         assertThatCode(() -> provisionner.appendMessage(
                 provisionner.getMessageManager(), provisionner.getSession(), new FlagsBuilder().add(Flags.Flag.SEEN).build()))
             .doesNotThrowAnyException();
@@ -146,10 +136,8 @@ public interface QuotaMessageManagerContract<T extends MailboxManager> {
         try {
             provisionner.fillMailbox();
         } catch (OverQuotaException overQuotaException) {
-            // We are here over quota
         }
         provisionner.getMessageManager().expunge(MessageRange.all(), provisionner.getSession());
-        // We have suppressed at list one message. Ensure we can add an other message. If is impossible, an exception will be thrown.
         assertThatCode(() -> provisionner.appendMessage(
                 provisionner.getMessageManager(), provisionner.getSession(), new FlagsBuilder().add(Flags.Flag.SEEN).build()))
             .doesNotThrowAnyException();
@@ -165,14 +153,12 @@ public interface QuotaMessageManagerContract<T extends MailboxManager> {
         try {
             provisionner.fillMailbox();
         } catch (OverQuotaException overQuotaException) {
-            // We are here over quota
         }
 
         List<MessageUid> uids = provisionner.getMessageManager()
             .getMetaData(RESET, provisionner.getSession(), MessageManager.MailboxMetaData.FetchGroup.UNSEEN_COUNT)
             .getRecent();
         provisionner.getMessageManager().delete(uids, provisionner.getSession());
-        // We have suppressed at list one message. Ensure we can add an other message. If is impossible, an exception will be thrown.
         assertThatCode(() -> provisionner.appendMessage(
                 provisionner.getMessageManager(), provisionner.getSession(), new FlagsBuilder().add(Flags.Flag.SEEN).build()))
             .doesNotThrowAnyException();
@@ -188,14 +174,12 @@ public interface QuotaMessageManagerContract<T extends MailboxManager> {
         try {
             provisionner.fillMailbox();
         } catch (OverQuotaException overQuotaException) {
-            // We are here over quota
         }
 
         List<MessageUid> uids = provisionner.getMessageManager()
             .getMetaData(RESET, provisionner.getSession(), MessageManager.MailboxMetaData.FetchGroup.UNSEEN_COUNT)
             .getRecent();
         provisionner.getMessageManager().delete(uids, provisionner.getSession());
-        // We have suppressed at list one message. Ensure we can add an other message. If is impossible, an exception will be thrown.
         assertThatCode(() -> provisionner.appendMessage(
                 provisionner.getMessageManager(), provisionner.getSession(), new FlagsBuilder().add(Flags.Flag.SEEN).build()))
             .doesNotThrowAnyException();

@@ -24,7 +24,6 @@ import eu.timepit.refined.api.Refined
 import eu.timepit.refined.numeric.Interval.Closed
 
 object UnsignedInt {
-  //Unsigned int between [0, 2^53]
   type UnsignedIntConstraint = Closed[0L, 9007199254740992L]
   type UnsignedInt = Long Refined UnsignedIntConstraint
 

@@ -30,9 +30,6 @@ import io.netty.channel.ChannelInboundHandlerAdapter;
 import io.netty.channel.DefaultEventLoopGroup;
 
 
-/**
- * Generic NettyServer 
- */
 public class NettyServer extends AbstractAsyncServer {
     public static class Factory {
         private Protocol protocol;

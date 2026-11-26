@@ -39,20 +39,14 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.annotations.VisibleForTesting;
 
-/**
- * This handler can be used for providing a spam trap. IPAddresses which send emails to the configured
- * recipients will get blacklisted for the configured time.
- */
 public class SpamTrapHandler implements RcptHook {
     private static final Logger LOGGER = LoggerFactory.getLogger(SpamTrapHandler.class);
 
-    /** Map which hold blockedIps and blockTime in memory */
     private final Map<String,Long> blockedIps;
     private final Clock clock;
     
     private Collection<String> spamTrapRecips = new ArrayList<>();
     
-    /** Default blocktime 12 hours */
     protected long blockTime = 4320000;
 
     @Inject

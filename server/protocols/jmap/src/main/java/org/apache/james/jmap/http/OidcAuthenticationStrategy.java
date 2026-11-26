@@ -101,7 +101,7 @@ public class OidcAuthenticationStrategy implements AuthenticationStrategy {
                 }
                 return false;
             })
-            .orElse(true); // if no audience is present in the introspection response, we ignore audience validation
+            .orElse(true);
     }
 
     @Override

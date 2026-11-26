@@ -176,9 +176,6 @@ public final class FetchResponse implements ImapResponseMessage {
         return saveDate;
     }
 
-    /**
-     * Describes the message structure.
-     */
     public interface Structure {
         /**
          * Gets the MIME media type.
@@ -302,9 +299,6 @@ public final class FetchResponse implements ImapResponseMessage {
         Structure getBody();
     }
 
-    /**
-     * BODY FETCH element content.
-     */
     public interface BodyElement extends Literal {
 
         /**
@@ -317,9 +311,6 @@ public final class FetchResponse implements ImapResponseMessage {
 
     }
 
-    /**
-     * ENVELOPE content.
-     */
     public interface Envelope {
 
         /**
@@ -394,9 +385,6 @@ public final class FetchResponse implements ImapResponseMessage {
          */
         String getMessageId();
 
-        /**
-         * Values an envelope address.
-         */
         interface Address {
 
             /**

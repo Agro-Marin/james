@@ -39,7 +39,6 @@ public class NoopProcessor extends AbstractMailboxProcessor<NoopRequest> {
 
     @Override
     protected Mono<Void> processRequestReactive(NoopRequest request, ImapSession session, Responder responder) {
-        // So, unsolicated responses are returned to check for new mail
         return unsolicitedResponses(session, responder, false)
             .then(Mono.fromRunnable(() -> okComplete(request, responder)));
     }

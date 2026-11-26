@@ -24,15 +24,6 @@ import java.util.Collection;
 import org.apache.james.core.MailAddress;
 import org.apache.mailet.Mail;
 
-/**
- * <p>
- * Checks the IP address of the sending server against a comma- delimited list
- * of IP addresses, domain names or sub-nets.
- * </p>
- * <p>
- * See AbstractNetworkMatcher for details on how to specify entries.
- * </p>
- */
 public class RemoteAddrNotInNetwork extends AbstractNetworkMatcher {
     @Override
     public Collection<MailAddress> match(Mail mail) {

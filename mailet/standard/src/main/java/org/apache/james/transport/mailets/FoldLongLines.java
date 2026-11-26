@@ -35,14 +35,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * This mailet fold (wrap) any header lines of the mail that exceed the maximum number of characters.
- * <br />
- * It takes only one parameter:
- * <ul>
- * <li>maxCharacters: maximum number of characters. Default to 998.
- * </ul>
- */
 public class FoldLongLines extends GenericMailet {
     public static final String MAX_CHARACTERS_PARAMETER_NAME = "maxCharacters";
     public static final String HEADER_SEPARATOR = ": ";
@@ -66,7 +58,6 @@ public class FoldLongLines extends GenericMailet {
         if (!longHeaders.isEmpty()) {
             List<Header> headers = getHeadersWithTheSameNameAsLongHeaders(mail, longHeaders);
 
-            // remove all long headers (as well as headers with same name)
             longHeaders.forEach(Throwing.consumer(header -> mail.getMessage().removeHeader(header)));
 
             headers.forEach(Throwing.consumer(header -> {

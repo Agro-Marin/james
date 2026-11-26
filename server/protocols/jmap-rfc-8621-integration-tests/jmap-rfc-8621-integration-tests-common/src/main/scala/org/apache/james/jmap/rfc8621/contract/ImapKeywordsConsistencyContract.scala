@@ -104,26 +104,17 @@ trait ImapKeywordsConsistencyContract {
     DefaultMailboxes.ARCHIVE
   ))
   def emailGetShouldUnionKeywordsWhenInconsistencyCreatedViaImap(mailbox: String, server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" mailbox with subject "My awesome subject", content "This is the content"
     val messageId = appendMessageToInbox(server)
 
-    // And bob copies "m1" from mailbox "inbox" to mailbox "archive"
     copyMessageFromInboxToArchive(server, messageId)
     awaitAtMostOneMinute.until(() => listMessageIdsArchive(server).size == 1)
 
-    // And the user has an open IMAP connection with mailbox "<mailbox>" selected
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(mailbox)
 
-    // And the user set flags via IMAP to "(\Flagged)" for all messages in mailbox "<mailbox>"
     imapClient.setFlagsForAllMessagesInMailbox("\\Flagged")
 
-    // When the user ask for message "m1"
-    // Then no error is returned
-    // And the list should contain 1 message
-    // And the id of the message is "m1"
-    // And the keywords of the message is "(\Flagged)"
     val ids = listMessageIds().asScala.toList
 
     assertThat(ids.size).isEqualTo(1)
@@ -144,26 +135,17 @@ trait ImapKeywordsConsistencyContract {
     DefaultMailboxes.ARCHIVE
   ))
   def emailGetShouldIntersectDraftWhenInconsistencyCreatedViaImap(mailbox: String, server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" mailbox with subject "My awesome subject", content "This is the content"
     val messageId = appendMessageToInbox(server)
 
-    // And user copies "m1" from mailbox "inbox" to mailbox "archive"
     copyMessageFromInboxToArchive(server, messageId)
     awaitAtMostOneMinute.until(() => listMessageIdsArchive(server).size == 1)
 
-    // And the user has an open IMAP connection with mailbox "<mailbox>" selected
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(mailbox)
 
-    // And the user set flags via IMAP to "(\Draft)" for all messages in mailbox "<mailbox>"
     imapClient.setFlagsForAllMessagesInMailbox("\\Draft")
 
-    // When the user ask for message "m1"
-    // Then no error is returned
-    // And the list should contain 1 message
-    // And the id of the message is "m1"
-    // And the keywords of the message is <keyword>
     val ids = listMessageIds().asScala.toList
 
     assertThat(ids.size).isEqualTo(1)
@@ -179,195 +161,139 @@ trait ImapKeywordsConsistencyContract {
 
   @Test
   def emailQueryShouldReturnMatchingMessageIdWhenMatchingInAtLeastOneMailbox(server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" mailbox with subject "My awesome subject", content "This is the content"
     val messageId = appendMessageToInbox(server)
 
-    // And user copies "m1" from mailbox "inbox" to mailbox "archive"
     copyMessageFromInboxToArchive(server, messageId)
     awaitAtMostOneMinute.until(() => listMessageIdsArchive(server).size == 1)
 
-    // And the user has an open IMAP connection with mailbox "archive" selected
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(DefaultMailboxes.ARCHIVE)
 
-    // And the user set flags via IMAP to "(\Flagged)" for all messages in mailbox "archive"
     imapClient.setFlagsForAllMessagesInMailbox("\\Flagged")
 
-    // When the user asks for message list with flag "$Flagged"
     val ids = listMessageIdsBykeyword("$Flagged").asScala.toList
 
-    // Then the message list has size 1
-    // And the message list contains "m1"
     assertThat(ids.size).isEqualTo(1)
     assertThat(ids).isEqualTo(List(messageId.serialize))
   }
 
   @Test
   def emailQueryInSpecificMailboxShouldReturnMessageIdWhenMatching(server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" mailbox with subject "My awesome subject", content "This is the content"
     val messageId = appendMessageToInbox(server)
 
-    // And user copies "m1" from mailbox "inbox" to mailbox "archive"
     copyMessageFromInboxToArchive(server, messageId)
     awaitAtMostOneMinute.until(() => listMessageIdsArchive(server).size == 1)
 
-    // And the user has an open IMAP connection with mailbox "archive" selected
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(DefaultMailboxes.ARCHIVE)
 
-    // And the user set flags via IMAP to "(\Flagged)" for all messages in mailbox "archive"
     imapClient.setFlagsForAllMessagesInMailbox("\\Flagged")
 
-    // When user asks for message list in mailbox "archive" with flag "$Flagged"
     val ids = listMessageIdsByMailboxAndKeyword(server, DefaultMailboxes.ARCHIVE, "$Flagged").asScala.toList
 
-    // Then the message list has size 1
-    // And the message list contains "m1"
     assertThat(ids.size).isEqualTo(1)
     assertThat(ids).isEqualTo(List(messageId.serialize))
   }
 
   @Test
   def emailQueryInSpecificMailboxShouldSkipMessageIdWhenNotMatching(server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" mailbox with subject "My awesome subject", content "This is the content"
     val messageId = appendMessageToInbox(server)
 
-    // And user copies "m1" from mailbox "inbox" to mailbox "archive"
     copyMessageFromInboxToArchive(server, messageId)
     awaitAtMostOneMinute.until(() => listMessageIdsArchive(server).size == 1)
 
-    // And the user has an open IMAP connection with mailbox "archive" selected
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(DefaultMailboxes.ARCHIVE)
 
-    // And the user set flags via IMAP to "(\Flagged)" for all messages in mailbox "archive"
     imapClient.setFlagsForAllMessagesInMailbox("\\Flagged")
 
-    // When user asks for message list in mailbox "inbox" with flag "$Flagged"
     val ids = listMessageIdsByMailboxAndKeyword(server, DefaultMailboxes.INBOX, "$Flagged").asScala.toList
 
-    // Then the message list is empty
     assertThat(ids.size).isEqualTo(0)
   }
 
   @Test
   def emailSetShouldSucceedToSolveKeywordsConflictsIntroducedViaImapUponFlagsAddition(server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" mailbox with subject "My awesome subject", content "This is the content"
     val messageId = appendMessageToInbox(server)
 
-    // And user copies "m1" from mailbox "inbox" to mailbox "archive"
     copyMessageFromInboxToArchive(server, messageId)
     awaitAtMostOneMinute.until(() => listMessageIdsArchive(server).size == 1)
 
-    // And the user has an open IMAP connection with mailbox "archive" selected
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(DefaultMailboxes.ARCHIVE)
 
-    // And the user set flags via IMAP to "(\Flagged)" for all messages in mailbox "archive"
     imapClient.setFlagsForAllMessagesInMailbox("\\Flagged")
 
-    // When user sets flags "$Flagged" on message "m1"
     emailSetFlags(messageId, "$Flagged")
 
-    // Then user asks for message list in mailbox "archive" with flag "$Flagged"
     val idsArchive = listMessageIdsByMailboxAndKeyword(server, DefaultMailboxes.ARCHIVE, "$Flagged").asScala.toList
 
-    // And the message list has size 1
     assertThat(idsArchive.size).isEqualTo(1)
 
-    // And the message list contains "m1"
     assertThat(idsArchive).isEqualTo(List(messageId.serialize))
 
-    // And user asks for message list in mailbox "inbox" with flag "$Flagged"
     val idsInbox = listMessageIdsByMailboxAndKeyword(server, DefaultMailboxes.INBOX, "$Flagged").asScala.toList
 
-    // And the message list has size 1
     assertThat(idsInbox.size).isEqualTo(1)
 
-    // And the message list contains "m1"
     assertThat(idsInbox).isEqualTo(List(messageId.serialize))
   }
 
   @Test
   def emailSetShouldIgnoreKeywordsConflictIntroducedViaImapUponFlagsDeletionWithEmailQuery(server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" mailbox with subject "My awesome subject", content "This is the content"
     val messageId = appendMessageToInbox(server)
 
-    // And user copies "m1" from mailbox "inbox" to mailbox "archive"
     copyMessageFromInboxToArchive(server, messageId)
     awaitAtMostOneMinute.until(() => listMessageIdsArchive(server).size == 1)
 
-    // And the user has an open IMAP connection with mailbox "archive" selected
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(DefaultMailboxes.ARCHIVE)
 
-    // And the user set flags via IMAP to "(\Flagged)" for all messages in mailbox "archive"
     imapClient.setFlagsForAllMessagesInMailbox("\\Flagged")
 
-    // When user sets flags "$Answered" on message "m1"
     emailSetFlags(messageId, "$Answered")
 
-    // Then user asks for message list in mailbox "archive" with flag "$Flagged"
     val idsArchive = listMessageIdsByMailboxAndKeyword(server, DefaultMailboxes.ARCHIVE, "$Flagged").asScala.toList
 
-    // And the message list is empty
     assertThat(idsArchive.size).isEqualTo(0)
 
-    // And user asks for message list in mailbox "inbox" with flag "$Flagged"
     val idsInbox = listMessageIdsByMailboxAndKeyword(server, DefaultMailboxes.INBOX, "$Flagged").asScala.toList
 
-    // And the message list is empty
     assertThat(idsInbox.size).isEqualTo(0)
 
-    // Then user asks for message list in mailbox "archive" with flag "$Answered"
     val idsAnsweredArchive = listMessageIdsByMailboxAndKeyword(server, DefaultMailboxes.ARCHIVE, "$Answered").asScala.toList
 
-    // And the message list has size 1
     assertThat(idsAnsweredArchive.size).isEqualTo(1)
 
-    // And the message list contains "m1"
     assertThat(idsAnsweredArchive).isEqualTo(List(messageId.serialize))
 
-    // And user asks for message list in mailbox "inbox" with flag "$Answered"
     val idsAnsweredInbox = listMessageIdsByMailboxAndKeyword(server, DefaultMailboxes.INBOX, "$Answered").asScala.toList
 
-    // And the message list has size 1
     assertThat(idsAnsweredInbox.size).isEqualTo(1)
 
-    // And the message list contains "m1"
     assertThat(idsAnsweredInbox).isEqualTo(List(messageId.serialize))
   }
 
   @Test
   def emailSetShouldIgnoreKeywordsConflictIntroducedViaImapUponFlagsDeletionWithEmailGet(server: GuiceJamesServer): Unit = {
-    // Given the user has a message "m1" in "inbox" mailbox with subject "My awesome subject", content "This is the content"
     val messageId = appendMessageToInbox(server)
 
-    // And user copies "m1" from mailbox "inbox" to mailbox "archive"
     copyMessageFromInboxToArchive(server, messageId)
     awaitAtMostOneMinute.until(() => listMessageIdsArchive(server).size == 1)
 
-    // And the user has an open IMAP connection with mailbox "archive" selected
     imapClient.connect(LOCALHOST_IP, server.getProbe(classOf[ImapGuiceProbe]).getImapPort)
       .login(bobUsername, BOB_PASSWORD)
       .select(DefaultMailboxes.ARCHIVE)
 
-    // And the user set flags via IMAP to "(\Flagged)" for all messages in mailbox "archive"
     imapClient.setFlagsForAllMessagesInMailbox("\\Flagged")
 
-    // When user sets flags "$Answered" on message "m1"
     emailSetFlags(messageId, "$Answered")
 
-    // Then the user ask for message "m1"
-    // And no error is returned
-    // And the list should contain 1 message
-    // And the id of the message is "m1"
-    // And the keywords of the message is $Answered
     val ids = listMessageIds().asScala.toList
 
     assertThat(ids.size).isEqualTo(1)

@@ -24,9 +24,6 @@ import java.io.IOException;
 import org.apache.james.imap.api.ImapConstants;
 import org.apache.james.imap.message.response.QuotaRootResponse;
 
-/**
- * QUOTAROOT response encoder
- */
 public class QuotaRootResponseEncoder implements ImapResponseEncoder<QuotaRootResponse> {
     @Override
     public Class<QuotaRootResponse> acceptableMessages() {

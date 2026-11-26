@@ -32,17 +32,7 @@ import org.apache.mailet.Mail;
 
 import com.google.common.collect.ImmutableMap;
 
-/**
- * Dynamically dispatches an Action depending on the type of Action received at runtime.
- * <h4>Thread Safety</h4>
- * <p>An instance maybe safe accessed concurrently by multiple threads.</p>
- */
 public class ActionDispatcher {
-    /**
-     * A Map keyed by the type of Action. The values are the methods to invoke to
-     * handle the Action.
-     * <Action, MailAction>
-     */
     private static final ImmutableMap<Class<?>, MailAction> MAIL_ACTIONS = ImmutableMap.of(
             ActionFileInto.class, new FileIntoAction(),
             ActionKeep.class, new KeepAction(),

@@ -99,7 +99,6 @@ class DSNRcptParameterHookTest {
         SMTPSession session = newSession();
         MailAddress rcpt = new MailAddress("rcpt@localhost");
 
-        // RFC 3461 4.1: NEVER MUST NOT be combined with other notify keywords.
         HookResult result = hook.doRcpt(session, MaybeSender.nullSender(), rcpt,
             ImmutableMap.of("NOTIFY", "NEVER,SUCCESS"));
 

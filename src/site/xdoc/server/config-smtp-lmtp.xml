@@ -259,14 +259,7 @@
         <li>As mentioned above, SMTP AUTH requires that Apache James Server be able to distinguish between mail intended 
             for local delivery and mail intended for remote delivery.  Apache James Server makes this determination by matching the 
             domain to which the mail was sent against the &lt;DomainList&gt; component, configured by <a href="/server/config-domainlist.html">Domain List Configuration</a>.</li>
-<!-- 
-Correct this.
-      <li>Apache James Server is configured out of the box so as to not serve as an open relay for spammers.  This is done 
-      by restricting the IP addresses from which mail will be accepted using the RemoteAddrNotInNetwork mailet.  This
-      restriction must be lifted before users can send from arbitrary clients.  To do this, comment out or remove the 
-      mailet tag containing the class attribute "RemoteAddrNotInNetwork".  This tag can be found in the spoolmanager 
-      configuration block, in the root processor configuration.</li>
--->
+
         <li>set the authRequired element of the smtpserver configuration block to "true".</li>
         
         <li>if you wish to ensure that authenticated users can only send email from their own account, you may
@@ -295,10 +288,7 @@ Correct this.
     </subsection>
 
     <subsection name="Configure multiple SMTP servers">
-<!--    
-      <p>Read <a href="https://issues.apache.org/jira/browse/JAMES-1105">https://issues.apache.org/jira/browse/JAMES-1105</a>
-         for ideas to have multiple SMTP port open.</p>
--->
+
     </subsection>
     
   </section>

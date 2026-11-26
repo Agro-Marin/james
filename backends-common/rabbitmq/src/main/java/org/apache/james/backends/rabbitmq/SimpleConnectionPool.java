@@ -144,7 +144,6 @@ public class SimpleConnectionPool implements AutoCloseable, Startable {
                     try {
                         current.close();
                     } catch (IOException e) {
-                        //error below
                     }
                     return Mono.error(new RuntimeException("unable to create and register a new Connection"));
                 }

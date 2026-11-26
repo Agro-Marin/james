@@ -118,17 +118,11 @@ trait VacationIntegrationTest {
     val bobInboxId = mailboxProbe.createMailbox(MailboxConstants.USER_NAMESPACE, bobUsername.asString, DefaultMailboxes.INBOX)
     val andreInboxId = mailboxProbe.createMailbox(MailboxConstants.USER_NAMESPACE, andreUsername.asString, DefaultMailboxes.INBOX)
 
-    // Bob sets a Vacation on its account
     setVacationResponse()
 
-    // When
-    // andre sends Bob a mail
     andreSendMailToBob(server)
 
-    // Then
-    // Bob should well receive this mail
     isMessageReceived(server, bobAccountId, bobInboxId, bobUsername, BOB_PASSWORD, original_message_text_body)
-    // andre should well receive a notification about user 1 vacation
     isMessageReceived(server, andreAccountId, andreInboxId, andreUsername, ANDRE_PASSWORD, reason)
   }
 
@@ -140,13 +134,9 @@ trait VacationIntegrationTest {
 
     server.getProbe(classOf[JmapGuiceProbe])
       .modifyVacation(AccountId.fromUsername(bobUsername), VacationPatch.builder.isEnabled(true).build)
-    // When
     andreSendMailToBob(server)
-    // Then
-    // Bob should well receive this mail
     isMessageReceived(server, bobAccountId, bobInboxId, bobUsername, BOB_PASSWORD, original_message_text_body)
 
-    // Andre should well receive a notification about user 1 vacation
     isMessageReceived(server, andreAccountId, andreInboxId, andreUsername, ANDRE_PASSWORD, "")
   }
 
@@ -157,31 +147,19 @@ trait VacationIntegrationTest {
     val andreInboxId = mailboxProbe.createMailbox(MailboxConstants.USER_NAMESPACE, andreUsername.asString, DefaultMailboxes.INBOX)
 
     setHtmlVacationResponse()
-    // When
     andreSendMailToBob(server)
-    // Then
     isMessageReceived(server, bobAccountId, bobInboxId, bobUsername, BOB_PASSWORD, original_message_text_body)
     isMessageReceived(server, andreAccountId, andreInboxId, andreUsername, ANDRE_PASSWORD, reason)
   }
 
   @Test
   def jmapVacationShouldNotGenerateAReplyWhenInactive(server: GuiceJamesServer): Unit = {
-    /* Test scenario :
-        - Andre sends User 1 a mail
-        - Bob should well receive this mail
-        - Andre should not receive a notification
-    */
     val mailboxProbe = server.getProbe(classOf[MailboxProbeImpl])
     val bobInboxId = mailboxProbe.createMailbox(MailboxConstants.USER_NAMESPACE, bobUsername.asString, DefaultMailboxes.INBOX)
     val andreInboxId = mailboxProbe.createMailbox(MailboxConstants.USER_NAMESPACE, andreUsername.asString, DefaultMailboxes.INBOX)
 
-    // When
-    // Andre sends User 1 a mail
     andreSendMailToBob(server)
-    // Then
-    // Bob should well receive this mail
     isMessageReceived(server, bobAccountId, bobInboxId, bobUsername, BOB_PASSWORD, original_message_text_body)
-    // Andre should not receive a notification
     Thread.sleep(1000L)
 
     val request =
@@ -218,28 +196,15 @@ trait VacationIntegrationTest {
 
   @Test
   def jmapVacationShouldNotSendNotificationTwice(server: GuiceJamesServer): Unit = {
-    /* Test scenario :
-        - Bob sets a Vacation on its account
-        - Andre sends Bob a mail
-        - Andre sends Bob a second mail
-        - Bob should well receive this mail
-        - Andre should well receive only one notification about user 1 vacation
-    */
     val mailboxProbe = server.getProbe(classOf[MailboxProbeImpl])
     val bobInboxId = mailboxProbe.createMailbox(MailboxConstants.USER_NAMESPACE, bobUsername.asString, DefaultMailboxes.INBOX)
     val andreInboxId = mailboxProbe.createMailbox(MailboxConstants.USER_NAMESPACE, andreUsername.asString, DefaultMailboxes.INBOX)
 
-    // Bob sets a Vacation on its account
     setVacationResponse()
 
-    // When
-    // Andre sends Bob a mail
     andreSendMailToBob(server)
     andreSendMailToBob(server)
-    // Then
-    // Andre should well receive a notification about user 1 vacation
     isMessageReceived(server, andreAccountId, andreInboxId, andreUsername, ANDRE_PASSWORD, reason)
-    // Andre should not receive another notification
     Thread.sleep(1000L)
 
     isMessageReceived(server, andreAccountId, andreInboxId, andreUsername, ANDRE_PASSWORD, reason)
@@ -247,30 +212,15 @@ trait VacationIntegrationTest {
 
   @Test
   def jmapVacationShouldSendNotificationTwiceWhenVacationReset(server: GuiceJamesServer): Unit = {
-    /* Test scenario :
-        - Bob sets a Vacation on its account
-        - Andre sends Bob a mail
-        - Andre sends Bob a second mail
-        - Bob should well receive this mail
-        - Andre should well receive only one notification about user 1 vacation
-    */
     val mailboxProbe = server.getProbe(classOf[MailboxProbeImpl])
     val bobInboxId = mailboxProbe.createMailbox(MailboxConstants.USER_NAMESPACE, bobUsername.asString, DefaultMailboxes.INBOX)
     val andreInboxId = mailboxProbe.createMailbox(MailboxConstants.USER_NAMESPACE, andreUsername.asString, DefaultMailboxes.INBOX)
 
-    // Bob sets a Vacation on its account
     setVacationResponse()
-    // Andre sends Bob a mail
     andreSendMailToBob(server)
-    // Wait Bob to receive the eMail before reset of vacation
     isMessageReceived(server, andreAccountId, andreInboxId, andreUsername, ANDRE_PASSWORD, reason)
-    // When
-    // Bob resets a Vacation on its account
     setVacationResponse()
-    //Andre sends Bob a mail
     andreSendMailToBob(server)
-    // Then
-    // Andre should well receive two notification about user 1 vacation
     are2MessageReceived(server, andreAccountId, andreInboxId, andreUsername, ANDRE_PASSWORD)
   }
 

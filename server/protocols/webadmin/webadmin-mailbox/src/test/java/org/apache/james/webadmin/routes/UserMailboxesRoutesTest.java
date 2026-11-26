@@ -168,7 +168,7 @@ class UserMailboxesRoutesTest {
 
         RestAssured.requestSpecification = WebAdminUtils.buildRequestSpecification(webAdminServer)
             .setBasePath(USERS_BASE + SEPARATOR + USERNAME.asString() + SEPARATOR + UserMailboxesRoutes.MAILBOXES)
-            .setUrlEncodingEnabled(false) // no further automatically encoding by Rest Assured client. rf: https://issues.apache.org/jira/projects/JAMES/issues/JAMES-3936
+            .setUrlEncodingEnabled(false)
             .build();
     }
 
@@ -1732,7 +1732,6 @@ class UserMailboxesRoutesTest {
                     .newFlags(newFlags)
                     .build();
 
-                // We update on the searchIndex level to try to create inconsistencies
                 searchIndex.update(systemSession, mailbox.getMailboxId(), ImmutableList.of(updatedFlags)).block();
 
                 String taskId = with()
@@ -1783,7 +1782,6 @@ class UserMailboxesRoutesTest {
                     .newFlags(newFlags)
                     .build();
 
-                // We update on the searchIndex level to try to create inconsistencies
                 searchIndex.update(systemSession, mailbox.getMailboxId(), ImmutableList.of(updatedFlags)).block();
 
                 String taskId = with()

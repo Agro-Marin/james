@@ -78,7 +78,7 @@ public class DefaultUserQuotaRootResolver implements UserQuotaRootResolver {
         }
     }
 
-    public static final String SEPARATOR = "&"; // Character illegal for mailbox naming in regard of RFC 3501 section 5.1
+    public static final String SEPARATOR = "&";
     protected static final DefaultQuotaRootDeserializer QUOTA_ROOT_DESERIALIZER = new DefaultQuotaRootDeserializer();
 
     private final SessionProvider sessionProvider;

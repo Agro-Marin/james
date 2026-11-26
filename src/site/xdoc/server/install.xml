@@ -119,20 +119,6 @@
   </subsection>
   
   <subsection name="Step 3: Configure James">
-  <!-- 
-      <div class="ui-widget">
-        <div class="ui-state-error ui-corner-all" style="padding: 0 .7em;"> 
-          <p><span class="ui-icon ui-icon-alert" style="float: left; margin-right: .3em;"></span> 
-          <strong>Preliminary step for JMX on Windows: </strong>
-          to let windows start with JMX username/password enabled, 
-          you need to modify the security settings for the JMX files (./conf/jmx.password and ./conf/jmx.access) 
-          like described here:
-          <a href="http://download.oracle.com/javase/1.5.0/docs/guide/management/security-windows.html">
-          http://download.oracle.com/javase/1.5.0/docs/guide/management/security-windows.html</a>
-        </p>
-        </div>
-      </div>
-  -->
     <p>After unpacking the binary, the next step is to adjust the initial configuration.  
        All configuration files are embedded in jars. We ship in the conf folder the configuration files that can be edited to match your needs.
     </p>

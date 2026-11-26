@@ -34,18 +34,6 @@ import org.apache.mailet.base.GenericMatcher;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Enable to validate that the recipients of the email address domain name has a MX record advertised through DNS
- * that matches a supplied list of domains.
- *
- * This is for instance useful when registering dynamically a public email service and ensure correct configuration
- * of the domain upon receival and mitigate some identity spoofing attempts on a publicly accessible platform allowing
- * dynamic domain registration.
- *
- * Example:
- *
- *  &lt;mailet match=&quot;RecipientHasMXRecord=mx.apache.org&quot; class=&quot;&lt;any-class&gt;&quot;/&gt;
- */
 public class RecipientHasMXRecord extends GenericMatcher {
     private final DNSService dnsService;
     private ImmutableList<String> expectedMxRecords;

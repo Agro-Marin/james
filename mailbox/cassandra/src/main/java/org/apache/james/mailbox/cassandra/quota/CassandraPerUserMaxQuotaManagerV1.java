@@ -40,7 +40,7 @@ import com.google.common.collect.ImmutableMap;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-@Deprecated() // To be removed after release 3.9.0
+@Deprecated()
 public class CassandraPerUserMaxQuotaManagerV1 implements MaxQuotaManager {
 
     private final CassandraPerUserMaxQuotaDao perUserQuota;

@@ -32,43 +32,21 @@ import org.apache.james.mailbox.model.MailboxPath;
 
 public class DataProvisioner {
     
-    /**
-     * Number of Domains to be created in the Mailbox Manager.
-     */
     public static final int DOMAIN_COUNT = 3;
     
-    /**
-     * Number of Users (with INBOX) to be created in the Mailbox Manager.
-     */
     public static final int USER_COUNT = 3;
     
-    /**
-     * Number of Sub Mailboxes (mailbox in INBOX) to be created in the Mailbox Manager.
-     */
     public static final int SUB_MAILBOXES_COUNT = 3;
     
-    /**
-     * Number of Sub Sub Mailboxes (mailbox in a mailbox under INBOX) to be created in the Mailbox Manager.
-     */
     public static final int SUB_SUB_MAILBOXES_COUNT = 3;
     
-    /**
-     * The expected Mailboxes count calculated based on the feeded mails.
-     */
     public static final int EXPECTED_MAILBOXES_COUNT = DOMAIN_COUNT * 
-                     (USER_COUNT + // INBOX
-                      USER_COUNT * SUB_MAILBOXES_COUNT + // INBOX.SUB_FOLDER
-                      USER_COUNT * SUB_MAILBOXES_COUNT * SUB_SUB_MAILBOXES_COUNT);  // INBOX.SUB_FOLDER.SUBSUB_FOLDER
+                     (USER_COUNT +
+                      USER_COUNT * SUB_MAILBOXES_COUNT +
+                      USER_COUNT * SUB_MAILBOXES_COUNT * SUB_SUB_MAILBOXES_COUNT);
     
-    /**
-     * Number of Messages per Mailbox to be created in the Mailbox Manager.
-     */
     public static final int MESSAGE_PER_MAILBOX_COUNT = 3;
     
-    /**
-     * Utility method to feed the Mailbox Manager with a number of 
-     * mailboxes and messages per mailbox.
-     */
     public static void feedMailboxManager(MailboxManager mailboxManager) {
         IntStream.range(0, DOMAIN_COUNT)
             .mapToObj(i -> "localhost" + i)

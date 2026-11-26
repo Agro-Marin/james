@@ -42,10 +42,8 @@ public class SingleCustomerKeyFactoryTest {
 
     @Test
     void generateShouldReturnSSECustomerKey() {
-        // When
         S3SSECustomerKeyFactory.SSECustomerKey sseCustomerKey = Mono.from(testee.generate(BucketName.of("bucket1"), new TestBlobId("blobId"))).block();
 
-        // Then
         assertThat(sseCustomerKey.customerKey()).isEqualTo("tsY5n0n10fcpjm7aGArqbw231ptLGAF5ubxMxI2+QYw=");
         assertThat(sseCustomerKey.md5()).isEqualTo("G6IB1YLHiY/9uCh3TJhxzQ==");
         assertThat(sseCustomerKey.ssecAlgorithm()).isEqualTo("AES256");
@@ -53,12 +51,10 @@ public class SingleCustomerKeyFactoryTest {
 
     @Test
     void generateShouldReturnSameSSECustomerKey() {
-        // When
         S3SSECustomerKeyFactory.SSECustomerKey sseCustomerKey1 = Mono.from(testee.generate(BucketName.of("bucket1"), new TestBlobId("blobId"))).block();
         S3SSECustomerKeyFactory.SSECustomerKey sseCustomerKey2 = Mono.from(testee.generate(BucketName.of("bucket1"), new TestBlobId("blobId"))).block();
         S3SSECustomerKeyFactory.SSECustomerKey sseCustomerKey3 = Mono.from(testee.generate(BucketName.of("bucket3"), new TestBlobId("blobId3"))).block();
 
-        // Then
         assertThat(sseCustomerKey1).isEqualTo(sseCustomerKey2)
             .isEqualTo(sseCustomerKey3);
     }

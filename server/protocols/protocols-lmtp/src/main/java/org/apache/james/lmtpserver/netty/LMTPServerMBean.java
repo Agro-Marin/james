@@ -23,20 +23,10 @@ import org.apache.james.protocols.smtp.SMTPServerMBean;
 
 public interface LMTPServerMBean extends ServerMBean, SMTPServerMBean {
 
-    /**
-     * Return the maximum allowed size of the message
-     */
     long getMaximalMessageSize();
 
-    /**
-     * Set the maximum allowed size of messages. Set this to 0 to accept every
-     * message
-     */
     void setMaximalMessageSize(long maxSize);
 
-    /**
-     * Return the hello name
-     */
     String getHeloName();
 
 }

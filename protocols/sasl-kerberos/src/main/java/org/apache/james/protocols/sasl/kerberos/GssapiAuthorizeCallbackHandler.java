@@ -97,11 +97,6 @@ class GssapiAuthorizeCallbackHandler implements CallbackHandler {
         }
     }
 
-    /**
-     * GSSAPI implementations echo the client principal when the client requests no specific authorization identity, so
-     * a canonically spelled Kerberos principal goes through the realm mapping like the authentication identity. Anything
-     * else is the James username the client asks to act as, and the authenticator applies the usual delegation rules.
-     */
     private Username authorizationId(String authorizationId) {
         Optional<CanonicalKerberosPrincipal> principal = principal(authorizationId);
         if (principal.isPresent()) {

@@ -32,9 +32,6 @@ import org.apache.james.imap.decode.ImapRequestStreamLineReader;
 import org.apache.james.imap.message.request.GetQuotaRootRequest;
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for GetQuotaRootCommandParser
- */
 class GetQuotaRootParserTest {
     @Test
     void testNonQuotedMailbox() throws DecodingException {

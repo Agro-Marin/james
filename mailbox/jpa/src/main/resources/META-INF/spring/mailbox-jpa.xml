@@ -25,9 +25,7 @@
           http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
           http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
 
-    <!-- 
-      Mailbox JPA
-     -->
+
 
     <bean class="org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor"/>
 
@@ -68,9 +66,7 @@
         <constructor-arg index="0" ref="entityManagerFactory"/>
     </bean>
 
-    <!-- 
-       Database DataSource
-    -->
+
           
     <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
         <property name="ignoreUnresolvablePlaceholders" value="true"/>
@@ -92,8 +88,8 @@
         <property name="persistenceUnitName" value="James"/>
     </bean>
     <util:map id="jpaPropertyMap">
-        <!-- uncomment below to enable debug logging -->
-        <!-- <entry key="openjpa.Log" value="DefaultLevel=WARN, Runtime=INFO, Tool=INFO, SQL=TRACE"/> -->
+        
+        
     </util:map>
 
     <bean id="jpa-per-user-max-quota-dao" class="org.apache.james.mailbox.jpa.quota.JPAPerUserMaxQuotaDAO">

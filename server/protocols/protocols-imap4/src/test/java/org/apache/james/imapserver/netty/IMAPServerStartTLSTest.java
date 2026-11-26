@@ -112,8 +112,6 @@ class IMAPServerStartTLSTest extends AbstractIMAPServerTest {
 
     @Test
     void startTLSShouldFailWhenAuthenticated() throws Exception {
-        // Avoids session fixation attacks as described in https://www.usenix.org/system/files/sec21-poddebniak.pdf
-        // section 6.2
 
         IMAPSClient imapClient = new IMAPSClient();
         imapClient.connect("127.0.0.1", port);

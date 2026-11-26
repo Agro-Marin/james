@@ -25,9 +25,6 @@ import org.apache.james.imap.api.ImapConstants;
 import org.apache.james.imap.message.response.NamespaceResponse;
 import org.apache.james.imap.message.response.NamespaceResponse.Namespace;
 
-/**
- * Encodes namespace responses.
- */
 public class NamespaceResponseEncoder implements ImapResponseEncoder<NamespaceResponse> {
     @Override
     public Class<NamespaceResponse> acceptableMessages() {

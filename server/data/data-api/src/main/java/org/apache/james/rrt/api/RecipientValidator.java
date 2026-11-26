@@ -65,10 +65,6 @@ public class RecipientValidator {
         }
     }
 
-    /**
-     * How strict the validation should be. Supplied by each caller as validation strictness is
-     * configured per protocol.
-     */
     public record Policy(boolean supportsRecipientRewriteTable, RecipientRewriteTableCheck recipientRewriteTableCheck) {
         public static final Policy DEFAULT = new Policy(true, RecipientRewriteTableCheck.MAPPING_EXISTS);
 
@@ -90,30 +86,18 @@ public class RecipientValidator {
         this.domains = domains;
     }
 
-    /**
-     * Return true if email for the given recipient should get accepted. Recipients of non local
-     * domains are accepted as their validity cannot be assessed locally.
-     */
     public boolean isValidRecipient(MailAddress recipient, Policy policy) throws DomainListException, UsersRepositoryException, RecipientRewriteTableException {
         return !isLocalDomain(recipient.getDomain()) || isValidLocalRecipient(recipient, policy);
     }
 
-    /**
-     * Return true if email for the given recipient of a local domain should get accepted
-     */
     public boolean isValidLocalRecipient(MailAddress recipient, Policy policy) throws UsersRepositoryException, RecipientRewriteTableException {
-        // Check existence of mailbox first to use RRT less often.
         if (mailboxExists(recipient)) {
             return true;
         } else {
-            // Check whether there is a valid RRT entry for the recipient.
             return policy.supportsRecipientRewriteTable() && hasValidRRTEntry(recipient, policy.recipientRewriteTableCheck());
         }
     }
 
-    /**
-     * Return true if the domain is local
-     */
     public boolean isLocalDomain(Domain domain) throws DomainListException {
         return domains.containsDomain(domain);
     }
@@ -132,8 +116,6 @@ public class RecipientValidator {
                     yield !mappings.isEmpty();
                 }
                 case ANY_TARGET_HAS_LOCAL_MAILBOX -> {
-                    // As long as there is any mapping to a local mailbox, this check passes.
-                    // Error mappings are therefore irrelevant.
                     Mappings mappings = recipientRewriteTable.getResolvedMappings(
                         recipient.getLocalPart(),
                         recipient.getDomain(),
@@ -147,21 +129,16 @@ public class RecipientValidator {
                 }
             };
         } catch (ErrorMappingException e) {
-            // Either an error mapping was encountered (ErrorMappingException) or the limit for recursively
-            // resolving a mapping was reached (TooManyMappingException).
             return switch (check) {
                 case MAPPING_EXISTS -> {
-                    // An error during mapping means that a mapping exists.
                     LOGGER.info("Error while resolving recipient via RRT, allowing recipient {}: ", recipient, e);
                     yield true;
                 }
                 case ANY_TARGET_HAS_LOCAL_MAILBOX -> {
-                    // It is unclear whether at least one mapping is valid.
                     LOGGER.info("Error while resolving recipient via RRT, refusing recipient {}: ", recipient, e);
                     yield false;
                 }
                 case ALL_TARGETS_HAVE_LOCAL_MAILBOX -> {
-                    // It is unclear whether all mappings are valid.
                     LOGGER.info("Error while resolving recipient via RRT, refusing recipient {}: ", recipient, e);
                     yield false;
                 }

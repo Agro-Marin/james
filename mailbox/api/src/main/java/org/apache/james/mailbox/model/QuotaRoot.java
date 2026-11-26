@@ -26,9 +26,6 @@ import org.apache.james.core.Domain;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * Represents RFC 2087 Quota root
- */
 public class QuotaRoot {
 
     public static QuotaRoot quotaRoot(String value, Optional<Domain> domain) {

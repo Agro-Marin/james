@@ -37,10 +37,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handler which offer STARTTLS implementation for POP3. STARTTLS is started
- * with the STSL command
- */
 public class StlsCmdHandler extends AbstractPOP3CommandHandler implements CapaCapability {
     private static final Logger LOGGER = LoggerFactory.getLogger(StlsCmdHandler.class);
     private static final Collection<String> COMMANDS = ImmutableSet.of("STLS");
@@ -67,8 +63,6 @@ public class StlsCmdHandler extends AbstractPOP3CommandHandler implements CapaCa
 
     private Response stls(POP3Session session) {
         LOGGER.trace("STLS command received");
-        // check if starttls is supported, the state is the right one and it was
-        // not started before
         if (session.isStartTLSSupported() && session.getHandlerState() == POP3Session.AUTHENTICATION_READY && session.isTLSStarted() == false) {
             return BEGIN_TLS;
         } else {

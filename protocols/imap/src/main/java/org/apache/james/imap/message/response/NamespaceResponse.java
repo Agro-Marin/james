@@ -23,9 +23,6 @@ import java.util.Objects;
 
 import org.apache.james.imap.api.message.response.ImapResponseMessage;
 
-/**
- * Describes a NAMESPACE response.
- */
 public class NamespaceResponse implements ImapResponseMessage {
     private final Collection<Namespace> personal;
     private final Collection<Namespace> users;
@@ -64,9 +61,6 @@ public class NamespaceResponse implements ImapResponseMessage {
         return users;
     }
 
-    /**
-     * Describes a namespace.
-     */
     public static final class Namespace {
         private final String prefix;
         private final char delimiter;

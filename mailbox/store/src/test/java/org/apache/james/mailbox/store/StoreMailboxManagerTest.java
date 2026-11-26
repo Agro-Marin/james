@@ -224,11 +224,9 @@ class StoreMailboxManagerTest {
 
     @Test
     void getPathLikeShouldReturnUserPathLikeWhenNoPrefixDefined() {
-        //Given
         MailboxSession session = MailboxSessionUtil.create(CURRENT_USER);
         MailboxQuery.Builder testee = MailboxQuery.builder()
             .expression(new PrefixedRegex(EMPTY_PREFIX, "abc", session.getPathDelimiter()));
-        //When
         MailboxQuery mailboxQuery = testee.build();
 
         assertThat(StoreMailboxManager.toSingleUserQuery(mailboxQuery, session))
@@ -242,12 +240,10 @@ class StoreMailboxManagerTest {
 
     @Test
     void getPathLikeShouldReturnUserPathLikeWhenPrefixDefined() {
-        //Given
         MailboxSession session = MailboxSessionUtil.create(CURRENT_USER);
         MailboxQuery.Builder testee = MailboxQuery.builder()
             .expression(new PrefixedRegex("prefix.", "abc", session.getPathDelimiter()));
 
-        //When
         MailboxQuery mailboxQuery = testee.build();
 
         assertThat(StoreMailboxManager.toSingleUserQuery(mailboxQuery, session))

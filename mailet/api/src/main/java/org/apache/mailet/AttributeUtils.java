@@ -27,24 +27,12 @@ import java.util.Optional;
  * @since Mailet API v3.2
  */
 public class AttributeUtils {
-    /**
-     * Returns the raw attribute value corresponding to an attribute name.
-     *
-     * A cast will be attempted to match the type expected by the user.
-     *
-     * Returns an empty optional upon missing attribute or type mismatch.
-     */
     public static <T> Optional<T> getValueAndCastFromMail(Mail mail, AttributeName name, Class<T> type) {
         return mail.getAttribute(name)
             .map(Attribute::getValue)
             .flatMap(attributeValue -> attributeValue.valueAs(type));
     }
 
-    /**
-     * Returns the raw attribute value corresponding to an attribute name.
-     *
-     * Returns an empty optional upon missing attribute
-     */
     public static Optional<?> getAttributeValueFromMail(Mail mail, AttributeName name) {
         return mail.getAttribute(name)
                 .map(Attribute::getValue)

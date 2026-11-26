@@ -24,16 +24,10 @@ import org.reactivestreams.Publisher;
 
 public interface CanSendFrom {
 
-    /**
-     * Indicate if the connectedUser can send a mail using the fromUser in the from clause.
-     */
     boolean userCanSendFrom(Username connectedUser, Username fromUser);
 
     Publisher<Boolean> userCanSendFromReactive(Username connectedUser, Username fromUser);
 
-    /**
-     * For a given user, return all the addresses he can use in the from clause of an email.
-     */
     Publisher<MailAddress> allValidFromAddressesForUser(Username user) throws RecipientRewriteTable.ErrorMappingException, RecipientRewriteTableException;
 
 }

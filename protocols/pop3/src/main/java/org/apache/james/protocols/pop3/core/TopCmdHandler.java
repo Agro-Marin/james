@@ -39,9 +39,6 @@ import org.apache.james.util.MDCBuilder;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles TOP command
- */
 public class TopCmdHandler extends AbstractPOP3CommandHandler implements CapaCapability {
     private static final Collection<String> COMMANDS = ImmutableList.of("TOP");
     private static final Set<String> CAPS = ImmutableSet.of("TOP");
@@ -73,13 +70,6 @@ public class TopCmdHandler extends AbstractPOP3CommandHandler implements CapaCap
         };
     }
 
-    /**
-     * Handler method called upon receipt of a TOP command. This command
-     * retrieves the top N lines of a specified message in the mailbox.
-     * 
-     * The expected command format is TOP [mail message number] [number of lines
-     * to return]
-     */
     @SuppressWarnings("unchecked")
     @Override
     public Response onCommand(POP3Session session, Request request) {
@@ -124,7 +114,7 @@ public class TopCmdHandler extends AbstractPOP3CommandHandler implements CapaCap
         private int limit = -1;
         private int lastChar;
         private final InputStream in;
-        private boolean isBody = false; // starting from header
+        private boolean isBody = false;
         private boolean isEmptyLine = false;
 
         /**
@@ -145,14 +135,11 @@ public class TopCmdHandler extends AbstractPOP3CommandHandler implements CapaCap
                 if (count <= limit) {
                     int a = in.read();
 
-                    // check for empty line
                     if (!isBody && isEmptyLine && lastChar == '\r' && a == '\n') {
-                        // reached body
                         isBody = true;
                     }
 
                     if (lastChar == '\r' && a == '\n') {
-                        // reset empty line flag
                         isEmptyLine = true;
 
                         if (isBody) {
@@ -191,12 +178,10 @@ public class TopCmdHandler extends AbstractPOP3CommandHandler implements CapaCap
 
         @Override
         public void mark(int readlimit) {
-            // not supported
         }
 
         @Override
         public void reset() throws IOException {
-            // do nothing as mark is not supported
         }
 
         @Override

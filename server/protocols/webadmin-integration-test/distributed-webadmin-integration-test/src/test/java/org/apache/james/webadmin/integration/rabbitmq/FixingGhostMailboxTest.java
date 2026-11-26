@@ -144,7 +144,6 @@ class FixingGhostMailboxTest {
 
     @BeforeEach
     void setup(GuiceJamesServer server) throws Throwable {
-        // Unique users per test: the tests share one server and each corrupts its own user's mailbox
         alice = "alice-" + UUID.randomUUID() + "@" + DOMAIN;
         bob = "bob-" + UUID.randomUUID() + "@" + DOMAIN;
         cedric = "cedric-" + UUID.randomUUID() + "@" + DOMAIN;
@@ -178,22 +177,18 @@ class FixingGhostMailboxTest {
     }
 
     private void simulateGhostMailboxBug(CqlSession session) throws MailboxException, IOException {
-        // State before ghost mailbox bug
-        // Alice INBOX is delegated to Bob and contains one message
         aliceInboxPath = MailboxPath.inbox(Username.of(alice));
         aliceGhostInboxId = mailboxProbe.createMailbox(MailboxConstants.USER_NAMESPACE, alice, MailboxConstants.INBOX);
         aclProbe.addRights(aliceInboxPath, bob, MailboxACL.FULL_RIGHTS);
         message1 = mailboxProbe.appendMessage(alice, aliceInboxPath, AppendCommand.from(generateMessageContent()));
         testExtension.await();
 
-        // Simulate ghost mailbox bug
         session.execute(deleteFrom(CassandraMailboxPathV3Table.TABLE_NAME)
             .where(column(CassandraMailboxPathV3Table.NAMESPACE).isEqualTo(literal(MailboxConstants.USER_NAMESPACE)),
                 column(CassandraMailboxPathV3Table.USER).isEqualTo(literal(alice)),
                 column(CassandraMailboxPathV3Table.MAILBOX_NAME).isEqualTo(literal(MailboxConstants.INBOX)))
             .build());
 
-        // trigger provisioning
         given()
             .auth().basic(aliceCredential.username().asString(), aliceCredential.password())
             .body("""
@@ -218,7 +213,6 @@ class FixingGhostMailboxTest {
         .then()
             .statusCode(200);
 
-        // Received a new message
         message2 = mailboxProbe.appendMessage(alice, aliceInboxPath, AppendCommand.from(generateMessageContent()));
         testExtension.await();
     }
@@ -273,13 +267,6 @@ class FixingGhostMailboxTest {
     }
 
 
-    /*
-     * 1 expectation failed.
-     * JSON path [0][1].messageIds doesn't match.
-     * Expected: a collection with size <2>
-     *   Actual: [95b42310-47b7-11eb-90b1-f5389ace5056]
-     * https://builds.apache.org/blue/organizations/jenkins/james%2FApacheJames/detail/PR-268/44/tests
-     */
     @Test
     @Tag(Unstable.TAG)
     void webadminCanMergeTwoMailboxes() {

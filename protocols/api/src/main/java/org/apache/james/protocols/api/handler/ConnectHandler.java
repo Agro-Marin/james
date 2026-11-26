@@ -24,12 +24,6 @@ package org.apache.james.protocols.api.handler;
 import org.apache.james.protocols.api.ProtocolSession;
 import org.apache.james.protocols.api.Response;
 
-/**
- * Custom connect handlers must implement this interface
- * The connect handlers will be server-wide common to all the Handlers ,
- * therefore the handlers must store all the state information
- * in the Session object
- */
 public interface ConnectHandler<SessionT extends ProtocolSession> extends ProtocolHandler {
     /**
      * Handle connection and disconnect if true is returned

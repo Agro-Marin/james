@@ -20,20 +20,10 @@ package org.apache.james.smtpserver.netty;
 
 import org.apache.james.protocols.lib.jmx.ServerMBean;
 
-/**
- * JMX MBean interface for the SMTPServer
- */
 public interface SMTPServerMBean extends org.apache.james.protocols.smtp.SMTPServerMBean, ServerMBean {
 
-    /**
-     * Return the maximum allowed size of the message
-     */
     long getMaximalMessageSize();
 
-    /**
-     * Set the maximum allowed size of messages. Set this to 0 to accept every
-     * message
-     */
     void setMaximalMessageSize(long maxSize);
 
     /**
@@ -44,10 +34,6 @@ public interface SMTPServerMBean extends org.apache.james.protocols.smtp.SMTPSer
      */
     boolean getAddressBracketsEnforcement();
 
-    /**
-     * Enable or disable brackets enforcement around addressed in the MAIL and
-     * RCPT command
-     */
     void setAddressBracketsEnforcement(boolean enforceAddressBrackets);
 
     /**
@@ -57,13 +43,7 @@ public interface SMTPServerMBean extends org.apache.james.protocols.smtp.SMTPSer
      */
     boolean getHeloEhloEnforcement();
 
-    /**
-     * Enable or disable the need of the HELO/EHLO
-     */
     void setHeloEhloEnforcement(boolean enforceHeloEHlo);
 
-    /**
-     * Return the hello name
-     */
     String getHeloName();
 }

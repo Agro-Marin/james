@@ -44,9 +44,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * Processes a <code>LOGIN</code> command.
- */
 public class LoginProcessor extends AbstractAuthProcessor<LoginRequest> implements CapabilityImplementingProcessor {
     private static final List<Capability> LOGINDISABLED_CAPS = ImmutableList.of(Capability.of("LOGINDISABLED"));
     private static final Logger LOGGER = LoggerFactory.getLogger(LoginProcessor.class);
@@ -62,14 +59,10 @@ public class LoginProcessor extends AbstractAuthProcessor<LoginRequest> implemen
         this.plainSaslMechanism = Optional.empty();
     }
 
-    /**
-     * Start password authentication if enabled.
-     */
     @Override
     protected void processRequest(LoginRequest request, ImapSession session, Responder responder) {
         Optional<PlainSaslMechanism> plainSaslMechanism = availablePlainSaslMechanism(session);
 
-        // check if the login is allowed with LOGIN command. See IMAP-304
         if (plainSaslMechanism.isEmpty()) {
             LOGGER.warn("Login rejected because PLAIN SASL mechanism is disabled");
             no(request, responder, HumanReadableText.DISABLED_LOGIN);
@@ -82,8 +75,6 @@ public class LoginProcessor extends AbstractAuthProcessor<LoginRequest> implemen
 
     @Override
     public List<Capability> getImplementedCapabilities(ImapSession session) {
-        // Announce LOGINDISABLED if plain auth / login is deactivated and the session is not using
-        // TLS. See IMAP-304
         if (availablePlainSaslMechanism(session).isEmpty()) {
             return LOGINDISABLED_CAPS;
         }

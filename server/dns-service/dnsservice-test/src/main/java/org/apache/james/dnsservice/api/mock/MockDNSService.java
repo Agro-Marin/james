@@ -24,9 +24,6 @@ import java.util.Collection;
 
 import org.apache.james.dnsservice.api.DNSService;
 
-/**
- * Abstract class to simplify the mocks
- */
 public class MockDNSService implements DNSService {
 
     @Override

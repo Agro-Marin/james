@@ -169,8 +169,6 @@ public abstract class AbstractStateCompositeProcessor implements MailProcessor, 
         for (HierarchicalConfiguration<ImmutableNode> processorConf : processorConfs) {
             String processorName = processorConf.getString("[@state]");
 
-            // if the "child" processor has no jmx config we just use the one of
-            // the composite
             if (!processorConf.containsKey("[@enableJmx]")) {
                 processorConf.addProperty("[@enableJmx]", enableJmx);
             }
@@ -182,7 +180,6 @@ public abstract class AbstractStateCompositeProcessor implements MailProcessor, 
             addListener(jmxListener);
         }
 
-        // check if all needed processors are configured
         checkProcessors();
     }
 

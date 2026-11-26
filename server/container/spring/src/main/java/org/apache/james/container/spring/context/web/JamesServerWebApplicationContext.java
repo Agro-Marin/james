@@ -34,9 +34,6 @@ import org.springframework.web.context.support.XmlWebApplicationContext;
  */
 public class JamesServerWebApplicationContext extends XmlWebApplicationContext implements JamesResourceLoader {
 
-    /**
-     * The resourceloader to use
-     */
     private final JamesResourceLoader resourceLoader = new DefaultJamesResourceLoader(new JamesDirectoriesProvider() {
         
         @Override
@@ -48,27 +45,20 @@ public class JamesServerWebApplicationContext extends XmlWebApplicationContext i
             }
         }
 
-        /**
-         */
         @Override
         public String getConfDirectory() {
             return Objects.requireNonNullElseGet(confDirectory, () -> getRootDirectory() + "/WEB-INF/conf/");
         }
 
-        /**
-         */
         @Override
         public String getRootDirectory() {
             if (rootDirectory == null) {
-                // the root dir is the same as the servlets path
                 return JamesServerWebApplicationContext.this.getServletContext().getRealPath("/");
             } else {
                 return rootDirectory;
             }
         }
 
-        /**
-         */
         @Override
         public String getVarDirectory() {
             return Objects.requireNonNullElseGet(varDirectory, () -> getRootDirectory() + "/var/");
@@ -87,7 +77,6 @@ public class JamesServerWebApplicationContext extends XmlWebApplicationContext i
 
     @Override
     public Resource getResource(String fileURL) {
-        // delegate the loading to the resourceloader
         Resource r = resourceLoader.getResource(fileURL);
         if (r == null) {
             r = super.getResource(fileURL);

@@ -30,9 +30,6 @@ import org.apache.commons.configuration2.tree.ImmutableNode;
 import org.apache.james.domainlist.api.DomainList;
 import org.apache.james.user.lib.UsersRepositoryImpl;
 
-/**
- * JPA based UserRepository
- */
 public class JPAUsersRepository extends UsersRepositoryImpl<JPAUsersDAO> {
     @Inject
     public JPAUsersRepository(DomainList domainList) {

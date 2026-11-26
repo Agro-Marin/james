@@ -309,7 +309,6 @@ class ValidRcptHandlerTest {
     void doRcptMappingExistsShouldDeclineWhenHasMappingLoop() throws Exception {
         memoryRecipientRewriteTable.addAddressMapping(MappingSource.fromUser(USER1, Domain.LOCALHOST), USER2 + "@domain.tld");
         memoryRecipientRewriteTable.addAddressMapping(MappingSource.fromUser(USER2, DOMAIN_1), USER1 + "@domain.tld");
-        // The loop needs to be created by a domain mapping
         memoryRecipientRewriteTable.addDomainMapping(MappingSource.fromDomain(DOMAIN_1), Domain.LOCALHOST);
 
         SMTPSession session = setupMockedSMTPSession(!RELAYING_ALLOWED);
@@ -323,7 +322,6 @@ class ValidRcptHandlerTest {
     void doRcptAnyTargetValidShouldDenyWhenHasMappingLoop() throws Exception {
         memoryRecipientRewriteTable.addAddressMapping(MappingSource.fromUser(USER1, Domain.LOCALHOST), USER2 + "@domain.tld");
         memoryRecipientRewriteTable.addAddressMapping(MappingSource.fromUser(USER2, DOMAIN_1), USER1 + "@domain.tld");
-        // The loop needs to be created by a domain mapping
         memoryRecipientRewriteTable.addDomainMapping(MappingSource.fromDomain(DOMAIN_1), Domain.LOCALHOST);
 
         SMTPSession session = setupMockedSMTPSession(!RELAYING_ALLOWED);
@@ -338,7 +336,6 @@ class ValidRcptHandlerTest {
     void doRcptAllTargetsValidShouldDenyWhenHasMappingLoop() throws Exception {
         memoryRecipientRewriteTable.addAddressMapping(MappingSource.fromUser(USER1, Domain.LOCALHOST), USER2 + "@domain.tld");
         memoryRecipientRewriteTable.addAddressMapping(MappingSource.fromUser(USER2, DOMAIN_1), USER1 + "@domain.tld");
-        // The loop needs to be created by a domain mapping
         memoryRecipientRewriteTable.addDomainMapping(MappingSource.fromDomain(DOMAIN_1), Domain.LOCALHOST);
 
         SMTPSession session = setupMockedSMTPSession(!RELAYING_ALLOWED);

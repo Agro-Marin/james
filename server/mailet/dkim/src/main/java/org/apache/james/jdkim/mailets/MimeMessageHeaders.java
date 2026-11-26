@@ -34,9 +34,6 @@ import com.google.common.collect.ImmutableListMultimap;
 import com.google.common.collect.Iterators;
 import com.google.common.collect.Streams;
 
-/**
- * An adapter to let DKIMSigner read headers from MimeMessage
- */
 final class MimeMessageHeaders implements Headers {
 
     private final ImmutableListMultimap<String, String> headers;

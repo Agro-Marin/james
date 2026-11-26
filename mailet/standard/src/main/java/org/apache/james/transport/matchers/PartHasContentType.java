@@ -31,16 +31,6 @@ import org.apache.mailet.base.GenericMatcher;
 
 import com.google.common.annotations.VisibleForTesting;
 
-/**
- * <P>Checks if at least one attachment has a content type header which matches any
- * element of a comma-separated or space-separated list of content type masks.</P>
- *
- * <P>Syntax: <CODE>match="PartHasContentType=[-d]<I>masks</I>"</CODE></P>
- *
- * <P>The match is case insensitive.</P>
- * <P>Multiple content types name masks can be specified, e.g.: 'application/json,image/png'.</P>
- * <P>If '<CODE>-d</CODE>' is coded, some debug info will be logged.</P>
- */
 public class PartHasContentType extends GenericMatcher {
     @VisibleForTesting
     MimeWalk.Configuration configuration = MimeWalk.Configuration.DEFAULT;
@@ -59,7 +49,7 @@ public class PartHasContentType extends GenericMatcher {
     private boolean partMatch(Part part) throws MessagingException {
         for (MimeWalk.Mask mask : configuration.masks()) {
             if (part.getContentType().startsWith(mask.getMatchString())) {
-                return true; // matching file found
+                return true;
             }
         }
         return false;

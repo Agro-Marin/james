@@ -352,8 +352,6 @@ public class ReIndexerPerformer {
     }
 
     private Mono<Either<Failure, Result>> correct(ReIndexingEntry entry) {
-        // Leverage the fact that index does an upsert, removing pre-existing documents
-        // We do not need to delete the existing document before indexing it
         return index(entry);
     }
 

@@ -23,10 +23,6 @@ import org.apache.james.core.MailAddress;
 import org.apache.james.core.MaybeSender;
 import org.apache.james.protocols.smtp.SMTPSession;
 
-/**
- * Implement this interfaces to hook in the MAIL Command
- * 
- */
 public interface MailHook extends Hook {
 
     /**

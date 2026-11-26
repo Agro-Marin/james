@@ -35,7 +35,7 @@ public class DefaultUserTest {
     public void setUp() {
         user = new DefaultUser(
                 Username.of("joe"),
-                "5en6G6MezRroT3XKqkdPOmY/", // SHA-1 legacy hash of "secret"
+                "5en6G6MezRroT3XKqkdPOmY/",
                 Algorithm.of("SHA-1", LEGACY),
                 Algorithm.of("SHA-256", PLAIN));
     }

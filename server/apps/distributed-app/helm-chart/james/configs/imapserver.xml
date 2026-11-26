@@ -19,9 +19,6 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-<!--
-http://james.apache.org/server/config-imap4.html
--->
 <imapservers>
 	<imapserver enabled="${env:JAMES_IMAP_SMTP_ENABLED}">
 		<jmxName>imapserver-ssl</jmxName>

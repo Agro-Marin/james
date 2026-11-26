@@ -132,7 +132,6 @@ public class SieveExecutor {
                 mailetContext, actionDispatcher, sievePoster, userSieveInformation.getScriptActivationDate(),
                 userSieveInformation.getScriptInterpretationDate(), recipient);
             if (LOGGER.isDebugEnabled()) {
-                // This logging operation is potentially costly
                 LOGGER.debug("Evaluating {} against \"{}\"", aMailAdapter.toString(), recipient.asPrettyString());
             }
             factory.evaluate(aMailAdapter, factory.parse(userSieveInformation.getScriptContent()));

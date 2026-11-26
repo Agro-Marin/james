@@ -268,7 +268,6 @@ class CassandraMailboxMapperTest {
         class ReadRepairs {
             @BeforeEach
             void setVersion() {
-                // Read repairs should not be performed with an outdated data representation
                 versionDAO.truncateVersion()
                     .then(versionDAO.updateVersion(new SchemaVersion(8)))
                     .block();
@@ -342,9 +341,6 @@ class CassandraMailboxMapperTest {
                         .onErrorResume(e -> Mono.empty())
                         .block());
 
-                // The path table is the source of truth: the missing mailbox projection is re-created
-                // from the registered path entry, rather than dropping that registration, so that
-                // messages held by this mailbox (keyed by id) do not become unreachable.
                 SoftAssertions.assertSoftly(Throwing.consumer(softly -> {
                     softly(softly)
                         .assertThat(testee.findMailboxById(MAILBOX_ID).block())
@@ -469,10 +465,6 @@ class CassandraMailboxMapperTest {
 
             doQuietly(() -> testee.rename(inboxRenamed).block());
 
-            // rename writes additively first (new path reference + projection) and removes the old
-            // path reference last. When that removal fails, the projection already reflects the
-            // rename, so the mailbox is consistent under its new identity; the old INBOX path
-            // reference merely lingers (the delete is retried to absorb transient failures).
             SoftAssertions.assertSoftly(Throwing.consumer(softly -> {
                 softly(softly)
                     .assertThat(testee.findMailboxById(inboxId).block())
@@ -501,10 +493,6 @@ class CassandraMailboxMapperTest {
 
             doQuietly(() -> testee.rename(inboxRenamed).block());
 
-            // Counterpart of the previous test: even though the old path cleanup failed, the rename
-            // is fully observable under its new identity (by id and by renamed path). With the legacy
-            // ordering - projection written last, after the delete - the projection would still read
-            // INBOX here, contradicting the already committed renamed path reference.
             SoftAssertions.assertSoftly(Throwing.consumer(softly -> {
                 softly(softly)
                     .assertThat(testee.findMailboxById(inboxId).block())
@@ -626,13 +614,6 @@ class CassandraMailboxMapperTest {
         }
 
         @Test
-        /*
-        https://builds.apache.org/blue/organizations/jenkins/james%2FApacheJames/detail/PR-268/38/tests
-        Expected size:<1> but was:<2> in:
-        <[Mailbox{id=44ec7c50-405c-11eb-bd9e-f9735674a69e, namespace=#private, user=Username{localPart=user, domainPart=Optional.empty}, name=INBOX},
-            Mailbox{id=4282f660-405c-11eb-bd9e-f9735674a69e, namespace=#private, user=Username{localPart=user, domainPart=Optional.empty}, name=name}]>
-        at CassandraMailboxMapperTest$ConsistencyTest.lambda$createAfterPreviousDeleteOnFailedCreateShouldCreateAMailbox$34(CassandraMailboxMapperTest$ConsistencyTest.java:628)
-         */
         @Tag(Unstable.TAG)
         void createAfterPreviousDeleteOnFailedCreateShouldCreateAMailbox(CassandraCluster cassandra) {
             cassandra.getConf()
@@ -774,7 +755,6 @@ class CassandraMailboxMapperTest {
             try {
                 runnable.run();
             } catch (Throwable th) {
-                // ignore
             }
         }
 

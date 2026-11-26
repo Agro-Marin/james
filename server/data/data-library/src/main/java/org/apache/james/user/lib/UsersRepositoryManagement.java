@@ -35,9 +35,6 @@ import org.apache.james.user.api.model.User;
 
 public class UsersRepositoryManagement extends StandardMBean implements UsersRepositoryManagementMBean {
 
-    /**
-     * The administered UsersRepository
-     */
     private UsersRepository usersRepository;
 
     @Inject

@@ -30,16 +30,6 @@ import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
 import org.apache.james.util.Port;
 
-/**
- * <p>Runs MPT application.</p>
- * <p>Return values:</p>
- * <table>
- * <tr><td>0</td><td>Success</td></tr>
- * <tr><td>-1</td><td>Illegal Arguments</td></tr>
- * <tr><td>1</td><td>Script not found</td></tr>
- * <tr><td>1</td><td>Port not a number</td></tr>
- * </table>
- */
 public class Main {
 
     
@@ -99,7 +89,6 @@ public class Main {
     }
 
     private static void addRunScriptOptions(Options options) {
-        // -f <file> runs this script
         options.addOption(Option.builder(FILE_OPTION)
                     .argName("file")
                     .hasArg()
@@ -108,7 +97,6 @@ public class Main {
                     .required()
                     .build());
         
-        // -p <port> runs against this port
         options.addOption(Option.builder(PORT_OPTION)
                     .argName("port")
                     .hasArg()
@@ -117,7 +105,6 @@ public class Main {
                     .required()
                     .build());
         
-        // -h <host> runs against this host
         options.addOption(Option.builder(HOST_OPTION)
                     .argName("host")
                     .hasArg()
@@ -125,7 +112,6 @@ public class Main {
                     .longOpt("host")
                     .required(false)
                     .build());
-        // -s <shabang> sets shabang
         options.addOption(Option.builder(SHABANG_OPTION)
                     .argName("shabang")
                     .hasArg()
@@ -133,7 +119,6 @@ public class Main {
                     .longOpt("shabang")
                     .required(false)
                     .build());
-        // -v sets logging to verbose
         options.addOption(Option.builder(VERBOSE_OPTION)
                     .desc("prints lots of logging")
                     .longOpt("verbose")

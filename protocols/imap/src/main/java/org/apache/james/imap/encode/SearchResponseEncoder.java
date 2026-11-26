@@ -27,9 +27,6 @@ import org.apache.james.mailbox.ModSeq;
 import it.unimi.dsi.fastutil.longs.LongConsumer;
 import it.unimi.dsi.fastutil.longs.LongList;
 
-/**
- * Encoders IMAP4rev1 <code>SEARCH</code> responses.
- */
 public class SearchResponseEncoder implements ImapResponseEncoder<SearchResponse> {
     @Override
     public Class<SearchResponse> acceptableMessages() {
@@ -53,7 +50,6 @@ public class SearchResponseEncoder implements ImapResponseEncoder<SearchResponse
             ids.forEach(longConsumer);
         }
         
-        // add MODSEQ
         if (highestModSeq != null) {
             composer.openParen();
             composer.message("MODSEQ");

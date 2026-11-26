@@ -25,9 +25,6 @@ import org.apache.commons.configuration2.tree.ImmutableNode;
 import org.apache.james.protocols.api.sasl.SaslMechanism;
 import org.apache.james.protocols.api.sasl.SaslMechanismFactory;
 
-/**
- * SMTP AUTH LOGIN framing backed by a configured PLAIN mechanism factory.
- */
 public class LoginSaslMechanismFactory implements SaslMechanismFactory {
     private final SaslMechanismFactory plainSaslMechanismFactory;
 

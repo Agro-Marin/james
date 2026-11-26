@@ -28,16 +28,7 @@ import org.apache.james.protocols.api.Request;
 import org.apache.james.protocols.api.Response;
 
 
-/**
- * Custom command handlers must implement this interface
- * The command handlers will be Server wide common to all the handlers,
- * therefore the command handlers must store all the state information
- * in the Session object
- */
 public interface CommandHandler<SessionT extends ProtocolSession> extends ProtocolHandler {
-    /**
-     * Handle the command
-    **/
     Response onCommand(SessionT session, Request request);
     
     /**

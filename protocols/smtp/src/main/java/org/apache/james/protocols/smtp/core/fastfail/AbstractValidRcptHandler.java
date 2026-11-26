@@ -39,9 +39,6 @@ import org.slf4j.LoggerFactory;
 import com.github.fge.lambdas.Throwing;
 import com.google.common.collect.ImmutableMap;
 
-/**
- * Handler which want to do a recipient check should extend this
- */
 public abstract class AbstractValidRcptHandler implements RcptHook {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractValidRcptHandler.class);
 
@@ -99,13 +96,7 @@ public abstract class AbstractValidRcptHandler implements RcptHook {
             + " " + session.getConfiguration().errorMessages().unknownUserMessage(rcpt);
     }
 
-    /**
-     * Return true if email for the given recipient should get accepted
-     */
     protected abstract boolean isValidRecipient(SMTPSession session, MailAddress recipient) throws Exception;
     
-    /**
-     * Return true if the domain is local
-     */
     protected abstract boolean isLocalDomain(SMTPSession session, Domain domain) throws Exception;
 }

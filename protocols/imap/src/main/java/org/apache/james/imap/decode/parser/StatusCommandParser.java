@@ -34,9 +34,6 @@ import org.apache.james.imap.decode.ImapRequestLineReader;
 import org.apache.james.imap.decode.base.AbstractImapCommandParser;
 import org.apache.james.imap.message.request.StatusRequest;
 
-/**
- * Parse STATUS commands
- */
 public class StatusCommandParser extends AbstractImapCommandParser {
 
     @Inject
@@ -72,8 +69,6 @@ public class StatusCommandParser extends AbstractImapCommandParser {
     }
 
     private static StatusDataItems.StatusItem parseStatus(ImapRequestLineReader request) throws DecodingException {
-        // All the matching must be done in a case-insensitive fashion.
-        // See rfc3501 9. Formal Syntax and IMAP-282
         char c = request.nextWordChar();
         if (c == 'a' || c == 'A') {
             return readAppendLimit(request);

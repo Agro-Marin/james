@@ -39,22 +39,6 @@ import org.apache.mailet.base.GenericMailet;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 
-/**
- * This mailet converts Content-Type of MimeMessage from text/calendar to mulitpart/mixed
- *
- * The BodyPart should be retrieved from content of text/calendar with all the same "Content-*" headers from original message
- * and those "Content-" header are removed from original message
- *
- * <br />
- * It does not takes any parameter
- *
- * Sample configuration:
- * <p/>
- * <pre><code>
- * &lt;mailet match="All" class="TextCalendarBodyToAttachment"/&gt;
- * </code></pre>
- *
- */
 public class TextCalendarBodyToAttachment extends GenericMailet {
     private static final String TEXT_CALENDAR_TYPE = "text/calendar";
     private static final String CONTENT_HEADER_PREFIX = "Content-";

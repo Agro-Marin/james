@@ -68,7 +68,6 @@ public class DefaultJamesResourceLoader extends DefaultResourceLoader implements
             } else if (fileURL.startsWith(FileSystem.FILE_PROTOCOL_ABSOLUTE)) {
                 file = new File(jamesDirectoriesProvider.getAbsoluteDirectory() + fileURL.substring(FileSystem.FILE_PROTOCOL_ABSOLUTE.length()));
             } else {
-                // move to the root folder of the spring deployment
                 file = new File(jamesDirectoriesProvider.getRootDirectory() + "/" + fileURL.substring(FileSystem.FILE_PROTOCOL.length()));
             }
             r = new FileSystemResource(file);

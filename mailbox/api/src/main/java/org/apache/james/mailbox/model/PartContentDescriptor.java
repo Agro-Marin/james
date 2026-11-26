@@ -23,11 +23,6 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Objects;
 
-/**
- * Describes the contents to be fetched for a mail part. All
- * implementations MUST implement equals. Two implementations are equal
- * if and only if their paths are equal.
- */
 public class PartContentDescriptor extends Profiles<PartContentDescriptor> {
     private final MimePath path;
 

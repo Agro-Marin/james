@@ -57,9 +57,6 @@ import com.github.fge.lambdas.Throwing;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Iterators;
 
-/**
- * Implementation of a MailRepository on a FileSystem.
- */
 public class FileMailRepository implements MailRepository, Configurable, Initializable {
     private static final Logger LOGGER = LoggerFactory.getLogger(FileMailRepository.class);
 
@@ -69,10 +66,6 @@ public class FileMailRepository implements MailRepository, Configurable, Initial
     private boolean fifo;
     private FileSystem fileSystem;
 
-    /**
-     * A lock used to control access to repository elements, locking access
-     * based on the key
-     */
     private final Lock accessControlLock = new Lock();
 
     /**
@@ -129,7 +122,6 @@ public class FileMailRepository implements MailRepository, Configurable, Initial
             streamRepository.configure(reposConfiguration);
             streamRepository.init();
 
-            // Finds non-matching pairs and deletes the extra files
 
             HashSet<String> streamKeys = streamRepository.list().collect(Collectors.toCollection(HashSet::new));
             HashSet<String> objectKeys = objectRepository.list().collect(Collectors.toCollection(HashSet::new));
@@ -165,7 +157,6 @@ public class FileMailRepository implements MailRepository, Configurable, Initial
             synchronized (this) {
                 wasLocked = accessControlLock.isLocked(key);
                 if (!wasLocked) {
-                    // If it wasn't locked, we want a lock during the store
                     lock(key);
                 }
             }
@@ -191,7 +182,6 @@ public class FileMailRepository implements MailRepository, Configurable, Initial
             throw new MessagingException("Exception caught while storing mail " + key, e);
         } finally {
             if (!wasLocked) {
-                // If it wasn't locked, we need to unlock now
                 unlock(key);
                 synchronized (this) {
                     notifyAll();
@@ -214,11 +204,6 @@ public class FileMailRepository implements MailRepository, Configurable, Initial
             String destinationBuffer = destination + "/" + mc.getName();
             if (destinationBuffer.equals(wrapper.getSourceId())) {
                 if (!wrapper.isModified()) {
-                    // We're trying to save to the same place, and it's not
-                    // modified... we shouldn't save.
-                    // More importantly, if we try to save, we will create a
-                    // 0-byte file since we're
-                    // retrying to retrieve from a file we'll be overwriting.
                     saveStream = false;
                 }
             }
@@ -226,15 +211,12 @@ public class FileMailRepository implements MailRepository, Configurable, Initial
         if (saveStream) {
             saveStream(mc, message, key);
         }
-        // Always save the header information
         objectRepository.put(key, mc);
     }
 
     private void saveStream(Mail mc, MimeMessage message, String key) throws MessagingException, IOException {
         try (OutputStream out = streamRepository.put(key)) {
             if (message instanceof MimeMessageWrapper mimeMessageWrapper) {
-                // we need to force the loading of the message from the
-                // stream as we want to override the old message
                 mimeMessageWrapper.loadMessage();
                 mimeMessageWrapper.writeTo(out, out, null, true);
             } else {
@@ -318,13 +300,10 @@ public class FileMailRepository implements MailRepository, Configurable, Initial
     }
 
     private Stream<MailKey> listStream() {
-        // Fix ConcurrentModificationException by cloning
-        // the keyset before getting an iterator
         ArrayList<String> clone = objectRepository.list().collect(Collectors.toCollection(ArrayList::new));
         if (fifo) {
-            Collections.sort(clone); // Keys is a HashSet; impose FIFO for apps
+            Collections.sort(clone);
         }
-        // that need it
         return objectRepository.list()
             .map(MailKey::new);
     }

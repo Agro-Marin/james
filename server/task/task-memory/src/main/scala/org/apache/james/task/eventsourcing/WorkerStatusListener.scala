@@ -56,12 +56,6 @@ case class WorkerStatusListener(eventSourcingSystem: EventSourcingSystem) extend
       .flatMap(additionalInformation => SMono(eventSourcingSystem.dispatch(Cancel(taskId, additionalInformation))))
       .`then`()
 
-  /**
-   * A task needs to be able to reach a terminal state even when its progress reporting is broken: some tasks
-   * compute their additional information by querying the very data they are working on, which can well be the
-   * failure being recorded. Letting such an error propagate would skip the dispatch altogether, leaving the
-   * task in progress forever - neither completable, nor failable, nor cancellable.
-   */
   private def additionalInformation(taskId: TaskId, additionalInformationPublisher: Publisher[Optional[TaskExecutionDetails.AdditionalInformation]]): SMono[Option[TaskExecutionDetails.AdditionalInformation]] =
     SMono.fromPublisher(additionalInformationPublisher)
       .map(_.toScala)

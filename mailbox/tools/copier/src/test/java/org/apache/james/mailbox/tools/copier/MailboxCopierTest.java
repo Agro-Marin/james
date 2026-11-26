@@ -44,27 +44,12 @@ import org.junit.jupiter.api.Test;
  *
  */
 class MailboxCopierTest {
-    /**
-     * The instance for the test mailboxCopier.
-     */
     MailboxCopierImpl mailboxCopier;
 
-    /**
-     * The instance for the source Mailbox Manager.
-     */
     MailboxManager srcMemMailboxManager;
 
-    /**
-     * The instance for the destination Mailbox Manager.
-     */
     MailboxManager dstMemMailboxManager;
 
-    /**
-     * Setup the mailboxCopier and the source and destination
-     * Mailbox Manager.
-     *
-     * We use a InMemoryMailboxManager implementation.
-     */
     @BeforeEach
     void setup() {
         mailboxCopier = new MailboxCopierImpl();
@@ -94,7 +79,6 @@ class MailboxCopierTest {
         mailboxCopier.copyMailboxes(srcMemMailboxManager, dstMemMailboxManager);
         assertMailboxManagerSize(dstMemMailboxManager, 1);
 
-        // We copy a second time to assert existing mailboxes does not give issue.
         mailboxCopier.copyMailboxes(srcMemMailboxManager, dstMemMailboxManager);
         assertMailboxManagerSize(dstMemMailboxManager, 2);
 

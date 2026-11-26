@@ -89,8 +89,6 @@ class PopulateEmailQueryViewListenerTest {
 
     @BeforeEach
     void setup() throws Exception {
-        // Default RetryBackoffConfiguration leads each events to be re-executed for 30s which is too long
-        // Reducing the wait time for the event bus allow a faster test suite execution without harming test correctness
         InMemoryIntegrationResources resources = InMemoryIntegrationResources.builder()
             .preProvisionnedFakeAuthenticator()
             .fakeAuthorizator()
@@ -162,14 +160,12 @@ class PopulateEmailQueryViewListenerTest {
         MailboxPath outboxPath = MailboxPath.forUser(BOB, "Outbox");
         MailboxId outboxId = mailboxManager.createMailbox(outboxPath, mailboxSession).orElseThrow();
 
-        // given: save a message in Inbox
         ComposedMessageId composedId = inboxMessageManager.appendMessage(
             MessageManager.AppendCommand.builder()
                 .withInternalDate(Date.from(ZonedDateTime.parse("2014-10-30T15:12:00Z").toInstant()))
                 .build(emptyMessage(Date.from(ZonedDateTime.parse("2014-10-30T14:12:00Z").toInstant()))),
             mailboxSession).getId();
 
-        // mock an outDated message by assigning above message in OutBox
         MessageMetaData outdatedMessageMetaData = new MessageMetaData(MessageUid.of(1),
             ModSeq.of(35), new Flags(), 12,
             new Date(),
@@ -177,7 +173,6 @@ class PopulateEmailQueryViewListenerTest {
             composedId.getMessageId(),
             ThreadId.fromBaseMessageId(composedId.getMessageId()));
 
-        // the latest mailboxId should be `composedId.getMailboxId()`, not `outboxId`
         MailboxEvents.Added addedOutDatedEvent = new MailboxEvents.Added(MailboxSession.SessionId.of(42),
             BOB,
             outboxPath,

@@ -86,7 +86,6 @@ public interface DelayedManageableMailQueueContract extends DelayedMailQueueCont
                 .build(),
             5L,
             TimeUnit.SECONDS);
-        // The queue being FIFO a second email can serve as a wait condition
         enQueue(defaultMail()
                 .name("def")
                 .build(),
@@ -140,11 +139,9 @@ public interface DelayedManageableMailQueueContract extends DelayedMailQueueCont
 
         getManageableMailQueue().remove(ManageableMailQueue.Type.Name, "abc");
 
-        // The newer email
         enQueue(defaultMail()
                 .name("def")
                 .build());
-        // The queue being FIFO a third email can serve as a wait condition
         enQueue(defaultMail()
                 .name("ghi")
                 .build(),

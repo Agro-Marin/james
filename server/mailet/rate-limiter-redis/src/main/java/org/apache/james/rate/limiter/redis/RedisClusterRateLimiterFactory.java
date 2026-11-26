@@ -68,7 +68,6 @@ public class RedisClusterRateLimiterFactory extends AbstractRequestRateLimiterFa
     }
 
     private StatefulRedisClusterConnection<String, String> getConnection() {
-        // going to ignore race conditions at the cost of having multiple connections
         if (connection == null) {
             connection = client.connect();
             connection.setReadFrom(readFrom);

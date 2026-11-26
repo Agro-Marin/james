@@ -197,8 +197,6 @@ class RabbitMQEventDeadLettersIntegrationTest {
         }
     }
 
-    //This value is duplicated from default configuration to ensure we keep the same behavior over time
-    //unless we really want to change that default value
     private static final int MAX_RETRIES = 2;
 
     private static RabbitMQExtension RABBIT_MQ_EXTENSION = new RabbitMQExtension();
@@ -677,7 +675,6 @@ class RabbitMQEventDeadLettersIntegrationTest {
         try {
             generateInitialEvent();
         } catch (Exception e) {
-            // ignore
         }
         dockerRabbitMQ.unpause();
 

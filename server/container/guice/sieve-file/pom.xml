@@ -39,7 +39,6 @@
             <artifactId>james-server-data-file</artifactId>
         </dependency>
         <dependency>
-            <!-- Added because of https://issues.apache.org/jira/browse/SUREFIRE-1266 -->
             <groupId>${james.groupId}</groupId>
             <artifactId>james-server-testing</artifactId>
             <scope>test</scope>

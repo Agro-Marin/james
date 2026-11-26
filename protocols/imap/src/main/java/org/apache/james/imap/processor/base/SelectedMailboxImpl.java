@@ -116,8 +116,6 @@ public class SelectedMailboxImpl implements SelectedMailbox, EventListener.React
         public ApplicableFlags updateWithNewFlags(Flags newFlags) {
             Flags updatedFlags = flags();
             updatedFlags.add(newFlags);
-            // \RECENT is not a applicable flag in imap so remove it
-            // from the list
             updatedFlags.remove(Flag.RECENT);
             return new ApplicableFlags(updatedFlags, announced);
         }
@@ -152,7 +150,6 @@ public class SelectedMailboxImpl implements SelectedMailbox, EventListener.React
     }
 
     public Mono<Void> finishInit() throws MailboxException {
-        // Ignore events from our session
         setSilentFlagChanges(true);
 
         return Mono.from(eventBus.register(this, new MailboxIdRegistrationKey(mailboxId)))
@@ -269,7 +266,6 @@ public class SelectedMailboxImpl implements SelectedMailbox, EventListener.React
         return knownRecentUids().size();
     }
 
-    // An APPEND or a \Recent flag update can name a UID before its EXISTS response, or after its EXPUNGE one.
     private List<MessageUid> knownRecentUids() {
         return recentUids.stream()
             .filter(uid -> uidMsnConverter.getMsn(uid).foldSilent(() -> false, msn -> true))
@@ -317,8 +313,6 @@ public class SelectedMailboxImpl implements SelectedMailbox, EventListener.React
         return true;
     }
 
-    // RFC 3501 2.3.2: \Recent belongs to the first session notified of a message. The store's flag marks a message no
-    // session has claimed; a session announcing new messages clears it, and those its own reset cleared are its recent.
     @Override
     public Mono<Void> claimRecent() {
         if (readOnly.get()) {
@@ -355,7 +349,6 @@ public class SelectedMailboxImpl implements SelectedMailbox, EventListener.React
         } else {
             result = false;
         }
-        // See if we need to check the user flags
         if (!result) {
             final Iterator<String> userIt = updated.userFlagIterator();
             result = userIt.hasNext();
@@ -391,14 +384,8 @@ public class SelectedMailboxImpl implements SelectedMailbox, EventListener.React
         return isDeletedByOtherSession.get();
     }
 
-    /**
-     * Remove and return the uids which have updated flags since the last call
-     */
     @Override
     public synchronized Collection<MessageUid> takeFlagUpdateUids() {
-        // copy the TreeSet to fix possible
-        // java.util.ConcurrentModificationException
-        // See IMAP-278
         Collection<MessageUid> uids = ImmutableSortedSet.copyOf(flagUpdateUids);
         flagUpdateUids.clear();
         return uids;
@@ -406,9 +393,6 @@ public class SelectedMailboxImpl implements SelectedMailbox, EventListener.React
 
     @Override
     public synchronized Collection<MessageUid> expungedUids() {
-        // copy the TreeSet to fix possible
-        // java.util.ConcurrentModificationException
-        // See IMAP-278
         return ImmutableSortedSet.copyOf(expungedUids);
     }
 
@@ -464,7 +448,6 @@ public class SelectedMailboxImpl implements SelectedMailbox, EventListener.React
     }
 
     private void mailboxEvent(MailboxEvent mailboxEvent) {
-        // Check if the event was for the mailbox we are observing
         if (mailboxEvent.getMailboxId().equals(getMailboxId())) {
             Match(mailboxEvent).of(
                 Case($(instanceOf(Added.class)),
@@ -492,7 +475,6 @@ public class SelectedMailboxImpl implements SelectedMailbox, EventListener.React
     }
 
     private Void handleMailboxExpunge(MessageEvent messageEvent) {
-        // A UID the client has no EXISTS for yet leaves without an EXPUNGE, whose sequence number it could not know
         messageEvent.getUids().stream()
             .filter(uid -> !addedUids.remove(uid))
             .forEach(expungedUids::add);

@@ -74,8 +74,6 @@ public class ExpungeProcessor extends AbstractMailboxProcessor<ExpungeRequest> i
 
         return getSelectedMailboxReactive(session)
             .flatMap(Throwing.function(mailbox -> {
-                // https://datatracker.ietf.org/doc/html/rfc3501#section-6.3.2
-                //      No changes to the permanent state of the mailbox, including per-user state, are permitted.
                 if (session.getSelected().isReadOnly()
                     || !getMailboxManager().hasRight(mailbox.getMailboxEntity(), MailboxACL.Right.PerformExpunge, mailboxSession)) {
                     no(request, responder, HumanReadableText.MAILBOX_IS_READ_ONLY);
@@ -101,8 +99,6 @@ public class ExpungeProcessor extends AbstractMailboxProcessor<ExpungeRequest> i
         if (ranges == null) {
             return expunge(mailbox, MessageRange.all(), session, mailboxSession);
         } else {
-            // Handle UID EXPUNGE which is part of UIDPLUS
-            // See http://tools.ietf.org/html/rfc4315
             return Flux.fromIterable(ImmutableList.copyOf(ranges))
                 .map(Throwing.<IdRange, MessageRange>function(range -> messageRange(session.getSelected(), range, true)
                     .orElseThrow(() -> new MessageRangeException(range.getFormattedString() + " is an invalid range")))
@@ -113,9 +109,6 @@ public class ExpungeProcessor extends AbstractMailboxProcessor<ExpungeRequest> i
     }
 
     private Mono<Void> respondOk(ExpungeRequest request, ImapSession session, Responder responder, MessageManager mailbox, MailboxSession mailboxSession, int expunged) throws MailboxException {
-        // Check if QRESYNC was enabled and at least one message was expunged. If so we need to respond with an OK response that contain the HIGHESTMODSEQ
-        //
-        // See RFC5162 3.3 EXPUNGE Command 3.5. UID EXPUNGE Command
         if (EnableProcessor.getEnabledCapabilities(session).contains(ImapConstants.SUPPORTS_QRESYNC)  && expunged > 0) {
             return mailbox.getMetaDataReactive(IGNORE, mailboxSession, EnumSet.of(MessageManager.MailboxMetaData.Item.HighestModSeq))
                 .doOnNext(metaData -> okComplete(request, ResponseCode.highestModSeq(metaData.getHighestModSeq()), responder))

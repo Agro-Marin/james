@@ -22,58 +22,37 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
 
-    <!--
-      Configuration "Bean-Factory-Post-Processor"
-        responsible to register beans from James specific configuration files
-    -->
     <bean class="org.apache.james.container.spring.bean.factorypostprocessor.ConfigurationBeanFactoryPostProcessor">
         <property name="beans">
             <map>
-                <!-- User Repository-->
                 <entry>
                     <key>
                         <value>usersrepository</value>
                     </key>
-                    <!-- no alias needed -->
                     <value></value>
                 </entry>
-                <!-- Sieve Repository-->
                 <entry>
                     <key>
                         <value>sieverepository</value>
                     </key>
-                    <!-- no alias needed -->
                     <value></value>
                 </entry>
-                <!-- Recipient Rewrite Table-->
                 <entry>
                     <key>
                         <value>recipientrewritetable</value>
                     </key>
-                    <!-- no alias needed -->
                     <value></value>
                 </entry>
-                <!-- Domain List -->
                 <entry>
                     <key>
                         <value>domainlist</value>
                     </key>
-                    <!-- no alias needed -->
                     <value></value>
                 </entry>
-                <!--
-                            <entry>
-                              <key>
-                                <value>usersrepository23</value>
-                              </key>
-                              <value></value>
-                            </entry>
-                -->
             </map>
         </property>
     </bean>
 
-    <!-- Spring "Bean-Post-Processor" for Configurable interface. -->
     <bean class="org.apache.james.container.spring.lifecycle.ConfigurableBeanPostProcessor">
         <property name="configurationProvider" ref="configurationprovider"/>
         <property name="order" value="1"/>
@@ -88,37 +67,24 @@
         </property>
     </bean>
 
-    <!-- Mail Repository Store "Bean-Factory" -->
     <bean id="mailrepositorystore"
           class="org.apache.james.container.spring.bean.factory.mailrepositorystore.MailRepositoryStoreBeanFactory"/>
 
-    <!--  Mailet and Matcher "Bean-Factory". -->
 
     <bean id="mailetloader"
           class="org.apache.james.container.spring.bean.factory.mailetcontainer.MailetLoaderBeanFactory"/>
     <bean id="matcherloader"
           class="org.apache.james.container.spring.bean.factory.mailetcontainer.MatcherLoaderBeanFactory"/>
 
-    <!-- 
-    ===========================================================================
-       Mail Protocol Servers
-    ===========================================================================
-    -->
     <bean id="protocolhandlerloader"
           class="org.apache.james.container.spring.bean.factory.protocols.ProtocolHandlerLoaderBeanFactory"/>
 
 
-    <!--
-    ===========================================================================
-       File System
-    ===========================================================================
-    -->
 
     <bean class="org.apache.james.container.spring.bean.factorypostprocessor.FileSystemBeanFactoryPostProcessor">
         <property name="fileSystem" ref="filesystem"/>
     </bean>
 
-    <!--<bean id="filesystem" class="org.apache.james.container.spring.filesystem.FileSystemImpl" autowire="byName"/>-->
     <bean id="filesystem" class="org.apache.james.container.spring.filesystem.ResourceLoaderFileSystem"/>
 
     <bean id="encryptionFactory" class="org.apache.james.protocols.lib.LegacyJavaEncryptionFactory">

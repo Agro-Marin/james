@@ -33,11 +33,6 @@ import org.reactivestreams.Publisher;
 
 import reactor.core.publisher.Mono;
 
-/**
- * See https://issues.apache.org/jira/browse/MAILBOX-322 for reading about the Ghost mailbox bug.
- *
- * This class logs mailboxes writes in order to give context to analyse ghost mailbox bug.
- */
 public class MailboxOperationLoggingListener implements EventListener.ReactiveGroupEventListener {
     public static class MailboxOperationLoggingListenerGroup extends Group {
 

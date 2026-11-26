@@ -64,7 +64,6 @@ public class MailPriorityHandler implements JamesMessageHook, ProtocolHandler {
                         p = prio;
                     }
 
-                    // already the highest priority
                     if (p == MailPrioritySupport.HIGH_PRIORITY) {
                         break;
                     }
@@ -72,7 +71,6 @@ public class MailPriorityHandler implements JamesMessageHook, ProtocolHandler {
             }
         }
 
-        // set the priority if one was found
         if (p != null) {
             mail.setAttribute(new Attribute(MailPrioritySupport.MAIL_PRIORITY, AttributeValue.of(p)));
         }

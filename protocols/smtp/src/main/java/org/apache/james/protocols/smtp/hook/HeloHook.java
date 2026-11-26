@@ -25,9 +25,6 @@ import org.apache.james.protocols.smtp.SMTPSession;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Implement this interfaces to hook in the HELO Command
- */
 public interface HeloHook extends Hook {
     /**
      * @return ESMTP extensions to be advertised as part of EHLO answers

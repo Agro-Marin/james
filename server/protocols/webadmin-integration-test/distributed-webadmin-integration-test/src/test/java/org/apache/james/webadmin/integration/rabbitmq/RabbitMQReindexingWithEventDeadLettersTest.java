@@ -121,7 +121,7 @@ class RabbitMQReindexingWithEventDeadLettersTest {
         aliceCredential = getUserCredential(ALICE, ALICE_PASSWORD);
 
         dockerOpenSearch.getDockerOS().pause();
-        Thread.sleep(Duration.ofSeconds(2).toMillis()); // Docker pause is asynchronous and we found no way to poll for it
+        Thread.sleep(Duration.ofSeconds(2).toMillis());
     }
 
     @Disabled("JAMES-3011 It's already fails for a long time, but CI didn't detect this when it's not marked as BasicFeature")
@@ -149,7 +149,7 @@ class RabbitMQReindexingWithEventDeadLettersTest {
 
     private void unpauseOpenSearch() throws Exception {
         dockerOpenSearch.getDockerOS().unpause();
-        Thread.sleep(Duration.ofSeconds(2).toMillis()); // Docker unpause is asynchronous and we found no way to poll for it
+        Thread.sleep(Duration.ofSeconds(2).toMillis());
     }
 
     private void aliceSavesADraft() {

@@ -46,28 +46,6 @@ import net.fortuna.ical4j.data.ContentHandlerContext;
 import net.fortuna.ical4j.data.ParserException;
 import net.fortuna.ical4j.model.Calendar;
 
-/**
- * <p>
- * This mailet can be combined with the Strip attachment mailet.
- * </p>
- * <p>
- * The ICS body part byte array is arranged as map then this mailet should look for ICS and parse it with Ical4J then store it as a mail attribute
- * </p>
- * <p>
- * Configuration: The mailet contains 2 mandatory attributes
- * </p>
- * <p>
- *
- * <pre>
- *   &lt;mailet match=&quot;All&quot; class=&quot;ICalendarParser&quot; &gt;
- *     &lt;sourceAttribute&gt;source.attribute.name&lt;/sourceAttribute&gt;  &lt;!-- The attribute which contains output value of StripAttachment mailet -- &gt;
- *     &lt;destAttribute&gt;dest.attribute.name&lt;/destAttribute&gt;  &lt;!-- The attribute store the map of Calendar -- &gt;
- *   &lt;/mailet &gt;
- *
- * </pre>
- *
- * </p>
- */
 public class ICalendarParser extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(ICalendarParser.class);
     @SuppressWarnings("unchecked")

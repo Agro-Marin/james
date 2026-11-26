@@ -18,38 +18,17 @@
  ****************************************************************/
 package org.apache.james.smtpserver.jmx;
 
-/**
- * JMX Bean which shows Hook statistics
- */
 public interface HookStatsMBean {
 
-    /**
-     * Return the name of the Hook
-     */
     String getName();
 
-    /**
-     * Return the count of how many OK the hook returned
-     */
     long getOk();
 
-    /**
-     * Return the count of how many DECLINED the hook returned
-     */
     long getDeclined();
 
-    /**
-     * Return the count of how many DENY the hook returned
-     */
     long getDeny();
 
-    /**
-     * Return the count of how many DENYSOFT the hook returned
-     */
     long getDenysoft();
 
-    /**
-     * Return the count of how many transaction this hook as processed
-     */
     long getAll();
 }

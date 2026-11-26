@@ -61,7 +61,6 @@ import reactor.core.publisher.Mono;
 class QuotaUsernameChangeTaskStepTest {
     private static final Username ALICE = Username.of("alice");
     private static final Username BOB = Username.of("bob");
-    // Quotas resulting from a single appended message, see appendAMessage.
     private static final CurrentQuotas ONE_MESSAGE_QUOTAS = new CurrentQuotas(QuotaCountUsage.count(1L), QuotaSizeUsage.size(103L));
 
     private QuotaUsernameChangeTaskStep testee;
@@ -142,17 +141,14 @@ class QuotaUsernameChangeTaskStepTest {
 
     @Test
     void shouldNotOverwriteDestinationCurrentQuotasWithSourceOnes() throws Exception {
-        // Source (BOB) holds a current quota value...
         QuotaRoot bobQuotaRoot = quotaRootResolver.forUser(BOB);
         maxQuotaManager.setMaxMessage(bobQuotaRoot, QuotaCountLimit.count(50));
         maxQuotaManager.setMaxStorage(bobQuotaRoot, QuotaSizeLimit.size(100));
 
-        // ...while the destination (ALICE) already has its own content.
         appendAMessage(ALICE);
 
         Mono.from(testee.changeUsername(BOB, ALICE)).block();
 
-        // ALICE current quotas reflect her actual mailboxes content, not BOB's figures.
         assertThat(Mono.from(currentQuotaManager.getCurrentQuotas(quotaRootResolver.forUser(ALICE))).block())
             .isEqualTo(ONE_MESSAGE_QUOTAS);
     }

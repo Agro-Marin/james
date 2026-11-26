@@ -52,7 +52,6 @@ public class ImapIdleStateHandler extends IdleStateHandler implements NettyConst
     @Override
     public void channelIdle(ChannelHandlerContext ctx, IdleStateEvent e) throws Exception {
 
-        // check if the client did nothing for too long
         if (e.state().equals(IdleState.ALL_IDLE)) {
             ImapSession session = ctx.channel().attr(IMAP_SESSION_ATTRIBUTE_KEY).get();
             InetSocketAddress address = (InetSocketAddress) ctx.channel().remoteAddress();
@@ -61,9 +60,7 @@ public class ImapIdleStateHandler extends IdleStateHandler implements NettyConst
                 address.getHostName(),
                 address.getAddress().getHostAddress());
             session.cancelOngoingProcessing();
-            // logout the client
             session.logout()
-                // close the channel
                 .then(Mono.fromRunnable(() -> ctx.channel().close()))
                 .then(Mono.fromRunnable(Throwing.runnable(() -> super.channelIdle(ctx, e))))
                 .subscribe(any -> {

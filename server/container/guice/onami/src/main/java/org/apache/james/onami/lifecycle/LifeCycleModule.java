@@ -35,9 +35,6 @@ import com.google.inject.matcher.Matcher;
 import com.google.inject.spi.InjectionListener;
 import com.google.inject.spi.TypeEncounter;
 
-/**
- * Guice module to register methods to be invoked after injection is complete.
- */
 public abstract class LifeCycleModule extends AbstractModule {
 
     /**
@@ -73,7 +70,6 @@ public abstract class LifeCycleModule extends AbstractModule {
                     try {
                         method.invoke(injectee);
                     } catch (IllegalArgumentException e) {
-                        // should not happen, anyway...
                         throw new ProvisionException(format("Method @%s %s requires arguments", annotationType.getName(), method), e);
                     } catch (IllegalAccessException e) {
                         throw new ProvisionException(String.format("Impossible to access to @%s %s on %s", annotationType.getName(), method, injectee), e);

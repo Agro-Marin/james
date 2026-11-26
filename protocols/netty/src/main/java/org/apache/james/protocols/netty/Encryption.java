@@ -29,9 +29,6 @@ import com.google.common.annotations.VisibleForTesting;
 
 import io.netty.handler.ssl.SslHandler;
 
-/**
- * This class should be used to setup encrypted protocol handling
- */
 public interface Encryption {
 
     interface Factory {
@@ -166,8 +163,6 @@ public interface Encryption {
         private SSLEngine createSSLEngine() {
             SSLEngine engine = context.createSSLEngine();
 
-            // We need to copy the String array because of possible security issues.
-            // See https://issues.apache.org/jira/browse/PROTOCOLS-18
             String[] cipherSuites = ArrayUtils.clone(enabledCipherSuites);
             String[] protocols = ArrayUtils.clone(enabledProtocols);
 
@@ -188,8 +183,6 @@ public interface Encryption {
 
         public SslHandler sslHandler() {
             SSLEngine engine = createSSLEngine();
-            // We need to set clientMode to false.
-            // See https://issues.apache.org/jira/browse/JAMES-1025
             engine.setUseClientMode(false);
             return new SslHandler(engine);
         }

@@ -94,9 +94,6 @@ public class JMXEnabledScheduledThreadPoolExecutor extends ScheduledThreadPoolEx
 
     @Override
     public synchronized void shutdown() {
-        // synchronized, because there is no way to access super.mainLock, which
-        // would be
-        // the preferred way to make this threadsafe
         if (!isShutdown()) {
             unregisterMBean();
         }
@@ -106,9 +103,6 @@ public class JMXEnabledScheduledThreadPoolExecutor extends ScheduledThreadPoolEx
 
     @Override
     public synchronized List<Runnable> shutdownNow() {
-        // synchronized, because there is no way to access super.mainLock, which
-        // would be
-        // the preferred way to make this threadsafe
         if (!isShutdown()) {
             unregisterMBean();
         }

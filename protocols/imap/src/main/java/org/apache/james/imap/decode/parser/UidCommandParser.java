@@ -34,9 +34,6 @@ import org.apache.james.imap.decode.base.AbstractImapCommandParser;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Parse UID commands
- */
 public class UidCommandParser extends AbstractImapCommandParser {
     private static final Logger LOGGER = LoggerFactory.getLogger(UidCommandParser.class);
 
@@ -50,14 +47,8 @@ public class UidCommandParser extends AbstractImapCommandParser {
 
     @Override
     protected ImapMessage decode(ImapRequestLineReader request, Tag tag, ImapSession session) throws DecodingException {
-        // TODO: check the logic against the specification:
-        // TODO: suspect that it is now bust
-        // TODO: the command written may be wrong
-        // TODO: this will be easier to fix a little later
-        // TODO: also not sure whether the old implementation shares this flaw
         String commandName = request.atom();
         ImapCommandParser helperCommand = parserFactory.getParser(commandName);
-        // TODO: replace abstract class with interface
         if (!(helperCommand instanceof AbstractUidCommandParser)) {
             throw new DecodingException(HumanReadableText.ILLEGAL_ARGUMENTS, "Invalid UID command: '" + commandName + "'");
         }

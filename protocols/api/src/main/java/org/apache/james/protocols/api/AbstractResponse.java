@@ -90,9 +90,6 @@ public abstract class AbstractResponse implements Response {
         return endSession;
     }
 
-    /**
-     * Set to true to end the session
-     */
     public void setEndSession(boolean endSession) {
         this.endSession = endSession;
     }

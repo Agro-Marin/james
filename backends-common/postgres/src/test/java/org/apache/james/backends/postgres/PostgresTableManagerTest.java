@@ -248,7 +248,6 @@ class PostgresTableManagerTest {
 
     @Test
     void truncateShouldEmptyTableData() {
-        // Given table tbn1
         String tableName1 = "tbn1";
         PostgresTable table1 = PostgresTable.name(tableName1)
             .createTableStep((dsl, tbn) -> dsl.createTable(tbn)
@@ -259,7 +258,6 @@ class PostgresTableManagerTest {
         testee.initializeTables()
             .block();
 
-        // insert data
         postgresExtension.getConnection()
             .flatMapMany(connection -> Flux.range(0, 10)
                 .flatMap(i -> Mono.from(connection.createStatement("INSERT INTO " + tableName1 + " (column1) VALUES ($1);")
@@ -280,10 +278,8 @@ class PostgresTableManagerTest {
 
         assertThat(getTotalRecordInDB.get()).isEqualTo(10L);
 
-        // When truncate table
         testee.truncate().block();
 
-        // Then table is empty
         assertThat(getTotalRecordInDB.get()).isEqualTo(0L);
     }
 
@@ -477,7 +473,6 @@ class PostgresTableManagerTest {
             .block();
     }
 
-    // return list<pair<indexName, tableName>>
     private List<Pair<String, String>> listIndexToTableMappings() {
         return postgresExtension.getConnection()
             .flatMapMany(connection -> Mono.from(connection.createStatement("SELECT indexname, tablename FROM pg_indexes;")

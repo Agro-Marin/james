@@ -266,7 +266,6 @@ trait QuotaChangesMethodContract {
 
     val newState: String = getLastState()
 
-    // update quota usage
     server.getProbe(classOf[MailboxProbeImpl])
       .appendMessage(bobUsername.asString(), MailboxPath.inbox(bobUsername), AppendCommand.from(Message.Builder
         .of
@@ -500,7 +499,6 @@ trait QuotaChangesMethodContract {
     val bobQuotaRoot = quotaProbe.getQuotaRoot(MailboxPath.inbox(bobUsername))
     quotaProbe.setMaxMessageCount(bobQuotaRoot, QuotaCountLimit.count(100L))
 
-    // setup delegated Mailbox
     val andreMailbox = MailboxPath.forUser(andreUsername, "mailbox")
     val mailboxId = server.getProbe(classOf[MailboxProbeImpl]).createMailbox(andreMailbox)
     server.getProbe(classOf[ACLProbeImpl])

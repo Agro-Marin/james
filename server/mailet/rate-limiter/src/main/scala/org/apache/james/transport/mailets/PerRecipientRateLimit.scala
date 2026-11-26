@@ -124,7 +124,7 @@ class PerRecipientRateLimit @Inject()(rateLimiterFactory: RateLimiterFactory) ex
 
       (acceptableRecipients, rateLimitedRecipients) match {
         case (acceptable, _) if acceptable.isEmpty => mail.setState(exceededProcessor)
-        case (_, exceeded) if exceeded.isEmpty => // do nothing
+        case (_, exceeded) if exceeded.isEmpty =>
         case _ =>
           mail.setRecipients(ImmutableList.copyOf(acceptableRecipients.asJava))
 

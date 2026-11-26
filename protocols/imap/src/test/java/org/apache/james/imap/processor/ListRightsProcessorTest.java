@@ -62,9 +62,6 @@ import org.mockito.stubbing.Answer;
 
 import reactor.core.publisher.Mono;
 
-/**
- * ListRightsProcessor Test.
- */
 class ListRightsProcessorTest {
 
     private static final MailboxName MAILBOX_NAME = new MailboxName(ImapConstants.INBOX_NAME);

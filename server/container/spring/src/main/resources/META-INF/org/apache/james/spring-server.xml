@@ -29,110 +29,77 @@
           http://www.springframework.org/schema/util
           http://www.springframework.org/schema/util/spring-util.xsd">
 
-    <!-- 
-    ===========================================================================
-       Spring Wiring for James Server: Annotation, Bean Post-Processors...
-    ===========================================================================
-    -->
+
 
     
     <context:component-scan base-package="org.apache.james" />
 
-    <!-- Enable Java Annotations processing. -->
+
     <bean class="org.springframework.context.annotation.CommonAnnotationBeanPostProcessor">
         <property name="order" value="3"/>
     </bean>
 
-    <!-- Enable support for Persistence Annotations processing. -->
+
     <bean class="org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor"/>
 
     <import resource="classpath:META-INF/spring/loaders-context.xml"/>
 
-    <!-- 
-    ===========================================================================
-       Authenticator
-    ===========================================================================
-    -->
+
 
     <import resource="classpath:META-INF/org/apache/james/spring-mailbox-authenticator.xml"/>
 
-    <!-- 
-    ===========================================================================
-       Authorizator
-    ===========================================================================
-    -->
+
 
     <import resource="classpath:META-INF/org/apache/james/spring-mailbox-authorizator.xml"/>
 
-    <!-- 
-    ===========================================================================
-       Queues
-    ===========================================================================
-    -->
 
 
-    <!-- 
-      Default Mail Queue Factory is the ActiveMQMailQueueFactory.
-      Alternative queue is FileMailQueueFactory - Can be used instead of the default one.
-      To use FileMailQueueFactory, replace the import of activemq-queue-context.xml with:
-      <import resource="classpath:META-INF/spring/file-queue-context.xml"/>
-     -->
+
+
     <import resource="classpath:META-INF/spring/activemq-queue-context.xml"/>
 
-    <!-- Mailet Container -->
+
     <import resource="classpath:META-INF/spring/mailetcontainer-context.xml"/>
 
-    <!-- DNS Service -->
+
     <import resource="classpath:META-INF/spring/dns-context.xml"/>
 
-    <!-- FetchMail -->
+
     <import resource="classpath:META-INF/spring/fetchmail-context.xml"/>
 
-    <!--
-    ===========================================================================
-       Mail Protocol Servers
-    ===========================================================================
-    -->
 
-    <!-- SMTP Server -->
+
+
     <import resource="classpath:META-INF/spring/smtpserver-context.xml"/>
 
-    <!-- LMTP Server -->
+
     <import resource="classpath:META-INF/spring/lmtpserver-context.xml"/>
 
-    <!-- POP3 Server -->
+
     <import resource="classpath:META-INF/spring/pop3server-context.xml"/>
 
-    <!-- IMAP4 Server -->
+
     <import resource="classpath:META-INF/spring/imapserver-context.xml"/>
 
-    <!-- IMAP4 Server -->
+
     <import resource="classpath:META-INF/spring/managesieveserver-context.xml"/>
 
 
-    <!--
-    ===========================================================================
-       Indexer
-    ===========================================================================
-    -->
+
 
     <bean class="org.apache.james.container.spring.bean.factorypostprocessor.IndexerConfigurationBeanFactoryPostProcessor"/>
 
-    <!--
-    ===========================================================================
-       Mailbox
-    ===========================================================================
-    -->
+
     <bean id="messageParser" class="org.apache.james.mailbox.store.mail.model.impl.MessageParserImpl" init-method="init"/>
 
-    <!-- Mailbox Managers -->
+
     <bean class="org.apache.james.container.spring.bean.factorypostprocessor.MailboxConfigurationBeanFactoryPostProcessor"/>
 
     <bean id="locker" class="org.apache.james.mailbox.store.JVMMailboxPathLocker"/>
 
     <import resource="classpath:META-INF/spring/spring-mailbox.xml"/>
 
-    <!-- Quotas -->
+
     <bean class="org.apache.james.container.spring.bean.factorypostprocessor.QuotaBeanFactoryPostProcessor"/>
 
     <import resource="classpath:META-INF/spring/quota.xml"/>
@@ -142,23 +109,17 @@
         <constructor-arg index="1" ref="quotaRootResolver"/>
     </bean>
 
-    <!-- Event system -->
+
     <import resource="classpath:META-INF/spring/event-system.xml"/>
 
-    <!-- Mailbox Copier -->
+
     <bean id="mailboxcopier" class="org.apache.james.mailbox.tools.copier.MailboxCopierImpl"/>
 
     <bean id="mailboxmanagerresolver" class="org.apache.james.container.spring.mailbox.SpringResolver" />
 
-    <!-- Mailbox Importer -->
-    <!--
-       <bean id="james23importer" class="org.apache.james.container.spring.tool.James23Importer"/>
-    -->
-    <!-- 
-    ===========================================================================
-       Database DataSource
-    ===========================================================================
-    -->
+
+
+
 
     <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
         <property name="ignoreUnresolvablePlaceholders" value="true"/>
@@ -173,17 +134,17 @@
         <property name="testOnBorrow" value="${datasource.testOnBorrow:false}" />
         <property name="validationQueryTimeout" value="${datasource.validationQueryTimeoutSec:-1}" />
         <property name="validationQuery" value="${datasource.validationQuery:#{null}}" />
-        <!--The value for maxActive should always be larger than the number of spooler threads. The-->
-        <!--reason is that a spooler thread normally requires 1 connection to process a mail, however-->
-        <!--sometimes OpenJPA requires 1 connection to finish the processing on top of that. If-->
-        <!--    maxActive <= num spooler threads,-->
-        <!--it can happen that the spooler threads grab all maxActive connections but then cannot-->
-        <!--finish processing because each of them blocks waiting for OpenJPA which itself is waiting-->
-        <!--for a connection. See https://issues.apache.org/jira/browse/JAMES-1317.-->
+
+
+
+
+
+
+
         <property name="maxActive" value="21"/>
-        <!-- This lets a mail fail to be processed rather than the server freezing. -->
+
         <property name="maxWait" value="30000"/>
-        <!-- This keeps the number of connections in the pool low on average -->
+
         <property name="timeBetweenEvictionRunsMillis" value="300000"/>
         <property name="minEvictableIdleTimeMillis" value="300000"/>
         <property name="removeAbandoned" value="true"/>
@@ -197,17 +158,13 @@
         <property name="persistenceXmlLocation" value="classpath:META-INF/persistence.xml"/>
     </bean>
     <util:map id="jpaPropertyMap">
-        <!-- uncomment below to enable debug logging -->
-        <!-- <entry key="openjpa.Log" value="DefaultLevel=WARN, Runtime=INFO, Tool=INFO, SQL=TRACE"/> -->
+        
+        
     </util:map>
 
-    <!-- 
-    ===========================================================================
-       JMX
-    ===========================================================================
-    -->
 
-    <!-- JMX Server  -->
+
+
     <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
         <property name="ignoreUnresolvablePlaceholders" value="true"/>
         <property name="location" value="classpath:jmx.properties"/>
@@ -240,7 +197,7 @@
         <constructor-arg value="${jmx.address}"/>
     </bean>
 
-    <!-- JMX Export -->
+
     <bean id="exporter" class="org.springframework.jmx.export.MBeanExporter" lazy-init="false">
         <property name="beans">
             <map>
@@ -256,9 +213,7 @@
                 <entry key="org.apache.james:type=component,component=mailetcontainer,name=mailspooler"
                        value-ref="mailspooler"/>
                 <entry key="org.apache.james:type=component,name=mailboxcopier" value-ref="mailboxcopiermanagement"/>
-                <!--
-                          <entry key="org.apache.james:type=component,name=james23importer" value-ref="james23importermanagement"/>
-                -->
+
                 <entry key="org.apache.james:type=component,name=quotamanagerbean" value-ref="quotamanagermanagement"/>
                 <entry key="org.apache.james:type=component,name=reindexerbean" value-ref="reindexermanagement"/>
                 <entry key="org.apache.james:type=component,name=sievemanagerbean" value-ref="sievemanagerbean"/>
@@ -288,15 +243,9 @@
     <bean id="taskManager" class="org.apache.james.task.MemoryTaskManager">
         <constructor-arg index="0" ref="hostname"/>
     </bean>
-    <!--
-        <bean id="james23importermanagement" class="org.apache.james.container.spring.tool.James23ImporterManagement" />
-    -->
 
-    <!--
-    ======================================================================
-    Metrics
-    ======================================================================
-    -->
+
+
 
     <bean id="metricFactory" class="org.apache.james.metrics.dropwizard.DropWizardMetricFactory">
         <constructor-arg index="0" ref="metricRegistry"/>
@@ -308,11 +257,7 @@
 
     <bean id="metricRegistry" class="com.codahale.metrics.MetricRegistry"/>
 
-    <!--
-    ======================================================================
-    JSPF
-    ======================================================================
-    -->
+
 
     <bean id="jspfDnsService" class="org.apache.james.jspf.impl.DNSServiceXBillImpl">
     </bean>
@@ -320,11 +265,7 @@
     <bean id="aliasreverseresolver" class="org.apache.james.rrt.lib.AliasReverseResolverImpl" />
     <bean id="cansendfrom" class="org.apache.james.rrt.lib.CanSendFromImpl" />
 
-    <!--
-    ======================================================================
-    JDKIM
-    ======================================================================
-    -->
+
 
     <bean id="jdkimPublicKeyRecordRetriever" class="org.apache.james.jdkim.impl.DNSPublicKeyRecordRetriever"/>
 </beans>

@@ -63,11 +63,6 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 
 
-/**
- * handles AUTH command
- *
- * Authentication is delegated to configured SASL mechanisms.
- */
 public class AuthCmdHandler
     implements CommandHandler<SMTPSession>, DisconnectHandler<SMTPSession>, EhloExtension, ExtensibleHandler, MailParametersHook {
     private static final Collection<String> COMMANDS = ImmutableSet.of("AUTH");
@@ -98,10 +93,6 @@ public class AuthCmdHandler
         this.saslAuthenticator = Optional.of(saslAuthenticator);
     }
 
-    /**
-     * handles AUTH command
-     *
-     */
     @Override
     public Response onCommand(SMTPSession session, Request request) {
         return doAUTH(session, request.getArgument());
@@ -209,9 +200,6 @@ public class AuthCmdHandler
 
     private Response handleSaslSuccess(SMTPSession session, String authType, SaslExchange exchange, SaslStep.Success success) {
         if (success.serverData().isPresent()) {
-            // Per RFC 4422, when a mechanism has additional success data and the protocol
-            // outcome has no dedicated field for it, the server sends it as a challenge,
-            // waits for an empty client response, then returns the successful outcome.
             session.pushLineHandler(successDataAcknowledgementLineHandler(authType, exchange, success));
             return challengeResponse(success.serverData());
         }
@@ -389,8 +377,6 @@ public class AuthCmdHandler
 
     @Override
     public HookResult doMailParameter(SMTPSession session, String paramName, String paramValue) {
-        // Ignore the AUTH command.
-        // TODO we should at least check for correct syntax and put the result in session
         return HookResult.DECLINED;
     }
 

@@ -73,13 +73,10 @@ trait UploadServiceContract {
 
   @Test
   def uploadShouldNotCleanJustUploadedFile(): Unit = {
-    // given UPLOAD_QUOTA_LIMIT = 100bytes
 
-    // upload 50 bytes
     val uploadId50 = SMono.fromPublisher(testee.upload(asInputStream(new String(new Array[Byte](50), java.nio.charset.StandardCharsets.UTF_8)), CONTENT_TYPE, BOB))
       .block().uploadId
 
-    // upload 70 bytes
     val uploadId70 = SMono.fromPublisher(testee.upload(asInputStream(new String(new Array[Byte](70), java.nio.charset.StandardCharsets.UTF_8)), CONTENT_TYPE, BOB))
       .block().uploadId
 
@@ -107,7 +104,6 @@ trait UploadServiceContract {
       .foreach(_ => SMono.fromPublisher(testee.upload(asInputStream(TEN_BYTES_DATA_STRING), CONTENT_TYPE, BOB))
         .block())
 
-    // Exceed 100 bytes limit
     Thread.sleep(500)
     SMono.fromPublisher(testee.upload(asInputStream(TEN_BYTES_DATA_STRING), CONTENT_TYPE, BOB))
       .block()
@@ -126,7 +122,6 @@ trait UploadServiceContract {
       .foreach(_ => SMono.fromPublisher(testee.upload(asInputStream(TEN_BYTES_DATA_STRING), CONTENT_TYPE, BOB))
         .block())
 
-    // Exceed 100 bytes limit
     Thread.sleep(500)
     SMono.fromPublisher(testee.upload(asInputStream(TEN_BYTES_DATA_STRING), CONTENT_TYPE, BOB))
       .block()
@@ -147,12 +142,10 @@ trait UploadServiceContract {
       .collectSeq()
       .block()
 
-    // Exceed 100 bytes limit
     Thread.sleep(500)
     SMono.fromPublisher(testee.upload(asInputStream(TEN_BYTES_DATA_STRING), CONTENT_TYPE, BOB))
       .block()
 
-    // let the upload cleanup finish first
     awaitAtMostTwoMinutes.untilAsserted(() => {
       assertThat(SFlux(uploadRepository.listUploads(BOB))
         .map(_.size.value)
@@ -175,7 +168,6 @@ trait UploadServiceContract {
       .foreach(_ => SMono.fromPublisher(testee.upload(asInputStream(TEN_BYTES_DATA_STRING), CONTENT_TYPE, BOB))
         .block())
 
-    // Exceed 100 bytes limit
     Thread.sleep(500)
     SMono.fromPublisher(testee.upload(asInputStream(TEN_BYTES_DATA_STRING), CONTENT_TYPE, BOB))
       .block()
@@ -192,14 +184,11 @@ trait UploadServiceContract {
         .delayElement(scala.concurrent.duration.Duration(200, MICROSECONDS))
         .block())
 
-    // Try to make the current stored usage inconsistent
     SMono(uploadUsageRepository.resetSpace(BOB, QuotaSizeUsage.size(105L))).block()
 
-    // Exceed 100 bytes limit
     Thread.sleep(500)
     SMono.fromPublisher(testee.upload(asInputStream(TEN_BYTES_DATA_STRING), CONTENT_TYPE, BOB)).block()
 
-    // The current stored usage should be eventually consistent
     awaitAtMostTwoMinutes.untilAsserted(() => {
       val currentStoredUsage: Long = SMono(uploadUsageRepository.getSpaceUsage(BOB))
         .block()

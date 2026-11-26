@@ -20,14 +20,8 @@ package org.apache.james.mailbox.jpa.mail.model.openjpa;
 
 import org.jasypt.encryption.pbe.StandardPBEByteEncryptor;
 
-/**
- * Helper class for encrypt and de-crypt data
- * 
- *
- */
 public class EncryptDecryptHelper {    
 
-    // Use one static instance as it is thread safe
     private static final StandardPBEByteEncryptor encryptor = new StandardPBEByteEncryptor();
     
     

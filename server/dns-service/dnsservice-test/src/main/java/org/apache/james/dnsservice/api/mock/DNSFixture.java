@@ -26,9 +26,6 @@ import org.apache.james.dnsservice.api.DNSService;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * Some DNS Fixtures used by various Test related to DNS and InetNetwork.
- */
 public class DNSFixture {
 
     public static final String LOCALHOST_IP_V4_ADDRESS_0 = "localhost/16";
@@ -44,9 +41,6 @@ public class DNSFixture {
         LOCALHOST_IP_V6_ADDRESS_1};
     public static final String[] LOCALHOST_IP_V6_ADDRESSES_DUPLICATE = new String[]{LOCALHOST_IP_V6_ADDRESS_0,
         LOCALHOST_IP_V6_ADDRESS_0, LOCALHOST_IP_V6_ADDRESS_1, LOCALHOST_IP_V6_ADDRESS_1};
-    /**
-     * A Mock DNS Server that handles IPv4-only InetAddress.
-     */
     public static final DNSService DNS_SERVER_IPV4_MOCK = new MockDNSService() {
 
         @Override
@@ -69,9 +63,6 @@ public class DNSFixture {
             return InetAddress.getByName(host);
         }
     };
-    /**
-     * A Mock DNS Server that handles IPv6-only InetAddress.
-     */
     public static final DNSService DNS_SERVER_IPV6_MOCK = new MockDNSService() {
 
         @Override

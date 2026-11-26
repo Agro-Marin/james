@@ -117,7 +117,6 @@ public class S3BlobStoreDAOTest implements BlobStoreDAOContract, MetadataAwareBl
         assertThatCode(() -> IntStream.range(0, 256)
             .forEach(i -> {
                 InputStream inputStream = store.read(TEST_BUCKET_NAME, blobId).payload();
-                // Close the stream without reading it
                 try {
                     inputStream.close();
                 } catch (IOException e) {
@@ -178,7 +177,6 @@ public class S3BlobStoreDAOTest implements BlobStoreDAOContract, MetadataAwareBl
         S3BlobStoreDAO prefixedStore = new S3BlobStoreDAO(s3ClientFactory, prefixedConfiguration, new TestBlobId.Factory(), S3RequestOption.DEFAULT);
 
         TestBlobId blobId = new TestBlobId("id");
-        // Save in the un-prefixed fallback bucket
         Mono.from(testee.save(fallbackBucket, blobId, ELEVEN_KILOBYTES)).block();
 
         InputStream read = prefixedStore.read(BucketName.DEFAULT, blobId).payload();

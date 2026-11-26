@@ -101,9 +101,7 @@ public class S3MinioDocker {
     }
 
     public void flushAll() {
-        // Remove all objects
         Throwing.runnable(() -> container.execInContainer("mc", "--insecure", "rm", "--recursive", "--force", "--dangerous", "james/")).run();
-        // Remove all buckets
         Throwing.runnable(() -> container.execInContainer("mc", "--insecure", "rb", "--force", "--dangerous", "james/")).run();
     }
 }

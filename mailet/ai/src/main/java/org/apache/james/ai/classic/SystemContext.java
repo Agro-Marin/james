@@ -23,9 +23,6 @@ import java.io.IOException;
 
 import org.w3c.dom.Document;
 
-/**
- * Lightweight, read only filesystem access.
- */
 public interface SystemContext {
 
     Document readXml(String name)  throws IOException;

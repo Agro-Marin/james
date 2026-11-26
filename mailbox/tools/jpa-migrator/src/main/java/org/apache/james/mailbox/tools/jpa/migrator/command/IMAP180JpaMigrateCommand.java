@@ -54,14 +54,10 @@ public class IMAP180JpaMigrateCommand implements JpaMigrateCommand {
     public void migrate(EntityManager em) throws JpaMigrateException {
         em.getTransaction().commit();
         migrateHeaders(em);
-        // Commit after header migration.
         migrateProperties(em);
         em.getTransaction().begin();
     }
         
-    /**
-     * Migrate the headers.
-     */
     @SuppressWarnings("rawtypes")
     private static void migrateHeaders(EntityManager em) {
         
@@ -107,9 +103,6 @@ public class IMAP180JpaMigrateCommand implements JpaMigrateCommand {
 
     }
         
-    /**
-     * Migrate the properties.
-     */
     @SuppressWarnings("rawtypes")
     private static void migrateProperties(EntityManager em) {
         

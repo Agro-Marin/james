@@ -372,9 +372,6 @@ public class CassandraMessageIdToImapUidDAO {
     private Optional<CassandraMessageMetadata> toComposedMessageIdWithMetadata(Row row) {
         final CassandraMessageId messageId = CassandraMessageId.Factory.of(row.getUuid(MESSAGE_ID));
         if (row.get(MOD_SEQ, Long.class) == null) {
-            // Out of order updates with concurrent deletes can result in the row being partially deleted
-            // We filter out such records, and cleanup them.
-            // TODO Test INTERNAL_DATE instead once schema version 16 is enforced: unlike MOD_SEQ it also catches rows resurrected by a flag update.
             delete(messageId, CassandraId.of(row.getUuid(MAILBOX_ID)))
                 .subscribeOn(Schedulers.parallel())
                 .subscribe();

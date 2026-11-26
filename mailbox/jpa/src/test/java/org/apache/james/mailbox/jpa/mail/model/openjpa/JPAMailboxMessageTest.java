@@ -29,17 +29,12 @@ class JPAMailboxMessageTest {
 
     private static final byte[] EMPTY = new byte[]{};
 
-    /**
-     * Even though there should never be a null body, it does happen. See JAMES-2384
-     */
     @Test
     void getFullContentShouldReturnOriginalContentWhenBodyFieldIsNull() throws Exception {
 
-        // Prepare the message
         byte[] content = "Subject: the null message".getBytes(StandardCharsets.UTF_8);
         JPAMailboxMessage message = new JPAMailboxMessage(content, null);
 
-        // Get and check
         assertThat(IOUtils.toByteArray(message.getFullContent())).containsExactly(content);
 
     }
@@ -47,7 +42,6 @@ class JPAMailboxMessageTest {
     @Test
     void getAnyMessagePartThatIsNullShouldYieldEmptyArray() throws Exception {
 
-        // Prepare the message
         JPAMailboxMessage message = new JPAMailboxMessage(null, null);
         assertThat(IOUtils.toByteArray(message.getHeaderContent())).containsExactly(EMPTY);
         assertThat(IOUtils.toByteArray(message.getBodyContent())).containsExactly(EMPTY);

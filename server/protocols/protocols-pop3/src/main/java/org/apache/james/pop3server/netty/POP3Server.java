@@ -46,17 +46,10 @@ import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import io.netty.handler.codec.TooLongFrameException;
 
-/**
- * NIO POP3 Server which use Netty
- */
 public class POP3Server extends AbstractProtocolAsyncServer implements POP3ServerMBean {
-    // RFC 5034 section 4 exempts SASL continuation responses from regular POP3 command limits.
     private static final int MAXIMUM_SASL_CONTINUATION_LINE_LENGTH = 65536;
     private static final boolean REQUIRE_SSL_DEFAULT = true;
 
-    /**
-     * The configuration data to be passed to the handler
-     */
     private final ProtocolConfiguration theConfigData = new POP3Configuration();
     private POP3Protocol protocol;
     private ImmutableList<SaslMechanism> saslMechanisms = ImmutableList.of();
@@ -73,8 +66,6 @@ public class POP3Server extends AbstractProtocolAsyncServer implements POP3Serve
                 super.exceptionCaught(context, cause);
             } finally {
                 if (cause instanceof TooLongFrameException) {
-                    // Flush the line-length error before closing. Channel teardown then releases
-                    // any active SASL exchange instead of leaving its continuation installed.
                     context.channel().writeAndFlush(Unpooled.EMPTY_BUFFER).addListener(ChannelFutureListener.CLOSE);
                 }
             }
@@ -95,9 +86,6 @@ public class POP3Server extends AbstractProtocolAsyncServer implements POP3Serve
         return "POP3 Service";
     }
 
-    /**
-     * A class to provide POP3 handler configuration to the handlers
-     */
     private class POP3Configuration implements ProtocolConfiguration {
         @Override
         public String getHelloName() {
@@ -140,8 +128,6 @@ public class POP3Server extends AbstractProtocolAsyncServer implements POP3Serve
 
     @Override
     protected ChannelInboundHandlerAdapter createCoreHandler() {
-        // Unlike the basic handler, close after reporting an oversized SASL continuation so
-        // channel teardown releases the active SASL exchange.
         return new Pop3ChannelInboundHandler();
     }
 
@@ -157,9 +143,6 @@ public class POP3Server extends AbstractProtocolAsyncServer implements POP3Serve
 
     @Override
     protected ChannelHandlerFactory createFrameHandlerFactory() {
-        // RFC 5034 section 4 excludes SASL response lines from regular POP3 line-length limits because
-        // they can carry larger encoded mechanism payloads. Pop3CommandDispatcher still enforces the
-        // regular POP3 command limit and the RFC 5034 limit for the initial AUTH command.
         return new AllButStartTlsLineChannelHandlerFactory("stls", MAXIMUM_SASL_CONTINUATION_LINE_LENGTH);
     }
 

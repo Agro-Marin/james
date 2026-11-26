@@ -23,17 +23,10 @@ import java.util.Arrays;
 
 import org.apache.james.imap.api.message.IdRange;
 
-/**
- * Utility class which is used to support the SEARCHRES extension
- */
 public class SearchResUtil {
     
     private static final String SEARCHRES_SAVED_SET = "SEARCHRES_SAVED_SET";
     
-    /**
-     * Return the saved sequence-set which you can refer to with $. This method will
-     * return a IdRange[0] If no sequence-set is saved
-     */
     public static IdRange[] getSavedSequenceSet(ImapSession session) {
         Object obj = session.getAttribute(SEARCHRES_SAVED_SET);
         if (obj != null) {
@@ -43,16 +36,10 @@ public class SearchResUtil {
         }
     }
     
-    /**
-     * Save the given sequence-set which you can refer to later with $.
-     */
     public static void saveSequenceSet(ImapSession session, IdRange[] ranges) {
         session.setAttribute(SEARCHRES_SAVED_SET, IdRange.mergeRanges(Arrays.asList(ranges)).toArray(IdRange[]::new));
     }
     
-    /**
-     * Reset the saved sequence-set
-     */
     public static void resetSavedSequenceSet(ImapSession session) {
         session.setAttribute(SEARCHRES_SAVED_SET, null);
     }

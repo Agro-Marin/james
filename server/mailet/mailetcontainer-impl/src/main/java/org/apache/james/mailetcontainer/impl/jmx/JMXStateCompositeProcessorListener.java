@@ -53,9 +53,6 @@ public class JMXStateCompositeProcessorListener implements CompositeProcessorLis
         registerMBeans();
     }
 
-    /**
-     * Unregister all JMX MBeans
-     */
     private void unregisterMBeans() {
         List<ObjectName> unregistered = new ArrayList<>();
         for (ObjectName name : mbeans) {
@@ -63,15 +60,11 @@ public class JMXStateCompositeProcessorListener implements CompositeProcessorLis
                 mbeanserver.unregisterMBean(name);
                 unregistered.add(name);
             } catch (JMException e) {
-                // logger.error("Unable to unregister mbean " + name, e);
             }
         }
         mbeans.removeAll(unregistered);
     }
 
-    /**
-     * Register all JMX MBeans
-     */
     private void registerMBeans() throws JMException {
 
         String baseObjectName = "org.apache.james:type=component,component=mailetcontainer,name=processor,";

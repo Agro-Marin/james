@@ -23,12 +23,8 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.Collection;
 
-/**
- * Collects tokens.
- */
 public class TokenCollector extends Tokenizer {
 
-    /** Stores collected tokens */
     private final Collection<String> tokens;
  
     
@@ -53,9 +49,6 @@ public class TokenCollector extends Tokenizer {
         return this;
     }
  
-    /**
-     * Adds the token to the collection.
-     */
     @Override
     protected void next(String token) {
         tokens.add(token);

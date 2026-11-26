@@ -217,8 +217,6 @@ class IMAPServerOidcTest extends AbstractIMAPServerTest {
         client.sendCommand("AUTHENTICATE OAUTHBEARER " + oauthBearer);
         assertThat(client.getReplyString()).contains("+ " + FAIL_RESPONSE_TOKEN);
 
-        // RFC 7628 section 3.2.3: after an OAuth failure error challenge, the client must send a dummy response
-        // so the server can fail the SASL negotiation.
         client.sendCommand("AQ==");
         assertThat(client.getReplyString()).contains("NO AUTHENTICATE failed.");
     }
@@ -346,13 +344,11 @@ class IMAPServerOidcTest extends AbstractIMAPServerTest {
 
     @Test
     void impersonationShouldWorkWhenDelegated() throws Exception {
-        // USER2: append a message
         try (TestIMAPClient client = new TestIMAPClient(imapsClient(port))) {
             client.login(USER2.asString(), USER_PASS)
                 .append("INBOX", SMALL_MESSAGE);
         }
 
-        // USER1 authenticate and impersonate as USER2
         try (TestIMAPClient client = new TestIMAPClient(imapsClient(port))) {
             String oauthBearer = OIDCSASLHelper.generateEncodedOauthbearerInitialClientResponse(USER2.asString(), OidcTokenFixture.VALID_TOKEN);
             String authenticateResponse = client.sendCommand("AUTHENTICATE OAUTHBEARER " + oauthBearer);

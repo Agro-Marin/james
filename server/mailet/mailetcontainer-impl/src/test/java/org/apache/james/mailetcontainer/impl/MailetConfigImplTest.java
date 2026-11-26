@@ -72,7 +72,6 @@ class MailetConfigImplTest {
         assertThat(config.getInitParameter(param)).isEqualTo("true");
     }
 
-    // See JAMES-1232
     @Test
     void testParamWithComma() throws Exception {
         fileHandler.load(new ByteArrayInputStream("<mailet><whatever>value1,value2</whatever></mailet>".getBytes()));

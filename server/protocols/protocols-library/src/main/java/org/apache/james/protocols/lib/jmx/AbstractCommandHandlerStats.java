@@ -57,9 +57,6 @@ public abstract class AbstractCommandHandlerStats extends StandardMBean implemen
         mbeanserver.registerMBean(this, baseObjectName);
     }
 
-    /**
-     * Increment stats based on the given response
-     */
     public void increment(Response response) {
         if (response.isEndSession()) {
             disconnect.incrementAndGet();
@@ -69,9 +66,6 @@ public abstract class AbstractCommandHandlerStats extends StandardMBean implemen
         incrementStats(response);
     }
 
-    /**
-     * Subclasses need to implement this to handle more precise stats
-     */
     protected abstract void incrementStats(Response response);
 
     @Override
@@ -89,7 +83,6 @@ public abstract class AbstractCommandHandlerStats extends StandardMBean implemen
         try {
             mbeanserver.unregisterMBean(new ObjectName(name));
         } catch (Exception e) {
-            // ignore here;
         }
     }
 

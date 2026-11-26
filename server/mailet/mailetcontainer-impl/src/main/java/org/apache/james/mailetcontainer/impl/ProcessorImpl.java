@@ -39,9 +39,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * Mailet wrapper which execute a Mailet in a Processor
- */
 public class ProcessorImpl {
     private static final Logger LOGGER = LoggerFactory.getLogger(ProcessorImpl.class);
 
@@ -60,9 +57,6 @@ public class ProcessorImpl {
         this.mailet = mailet;
     }
 
-    /**
-     * Call the wrapped mailet for the exchange
-     */
     public void process(Mail mail) throws Exception {
         long start = System.currentTimeMillis();
         TimeMetric timeMetric = metricFactory.timer(mailet.getClass().getSimpleName());
@@ -77,9 +71,6 @@ public class ProcessorImpl {
             String onMailetException = processingErrorHandlingConfiguration.onMailetException().map(value -> value.trim().toLowerCase(Locale.US)).orElse(Mail.ERROR);
 
             if (onMailetException.equalsIgnoreCase("ignore")) {
-                // ignore the exception and continue
-                // this option should not be used if the mail object can be
-                // changed by the mailet
                 LOGGER.warn("Encountered error while executing mailet {}. Ignoring it.", mailet, ex);
                 ProcessorUtil.verifyMailAddresses(mail.getRecipients());
             } else if (onMailetException.equalsIgnoreCase("propagate")) {

@@ -57,37 +57,6 @@ import com.google.common.collect.ImmutableMap;
 
 import net.fortuna.ical4j.model.Calendar;
 
-/**
- * ICALToJsonAttribute takes a map of ICAL4J objects attached as attribute, and output the map of corresponding json bytes as
- * an other attribute, with unique String keys.
- *
- * The JSON contains the following fields :
- *
- * <ul>
- *     <li><b>ical</b> : the raw ical string, in UTF-8</li>
- *     <li><b>sender</b> : the sender of the mail (compulsory, mail without sender will be discarded)</li>
- *     <li><b>recipient</b> : the recipient of the mail. If the mail have several recipients, each recipient will have
- *     its own JSON.</li>
- *     <li><b>uid</b> : the UID of the ical (optional)</li>
- *     <li><b>sequence</b> : the sequence of the ical (optional)</li>
- *     <li><b>dtstamp</b> : the date stamp of the ical (optional)</li>
- *     <li><b>method</b> : the method of the ical (optional)</li>
- *     <li><b>recurrence-id</b> : the recurrence-id of the ical (optional)</li>
- * </ul>
- *
- * Example are included in test call ICalToJsonAttributeTest.
- *
- *  Configuration example :
- *
- * <pre>
- *     <code>
- *         &lt;mailet match=??? class=ICALToJsonAttribute&gt;
- *             &lt;sourceAttribute&gt;icalendars&lt;/sourceAttribute&gt;
- *             &lt;destinationAttribute&gt;icalendarJson&lt;/destinationAttribute&gt;
- *         &lt;/mailet&gt;
- *     </code>
- * </pre>
- */
 public class ICALToJsonAttribute extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(ICALToJsonAttribute.class);
     @SuppressWarnings("unchecked")

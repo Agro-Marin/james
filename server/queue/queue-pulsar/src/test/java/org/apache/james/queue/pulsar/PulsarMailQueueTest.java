@@ -179,8 +179,8 @@ public class PulsarMailQueueTest implements MailQueueContract, MailQueueMetricCo
                 .build());
 
         Flux.from(getMailQueue().deQueue())
-                .delayElements(Duration.ofSeconds(3)) // retry is configured to 1 second
-                .take(2) // we need to have 1 retry before BAD goes to DLQ
+                .delayElements(Duration.ofSeconds(3))
+                .take(2)
                 .collectList()
                 .block();
 
@@ -271,7 +271,6 @@ public class PulsarMailQueueTest implements MailQueueContract, MailQueueMetricCo
                 .name("name3")
                 .build());
 
-        //this won't delete the mail from the store until we try a dequeue
         getManageableMailQueue().remove(ManageableMailQueue.Type.Name, "name2");
 
         awaitRemove();

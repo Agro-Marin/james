@@ -31,9 +31,6 @@ import org.apache.james.imap.decode.ImapRequestLineReader;
 import org.apache.james.imap.decode.base.AbstractImapCommandParser;
 import org.apache.james.imap.message.request.GetQuotaRootRequest;
 
-/**
- * Get Quota root command parser
- */
 public class GetQuotaRootCommandParser extends AbstractImapCommandParser {
 
     @Inject

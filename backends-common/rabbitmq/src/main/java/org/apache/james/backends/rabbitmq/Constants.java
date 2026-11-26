@@ -43,21 +43,21 @@ public interface Constants {
 
     static boolean evaluateAutoDelete(boolean autoDeleteWanted, boolean useQuorumQueue) {
         if (autoDeleteWanted && useQuorumQueue) {
-            return !AUTO_DELETE; // quorum queue does not support autoDelete
+            return !AUTO_DELETE;
         }
         return autoDeleteWanted;
     }
 
     static boolean evaluateDurable(boolean durableWanted, boolean useQuorumQueue) {
         if (!durableWanted && useQuorumQueue) {
-            return DURABLE; // quorum queue only supports durable queue
+            return DURABLE;
         }
         return durableWanted;
     }
 
     static boolean evaluateExclusive(boolean exclusiveWanted, boolean useQuorumQueue) {
         if (exclusiveWanted && useQuorumQueue) {
-            return !EXCLUSIVE; // quorum queue does not support exclusive
+            return !EXCLUSIVE;
         }
         return exclusiveWanted;
     }

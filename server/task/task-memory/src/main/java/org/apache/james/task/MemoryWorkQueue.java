@@ -60,7 +60,6 @@ public class MemoryWorkQueue implements WorkQueue {
         try {
             subscription.dispose();
         } catch (Exception ignore) {
-            //avoid failing during close
         }
         worker.close();
     }

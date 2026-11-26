@@ -72,9 +72,6 @@ import com.google.common.collect.ImmutableSet;
 public class JamesMailetContext implements MailetContext, Configurable, Disposable {
     private static final Logger LOGGER = LoggerFactory.getLogger(JamesMailetContext.class);
 
-    /**
-     * A hash table of server attributes These are the MailetContext attributes
-     */
     private final Map<String, Object> attributes = new ConcurrentHashMap<>();
 
     protected final DNSService dns;
@@ -107,8 +104,6 @@ public class JamesMailetContext implements MailetContext, Configurable, Disposab
         try {
             return dns.findMXRecords(host.asString());
         } catch (TemporaryResolutionException e) {
-            // TODO: We only do this to not break backward compatiblity. Should
-            // fixed later
             return ImmutableSet.of();
         }
     }
@@ -133,66 +128,28 @@ public class JamesMailetContext implements MailetContext, Configurable, Disposab
         return attributes.keySet().iterator();
     }
 
-    /**
-     * This generates a response to the Return-Path address, or the address of
-     * the message's sender if the Return-Path is not available. Note that this
-     * is different than a mail-client's reply, which would use the Reply-To or
-     * From header. This will send the bounce with the server's postmaster as
-     * the sender.
-     */
     @Override
     public void bounce(Mail mail, String message) throws MessagingException {
         bounce(mail, message, getPostmaster());
     }
 
-    /**
-     * <p>
-     * This generates a response to the Return-Path address, or the address of
-     * the message's sender if the Return-Path is not available. Note that this
-     * is different than a mail-client's reply, which would use the Reply-To or
-     * From header.
-     * </p>
-     * <p>
-     * Bounced messages are attached in their entirety (headers and content) and
-     * the resulting MIME part type is "message/rfc822".
-     * </p>
-     * <p>
-     * The attachment to the subject of the original message (or "No Subject" if
-     * there is no subject in the original message)
-     * </p>
-     * <p>
-     * There are outstanding issues with this implementation revolving around
-     * handling of the return-path header.
-     * </p>
-     * <p>
-     * MIME layout of the bounce message:
-     * </p>
-     * <p>
-     * multipart (mixed)/ contentPartRoot (body) = mpContent (alternative)/ part
-     * (body) = message part (body) = original
-     * </p>
-     */
     @Override
     public void bounce(Mail mail, String message, MailAddress bouncer) throws MessagingException {
         if (!mail.hasSender()) {
             LOGGER.info("Mail to be bounced contains a null (<>) reverse path.  No bounce will be sent.");
             return;
         } else {
-            // Bounce message goes to the reverse path, not to the Reply-To
-            // address
             LOGGER.info("Processing a bounce request for a message with a reverse path of {}", mail.getMaybeSender());
         }
 
         MailImpl reply = rawBounce(mail, message);
 
-        // Change the sender...
         if (bouncer != null) {
             bouncer.toInternetAddress()
                 .ifPresent(Throwing.<Address>consumer(address -> reply.getMessage().setFrom(address)).sneakyThrow());
         }
 
         reply.getMessage().saveChanges();
-        // Send it off ... with null reverse-path
         reply.setSender(null);
         sendMail(reply);
         LifecycleUtil.dispose(reply);
@@ -213,7 +170,6 @@ public class JamesMailetContext implements MailetContext, Configurable, Disposab
      */
     private MailImpl rawBounce(Mail mail, String bounceText) throws MessagingException {
         Preconditions.checkArgument(mail.hasSender(), "Mail should have a sender");
-        // This sends a message to the james component that is a bounce of the sent message
         MimeMessage original = mail.getMessage();
         MimeMessage reply = (MimeMessage) original.reply(false);
         reply.setSubject("Re: " + original.getSubject());
@@ -283,8 +239,6 @@ public class JamesMailetContext implements MailetContext, Configurable, Disposab
         try {
             return new MXHostAddressIterator(dns.findMXRecords(domainName.asString()).iterator(), dns, false);
         } catch (TemporaryResolutionException e) {
-            // TODO: We only do this to not break backward compatiblity. Should
-            // fixed later
             return ImmutableSet.<org.apache.mailet.HostAddress>of().iterator();
         }
     }
@@ -360,8 +314,6 @@ public class JamesMailetContext implements MailetContext, Configurable, Disposab
         Address[] addresses = message.getAllRecipients();
         if (addresses != null) {
             for (Address address : addresses) {
-                // Javamail treats the "newsgroups:" header field as a
-                // recipient, so we want to filter those out.
                 if (address instanceof InternetAddress) {
                     recipients.add(new MailAddress((InternetAddress) address));
                 }
@@ -420,11 +372,8 @@ public class JamesMailetContext implements MailetContext, Configurable, Disposab
         this.rootMailQueue = mailQueueFactory.createQueue(MailQueueFactory.SPOOL);
         try {
 
-            // Get postmaster
             String postMasterAddress = config.getString("postmaster", "postmaster").toLowerCase(Locale.US);
             // if there is no @domain part, then add the first one from the
-            // list of supported domains that isn't localhost. If that
-            // doesn't work, use the hostname, even if it is localhost.
             if (postMasterAddress.indexOf('@') < 0) {
                 Domain domainName = domains.getDomains().stream()
                     .filter(Predicate.not(Predicate.isEqual(Domain.LOCALHOST)))

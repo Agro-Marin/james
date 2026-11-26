@@ -42,14 +42,11 @@ import org.apache.james.protocols.smtp.hook.MessageHook;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Handle the ESMTP SIZE extension.
- */
 public class MailSizeEsmtpExtension implements MailParametersHook, EhloExtension, DataLineFilter, MessageHook {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MailSizeEsmtpExtension.class);
 
-    private static final ProtocolSession.AttachmentKey<Integer> MESG_SIZE = ProtocolSession.AttachmentKey.of("MESG_SIZE", Integer.class); // The size of the
+    private static final ProtocolSession.AttachmentKey<Integer> MESG_SIZE = ProtocolSession.AttachmentKey.of("MESG_SIZE", Integer.class);
     private static final String[] MAIL_PARAMS = { "SIZE" };
     
     private static final HookResult SYNTAX_ERROR = HookResult.builder()
@@ -88,7 +85,6 @@ public class MailSizeEsmtpExtension implements MailParametersHook, EhloExtension
 
     @Override
     public List<String> getImplementedEsmtpFeatures(SMTPSession session) {
-        // Extension defined in RFC 1870
         long maxMessageSize = session.getConfiguration().getMaxMessageSize();
         if (maxMessageSize > 0) {
             return Arrays.asList("SIZE " + maxMessageSize);
@@ -118,13 +114,11 @@ public class MailSizeEsmtpExtension implements MailParametersHook, EhloExtension
         } catch (NumberFormatException pe) {
             LOGGER.error("Rejected syntactically incorrect value for SIZE parameter.");
             
-            // This is a malformed option value. We return an error
             return SYNTAX_ERROR;
         }
         LOGGER.debug("MAIL command option SIZE received with value {}.", size);
         long maxMessageSize = session.getConfiguration().getMaxMessageSize();
         if ((maxMessageSize > 0) && (size > maxMessageSize)) {
-            // Let the client know that the size limit has been hit.
             LOGGER.info("Rejected message from {} to {} of size {} exceeding system maximum message size of {} based on SIZE option.",
                 tempSender.asPrettyString(),
                 session.getRemoteAddress().getAddress().getHostAddress(),
@@ -133,8 +127,6 @@ public class MailSizeEsmtpExtension implements MailParametersHook, EhloExtension
 
             return quotaExceeded(session);
         } else {
-            // put the message size in the message state so it can be used
-            // later to restrict messages for user quotas, etc.
             session.setAttachment(MESG_SIZE, size, State.Transaction);
         }
         return null;
@@ -144,8 +136,6 @@ public class MailSizeEsmtpExtension implements MailParametersHook, EhloExtension
     @Override
     public Response onLine(SMTPSession session, byte[] line, LineHandler<SMTPSession> next) {
         boolean failed = session.messageFailed();
-        // If we already defined we failed and sent a reply we should simply
-        // wait for a CRLF.CRLF to be sent by the client.
         if (failed) {
             if (isDataTerminated(line)) {
                 next.onLine(session, line);
@@ -164,10 +154,6 @@ public class MailSizeEsmtpExtension implements MailParametersHook, EhloExtension
                 session.setCurrentMessageSize(newSize);
 
                 if (session.getConfiguration().getMaxMessageSize() > 0 && newSize.intValue() > session.getConfiguration().getMaxMessageSize()) {
-                    // Add an item to the state to suppress
-                    // logging of extra lines of data
-                    // that are sent after the size limit has
-                    // been hit.
                     session.setMessageFailed(true);
 
                     return null;

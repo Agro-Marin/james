@@ -21,9 +21,6 @@ package org.apache.james.imap.message.request;
 import org.apache.james.imap.api.ImapConstants;
 import org.apache.james.imap.api.Tag;
 
-/**
- * Describes a NAMESPACE command.
- */
 public class NamespaceRequest extends AbstractImapRequest {
     public NamespaceRequest(Tag tag) {
         super(tag, ImapConstants.NAMESPACE_COMMAND);

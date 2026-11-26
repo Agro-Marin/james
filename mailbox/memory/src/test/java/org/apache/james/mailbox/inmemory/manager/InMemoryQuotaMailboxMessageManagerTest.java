@@ -24,12 +24,6 @@ import org.apache.james.mailbox.manager.QuotaMessageManagerContract;
 import org.apache.james.mailbox.store.StoreMailboxManager;
 import org.junit.jupiter.api.BeforeEach;
 
-/**
- * Test for quota support upon basic MailboxMessage manager operation.
- *
- * Tests are performed with sufficient rights to ensure all underlying functions behave well.
- * Quota are adjusted and we check that exceptions are well thrown.
- */
 class InMemoryQuotaMailboxMessageManagerTest implements QuotaMessageManagerContract<StoreMailboxManager> {
 
     ManagerTestProvisionner provisionner;

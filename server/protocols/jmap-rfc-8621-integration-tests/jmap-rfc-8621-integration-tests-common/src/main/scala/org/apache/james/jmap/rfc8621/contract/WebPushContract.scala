@@ -113,7 +113,6 @@ trait WebPushContract {
   private def getPushServerUrl(pushServer: ClientAndServer): String =
     s"http://127.0.0.1:${pushServer.getLocalPort}$PUSH_URL_PATH"
 
-  // return pushSubscriptionId
   private def createPushSubscription(pushServer: ClientAndServer): String =
     `given`
       .body(
@@ -200,12 +199,9 @@ trait WebPushContract {
   @Test
   @Tag(CategoryTags.BASIC_FEATURE)
   def correctBehaviourShouldSuccess(server: GuiceJamesServer, pushServer: ClientAndServer): Unit = {
-    // Setup mock-server for callback
     val bodyRequestOnPushServer: AtomicReference[String] = setupPushServerCallback(pushServer)
 
-    // WHEN bob creates a push subscription
     val pushSubscriptionId: String = createPushSubscription(pushServer)
-    // THEN a validation code is sent
     awaitAtMostTenSeconds.untilAsserted { () =>
       val bodyAssert: Consumer[HttpRequest] = request => assertThatJson(request.getBodyAsString)
         .isEqualTo(
@@ -220,16 +216,13 @@ trait WebPushContract {
         .anySatisfy(bodyAssert)
     }
 
-    // GIVEN bob retrieves the validation code from the mock server
     val verificationCode: String = Json.parse(bodyRequestOnPushServer.get()).asInstanceOf[JsObject]
       .value("verificationCode")
       .asInstanceOf[JsString]
       .value
 
-    // WHEN bob updates the validation code via JMAP
     val updateVerificationCodeResponse: String = updateValidateVerificationCode(pushSubscriptionId, verificationCode)
 
-    // THEN  it succeed
     assertThatJson(updateVerificationCodeResponse)
       .isEqualTo(
         s"""{
@@ -247,10 +240,8 @@ trait WebPushContract {
            |    ]
            |}""".stripMargin)
 
-    // WHEN bob receives a mail
     sendEmailToBob(server)
 
-    // THEN bob has a stateChange on the push gateway
     awaitAtMostTenSeconds.untilAsserted { () =>
       val bodyAssert: Consumer[HttpRequest] = request => assertThatJson(request.getBodyAsString)
         .isEqualTo(
@@ -273,10 +264,8 @@ trait WebPushContract {
   def shouldPushEmailDeliveryChangeWhenUserReceivesEmail(server: GuiceJamesServer, pushServer: ClientAndServer): Unit = {
     setupPushSubscriptionForBob(pushServer)
 
-    // WHEN bob receives a mail
     sendEmailToBob(server)
 
-    // THEN bob has a EmailDelivery stateChange on the push gateway
     awaitAtMostTenSeconds.untilAsserted { () =>
       val bodyAssert: Consumer[HttpRequest] = request => assertThatJson(request.getBodyAsString)
         .isEqualTo(
@@ -299,7 +288,6 @@ trait WebPushContract {
   def shouldNotPushEmailDeliveryChangeWhenUserCreatesDraftEmail(server: GuiceJamesServer, pushServer: ClientAndServer): Unit = {
     setupPushSubscriptionForBob(pushServer)
 
-    // WHEN bob create a draft mail
     val mailboxId = server.getProbe(classOf[MailboxProbeImpl]).getMailboxId("#private", bobUsername.asString(), MailboxConstants.INBOX)
     val request =
       s"""{
@@ -327,7 +315,6 @@ trait WebPushContract {
     .`then`
       .statusCode(SC_OK)
 
-    // THEN bob should not have a EmailDelivery stateChange on the push gateway
     awaitAtMostTenSeconds.untilAsserted { () =>
       val bodyAssert: Consumer[HttpRequest] = request => assertThatJson(request.getBodyAsString)
         .isNotEqualTo(
@@ -350,7 +337,6 @@ trait WebPushContract {
     val messageId: MessageId = prepareDraftMessage(server)
     setupPushSubscriptionForBob(pushServer)
 
-    // WHEN Bob sends an email to Andre
     val requestBob =
       s"""{
          |  "using": ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail", "urn:ietf:params:jmap:submission"],
@@ -378,7 +364,6 @@ trait WebPushContract {
     .`then`
       .statusCode(SC_OK)
 
-    // THEN bob should not have a EmailDelivery stateChange on the push gateway
     awaitAtMostTenSeconds.untilAsserted { () =>
       val bodyAssert: Consumer[HttpRequest] = request => assertThatJson(request.getBodyAsString)
         .isNotEqualTo(
@@ -398,12 +383,9 @@ trait WebPushContract {
 
   @Test
   def webPushShouldNotPushToPushServerWhenExpiredSubscription(server: GuiceJamesServer, pushServer: ClientAndServer, clock: UpdatableTickingClock): Unit = {
-    // Setup mock-server for callback
     val bodyRequestOnPushServer: AtomicReference[String] = setupPushServerCallback(pushServer)
 
-    // WHEN bob creates a push subscription
     val pushSubscriptionId: String = createPushSubscription(pushServer)
-    // THEN a validation code is sent
     awaitAtMostTenSeconds.untilAsserted { () =>
       val bodyAssert: Consumer[HttpRequest] = request => assertThatJson(request.getBodyAsString)
         .isEqualTo(
@@ -417,16 +399,13 @@ trait WebPushContract {
         .anySatisfy(bodyAssert)
     }
 
-    // GIVEN bob retrieves the validation code from the mock server
     val verificationCode: String = Json.parse(bodyRequestOnPushServer.get()).asInstanceOf[JsObject]
       .value("verificationCode")
       .asInstanceOf[JsString]
       .value
 
-    // WHEN bob updates the validation code via JMAP
     val updateVerificationCodeResponse: String = updateValidateVerificationCode(pushSubscriptionId, verificationCode)
 
-    // THEN  it succeed
     assertThatJson(updateVerificationCodeResponse)
       .isEqualTo(
         s"""{
@@ -444,13 +423,10 @@ trait WebPushContract {
            |    ]
            |}""".stripMargin)
 
-    // GIVEN 8 days passes
     clock.setInstant(clock.instant().plus(8, ChronoUnit.DAYS))
 
-    // WHEN bob receives a mail
     sendEmailToBob(server)
 
-    // THEN bob has a stateChange on the push gateway
     TimeUnit.MILLISECONDS.sleep(200)
 
     val bodyAssert: Consumer[HttpRequest] = request => assertThatJson(request.getBodyAsString)
@@ -470,12 +446,9 @@ trait WebPushContract {
 
   @Test
   def webPushShouldNotPushToPushServerWhenDeletedSubscription(server: GuiceJamesServer, pushServer: ClientAndServer): Unit = {
-    // Setup mock-server for callback
     val bodyRequestOnPushServer: AtomicReference[String] = setupPushServerCallback(pushServer)
 
-    // WHEN bob creates a push subscription
     val pushSubscriptionId: String = createPushSubscription(pushServer)
-    // THEN a validation code is sent
     awaitAtMostTenSeconds.untilAsserted { () =>
       val bodyAssert: Consumer[HttpRequest] = request => assertThatJson(request.getBodyAsString)
         .isEqualTo(
@@ -489,16 +462,13 @@ trait WebPushContract {
         .anySatisfy(bodyAssert)
     }
 
-    // GIVEN bob retrieves the validation code from the mock server
     val verificationCode: String = Json.parse(bodyRequestOnPushServer.get()).asInstanceOf[JsObject]
       .value("verificationCode")
       .asInstanceOf[JsString]
       .value
 
-    // WHEN bob updates the validation code via JMAP
     val updateVerificationCodeResponse: String = updateValidateVerificationCode(pushSubscriptionId, verificationCode)
 
-    // THEN  it succeed
     assertThatJson(updateVerificationCodeResponse)
       .isEqualTo(
         s"""{
@@ -516,7 +486,6 @@ trait WebPushContract {
            |    ]
            |}""".stripMargin)
 
-    // GIVEN bob deletes the push subscription
     val pushSubscriptionProbe: PushSubscriptionProbe = server.getProbe(classOf[PushSubscriptionProbe])
 
     `given`
@@ -538,10 +507,8 @@ trait WebPushContract {
     .`then`
       .statusCode(SC_OK)
 
-    // WHEN bob receives a mail
     sendEmailToBob(server)
 
-    // THEN bob has no stateChange on the push gateway
     TimeUnit.MILLISECONDS.sleep(200)
 
     val bodyAssert: Consumer[HttpRequest] = request => assertThatJson(request.getBodyAsString)
@@ -561,16 +528,12 @@ trait WebPushContract {
 
   @Test
   def webPushShouldNotPushToPushServerWhenNotValidatedCode(server: GuiceJamesServer, pushServer: ClientAndServer): Unit = {
-    // Setup mock-server for callback
     setupPushServerCallback(pushServer)
 
-    // WHEN bob creates a push subscription [no code validation]
     createPushSubscription(pushServer)
 
-    // GIVEN bob receives a mail
     sendEmailToBob(server)
 
-    // THEN bob has no stateChange on the push gateway
     TimeUnit.MILLISECONDS.sleep(200)
 
     val bodyAssert: Consumer[HttpRequest] = request => assertThatJson(request.getBodyAsString)
@@ -590,7 +553,6 @@ trait WebPushContract {
 
   @Test
   def correctBehaviourShouldSuccessWhenEncryptionKeys(server: GuiceJamesServer, pushServer: ClientAndServer): Unit = {
-    // Setup mock-server for callback
     val bodyRequestOnPushServer: AtomicReference[Array[Byte]] = new AtomicReference()
 
     pushServer
@@ -645,7 +607,6 @@ trait WebPushContract {
       .jsonPath()
       .get("methodResponses[0][1].created.4f29.id")
 
-    // THEN a validation code is sent
     awaitAtMostTenSeconds.untilAsserted { () =>
       val bodyAssert: Consumer[HttpRequest] = request => assertThatJson(request.getBodyAsString)
         .isNotEqualTo(
@@ -668,19 +629,15 @@ trait WebPushContract {
 
     val decryptBodyRequestOnPushServer: String = new String(hybridDecrypt.decrypt(bodyRequestOnPushServer.get(), null), StandardCharsets.UTF_8)
 
-    // GIVEN bob retrieves the validation code from the mock server
     val verificationCode: String = Json.parse(decryptBodyRequestOnPushServer).asInstanceOf[JsObject]
       .value("verificationCode")
       .asInstanceOf[JsString]
       .value
 
-    // WHEN bob updates the validation code via JMAP
     updateValidateVerificationCode(pushSubscriptionId, verificationCode)
 
-    // WHEN bob receives a mail
     sendEmailToBob(server)
 
-    // THEN bob has a stateChange on the push gateway
     awaitAtMostTenSeconds.untilAsserted { () =>
       pushServer.verify(HttpRequest.request()
         .withPath(PUSH_URL_PATH),
@@ -717,10 +674,8 @@ trait WebPushContract {
   }
 
   private def setupPushSubscriptionForBob(pushServer: ClientAndServer) = {
-    // Setup mock-server for callback
     val bodyRequestOnPushServer: AtomicReference[String] = setupPushServerCallback(pushServer)
 
-    // WHEN bob creates a push subscription
     val pushSubscriptionId: String = `given`
       .body(
         s"""{
@@ -749,7 +704,6 @@ trait WebPushContract {
       .jsonPath()
       .get("methodResponses[0][1].created.4f29.id")
 
-    // THEN a validation code is sent
     awaitAtMostTenSeconds.untilAsserted { () =>
 
       val bodyAssert: Consumer[HttpRequest] = request => assertThatJson(request.getBodyAsString)
@@ -764,16 +718,13 @@ trait WebPushContract {
         .anySatisfy(bodyAssert)
     }
 
-    // GIVEN bob retrieves the validation code from the mock server
     val verificationCode: String = Json.parse(bodyRequestOnPushServer.get()).asInstanceOf[JsObject]
       .value("verificationCode")
       .asInstanceOf[JsString]
       .value
 
-    // WHEN bob updates the validation code via JMAP
     val updateVerificationCodeResponse: String = updateValidateVerificationCode(pushSubscriptionId, verificationCode)
 
-    // THEN it succeed
     assertThatJson(updateVerificationCodeResponse)
       .isEqualTo(
         s"""{

@@ -126,7 +126,6 @@ public class CassandraACLMapper implements ACLMapper {
 
         @Override
         public Mono<Void> delete(CassandraId cassandraId) {
-            // DOn't fail as the ACL never existed: this is a NOOP
             return Mono.empty();
         }
     }

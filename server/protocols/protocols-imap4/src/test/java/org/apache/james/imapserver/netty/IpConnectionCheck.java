@@ -36,7 +36,6 @@ public class IpConnectionCheck implements ConnectionCheck {
     @VisibleForTesting
     public Publisher<Void> validate(InetSocketAddress remoteAddress) {
         String ip = remoteAddress.getAddress().getHostAddress();
-        // check against bannedIps
         if (bannedIps.contains(ip)) {
             return Mono.error(() -> new RuntimeException("Banned"));
         } else {

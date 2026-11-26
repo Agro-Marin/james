@@ -25,7 +25,4 @@ public enum ImpactingEventType {
     MailboxDeletion,
     MailboxRename
 
-    /*
-    Note : additions are never impacting as it is well handled in real time by the existing indexer
-     */
 }

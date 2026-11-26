@@ -78,7 +78,6 @@ public interface MailboxManagerStressContract<T extends MailboxManager> {
         final AtomicBoolean fail = new AtomicBoolean(false);
         final ConcurrentHashMap<MessageUid, Object> uids = new ConcurrentHashMap<>();
 
-        // fire of append operations
         for (int i = 0; i < APPEND_OPERATIONS; i++) {
             pool.execute(() -> {
                 if (fail.get()) {
@@ -114,10 +113,6 @@ public interface MailboxManagerStressContract<T extends MailboxManager> {
 
         latch.await(10L, TimeUnit.MINUTES);
 
-        // check if there is no duplicates
-        // For mailboxes without locks, even if the UID is monotic, as re-scheduling can happen between UID generation and event delivery,
-        // we can not check the order on the event listener
-        // No UID duplicates prevents message loss
         assertThat(ImmutableSet.copyOf(uList).size()).isEqualTo(APPEND_OPERATIONS);
         assertThat(fail.get()).describedAs("Unable to append all messages").isFalse();
         pool.shutdown();

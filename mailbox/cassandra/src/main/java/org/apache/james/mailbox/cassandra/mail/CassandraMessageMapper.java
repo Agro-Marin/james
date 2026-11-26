@@ -725,7 +725,6 @@ public class CassandraMessageMapper implements MessageMapper {
 
     private int evaluateReactorConcurrency() {
         if (cassandraConfiguration.isMessageWriteStrongConsistency()) {
-            // Prevent parallel execution to prevent CAS contention because of LightWeight transactions
             return 1;
         }
         return 4;

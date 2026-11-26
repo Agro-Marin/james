@@ -269,7 +269,6 @@ public class TestIMAPClient extends ExternalResource implements Closeable, After
         try {
             this.close();
         } catch (IOException e) {
-            //ignore exception during close
         }
     }
 

@@ -24,9 +24,6 @@ import org.apache.james.imap.api.Tag;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * GETQUOTAROOT Request
- */
 public class GetQuotaRootRequest extends AbstractImapRequest {
     private final String mailboxName;
 

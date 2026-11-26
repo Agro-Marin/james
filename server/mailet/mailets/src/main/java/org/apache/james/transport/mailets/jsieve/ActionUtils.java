@@ -32,18 +32,11 @@ import org.slf4j.LoggerFactory;
 
 import com.github.fge.lambdas.Throwing;
 
-/**
- * Utility methods helpful for actions.
- */
 public class ActionUtils {
     private static final Logger LOGGER = LoggerFactory.getLogger(ActionUtils.class);
 
     private static final String ATTRIBUTE_PREFIX = ActionUtils.class.getPackage().getName() + ".";
 
-    /**
-     * Detect and handle locally looping mail. External loop detection is left
-     * to the MTA.
-     */
     public static void detectAndHandleLocalLooping(Mail aMail, ActionContext context, String anAttributeSuffix) {
         MailAddress thisRecipient = context.getRecipient();
         AttributeName attributeName = AttributeName.of(ATTRIBUTE_PREFIX + anAttributeSuffix);

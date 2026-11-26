@@ -37,9 +37,6 @@ import org.apache.james.imap.message.request.SystemMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * 
- */
 public final class ImapRequestStreamHandler extends AbstractImapRequestHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(ImapRequestStreamHandler.class);
 
@@ -81,12 +78,8 @@ public final class ImapRequestStreamHandler extends AbstractImapRequestHandler {
             if (doProcessRequest(request, response, session)) {
 
                 try {
-                    // Consume the rest of the line, throwing away any extras.
-                    // This allows us to clean up after a protocol error.
                     request.consumeLine();
                 } catch (DecodingException e) {
-                    // Cannot clean up. No recovery is therefore possible.
-                    // Abandon connection.
                     LOGGER.info("Fault during clean up: {}", e.getMessage());
                     LOGGER.debug("Abandoning after fault in clean up", e);
                     abandon(output, session);

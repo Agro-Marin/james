@@ -58,9 +58,6 @@ public class CassandraMessageManager extends StoreMessageManager {
             preDeletionHooks, new MessageStorer.WithAttachment(mapperFactory, messageIdFactory, new MessageFactory.StoreMessageFactory(), mapperFactory, messageParser, threadIdGuessingAlgorithm, clock));
     }
 
-    /**
-     * Support user flags
-     */
     @Override
     public Flags getPermanentFlags(MailboxSession session) {
         Flags flags = super.getPermanentFlags(session);

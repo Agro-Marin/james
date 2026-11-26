@@ -72,7 +72,6 @@ public class PostgresMailboxMessageDAOTest {
 
     @BeforeAll
     static void setUpClass() {
-        // We set the batch size to 10 to test the batching
         System.setProperty("james.postgresql.query.batch.size", "10");
     }
 
@@ -89,16 +88,13 @@ public class PostgresMailboxMessageDAOTest {
 
     @Test
     void findAllRecentMessageMetadataShouldReturnAllMatchingEntryWhenBatchSizeIsSmallerThanAllEntries() {
-        // Given 100 entries
         int sampleSize = 100;
         PostgresMailboxId mailboxId = PostgresMailboxId.generate();
         ArrayList<MessageId> messageIds = provisionMailboxMessage(sampleSize, mailboxId);
 
-        // When retrieve all entries
         List<ComposedMessageIdWithMetaData> listResult = testee.findAllRecentMessageMetadata(mailboxId)
             .collectList().block();
 
-        // Then return all entries
         assertThat(listResult).hasSize(sampleSize);
 
         assertThat(listResult.stream().map(metaData -> metaData.getComposedMessageId().getMessageId()).toList())
@@ -121,17 +117,14 @@ public class PostgresMailboxMessageDAOTest {
 
     @Test
     void findMessagesByMailboxIdShouldReturnAllMatchingEntryWhenBatchSizeIsSmallerThanAllEntries() {
-        // Given 100 entries
         int sampleSize = 100;
         PostgresMailboxId mailboxId = PostgresMailboxId.generate();
         ArrayList<MessageId> messageIds = provisionMailboxMessage(sampleSize, mailboxId);
 
-        // When retrieve all entries
         List<SimpleMailboxMessage> listResult = testee.findMessagesByMailboxId(mailboxId, Limit.unlimited(), METADATA)
             .map(e -> e.getKey().build())
             .collectList().block();
 
-        // Then return all entries
         assertThat(listResult).hasSize(sampleSize);
 
         assertThat(listResult.stream().map(message -> message.getMessageId()).toList())
@@ -140,17 +133,14 @@ public class PostgresMailboxMessageDAOTest {
 
     @Test
     void findMessagesByMailboxIdAndBetweenUIDsShouldReturnAllMatchingEntryWhenBatchSizeIsSmallerThanAllEntries() {
-        // Given 100 entries
         int sampleSize = 100;
         PostgresMailboxId mailboxId = PostgresMailboxId.generate();
         ArrayList<MessageId> messageIds = provisionMailboxMessage(sampleSize, mailboxId);
 
-        // When retrieve all entries
         List<SimpleMailboxMessage> listResult = testee.findMessagesByMailboxIdAndBetweenUIDs(mailboxId, MessageUid.of(0), MessageUid.of(sampleSize + 1), Limit.unlimited(), METADATA)
             .map(e -> e.getKey().build())
             .collectList().block();
 
-        // Then return all entries
         assertThat(listResult).hasSize(sampleSize);
 
         assertThat(listResult.stream().map(DelegatingMailboxMessage::getMessageId).toList())
@@ -159,17 +149,14 @@ public class PostgresMailboxMessageDAOTest {
 
     @Test
     void findMessagesByMailboxIdAndAfterUIDShouldReturnAllMatchingEntryWhenBatchSizeIsSmallerThanAllEntries() {
-        // Given 100 entries
         int sampleSize = 100;
         PostgresMailboxId mailboxId = PostgresMailboxId.generate();
         ArrayList<MessageId> messageIds = provisionMailboxMessage(sampleSize, mailboxId);
 
-        // When retrieve all entries
         List<SimpleMailboxMessage> listResult = testee.findMessagesByMailboxIdAndAfterUID(mailboxId, MessageUid.of(0), Limit.unlimited(), METADATA)
             .map(e -> e.getKey().build())
             .collectList().block();
 
-        // Then return all entries
         assertThat(listResult).hasSize(sampleSize);
 
         assertThat(listResult.stream().map(DelegatingMailboxMessage::getMessageId).toList())
@@ -178,16 +165,13 @@ public class PostgresMailboxMessageDAOTest {
 
     @Test
     void findMessagesMetadataShouldReturnAllMatchingEntryWhenBatchSizeIsSmallerThanAllEntries() {
-        // Given 100 entries
         int sampleSize = 100;
         PostgresMailboxId mailboxId = PostgresMailboxId.generate();
         ArrayList<MessageId> messageIds = provisionMailboxMessage(sampleSize, mailboxId);
 
-        // When retrieve all entries
         List<ComposedMessageIdWithMetaData> listResult = testee.findMessagesMetadata(mailboxId, MessageRange.all())
             .collectList().block();
 
-        // Then return all entries
         assertThat(listResult).hasSize(sampleSize);
 
         assertThat(listResult.stream().map(metaData -> metaData.getComposedMessageId().getMessageId()).toList())

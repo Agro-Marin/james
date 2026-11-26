@@ -43,15 +43,12 @@ public class PostgresCommons {
 
     public interface DataTypes {
 
-        // hstore
         DataType<Hstore> HSTORE = DefaultDataType.getDefaultDataType("hstore").asConvertedDataType(new HstoreBinding());
 
-        // timestamp(6)
         DataType<LocalDateTime> TIMESTAMP = SQLDataType.LOCALDATETIME(6);
 
         DataType<OffsetDateTime> TIMESTAMP_WITH_TIMEZONE = SQLDataType.TIMESTAMPWITHTIMEZONE(6);
 
-        // text[]
         DataType<String[]> STRING_ARRAY = SQLDataType.VARCHAR.getArrayDataType();
     }
 

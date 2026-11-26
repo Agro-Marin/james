@@ -74,7 +74,6 @@ object UserCredential {
     val refinedValue: Either[String, BasicAuthenticationHeaderValue] = refineV(token)
 
     refinedValue match {
-      // Ignore Authentication headers not being Basic Auth
       case Left(_) => None
       case Right(value) => extractUserCredentialsAsString(value)
     }

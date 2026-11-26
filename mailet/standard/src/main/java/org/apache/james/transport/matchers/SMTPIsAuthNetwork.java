@@ -32,20 +32,8 @@ import org.apache.mailet.base.GenericMatcher;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * <P>
- * Matches mails that are sent by an client which is allowed to relay.
- * </P>
- * 
- * <PRE><CODE> &lt;mailet match=&quot;SMTPIsAuthNetwork&quot;
- * class=&quot;&lt;any-class&gt;&quot;&gt; </CODE></PRE>
- * 
- */
 public class SMTPIsAuthNetwork extends GenericMatcher {
 
-    /**
-     * The mail attribute which is set if the client is allowed to relay
-     */
     private static final AttributeName SMTP_AUTH_NETWORK_NAME = AttributeName.of("org.apache.james.SMTPIsAuthNetwork");
 
     @Override

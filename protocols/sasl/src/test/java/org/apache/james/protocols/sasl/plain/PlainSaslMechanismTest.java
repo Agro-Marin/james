@@ -64,94 +64,73 @@ class PlainSaslMechanismTest {
 
     @Test
     void shouldChallengeWhenNoInitialResponse() {
-        // GIVEN a PLAIN exchange without SASL-IR
         SaslInitialRequest request = new SaslInitialRequest(PlainSaslMechanism.NAME, Optional.empty());
 
-        // WHEN the mechanism starts
         SaslStep firstStep = testee.start(request, authenticating()).firstStep();
 
-        // THEN the server asks for one client response
         assertThat(firstStep).isEqualTo(new SaslStep.Challenge(Optional.empty()));
     }
 
     @Test
     void shouldAuthenticateInitialResponseWithoutDelegation() {
-        // GIVEN a valid PLAIN initial response without an authorization identity
         SaslInitialRequest request = new SaslInitialRequest(PlainSaslMechanism.NAME,
             Optional.of(bytes("\0" + AUTHENTICATION_ID.asString() + "\0" + PASSWORD)));
 
-        // WHEN the mechanism consumes the initial response
         SaslStep step = testee.start(request, authenticating()).firstStep();
 
-        // THEN it authenticates through the shared SASL authenticator and returns the authenticated identity
         assertThat(step).isEqualTo(new SaslStep.Success(new SaslIdentity(AUTHENTICATION_ID, AUTHENTICATION_ID), Optional.empty()));
     }
 
     @Test
     void shouldAuthenticateContinuationResponseWithDelegation() {
-        // GIVEN a PLAIN exchange waiting for the client response
         SaslInitialRequest request = new SaslInitialRequest(PlainSaslMechanism.NAME, Optional.empty());
         SaslExchange exchange = testee.start(request, authenticating());
 
-        // WHEN the client sends a response with an authorization identity
         SaslStep step = exchange.onResponse(bytes(AUTHORIZATION_ID.asString() + "\0" + AUTHENTICATION_ID.asString() + "\0" + PASSWORD));
 
-        // THEN both identities are preserved after mechanism-owned authentication
         assertThat(step).isEqualTo(new SaslStep.Success(new SaslIdentity(AUTHENTICATION_ID, AUTHORIZATION_ID), Optional.empty()));
     }
 
     @Test
     void shouldAcceptTwoPartResponseWithoutAuthorizationIdentity() {
-        // GIVEN a PLAIN response encoded as authcid/password
         SaslInitialRequest request = new SaslInitialRequest(PlainSaslMechanism.NAME,
             Optional.of(bytes(AUTHENTICATION_ID.asString() + "\0" + PASSWORD)));
 
-        // WHEN the mechanism consumes the response
         SaslStep step = testee.start(request, authenticating()).firstStep();
 
-        // THEN it treats the response as non-delegated authentication
         assertThat(step).isEqualTo(new SaslStep.Success(new SaslIdentity(AUTHENTICATION_ID, AUTHENTICATION_ID), Optional.empty()));
     }
 
     @Test
     void shouldPassPasswordUnmodifiedToAuthenticator() {
-        // GIVEN a PLAIN response whose password is made of whitespace only
         AtomicReference<String> capturedPassword = new AtomicReference<>();
         String whitespacePassword = "   ";
         SaslInitialRequest request = new SaslInitialRequest(PlainSaslMechanism.NAME,
             Optional.of(bytes("\0" + AUTHENTICATION_ID.asString() + "\0" + whitespacePassword)));
 
-        // WHEN the mechanism consumes the response
         testee.start(request, authenticating(capturedPassword)).firstStep();
 
-        // THEN the password is kept unchanged instead of being filtered as blank
         assertThat(capturedPassword).hasValue(whitespacePassword);
     }
 
     @Test
     void shouldReturnAuthenticatorFailure() {
-        // GIVEN a valid PLAIN response but an authenticator rejecting the password
         SaslInitialRequest request = new SaslInitialRequest(PlainSaslMechanism.NAME,
             Optional.of(bytes("\0" + AUTHENTICATION_ID.asString() + "\0" + PASSWORD)));
         SaslFailure failure = SaslFailure.invalidCredentials(AUTHENTICATION_ID, Optional.empty(), "rejected");
 
-        // WHEN the mechanism consumes the response
         SaslStep step = testee.start(request, rejecting(failure)).firstStep();
 
-        // THEN the typed failure is returned to the protocol driver
         assertThat(step).isEqualTo(new SaslStep.Failure(failure));
     }
 
     @Test
     void shouldFailMalformedResponse() {
-        // GIVEN a PLAIN response without the expected separators
         SaslInitialRequest request = new SaslInitialRequest(PlainSaslMechanism.NAME,
             Optional.of(bytes("missing-separators")));
 
-        // WHEN the mechanism consumes the response
         SaslStep step = testee.start(request, authenticating()).firstStep();
 
-        // THEN it fails before calling protocol-neutral authentication
         assertThat(step).isEqualTo(new SaslStep.Failure(SaslFailure.malformed("Malformed authentication command.")));
     }
 

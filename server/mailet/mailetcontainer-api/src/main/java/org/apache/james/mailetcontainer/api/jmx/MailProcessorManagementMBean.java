@@ -19,40 +19,18 @@
 
 package org.apache.james.mailetcontainer.api.jmx;
 
-/**
- * MBean for Mail processing components
- */
 public interface MailProcessorManagementMBean {
 
-    /**
-     * Return the count of handled mail
-     */
     long getHandledMailCount();
 
-    /**
-     * Return the time in ms of the fastest processing
-     */
     long getFastestProcessing();
 
-    /**
-     * Return the time in ms of the slowest processing
-     */
     long getSlowestProcessing();
 
-    /**
-     * Return the count of how many time the processing was done without and
-     * error
-     */
     long getSuccessCount();
 
-    /**
-     * Return the count of how many times an error was detected while processing
-     */
     long getErrorCount();
 
-    /**
-     * Return the time in ms of the last processing
-     */
     long getLastProcessing();
 
 }

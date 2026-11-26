@@ -529,7 +529,7 @@ trait WebSocketContract {
     val stateChange: String = s"""{"@type":"StateChange","changed":{"$bobAccountId":{"Email":"${emailState.getValue}","Mailbox":"${mailboxState.getValue}"}},"pushState":"$globalState"}""".stripMargin
 
     assertThat(response.toOption.get.asJava)
-      .hasSize(2) // state change notification + API response
+      .hasSize(2)
       .contains(stateChange)
   }
 
@@ -604,29 +604,25 @@ trait WebSocketContract {
     val stateChange: String = s"""{"@type":"StateChange","changed":{"$bobAccountId":{"Email":"${emailState.getValue}","Mailbox":"${mailboxState.getValue}"}},"pushState":"$globalState"}""".stripMargin
 
     assertThat(response.toOption.get.asJava)
-      .hasSize(3) // (create) state change notification + (update) state change notification + API response
+      .hasSize(3)
       .contains(stateChange)
   }
 
   @Test
   @Timeout(180)
   def bulkMoveWithNonContiguousUidsShouldGenerateSingleStateChange(server: GuiceJamesServer): Unit = {
-    // Moving N emails with non-contiguous UIDs (gap in the UID sequence) should
-    // still produce only ONE state change, not one per UID range.
     val bobPath = MailboxPath.inbox(bobUsername)
     val accountId: AccountId = AccountId.fromUsername(bobUsername)
     val mailboxProbe = server.getProbe(classOf[MailboxProbeImpl])
     val mailboxId = mailboxProbe.createMailbox(bobPath)
     val mailboxId2 = mailboxProbe.createMailbox(MailboxPath.forUser(bobUsername, "destination"))
 
-    // Append 5 messages (UIDs will be 1, 2, 3, 4, 5)
     val message1 = mailboxProbe.appendMessage(bobUsername.asString(), bobPath, AppendCommand.from(Message.Builder.of().setSubject("test1").setBody("body1", StandardCharsets.UTF_8).build()))
     val message2 = mailboxProbe.appendMessage(bobUsername.asString(), bobPath, AppendCommand.from(Message.Builder.of().setSubject("test2").setBody("body2", StandardCharsets.UTF_8).build()))
-    mailboxProbe.appendMessage(bobUsername.asString(), bobPath, AppendCommand.from(Message.Builder.of().setSubject("test3").setBody("body3", StandardCharsets.UTF_8).build())) // UID 3 intentionally NOT moved
+    mailboxProbe.appendMessage(bobUsername.asString(), bobPath, AppendCommand.from(Message.Builder.of().setSubject("test3").setBody("body3", StandardCharsets.UTF_8).build()))
     val message4 = mailboxProbe.appendMessage(bobUsername.asString(), bobPath, AppendCommand.from(Message.Builder.of().setSubject("test4").setBody("body4", StandardCharsets.UTF_8).build()))
     val message5 = mailboxProbe.appendMessage(bobUsername.asString(), bobPath, AppendCommand.from(Message.Builder.of().setSubject("test5").setBody("body5", StandardCharsets.UTF_8).build()))
 
-    // Move messages 1, 2, 4, 5 — skipping UID 3 — producing 2 UID ranges: [1,2] and [4,5]
     val messageId1 = message1.getMessageId.serialize()
     val messageId2 = message2.getMessageId.serialize()
     val messageId4 = message4.getMessageId.serialize()
@@ -663,7 +659,6 @@ trait WebSocketContract {
                  |    }, "c1"]]
                  |}""".stripMargin))
 
-            // Expect: 1 API response + 1 state change (not 2 state changes for 2 UID ranges)
             val payload1 = ws.receive().asPayload
             val payload2 = ws.receive().asPayload
             List(payload1, payload2)
@@ -681,29 +676,24 @@ trait WebSocketContract {
     val stateChange: String = s"""{"@type":"StateChange","changed":{"$bobAccountId":{"Email":"${emailState.getValue}","Mailbox":"${mailboxState.getValue}"}},"pushState":"$globalState"}""".stripMargin
 
     assertThat(response.toOption.get.asJava)
-      .hasSize(2) // 1 state change notification + 1 API response (not 2 state changes)
+      .hasSize(2)
       .contains(stateChange)
   }
 
   @Test
   @Timeout(180)
   def bulkFlagUpdateWithNonContiguousUidsShouldGenerateSingleStateChange(server: GuiceJamesServer): Unit = {
-    // Flagging N emails with non-contiguous UIDs (gap in the UID sequence) should
-    // still produce only ONE state change, not one per UID range.
-    // The optimization path (updateFlagsByRange) is triggered when sameUpdate && singleMailbox && size > RANGE_THRESHOLD (3).
     val bobPath = MailboxPath.inbox(bobUsername)
     val accountId: AccountId = AccountId.fromUsername(bobUsername)
     val mailboxProbe = server.getProbe(classOf[MailboxProbeImpl])
     mailboxProbe.createMailbox(bobPath)
 
-    // Append 5 messages (UIDs will be 1, 2, 3, 4, 5)
     val message1 = mailboxProbe.appendMessage(bobUsername.asString(), bobPath, AppendCommand.from(Message.Builder.of().setSubject("test1").setBody("body1", StandardCharsets.UTF_8).build()))
     val message2 = mailboxProbe.appendMessage(bobUsername.asString(), bobPath, AppendCommand.from(Message.Builder.of().setSubject("test2").setBody("body2", StandardCharsets.UTF_8).build()))
-    mailboxProbe.appendMessage(bobUsername.asString(), bobPath, AppendCommand.from(Message.Builder.of().setSubject("test3").setBody("body3", StandardCharsets.UTF_8).build())) // UID 3 intentionally NOT flagged
+    mailboxProbe.appendMessage(bobUsername.asString(), bobPath, AppendCommand.from(Message.Builder.of().setSubject("test3").setBody("body3", StandardCharsets.UTF_8).build()))
     val message4 = mailboxProbe.appendMessage(bobUsername.asString(), bobPath, AppendCommand.from(Message.Builder.of().setSubject("test4").setBody("body4", StandardCharsets.UTF_8).build()))
     val message5 = mailboxProbe.appendMessage(bobUsername.asString(), bobPath, AppendCommand.from(Message.Builder.of().setSubject("test5").setBody("body5", StandardCharsets.UTF_8).build()))
 
-    // Flag messages 1, 2, 4, 5 — skipping UID 3 — producing 2 UID ranges: [1,2] and [4,5]
     val messageId1 = message1.getMessageId.serialize()
     val messageId2 = message2.getMessageId.serialize()
     val messageId4 = message4.getMessageId.serialize()
@@ -740,7 +730,6 @@ trait WebSocketContract {
                  |    }, "c1"]]
                  |}""".stripMargin))
 
-            // Expect: 1 API response + 1 state change (not 2 state changes for 2 UID ranges)
             val payload1 = ws.receive().asPayload
             val payload2 = ws.receive().asPayload
             List(payload1, payload2)
@@ -758,7 +747,7 @@ trait WebSocketContract {
     val stateChange: String = s"""{"@type":"StateChange","changed":{"$bobAccountId":{"Email":"${emailState.getValue}","Mailbox":"${mailboxState.getValue}"}},"pushState":"$globalState"}""".stripMargin
 
     assertThat(response.toOption.get.asJava)
-      .hasSize(2) // 1 state change notification + 1 API response (not 2 state changes)
+      .hasSize(2)
       .contains(stateChange)
   }
 
@@ -768,7 +757,6 @@ trait WebSocketContract {
     val davidPath = MailboxPath.inbox(davidUsername)
     server.getProbe(classOf[MailboxProbeImpl]).createMailbox(davidPath)
 
-    // davidUsername delegates bobUsername to access his account
     server.getProbe(classOf[DelegationProbe]).addAuthorizedUser(davidUsername, bobUsername)
 
     Thread.sleep(100)
@@ -785,7 +773,6 @@ trait WebSocketContract {
 
             Thread.sleep(100)
 
-            // davidUsername has a new mail therefore EmailDelivery change
             sendEmailTo(server, davidUsername)
 
             List(
@@ -796,7 +783,6 @@ trait WebSocketContract {
 
     Thread.sleep(100)
 
-    // Bob should receive davidUsername's EmailDelivery state change
     assertThat(response.toOption.get.asJava)
       .hasSize(1)
 
@@ -810,7 +796,6 @@ trait WebSocketContract {
     val bobPath = MailboxPath.inbox(bobUsername)
     server.getProbe(classOf[MailboxProbeImpl]).createMailbox(bobPath)
 
-    // bobUsername delegates davidUsername to access his account
     server.getProbe(classOf[DelegationProbe]).addAuthorizedUser(bobUsername, davidUsername)
 
     Thread.sleep(100)
@@ -827,7 +812,6 @@ trait WebSocketContract {
 
             Thread.sleep(100)
 
-            // bobUsername has a new mail therefore EmailDelivery change
             sendEmailTo(server, bobUsername)
 
             List(
@@ -838,7 +822,6 @@ trait WebSocketContract {
 
     Thread.sleep(100)
 
-    // Bob should receive his EmailDelivery state change
     assertThat(response.toOption.get.asJava)
       .hasSize(1)
 
@@ -852,7 +835,6 @@ trait WebSocketContract {
     val davidPath = MailboxPath.inbox(davidUsername)
     server.getProbe(classOf[MailboxProbeImpl]).createMailbox(davidPath)
 
-    // davidUsername delegates bobUsername to access his account
     server.getProbe(classOf[DelegationProbe]).addAuthorizedUser(davidUsername, bobUsername)
 
     Thread.sleep(100)
@@ -885,7 +867,6 @@ trait WebSocketContract {
 
     Thread.sleep(100)
 
-    // Bob should receive davidUsername's change and his changes
     assertThat(response.toOption.get.asJava)
       .hasSize(4)
     assertThatJson(response.toOption.get.asJava.get(0))
@@ -946,7 +927,6 @@ trait WebSocketContract {
         .send(backend)
         .body
 
-    // 5 changes, each one generate one response, one state change
     assertThat(response.toOption.get.asJava).hasSize(10)
   }
 
@@ -993,7 +973,7 @@ trait WebSocketContract {
         .send(backend)
         .body
 
-    assertThat(response.toOption.get.asJava).hasSize(2) // vacation notification + API response
+    assertThat(response.toOption.get.asJava).hasSize(2)
     assertThat(response.toOption.get.filter(s => s.contains(""""@type":"StateChange"""")).asJava)
       .hasSize(1)
       .allMatch(s => s.contains("VacationResponse"))
@@ -1001,7 +981,6 @@ trait WebSocketContract {
 
   @Test
   @Timeout(180)
-  // For client compatibility purposes
   def specifiedUnHandledDataTypesShouldNotBeRejected(server: GuiceJamesServer): Unit = {
     val bobPath = MailboxPath.inbox(bobUsername)
     val accountId: AccountId = AccountId.fromUsername(bobUsername)
@@ -1056,13 +1035,12 @@ trait WebSocketContract {
     val stateChange: String = s"""{"@type":"StateChange","changed":{"$bobAccountId":{"Email":"${emailState.getValue}","Mailbox":"${mailboxState.getValue}"}},"pushState":"$globalState"}""".stripMargin
 
     assertThat(response.toOption.get.asJava)
-      .hasSize(2) // state change notification + API response
+      .hasSize(2)
       .contains(stateChange)
   }
 
   @Test
   @Timeout(180)
-  // For client compatibility purposes
   def emailDeliveryShouldNotIncludeFlagUpdatesAndDeletes(server: GuiceJamesServer): Unit = {
     val bobPath = MailboxPath.inbox(bobUsername)
     val mailboxId = server.getProbe(classOf[MailboxProbeImpl]).createMailbox(bobPath)
@@ -1155,7 +1133,7 @@ trait WebSocketContract {
         .body
 
     assertThat(response.toOption.get.asJava)
-      .hasSize(4) // update flags response + email state change notif + destroy response + email state change notif + mailbox state change notif (count)
+      .hasSize(4)
     assertThat(response.toOption.get.filter(s => s.startsWith("{\"@type\":\"StateChange\"")).asJava)
       .hasSize(2)
       .noneMatch(s => s.contains("EmailDelivery"))
@@ -1217,7 +1195,7 @@ trait WebSocketContract {
     val stateChange: String = s"""{"@type":"StateChange","changed":{"$bobAccountId":{"Email":"${emailState.getValue}","Mailbox":"${mailboxState.getValue}"}},"pushState":"$globalState"}""".stripMargin
 
     assertThat(response.toOption.get.asJava)
-      .hasSize(2) // state change notification + API response
+      .hasSize(2)
       .contains(stateChange)
   }
 
@@ -1238,7 +1216,6 @@ trait WebSocketContract {
 
             Thread.sleep(100)
 
-            // Andre send mail to Bob
             sendEmailTo(server, bobUsername)
 
             List(
@@ -1247,9 +1224,8 @@ trait WebSocketContract {
         .send(backend)
         .body
 
-    // Bob should receive EmailDelivery state change
     assertThat(response.toOption.get.asJava)
-      .hasSize(1) // state change notification
+      .hasSize(1)
       .allMatch(s => s.contains("EmailDelivery"))
   }
 
@@ -1296,7 +1272,7 @@ trait WebSocketContract {
         .body
 
     assertThat(response.toOption.get.asJava)
-      .hasSize(2) // state change notification + API response
+      .hasSize(2)
       .noneMatch(s => s.contains("EmailDelivery"))
   }
 
@@ -1361,7 +1337,7 @@ trait WebSocketContract {
     val mailboxStateChange: String = s"""{"@type":"StateChange","changed":{"$bobAccountId":{"Mailbox":"${mailboxState.getValue}"}},"pushState":"$globalState"}"""
 
     assertThat(response.toOption.get.asJava)
-      .hasSize(2) // Method response + Mailbox state change, no Email notification
+      .hasSize(2)
       .contains(mailboxStateChange)
   }
 
@@ -1486,7 +1462,7 @@ trait WebSocketContract {
       val emailStateChange: String = s"""{"@type":"StateChange","changed":{"$bobAccountId":{"Email":"$emailState"}}}"""
 
       assertThat(response.toOption.get.asJava)
-        .hasSize(2) // Email create response + no notification message
+        .hasSize(2)
         .contains("No notification received")
         .doesNotContain(mailboxStateChange, emailStateChange)
   }

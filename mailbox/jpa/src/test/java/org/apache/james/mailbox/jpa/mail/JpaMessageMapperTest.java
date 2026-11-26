@@ -67,7 +67,6 @@ class JpaMessageMapperTest extends MessageMapperTest {
         messageMapper.updateFlags(benwaInboxMailbox, message1.getUid(), new FlagsUpdateCalculator(new Flags(Flags.Flag.FLAGGED), MessageManager.FlagsUpdateMode.REPLACE));
         ModSeq modSeq = messageMapper.getHighestModSeq(benwaInboxMailbox);
 
-        // JPA does not support MessageId
         assertThat(messageMapper.updateFlags(benwaInboxMailbox, message1.getUid(), new FlagsUpdateCalculator(new Flags(Flags.Flag.SEEN), MessageManager.FlagsUpdateMode.ADD)))
             .contains(UpdatedFlags.builder()
                 .uid(message1.getUid())
@@ -86,7 +85,6 @@ class JpaMessageMapperTest extends MessageMapperTest {
         Optional<UpdatedFlags> updatedFlags = messageMapper.updateFlags(benwaInboxMailbox, message1.getUid(),
             new FlagsUpdateCalculator(new Flags(Flags.Flag.FLAGGED), MessageManager.FlagsUpdateMode.REPLACE));
 
-        // JPA does not support MessageId
         assertThat(updatedFlags)
             .contains(UpdatedFlags.builder()
                 .uid(message1.getUid())
@@ -104,7 +102,6 @@ class JpaMessageMapperTest extends MessageMapperTest {
         messageMapper.updateFlags(benwaInboxMailbox, message1.getUid(), new FlagsUpdateCalculator(new FlagsBuilder().add(Flags.Flag.FLAGGED, Flags.Flag.SEEN).build(), MessageManager.FlagsUpdateMode.REPLACE));
         ModSeq modSeq = messageMapper.getHighestModSeq(benwaInboxMailbox);
 
-        // JPA does not support MessageId
         assertThat(messageMapper.updateFlags(benwaInboxMailbox, message1.getUid(), new FlagsUpdateCalculator(new Flags(Flags.Flag.SEEN), MessageManager.FlagsUpdateMode.REMOVE)))
             .contains(
                 UpdatedFlags.builder()
@@ -122,7 +119,6 @@ class JpaMessageMapperTest extends MessageMapperTest {
         saveMessages();
         ModSeq modSeq = messageMapper.getHighestModSeq(benwaInboxMailbox);
 
-        // JPA does not support MessageId
         assertThat(messageMapper.updateFlags(benwaInboxMailbox, message1.getUid(), new FlagsUpdateCalculator(new Flags(USER_FLAG), MessageManager.FlagsUpdateMode.ADD)))
             .contains(
                 UpdatedFlags.builder()
@@ -139,7 +135,6 @@ class JpaMessageMapperTest extends MessageMapperTest {
     public void userFlagsUpdateShouldReturnCorrectUpdatedFlagsWhenNoop() throws MailboxException {
         saveMessages();
 
-        // JPA does not support MessageId
         assertThat(
             messageMapper.updateFlags(benwaInboxMailbox,message1.getUid(),
                 new FlagsUpdateCalculator(new Flags(USER_FLAG), MessageManager.FlagsUpdateMode.REMOVE)))

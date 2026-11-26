@@ -138,7 +138,7 @@ class ReadLevelTest {
             .appendMessage(Fixture.BOB().asString(), MailboxPath.inbox(Fixture.BOB()), AppendCommand.from(createMessage()))
             .getMessageId();
 
-        Thread.sleep(1000); // Await for the preview to be computed
+        Thread.sleep(1000);
     }
 
     @Test

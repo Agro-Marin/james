@@ -93,16 +93,13 @@ class DeleteUsersDataOfDomainTaskTest {
 
     @Test
     void shouldCountSuccessfulUsers() throws UsersRepositoryException {
-        // GIVEN DOMAIN1 has 2 users
         usersRepository.addUser(Username.of("user1@domain1.tld"), "password");
         usersRepository.addUser(Username.of("user2@domain1.tld"), "password");
 
-        // WHEN run task for DOMAIN1
         service = new DeleteUserDataService(Set.of());
         DeleteUsersDataOfDomainTask task = new DeleteUsersDataOfDomainTask(service, DOMAIN_1, usersRepository);
         Task.Result result = task.run();
 
-        // THEN should count successful DOMAIN1 users
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(result).isEqualTo(Task.Result.COMPLETED);
             softly.assertThat(task.getContext().getSuccessfulUsersCount()).isEqualTo(2L);
@@ -112,17 +109,14 @@ class DeleteUsersDataOfDomainTaskTest {
 
     @Test
     void shouldCountOnlySuccessfulUsersOfRequestedDomain() throws UsersRepositoryException {
-        // GIVEN DOMAIN1 has 2 users and DOMAIN2 has 1 user
         usersRepository.addUser(Username.of("user1@domain1.tld"), "password");
         usersRepository.addUser(Username.of("user2@domain1.tld"), "password");
         usersRepository.addUser(Username.of("user3@domain2.tld"), "password");
 
-        // WHEN run task for DOMAIN1
         service = new DeleteUserDataService(Set.of());
         DeleteUsersDataOfDomainTask task = new DeleteUsersDataOfDomainTask(service, DOMAIN_1, usersRepository);
         Task.Result result = task.run();
 
-        // THEN should count only successful DOMAIN1 users
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(result).isEqualTo(Task.Result.COMPLETED);
             softly.assertThat(task.getContext().getSuccessfulUsersCount()).isEqualTo(2L);
@@ -132,17 +126,14 @@ class DeleteUsersDataOfDomainTaskTest {
 
     @Test
     void shouldCountFailedUsers() throws UsersRepositoryException {
-        // GIVEN DOMAIN1 has 2 users
         usersRepository.addUser(Username.of("user1@domain1.tld"), "password");
         usersRepository.addUser(Username.of("user2@domain1.tld"), "password");
 
-        // WHEN run task for DOMAIN1
         Set<Username> usersTobeFailed = Set.of(Username.of("user1@domain1.tld"), Username.of("user2@domain1.tld"));
         service = new DeleteUserDataService(Set.of(new FailureStepUponUser(usersTobeFailed)));
         DeleteUsersDataOfDomainTask task = new DeleteUsersDataOfDomainTask(service, DOMAIN_1, usersRepository);
         Task.Result result = task.run();
 
-        // THEN should count failed DOMAIN1 users
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(result).isEqualTo(Task.Result.PARTIAL);
             softly.assertThat(task.getContext().getSuccessfulUsersCount()).isEqualTo(0L);
@@ -154,18 +145,15 @@ class DeleteUsersDataOfDomainTaskTest {
 
     @Test
     void shouldCountOnlyFailedUsersOfRequestedDomain() throws UsersRepositoryException {
-        // GIVEN DOMAIN1 has 2 users and DOMAIN2 has 1 user
         usersRepository.addUser(Username.of("user1@domain1.tld"), "password");
         usersRepository.addUser(Username.of("user2@domain1.tld"), "password");
         usersRepository.addUser(Username.of("user3@domain2.tld"), "password");
 
-        // WHEN run task for DOMAIN1
         Set<Username> usersTobeFailed = Set.of(Username.of("user1@domain1.tld"), Username.of("user2@domain1.tld"), Username.of("user3@domain2.tld"));
         service = new DeleteUserDataService(Set.of(new FailureStepUponUser(usersTobeFailed)));
         DeleteUsersDataOfDomainTask task = new DeleteUsersDataOfDomainTask(service, DOMAIN_1, usersRepository);
         Task.Result result = task.run();
 
-        // THEN should count only failed DOMAIN1 users
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(result).isEqualTo(Task.Result.PARTIAL);
             softly.assertThat(task.getContext().getSuccessfulUsersCount()).isEqualTo(0L);
@@ -177,18 +165,15 @@ class DeleteUsersDataOfDomainTaskTest {
 
     @Test
     void mixedSuccessfulAndFailedUsersCase() throws UsersRepositoryException {
-        // GIVEN DOMAIN1 has 3 users
         usersRepository.addUser(Username.of("user1@domain1.tld"), "password");
         usersRepository.addUser(Username.of("user2@domain1.tld"), "password");
         usersRepository.addUser(Username.of("user3@domain1.tld"), "password");
 
-        // WHEN run task for DOMAIN1
         Set<Username> usersTobeFailed = Set.of(Username.of("user1@domain1.tld"));
         service = new DeleteUserDataService(Set.of(new FailureStepUponUser(usersTobeFailed)));
         DeleteUsersDataOfDomainTask task = new DeleteUsersDataOfDomainTask(service, DOMAIN_1, usersRepository);
         Task.Result result = task.run();
 
-        // THEN should count both successful and failed users
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(result).isEqualTo(Task.Result.PARTIAL);
             softly.assertThat(task.getContext().getSuccessfulUsersCount()).isEqualTo(2L);

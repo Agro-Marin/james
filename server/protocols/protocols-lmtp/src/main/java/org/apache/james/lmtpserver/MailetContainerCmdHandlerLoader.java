@@ -41,9 +41,6 @@ import org.apache.james.smtpserver.JamesMailCmdHandler;
 import org.apache.james.smtpserver.JamesRcptCmdHandler;
 import org.apache.james.smtpserver.fastfail.ValidRcptHandler;
 
-/**
- * This class allows creating a LMTP server executing the mailet container
- */
 public class MailetContainerCmdHandlerLoader implements HandlersPackage {
 
     private static final List<String> commands = List.of(

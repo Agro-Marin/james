@@ -32,18 +32,10 @@ import org.apache.maven.reporting.MavenReportException;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * <p>
- * Base for singleton and aggregate reports on mailets and matchers.
- * </p>
- */
 public abstract class AbstractMailetdocsReport extends AbstractMavenReport {
     
     private static final String EXPERIMENTAL = " (Experimental)";
 
-    /**
-     * Directory where reports will go.
-     */
     @Parameter(defaultValue = "${project.reporting.outputDirectory}",
             required = true)
     private String outputDirectory;

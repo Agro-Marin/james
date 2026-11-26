@@ -80,7 +80,6 @@ class MailReceptionCheckIntegrationTest {
             .overrideWith(binder -> binder.bind(MailReceptionCheck.Configuration.class)
                 .toInstance(new MailReceptionCheck.Configuration(
                     Optional.of(ALICE), Duration.ofSeconds(10))))
-            // Enforce a single eventBus retry. Required as Current Quotas are handled by the eventBus.
             .overrideWith(binder -> binder.bind(RetryBackoffConfiguration.class)
                 .toInstance(RetryBackoffConfiguration.FAST)))
         .build();

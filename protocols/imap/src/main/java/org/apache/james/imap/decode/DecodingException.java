@@ -53,10 +53,6 @@ public class DecodingException extends IOException {
 
     private boolean answeredNo;
 
-    /**
-     * Constructs a decoding exception for an argument the syntax allows but the server cannot act on,
-     * such as a mailbox name that is not valid modified UTF-7: the command is answered NO, not BAD.
-     */
     public static DecodingException no(HumanReadableText key, String s, Throwable t) {
         DecodingException exception = new DecodingException(key, s, t);
         exception.answeredNo = true;
@@ -98,7 +94,6 @@ public class DecodingException extends IOException {
      * @return the key, not null
      */
     public final HumanReadableText getKey() {
-        // API specifies not null but best to default to generic message
         return Objects.requireNonNullElse(this.key, HumanReadableText.ILLEGAL_ARGUMENTS);
     }
 

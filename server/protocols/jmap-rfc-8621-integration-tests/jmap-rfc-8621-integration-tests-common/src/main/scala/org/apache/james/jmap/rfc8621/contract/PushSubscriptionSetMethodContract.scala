@@ -326,7 +326,6 @@ trait PushSubscriptionSetMethodContract {
            |    ]
            |}""".stripMargin)
 
-    // Types are not updated
     assertThat(probe.retrievePushSubscription(bobUsername, pushSubscription.id).types.asJava)
       .containsOnly(MailboxTypeName)
   }
@@ -387,7 +386,6 @@ trait PushSubscriptionSetMethodContract {
            |    ]
            |}""".stripMargin)
 
-    // All types are registered
     assertThat(subscriptionProbe.retrievePushSubscription(bobUsername, pushSubscription.id).types.asJava)
       .containsExactlyInAnyOrderElementsOf(typeStateProbe.typesNames())
   }
@@ -630,7 +628,6 @@ trait PushSubscriptionSetMethodContract {
            |    ]
            |}""".stripMargin)
 
-    // All types are registered
     val subscriptionId: PushSubscriptionId = PushSubscriptionId.parse(JsonPath.from(response)
       .getString("methodResponses[0][1].created.4f29.id")).toOption.get
     assertThat(subscriptionProbe.retrievePushSubscription(bobUsername, subscriptionId).types.asJava)

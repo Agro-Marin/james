@@ -35,9 +35,6 @@ import org.apache.james.protocols.api.handler.LineHandler;
 import org.apache.james.protocols.smtp.SMTPConfiguration;
 import org.apache.james.protocols.smtp.SMTPSession;
 
-/**
- * Abstract class to simplify the mocks
- */
 public class BaseFakeSMTPSession implements SMTPSession {
 
     private long currentMessageSize = 0L;

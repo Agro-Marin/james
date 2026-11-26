@@ -76,7 +76,6 @@ class IndexableMessageTest {
 
     @Test
     void hasAttachmentsShouldReturnTrueWhenNonInlined() throws IOException {
-        //Given
         MailboxMessage  mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         when(mailboxMessage.getMailboxId())
@@ -93,7 +92,6 @@ class IndexableMessageTest {
         when(mailboxMessage.getUid())
             .thenReturn(MESSAGE_UID);
 
-        // When
         IndexableMessage indexableMessage = IndexableMessage.builder()
                 .message(mailboxMessage)
                 .extractor(new DefaultTextExtractor())
@@ -103,13 +101,11 @@ class IndexableMessageTest {
                 .build()
                 .block();
 
-        // Then
         assertThat(indexableMessage.getHasAttachment()).isTrue();
     }
 
     @Test
     void hasAttachmentsShouldReturnFalseWhenEmptyAttachments() throws IOException {
-        //Given
         MailboxMessage  mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         when(mailboxMessage.getMailboxId())
@@ -127,7 +123,6 @@ class IndexableMessageTest {
         when(mailboxMessage.getAttachments())
             .thenReturn(ImmutableList.of());
 
-        // When
         IndexableMessage indexableMessage = IndexableMessage.builder()
                 .message(mailboxMessage)
                 .extractor(new DefaultTextExtractor())
@@ -137,13 +132,11 @@ class IndexableMessageTest {
                 .build()
                 .block();
 
-        // Then
         assertThat(indexableMessage.getHasAttachment()).isFalse();
     }
 
     @Test
     void attachmentsShouldNotBeenIndexedWhenAsked() throws Exception {
-        //Given
         MailboxMessage mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         when(mailboxMessage.getMailboxId())
@@ -159,7 +152,6 @@ class IndexableMessageTest {
         when(mailboxMessage.getUid())
             .thenReturn(MESSAGE_UID);
 
-        // When
         IndexableMessage indexableMessage = IndexableMessage.builder()
                 .message(mailboxMessage)
                 .extractor(new DefaultTextExtractor())
@@ -169,13 +161,11 @@ class IndexableMessageTest {
                 .build()
                 .block();
 
-        // Then
         assertThat(indexableMessage.getAttachments()).isEmpty();
     }
 
     @Test
     void headersShouldNotBeenIndexedWhenAsked() throws Exception {
-        //Given
         MailboxMessage mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         when(mailboxMessage.getMailboxId())
@@ -191,7 +181,6 @@ class IndexableMessageTest {
         when(mailboxMessage.getUid())
             .thenReturn(MESSAGE_UID);
 
-        // When
         IndexableMessage indexableMessage = IndexableMessage.builder()
                 .message(mailboxMessage)
                 .extractor(new DefaultTextExtractor())
@@ -201,13 +190,11 @@ class IndexableMessageTest {
                 .build()
                 .block();
 
-        // Then
         assertThat(indexableMessage.getHeaders()).isEmpty();
     }
 
     @Test
     void attachmentsShouldBeenIndexedWhenAsked() throws Exception {
-        //Given
         MailboxMessage mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         when(mailboxMessage.getMailboxId())
@@ -223,7 +210,6 @@ class IndexableMessageTest {
         when(mailboxMessage.getUid())
             .thenReturn(MESSAGE_UID);
 
-        // When
         IndexableMessage indexableMessage = IndexableMessage.builder()
                 .message(mailboxMessage)
                 .extractor(new DefaultTextExtractor())
@@ -233,13 +219,11 @@ class IndexableMessageTest {
                 .build()
                 .block();
 
-        // Then
         assertThat(indexableMessage.getAttachments()).isNotEmpty();
     }
 
     @Test
     void attachmentsFilenameShouldFallbackToContentTypeWhenFilenameIsMissingInContentDisposition() throws Exception {
-        //Given
         MailboxMessage mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         when(mailboxMessage.getMailboxId())
@@ -255,7 +239,6 @@ class IndexableMessageTest {
         when(mailboxMessage.getUid())
             .thenReturn(MESSAGE_UID);
 
-        // When
         IndexableMessage indexableMessage = IndexableMessage.builder()
             .message(mailboxMessage)
             .extractor(new DefaultTextExtractor())
@@ -265,7 +248,6 @@ class IndexableMessageTest {
             .build()
             .block();
 
-        // Then
         assertThat(indexableMessage.getAttachments().getFirst().fileName()).isEqualTo(Optional.of("1.txt"));
         assertThat(indexableMessage.getAttachments().getFirst().fileExtension()).isEqualTo(Optional.of("txt"));
         assertThat(indexableMessage.getAttachments().get(1).fileName()).isEqualTo(Optional.of("2.txt"));
@@ -275,7 +257,6 @@ class IndexableMessageTest {
     @SuppressWarnings("checkstyle:LocalVariableName")
     @Test
     void otherAttachmentsShouldBeenIndexedWhenOneOfThemCannotBeParsed() throws Exception {
-        //Given
         MailboxMessage mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         when(mailboxMessage.getMailboxId())
@@ -298,7 +279,6 @@ class IndexableMessageTest {
             .thenReturn(Mono.error(new RuntimeException("second cannot be parsed")))
             .thenReturn(Mono.just(ParsedContent.of("third attachment content")));
 
-        // When
         IndexableMessage indexableMessage = IndexableMessage.builder()
                 .message(mailboxMessage)
                 .extractor(textExtractor)
@@ -308,7 +288,6 @@ class IndexableMessageTest {
                 .build()
                 .block();
 
-        // Then
         String noTextualBody = "The textual body is not present";
         assertThat(indexableMessage.getAttachments())
             .extracting(input -> input.bodyTextContent().orElse(noTextualBody))
@@ -321,7 +300,6 @@ class IndexableMessageTest {
        when(invalidMessageIdThatReturnNull.serialize())
            .thenReturn(null);
        
-        // When
         MailboxMessage mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         when(mailboxMessage.getMailboxId())
@@ -346,7 +324,6 @@ class IndexableMessageTest {
                 .build()
                 .block();
 
-        // Then
         assertThat(indexableMessage.getMessageId()).isNull();
     }
 
@@ -356,7 +333,6 @@ class IndexableMessageTest {
         when(invalidThreadIdThatReturnNull.serialize())
             .thenReturn(null);
 
-        // When
         MailboxMessage mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         when(mailboxMessage.getMailboxId())
@@ -381,14 +357,12 @@ class IndexableMessageTest {
             .build()
             .block();
 
-        // Then
         assertThat(indexableMessage.getThreadId()).isNull();
     }
 
     @Test
     void shouldHandleCorrectlyNullMessageId() throws Exception {
        
-        // When
         MailboxMessage mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         when(mailboxMessage.getMailboxId())
@@ -413,14 +387,12 @@ class IndexableMessageTest {
                 .build()
                 .block();
 
-        // Then
         assertThat(indexableMessage.getMessageId()).isNull();
     }
 
     @Test
     void shouldHandleCorrectlyNullThreadId() throws Exception {
 
-        // When
         MailboxMessage mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         when(mailboxMessage.getMailboxId())
@@ -447,13 +419,11 @@ class IndexableMessageTest {
             .build()
             .block();
 
-        // Then
         assertThat(indexableMessage.getThreadId()).isNull();
     }
 
     @Test
     void shouldSerializeThreadIdCorrectly() throws Exception {
-        //Given
         MailboxMessage mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         when(mailboxMessage.getMailboxId())
@@ -472,7 +442,6 @@ class IndexableMessageTest {
             .thenReturn(MESSAGE_UID);
 
 
-        // When
         IndexableMessage indexableMessage = IndexableMessage.builder()
             .message(mailboxMessage)
             .extractor(new DefaultTextExtractor())
@@ -482,13 +451,11 @@ class IndexableMessageTest {
             .build()
             .block();
 
-        // Then
         assertThat(indexableMessage.getThreadId()).isEqualTo("42");
     }
 
     @Test
     void shouldSerializeSaveDate() throws Exception {
-        //Given
         MailboxMessage mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         ZonedDateTime now = ZonedDateTime.parse("2015-10-30T14:12:00Z");
@@ -509,7 +476,6 @@ class IndexableMessageTest {
         when(mailboxMessage.getSaveDate())
             .thenReturn(Optional.of(Date.from(now.toInstant())));
 
-        // When
         IndexableMessage indexableMessage = IndexableMessage.builder()
             .message(mailboxMessage)
             .extractor(new DefaultTextExtractor())
@@ -519,13 +485,11 @@ class IndexableMessageTest {
             .build()
             .block();
 
-        // Then
         assertThat(indexableMessage.getSaveDate().get()).startsWith("2015-10-30");
     }
 
     @Test
     void shouldAcceptEmptySaveDate() throws Exception {
-        //Given
         MailboxMessage mailboxMessage = mock(MailboxMessage.class);
         TestId mailboxId = TestId.of(1);
         when(mailboxMessage.getMailboxId())
@@ -545,7 +509,6 @@ class IndexableMessageTest {
         when(mailboxMessage.getSaveDate())
             .thenReturn(Optional.empty());
 
-        // When
         IndexableMessage indexableMessage = IndexableMessage.builder()
             .message(mailboxMessage)
             .extractor(new DefaultTextExtractor())
@@ -555,7 +518,6 @@ class IndexableMessageTest {
             .build()
             .block();
 
-        // Then
         assertThat(indexableMessage.getSaveDate()).isEmpty();
     }
 }

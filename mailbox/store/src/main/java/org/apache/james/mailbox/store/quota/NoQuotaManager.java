@@ -30,9 +30,6 @@ import org.reactivestreams.Publisher;
 
 import reactor.core.publisher.Mono;
 
-/**
- * This quota manager is intended to be used when you want to deactivate the Quota feature
- */
 public class NoQuotaManager implements QuotaManager {
 
     @Override

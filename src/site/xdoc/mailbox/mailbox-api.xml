@@ -55,35 +55,17 @@
             <li>Move: implements the move capability</li>
         </ul>
 
-<!-- 
-Image is no more in line with trunk
-      <p><img src="images/uml/org-apache-james-mailbox-api-mailboxmanager.png"/></p>
--->
     </subsection>
     
     <subsection name="Message Manager">
       <p>The Message Manager is responsible to create, delete message and its associated metadata (the uid and the flags).</p>
-<!-- 
-Image is no more in line with trunk
-      <p><img src="images/uml/org-apache-james-mailbox-api-messagemanager.png"/></p>
- -->
     </subsection>
 
     <subsection name="Subscription Manager">
       <p>The Subscription Manager is responsible for the (un)subscription between a user and a mailbox.</p>
-<!-- 
-Image is no more in line with trunk
-      <p><img src="images/uml/org-apache-james-mailbox-api-subscriptionmanager.png"/></p>
--->
     </subsection>
 
   </section>
-<!-- 
-  <section name="Other Interfaces and Classes">
-Image is no more in line with trunk
-      <p><img src="images/uml/org-apache-james-mailbox-api-msc.png"/></p>
-  </section>
--->
 </body>
 
 </document>

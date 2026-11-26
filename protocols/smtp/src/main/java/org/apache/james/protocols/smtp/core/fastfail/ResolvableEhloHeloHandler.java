@@ -36,9 +36,6 @@ import org.apache.james.protocols.smtp.hook.MailHook;
 import org.apache.james.protocols.smtp.hook.RcptHook;
 
 
-/**
- * This CommandHandler can be used to reject not resolvable EHLO/HELO
- */
 public class ResolvableEhloHeloHandler implements HeloHook, MailHook, RcptHook {
 
     public static final ProtocolSession.AttachmentKey<Boolean> BAD_EHLO_HELO = ProtocolSession.AttachmentKey.of("BAD_EHLO_HELO", Boolean.class);
@@ -64,8 +61,6 @@ public class ResolvableEhloHeloHandler implements HeloHook, MailHook, RcptHook {
     }
 
     protected boolean isBadHelo(String argument) {
-        // try to resolv the provided helo. If it can not resolved do not
-        // accept it.
         try {
             resolve(argument);
         } catch (UnknownHostException e) {

@@ -59,11 +59,6 @@ import com.google.common.collect.ImmutableList;
 
 import reactor.core.publisher.Mono;
 
-/**
- * RFC-8508: IMAP Replace extension
- *
- * https://www.rfc-editor.org/rfc/rfc8508.html
- */
 public class ReplaceProcessor extends AbstractMailboxProcessor<ReplaceRequest> implements CapabilityImplementingProcessor {
     private static final Logger LOGGER = LoggerFactory.getLogger(ReplaceProcessor.class);
     private static final ImmutableList<Capability> CAPABILITIES = ImmutableList.of(Capability.of("REPLACE"));
@@ -96,21 +91,16 @@ public class ReplaceProcessor extends AbstractMailboxProcessor<ReplaceRequest> i
             .then(Mono.fromRunnable(() -> okComplete(request, responder))).then()
             .doOnEach(logOnError(MailboxNotFoundException.class, e -> LOGGER.debug("Append failed for mailbox {}", mailboxPath, e)))
             .onErrorResume(MailboxNotFoundException.class, e -> {
-                // Indicates that the mailbox does not exist
-                // So TRY CREATE
                 no(request, responder, HumanReadableText.FAILURE_NO_SUCH_MAILBOX, ResponseCode.tryCreate());
                 return Mono.empty();
             })
             .doOnEach(logOnError(OverQuotaException.class, e -> LOGGER.info("Append failed for mailbox {} because overquota", mailboxPath)))
             .onErrorResume(OverQuotaException.class, e -> {
-                // Indicates that the mailbox does not exist
-                // So TRY CREATE
                 no(request, responder, HumanReadableText.FAILURE_OVERQUOTA, ResponseCode.overQuota());
                 return Mono.empty();
             })
             .doOnEach(logOnError(MailboxException.class, e -> LOGGER.error("Append failed for mailbox {}", mailboxPath, e)))
             .onErrorResume(MailboxException.class, e -> {
-                // Some other issue
                 no(request, responder, HumanReadableText.GENERIC_FAILURE_DURING_PROCESSING);
                 return Mono.empty();
             });
@@ -156,7 +146,6 @@ public class ReplaceProcessor extends AbstractMailboxProcessor<ReplaceRequest> i
                     return messageId;
                 }).sneakyThrow())
             .flatMap(messageId -> Mono.fromCallable(() -> {
-                // get folder UIDVALIDITY
                 UidValidity uidValidity = mailbox.getMailboxEntity().getUidValidity();
                 ResponseCode responseCode = ResponseCode.appendUid(uidValidity, new UidRange[]{new UidRange(messageId.getUid())});
                 responder.respond(getStatusResponseFactory()

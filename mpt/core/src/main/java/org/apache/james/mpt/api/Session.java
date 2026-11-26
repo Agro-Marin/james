@@ -19,9 +19,6 @@
 
 package org.apache.james.mpt.api;
 
-/**
- * A connection to the host.
- */
 public interface Session {
     
     /**

@@ -35,7 +35,6 @@ import scala.collection.{Seq => LegacySeq}
 import scala.language.implicitConversions
 
 object ResponseSerializer {
-  // CreateIds
   private implicit val clientIdFormat: Format[ClientId] = Json.valueFormat[ClientId]
   private implicit val serverIdFormat: Format[ServerId] = Json.valueFormat[ServerId]
 
@@ -46,7 +45,6 @@ object ResponseSerializer {
     Reads.mapReads[ClientId, ServerId] { clientIdString => refineV[IdConstraint](clientIdString).fold(JsError(_), id => JsSuccess(ClientId(id)))}
   private implicit val createdIdsFormat: Format[CreatedIds] = Json.valueFormat[CreatedIds]
 
-  // Invocation
   private implicit val methodNameFormat: Format[MethodName] = Json.valueFormat[MethodName]
   private implicit val argumentFormat: Format[Arguments] = Json.valueFormat[Arguments]
   private implicit val methodCallIdFormat: Format[MethodCallId] = Json.valueFormat[MethodCallId]
@@ -60,10 +58,8 @@ object ResponseSerializer {
     JsArray(Seq(JsString(invocation.methodName.value.value), invocation.arguments.value, JsString(invocation.methodCallId.value.value)))
   private implicit val statusWrite: Writes[HttpResponseStatus] = status => JsNumber(status.code())
 
-  // RequestObject
   private implicit val requestObjectRead: Format[RequestObject] = Json.format[RequestObject]
 
-  // ResponseObject
   private implicit val stateWrites: Writes[UuidState] = Json.valueWrites[UuidState]
   private implicit val responseObjectFormat: OFormat[ResponseObject] = Json.format[ResponseObject]
 

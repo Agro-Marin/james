@@ -124,8 +124,6 @@ public abstract class AbstractRecipientRewriteTable implements RecipientRewriteT
 
     private Mappings getMappings(Username username, int mappingLimit, EnumSet<Type> mappingTypes) throws ErrorMappingException, RecipientRewriteTableException {
 
-        // We have to much mappings throw ErrorMappingException to avoid
-        // infinity loop
         if (mappingLimit == 0) {
             throw new TooManyMappingException("554 Too many mappings to process");
         }
@@ -165,7 +163,6 @@ public abstract class AbstractRecipientRewriteTable implements RecipientRewriteT
             return nonRecursiveResult;
         }
 
-        // Check if the returned mapping is the same as the input. If so we need to handle identity to avoid loops.
         if (originalUsername.equals(rewrittenUsername)) {
             return mapping.handleIdentity(nonRecursiveResult);
         } else {
@@ -401,11 +398,6 @@ public abstract class AbstractRecipientRewriteTable implements RecipientRewriteT
      */
     public abstract Map<MappingSource, Mappings> getAllMappings() throws RecipientRewriteTableException;
 
-    /**
-     * This method must return stored Mappings for the given user.
-     * It must never return null but throw RecipientRewriteTableException on errors and return an empty Mappings
-     * object if no mapping is found.
-     */
     protected Mappings mapAddress(String user, Domain domain) throws RecipientRewriteTableException {
         Mappings mappings = getStoredMappings(MappingSource.fromUser(user, domain));
         if (mappings.isEmpty()) {

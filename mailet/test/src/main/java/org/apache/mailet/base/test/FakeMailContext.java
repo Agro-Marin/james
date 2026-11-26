@@ -404,7 +404,7 @@ public class FakeMailContext implements MailetContext {
     @Deprecated
     @Override
     public Collection<String> getMailServers(Domain host) {
-        return null;  // trivial implementation
+        return null;
     }
 
     @Override
@@ -428,12 +428,12 @@ public class FakeMailContext implements MailetContext {
 
     @Override
     public int getMajorVersion() {
-        return 0;  // trivial implementation
+        return 0;
     }
 
     @Override
     public int getMinorVersion() {
-        return 0;  // trivial implementation
+        return 0;
     }
 
     @Override
@@ -452,12 +452,12 @@ public class FakeMailContext implements MailetContext {
     @Deprecated
     @Override
     public boolean isLocalUser(String userAccount) {
-        return false;  // trivial implementation
+        return false;
     }
 
     @Override
     public boolean isLocalEmail(MailAddress mailAddress) {
-        return false;  // trivial implementation
+        return false;
     }
 
     /**
@@ -481,7 +481,6 @@ public class FakeMailContext implements MailetContext {
 
     @Override
     public void removeAttribute(String name) {
-        // trivial implementation
     }
 
     @Override
@@ -553,7 +552,7 @@ public class FakeMailContext implements MailetContext {
     @Deprecated
     @Override
     public Iterator<HostAddress> getSMTPHostAddresses(Domain domainName) {
-        return null;  // trivial implementation
+        return null;
     }
 
     @Override
@@ -606,7 +605,7 @@ public class FakeMailContext implements MailetContext {
 
     @Override
     public List<String> dnsLookup(String name, RecordType type) throws LookupException {
-        return null;   // trivial implementation
+        return null;
     }
 
     public List<SentMail> getSentMails() {

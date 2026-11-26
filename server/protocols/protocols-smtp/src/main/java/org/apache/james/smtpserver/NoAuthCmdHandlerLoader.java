@@ -65,7 +65,6 @@ public class NoAuthCmdHandlerLoader implements HandlersPackage {
             AddDefaultAttributesMessageHook.class.getName(),
             SendMailHandler.class.getName(),
             UnknownCmdHandler.class.getName(),
-            // Add logging stuff
             CommandHandlerResultLogger.class.getName(),
             HookResultLogger.class.getName());
 

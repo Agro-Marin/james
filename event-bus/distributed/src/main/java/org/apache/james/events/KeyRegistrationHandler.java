@@ -139,7 +139,6 @@ class KeyRegistrationHandler {
         receiverSubscriber.filter(Predicate.not(Disposable::isDisposed))
                 .ifPresent(Disposable::dispose);
         Optional.ofNullable(scheduler).ifPresent(Scheduler::dispose);
-        // Best effort and bounded: stopping must not wait minutes on an unavailable broker
         sender.delete(QueueSpecification.queue(registrationQueue.asString()))
             .timeout(STOP_QUEUE_DELETION_TIMEOUT)
             .onErrorResume(e -> {
@@ -158,7 +157,6 @@ class KeyRegistrationHandler {
                     return Mono.from(metricFactory.decoratePublisherWithTimerMetric("rabbit-unregister", registrationBinder.unbind(key)
                         .timeout(TOPOLOGY_CHANGES_TIMEOUT)
                         .retryWhen(configurations.retryBackoff().asReactorRetry().scheduler(Schedulers.boundedElastic()))))
-                        // Unbind is potentially blocking
                         .subscribeOn(Schedulers.boundedElastic());
                 }
                 return Mono.empty();
@@ -168,7 +166,6 @@ class KeyRegistrationHandler {
     private Mono<Void> registerIfNeeded(RegistrationKey key, LocalListenerRegistry.LocalRegistration registration) {
         if (registration.isFirstListener()) {
             return registrationBinder.bind(key)
-                // Bind is potentially blocking
                 .subscribeOn(Schedulers.boundedElastic())
                 .timeout(TOPOLOGY_CHANGES_TIMEOUT)
                 .retryWhen(configurations.retryBackoff().asReactorRetry().scheduler(Schedulers.boundedElastic()));
@@ -220,7 +217,6 @@ class KeyRegistrationHandler {
 
     private List<Event> toEvent(Delivery deliver) {
         byte[] bodyAsBytes = deliver.getBody();
-        // if the json is an array, we have multiple events
         if (bodyAsBytes != null && bodyAsBytes.length > 0 && bodyAsBytes[0] == '[') {
             return deserializeEvents(bodyAsBytes);
         }

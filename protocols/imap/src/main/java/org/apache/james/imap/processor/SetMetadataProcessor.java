@@ -48,11 +48,6 @@ import com.google.common.collect.ImmutableList;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Support for RFC-5464 IMAP METADATA (SETMETADATA command)
- *
- * CF https://www.rfc-editor.org/rfc/rfc5464.html
- */
 public class SetMetadataProcessor extends AbstractMailboxProcessor<SetMetadataRequest> implements CapabilityImplementingProcessor {
     private static final Logger LOGGER = LoggerFactory.getLogger(SetMetadataProcessor.class);
     private final ImmutableList<Capability> capabilities;

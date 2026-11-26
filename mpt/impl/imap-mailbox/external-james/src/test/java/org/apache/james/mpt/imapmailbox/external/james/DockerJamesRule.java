@@ -59,7 +59,7 @@ public class DockerJamesRule implements TestRule, BeforeEachCallback, AfterEachC
                         LOGGER.error(frame.getUtf8String());
                         break;
                     case END:
-                        break; //Ignore
+                        break;
                 }
             });
     }

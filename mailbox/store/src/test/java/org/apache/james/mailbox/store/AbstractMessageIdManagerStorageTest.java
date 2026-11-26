@@ -346,11 +346,9 @@ public abstract class AbstractMessageIdManagerStorageTest {
 
         messageIdManager.setInMailboxes(messageId, ImmutableList.of(bobMailbox1.getMailboxId(), bobMailbox2.getMailboxId()), bobSession);
 
-        // Bob couldn't alter the message in the mailbox he could not access
         assertThat(messageIdManager.getMessage(messageId, FetchGroup.MINIMAL, aliceSession))
             .extracting(MessageResult::getMailboxId)
             .containsOnly(aliceMailbox2.getMailboxId());
-        // Bob succeeded to copy the message in his mailboxes
         assertThat(messageIdManager.getMessage(messageId, FetchGroup.MINIMAL, bobSession))
             .extracting(MessageResult::getMailboxId)
             .containsOnly(bobMailbox1.getMailboxId(), bobMailbox2.getMailboxId());
@@ -748,7 +746,6 @@ public abstract class AbstractMessageIdManagerStorageTest {
 
     @Test
     void setInMailboxesShouldAllowCopyingMessageFromReadOnlySharedMailbox() throws Exception {
-        //Given
         testingData.setACL(aliceMailbox1.getMailboxId(),
             MailboxACL.EMPTY.apply(
                 MailboxACL.command()
@@ -758,10 +755,8 @@ public abstract class AbstractMessageIdManagerStorageTest {
             aliceSession);
         MessageId messageId = testingData.persist(aliceMailbox1.getMailboxId(), messageUid1, FLAGS, aliceSession);
 
-        //When
         messageIdManager.setInMailboxes(messageId, ImmutableList.of(aliceMailbox1.getMailboxId(), bobMailbox1.getMailboxId()), bobSession);
 
-        //Then
         List<MessageResult> messages = messageIdManager.getMessage(messageId, FetchGroup.MINIMAL, bobSession);
         assertThat(messages)
             .extracting(MessageResult::getMessageId)
@@ -773,24 +768,21 @@ public abstract class AbstractMessageIdManagerStorageTest {
 
     @Test
     void setInMailboxesShouldDenyCopyingMessageFromNotReadSharedMailbox() throws Exception {
-        //Given
         testingData.setACL(aliceMailbox1.getMailboxId(),
             MailboxACL.EMPTY.apply(
                 MailboxACL.command()
                     .forUser(BOB)
-                    .rights(Rfc4314Rights.allExcept(Right.Read)) // the shared mailbox does not share the Read right for Bob
+                    .rights(Rfc4314Rights.allExcept(Right.Read))
                     .asAddition()),
             aliceSession);
         MessageId messageId = testingData.persist(aliceMailbox1.getMailboxId(), messageUid1, FLAGS, aliceSession);
 
-        // When Bob copies the message from the Alice's shared mailbox to Bob's mailbox, it should fail
         assertThatThrownBy(() ->
             messageIdManager.setInMailboxes(messageId,
                 ImmutableList.of(bobMailbox1.getMailboxId()),
                 bobSession))
             .isInstanceOf(MailboxNotFoundException.class);
 
-        //Then
         List<MessageResult> messages = messageIdManager.getMessage(messageId, FetchGroup.MINIMAL, bobSession);
         assertThat(messages)
             .isEmpty();
@@ -798,7 +790,6 @@ public abstract class AbstractMessageIdManagerStorageTest {
 
     @Test
     void setInMailboxesShouldAllowCopyingToAInsertSharedMailbox() throws Exception {
-        //Given
         testingData.setACL(aliceMailbox1.getMailboxId(),
             MailboxACL.EMPTY.apply(
                 MailboxACL.command()
@@ -808,10 +799,8 @@ public abstract class AbstractMessageIdManagerStorageTest {
             aliceSession);
         MessageId messageId = testingData.persist(bobMailbox1.getMailboxId(), messageUid1, FLAGS, bobSession);
 
-        //When
         messageIdManager.setInMailboxes(messageId, ImmutableList.of(aliceMailbox1.getMailboxId(), bobMailbox1.getMailboxId()), bobSession);
 
-        //Then
         List<MessageResult> messages = messageIdManager.getMessage(messageId, FetchGroup.MINIMAL, aliceSession);
         assertThat(messages)
             .extracting(MessageResult::getMessageId)
@@ -823,7 +812,6 @@ public abstract class AbstractMessageIdManagerStorageTest {
 
     @Test
     void setInMailboxesShouldDenyCopyingToANonInsertSharedMailbox() throws Exception {
-        //Given
         testingData.setACL(aliceMailbox1.getMailboxId(),
             MailboxACL.EMPTY.apply(
                 MailboxACL.command()
@@ -833,14 +821,12 @@ public abstract class AbstractMessageIdManagerStorageTest {
             aliceSession);
         MessageId messageId = testingData.persist(bobMailbox1.getMailboxId(), messageUid1, FLAGS, bobSession);
 
-        //When
         assertThatThrownBy(() ->
             messageIdManager.setInMailboxes(messageId,
                 ImmutableList.of(aliceMailbox1.getMailboxId(), bobMailbox1.getMailboxId()),
                 bobSession))
             .isInstanceOf(MailboxNotFoundException.class);
 
-        //Then
         List<MessageResult> messages = messageIdManager.getMessage(messageId, FetchGroup.MINIMAL, bobSession);
         assertThat(messages)
             .extracting(MessageResult::getMessageId)
@@ -852,7 +838,6 @@ public abstract class AbstractMessageIdManagerStorageTest {
 
     @Test
     void setInMailboxesShouldAllowMovingMessagesFromASharedMailboxWhenDeleteRight() throws Exception {
-        //Given
         testingData.setACL(aliceMailbox1.getMailboxId(),
             MailboxACL.EMPTY.apply(
                 MailboxACL.command()
@@ -862,10 +847,8 @@ public abstract class AbstractMessageIdManagerStorageTest {
             aliceSession);
         MessageId messageId = testingData.persist(aliceMailbox1.getMailboxId(), messageUid1, FLAGS, aliceSession);
 
-        //When
         messageIdManager.setInMailboxes(messageId, ImmutableList.of(bobMailbox1.getMailboxId()), bobSession);
 
-        //Then
         List<MessageResult> messages = messageIdManager.getMessage(messageId, FetchGroup.MINIMAL, bobSession);
         assertThat(messages)
             .extracting(MessageResult::getMessageId)
@@ -877,7 +860,6 @@ public abstract class AbstractMessageIdManagerStorageTest {
 
     @Test
     void setInMailboxesShouldDenyMovingMessagesFromASharedMailboxWhenNoDeleteRight() throws Exception {
-        //Given
         testingData.setACL(aliceMailbox1.getMailboxId(),
             MailboxACL.EMPTY.apply(
                 MailboxACL.command()
@@ -887,14 +869,12 @@ public abstract class AbstractMessageIdManagerStorageTest {
             aliceSession);
         MessageId messageId = testingData.persist(aliceMailbox1.getMailboxId(), messageUid1, FLAGS, aliceSession);
 
-        //When
         assertThatThrownBy(() ->
             messageIdManager.setInMailboxes(messageId,
                 ImmutableList.of(bobMailbox1.getMailboxId()),
                 bobSession))
             .isInstanceOf(MailboxNotFoundException.class);
 
-        //Then
         List<MessageResult> messages = messageIdManager.getMessage(messageId, FetchGroup.MINIMAL, bobSession);
         assertThat(messages)
             .extracting(MessageResult::getMessageId)
@@ -906,7 +886,6 @@ public abstract class AbstractMessageIdManagerStorageTest {
 
     @Test
     void setInMailboxShouldAllowDistinctMailboxSetForShareeAndOwner() throws Exception {
-        //Given
         testingData.setACL(aliceMailbox2.getMailboxId(),
             MailboxACL.EMPTY.apply(
                 MailboxACL.command()
@@ -917,12 +896,10 @@ public abstract class AbstractMessageIdManagerStorageTest {
         MessageId messageId = testingData.persist(aliceMailbox1.getMailboxId(), messageUid1, FLAGS, aliceSession);
         messageIdManager.setInMailboxes(messageId, ImmutableList.of(aliceMailbox1.getMailboxId(), aliceMailbox2.getMailboxId()), aliceSession);
 
-        //When
         messageIdManager.setInMailboxes(messageId,
             ImmutableList.of(bobMailbox1.getMailboxId(), aliceMailbox2.getMailboxId()),
             bobSession);
 
-        //Then
         List<MessageResult> messagesForSharee = messageIdManager.getMessage(messageId, FetchGroup.MINIMAL, bobSession);
         assertThat(messagesForSharee)
             .extracting(MessageResult::getMessageId)

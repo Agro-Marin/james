@@ -28,9 +28,6 @@ import org.apache.mailet.MailetConfig;
 import com.github.fge.lambdas.Throwing;
 import com.google.common.base.Strings;
 
-/**
- * Collects utility methods.
- */
 public class MailetUtil {
     
     /**

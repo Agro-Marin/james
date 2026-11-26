@@ -33,11 +33,6 @@ import com.github.fge.lambdas.Throwing;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * A default text extractor that is directly based on the input file provided.
- * 
- * Costs fewer calculations than TikaTextExtractor, but result is not that good.
- */
 public class DefaultTextExtractor implements TextExtractor {
     @Override
     public boolean applicable(ContentType contentType) {

@@ -119,7 +119,6 @@ trait RateLimiterContract {
   sleep(Duration.ofMillis(1100))
   SMono(rateLimiter.rateLimit(TestKey("key1"), 1)).block()
   sleep(Duration.ofMillis(1100))
-  // 3 requests in less than 5 s -> fail
   val actual: RateLimitingResult = SMono(rateLimiter.rateLimit(TestKey("key1"), 1)).block()
   assertThat(actual).isEqualTo(RateExceeded)
  }
@@ -131,7 +130,6 @@ trait RateLimiterContract {
    Rule(1L, Duration.ofSeconds(2)))), SLIDING_WIDOW_PRECISION)
 
   SMono(rateLimiter.rateLimit(TestKey("key1"), 1)).block()
-  // 2 requests in less than 2 s -> fail
   val actual: RateLimitingResult = SMono(rateLimiter.rateLimit(TestKey("key1"), 1)).block()
   assertThat(actual).isEqualTo(RateExceeded)
  }

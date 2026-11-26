@@ -42,14 +42,9 @@ import org.apache.mailet.Matcher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * A Splitter for use with Camel to split the MailMessage into many pieces if
- * needed. This is done by use a Matcher.
- */
 public class MatcherSplitter {
     private static final Logger LOGGER = LoggerFactory.getLogger(MatcherSplitter.class);
 
-    /** Headername which is used to indicate that the matcher matched */
     public static final AttributeName MATCHER_MATCHED_ATTRIBUTE = AttributeName.of("matched");
 
     private final MetricFactory metricFactory;
@@ -89,29 +84,22 @@ public class MatcherSplitter {
             try (Closeable closeable = mdcBase(mail)
                          .addToContext("matcher", matcher.getMatcherInfo())
                          .build()) {
-                // call the matcher
                 matchedRcpts = matcher.match(mail);
 
                 if (matchedRcpts == null) {
-                    // In case the matcher returned null, create an empty
-                    // Collection
                     matchedRcpts = new ArrayList<>(0);
                 } else if (matchedRcpts != mail.getRecipients()) {
-                    // Make sure all the objects are MailAddress objects
                     ProcessorUtil.verifyMailAddresses(matchedRcpts);
                 }
 
             } catch (Exception | NoClassDefFoundError me) {
                 ex = me;
                 if (onMatchException.equalsIgnoreCase("nomatch")) {
-                    // In case the matcher returned null, create an empty
-                    // Collection
                     LOGGER.warn("Encountered error while executing matcher {}. Matching none.", matcher, ex);
                     matchedRcpts = new ArrayList<>(0);
                 } else if (onMatchException.equalsIgnoreCase("matchall")) {
                     LOGGER.warn("Encountered error while executing matcher {}. matching all.", matcher, ex);
                     matchedRcpts = mail.getRecipients();
-                    // no need to verify addresses
                 } else if (onMatchException.equalsIgnoreCase("propagate")) {
                     throw new RuntimeException(me);
                 } else {
@@ -119,18 +107,14 @@ public class MatcherSplitter {
                 }
             }
 
-            // check if the matcher matched
             if (matchedRcpts != null && !matchedRcpts.isEmpty()) {
                 List<MailAddress> rcpts = new ArrayList<>(mail.getRecipients());
 
                 for (MailAddress matchedRcpt : matchedRcpts) {
-                    // loop through the recipients and remove the recipients
-                    // that matched
                     rcpts.remove(matchedRcpt);
                 }
 
                 if (rcpts.isEmpty()) {
-                    // all recipients matched
                     fullMatch = true;
                 } else {
                     mail.setRecipients(rcpts);
@@ -139,8 +123,6 @@ public class MatcherSplitter {
                     newMail.setRecipients(matchedRcpts);
                     newMail.setState(mail.getState());
 
-                    // Set a header because the matcher matched. This can be
-                    // used later when processing the route
                     newMail.setAttribute(new Attribute(MATCHER_MATCHED_ATTRIBUTE, AttributeValue.of(true)));
 
                     // add the new generated mail to the mails list
@@ -149,12 +131,9 @@ public class MatcherSplitter {
             }
 
             if (fullMatch) {
-                // Set a header because the matcher matched. This can be used
-                // later when processing the route
                 mail.setAttribute(new Attribute(MATCHER_MATCHED_ATTRIBUTE, AttributeValue.of(true)));
             }
 
-            // add mailMsg to the mails list
             mails.add(mail);
 
             return mails;
@@ -163,7 +142,6 @@ public class MatcherSplitter {
             long complete = System.currentTimeMillis() - start;
             List<MailetProcessorListener> listeners = container.getListeners();
             for (MailetProcessorListener listener : listeners) {
-                // need to check if its null or empty!
                 if (matchedRcpts == null || matchedRcpts.isEmpty()) {
                     listener.afterMatcher(matcher, mail.getName(), origRcpts, null, complete, ex);
                 } else {

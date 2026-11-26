@@ -77,7 +77,7 @@ public class PoolBackedPostgresConnectionFactory implements JamesPostgresConnect
     }
 
     private Mono<Connection> setDomainAttributeForConnection(String domainAttribute, Connection connection) {
-        return Mono.from(connection.createStatement("SET " + DOMAIN_ATTRIBUTE + " TO '" + domainAttribute + "'") // It should be set value via Bind, but it doesn't work
+        return Mono.from(connection.createStatement("SET " + DOMAIN_ATTRIBUTE + " TO '" + domainAttribute + "'")
                 .execute())
             .doOnError(e -> LOGGER.error("Error while setting domain attribute for domain {}", domainAttribute, e))
             .then(Mono.just(connection));

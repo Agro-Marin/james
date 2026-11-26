@@ -20,9 +20,6 @@ package org.apache.james.protocols.pop3.mailbox;
 
 import com.google.common.base.CharMatcher;
 
-/**
- * Hold meta data for a message
- */
 public class MessageMetaData {
 
     private static final CharMatcher IS_RFC1939_COMPATIBLE = CharMatcher.inRange((char) 0x21, (char) 0x7E).precomputed();
@@ -39,24 +36,14 @@ public class MessageMetaData {
         }
     }
 
-    /**
-     * Return the uid of the message
-     */
     public String getUid() {
         return uid;
     }
 
-    /**
-     * Return the uid of the message. This method uses extra Mailbox ID argument to make
-     * UID unique when it is not globally unique. By default assuming UID globally unique.
-     */
     public String getUid(String mailboxId) {
         return uid;
     }
 
-    /**
-     * Return the size of a message
-     */
     public long getSize() {
         return size;
     }

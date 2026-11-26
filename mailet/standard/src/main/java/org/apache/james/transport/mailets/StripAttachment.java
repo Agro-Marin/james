@@ -71,31 +71,6 @@ import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 
-/**
- * <p>
- * Remove attachments from a Message. Supports simple removal, storing to file,
- * or storing to mail attributes.
- * </p>
- * <p>
- * Configuration:
- * </p>
- * <p>
- * 
- * <pre>
- *   &lt;mailet match=&quot;All&quot; class=&quot;StripAttachment&quot; &gt;
- *     &lt;pattern &gt;.*\.xls &lt;/pattern&gt;  &lt;!-- The regular expression that must be matched -- &gt;
- *     &lt;!-- notpattern &gt;.*\.xls &lt;/notpattern--&gt;  &lt;!-- The regular expression that must be matched -- &gt;
- *     &lt;mimeType&gt;text/calendar&lt;/mimeType&gt;  &lt;!-- The matching mimeType -- &gt;
- *     &lt;directory &gt;c:\temp\james_attach &lt;/directory&gt;   &lt;!-- The directory to save to -- &gt;
- *     &lt;remove &gt;all &lt;/remove&gt;   &lt;!-- either &quot;no&quot;, &quot;matched&quot;, &quot;all&quot; -- &gt;
- *     &lt;!-- attribute&gt;my.attribute.name&lt;/attribute --&gt;
- *   &lt;/mailet &gt;
- *   
- *   At least one of pattern, notpattern and mimeType is required.
- * </pre>
- * 
- * </p>
- */
 public class StripAttachment extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(StripAttachment.class);
     @SuppressWarnings("unchecked")
@@ -109,9 +84,7 @@ public class StripAttachment extends GenericMailet {
     public static final String MIMETYPE_PARAMETER_NAME = "mimeType";
     public static final String ATTRIBUTE_PARAMETER_NAME = "attribute";
     public static final String DIRECTORY_PARAMETER_NAME = "directory";
-    // Either "no", "matched", "all"
     public static final String REMOVE_ATTACHMENT_PARAMETER_NAME = "remove"; 
-    // Either "true", "false"
     public static final String DECODE_FILENAME_PARAMETER_NAME = "decodeFilename";
     public static final String REPLACE_FILENAME_PATTERN_PARAMETER_NAME = "replaceFilenamePattern";
     public static final String REMOVE_NONE = "no";

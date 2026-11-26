@@ -195,12 +195,6 @@ public class CassandraMailboxPathV3DAO {
             .map(FunctionalUtils.toFunction(this::logReadSuccess));
     }
 
-    /**
-     * See https://issues.apache.org/jira/browse/MAILBOX-322 to read about the Ghost mailbox bug.
-     * <p>
-     * A missed read on an existing mailbox is the cause of the ghost mailbox bug. Here we log missing reads. Successful
-     * reads and write operations are also added in order to allow audit in order to know if the mailbox existed.
-     */
     public void logGhostMailboxSuccess(Mailbox value) {
         logReadSuccess(value);
     }
@@ -214,12 +208,6 @@ public class CassandraMailboxPathV3DAO {
         }
     }
 
-    /**
-     * See https://issues.apache.org/jira/browse/MAILBOX-322 to read about the Ghost mailbox bug.
-     * <p>
-     * Read success allows to know if a mailbox existed before (mailbox write history might be older than this log introduction
-     * or log history might have been dropped)
-     */
     private void logReadSuccess(Mailbox mailbox) {
         if (GhostMailbox.isDebugEnabled()) {
             GhostMailbox.logger()

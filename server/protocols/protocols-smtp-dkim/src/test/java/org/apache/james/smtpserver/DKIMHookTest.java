@@ -119,7 +119,6 @@ class DKIMHookTest {
 
         @Test
         void onlyForHeaderFromDomainShouldNotThrowWhenFromAddressIsMalformed() throws Exception {
-            // Reproduces a production error: with lenient address parsing (mail.mime.address.strict=false),
             // InternetAddress.getAddress() can return "offers@fedex.com>" which is rejected by MailAddress.
             System.setProperty("mail.mime.address.strict", "false");
             try {

@@ -118,7 +118,6 @@ public class ForwardRoutes implements Routes {
         try {
             recipientRewriteTable.addForwardMapping(source, destinationAddress.asString());
         } catch (MappingAlreadyExistsException e) {
-            // ignore
         } catch (SourceDomainIsNotInDomainListException e) {
             throw ErrorResponder.builder()
                 .statusCode(HttpStatus.BAD_REQUEST_400)

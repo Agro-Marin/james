@@ -31,20 +31,12 @@ import org.apache.james.protocols.smtp.dsn.DSNStatus;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
-  * Command handler for handling VRFY command
-  */
 public class VrfyCmdHandler implements CommandHandler<SMTPSession> {
     
     private static final Collection<String> COMMANDS = ImmutableSet.of("VRFY");
     private static final Response NOT_SUPPORTED = new SMTPResponse(SMTPRetCode.UNIMPLEMENTED_COMMAND, 
             DSNStatus.getStatus(DSNStatus.PERMANENT,DSNStatus.SYSTEM_NOT_CAPABLE) + " VRFY is not supported").immutable();
 
-    /**
-     * Handler method called upon receipt of a VRFY command.
-     * This method informs the client that the command is
-     * not implemented.
-     */
     @Override
     public Response onCommand(SMTPSession session, Request request) {
         return NOT_SUPPORTED;

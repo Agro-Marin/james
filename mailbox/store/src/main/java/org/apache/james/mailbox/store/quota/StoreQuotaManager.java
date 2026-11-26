@@ -38,11 +38,6 @@ import org.reactivestreams.Publisher;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Default implementation for the Quota Manager.
- *
- * Relies on the CurrentQuotaManager and MaxQuotaManager provided.
- */
 public class StoreQuotaManager implements QuotaManager {
     private final CurrentQuotaManager currentQuotaManager;
     private final MaxQuotaManager maxQuotaManager;

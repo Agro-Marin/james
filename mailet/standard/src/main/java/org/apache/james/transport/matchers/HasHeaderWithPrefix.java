@@ -34,14 +34,6 @@ import org.apache.mailet.base.GenericMatcher;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Matches emails with headers having a given prefix.
- *
- * If a header with the given prefix is found in the message (global) all recipients will be matched. If a header with the given prefix is found per recipient (specific), only these will be matched. 
- * Otherwise, no recipient in returned.
- *
- * use: <pre><code>&lt;mailet match="HasHeaderWithPrefix=PREFIX" class="..." /&gt;</code></pre>
- */
 public class HasHeaderWithPrefix extends GenericMatcher {
 
     private String prefix;

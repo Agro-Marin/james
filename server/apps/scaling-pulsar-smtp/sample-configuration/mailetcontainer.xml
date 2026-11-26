@@ -71,14 +71,6 @@
                 <delayTime>10 seconds</delayTime>
                 <delayTime>30 seconds</delayTime>
 
-                <!--
-                <delayTime>5 minutes</delayTime>
-                <delayTime>10 minutes</delayTime>
-                <delayTime>45 minutes</delayTime>
-                <delayTime>2 hours</delayTime>
-                <delayTime>3 hours</delayTime>
-                <delayTime>6 hours</delayTime>
-                -->
                 <maxRetries>2</maxRetries>
                 <maxDnsProblemRetries>0</maxDnsProblemRetries>
                 <deliveryThreads>1</deliveryThreads>

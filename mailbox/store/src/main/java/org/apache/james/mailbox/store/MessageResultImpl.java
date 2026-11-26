@@ -53,9 +53,6 @@ import org.reactivestreams.Publisher;
 
 import com.google.common.base.Objects;
 
-/**
- * Bean based implementation.
- */
 public class MessageResultImpl implements MessageResult {
     private static final String TAB = " ";
 

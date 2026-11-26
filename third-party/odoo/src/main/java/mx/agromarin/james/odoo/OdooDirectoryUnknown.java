@@ -28,10 +28,6 @@ import org.apache.james.core.MailAddress;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * Matches every recipient while Odoo's addresses were never read, so mail spooled before a restart waits for them
- * instead of being routed as if no address were Odoo's.
- */
 public class OdooDirectoryUnknown extends GenericMatcher {
     private final OdooDirectory addresses;
 

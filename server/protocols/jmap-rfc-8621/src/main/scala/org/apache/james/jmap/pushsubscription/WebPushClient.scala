@@ -80,8 +80,6 @@ object DefaultWebPushClient {
 
     val httpClient: HttpClient = HttpClient.create(connectionProviderBuilder.build())
       .disableRetry(true)
-      // Redirects are not followed (which is the default) as their target would otherwise be reached
-      // without the user supplied URL being the one we validated.
       .followRedirect(false)
       .responseTimeout(responseTimeout)
       .headers(builder => {
@@ -89,8 +87,6 @@ object DefaultWebPushClient {
       })
 
     if (configuration.preventServerSideRequestForgery) {
-      // The push URL is resolved again when the connection is established: unless the very resolution
-      // the connection relies on is validated, a DNS rebinding attack slips through.
       httpClient.resolver(ssrfValidator.addressResolverGroup)
     } else {
       httpClient

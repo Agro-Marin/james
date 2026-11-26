@@ -107,7 +107,6 @@ public class Bouncer {
                     out.println("Unknown host: " + sanitizeExceptionMessage(ex1));
                     out.println("This could be a DNS server error, a typo, or a problem with the recipient's mail server.");
                 } else if (ex1 instanceof ConnectException) {
-                    // Already formatted as "Connection timed out: connect"
                     out.println(sanitizeExceptionMessage(ex1));
                 } else if (ex1 instanceof SocketException) {
                     out.println("Socket exception: " + sanitizeExceptionMessage(ex1));

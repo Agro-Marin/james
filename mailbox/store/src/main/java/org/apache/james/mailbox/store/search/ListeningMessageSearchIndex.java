@@ -192,8 +192,5 @@ public abstract class ListeningMessageSearchIndex implements MessageSearchIndex,
      */
     public abstract Mono<Void> update(MailboxSession session, MailboxId mailboxId, List<UpdatedFlags> updatedFlagsList);
 
-    /**
-     * Retrieves flags of an indexed message
-     */
     public abstract Mono<Flags> retrieveIndexedFlags(Mailbox mailbox, MessageUid uid);
 }

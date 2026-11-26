@@ -1,10 +1,5 @@
 version: '3'
 
-# In order to start James JPA app on top of mariaDB:
-# 1. Download the driver: `wget https://repo1.maven.org/maven2/org/mariadb/jdbc/mariadb-java-client/2.7.2/mariadb-java-client-2.7.2.jar`
-# 2. Generate the keystore with the default password `james72laBalle`: `keytool -genkey -alias james -keyalg RSA -keystore keystore`
-# 3. Start MariaDB: `docker-compose up -d mariadb`
-# 4. Start James: `docker-compose up james`
 
 services:
 

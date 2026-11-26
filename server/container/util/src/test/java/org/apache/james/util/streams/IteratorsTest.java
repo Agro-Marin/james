@@ -35,25 +35,19 @@ class IteratorsTest {
 
     @Test
     void toStreamShouldReturnEmptyStreamWhenEmptyIterator() {
-        //Given
         UnmodifiableIterator<String> emptyIterator = ImmutableList.<String>of().iterator();
 
-        //When
         Stream<String> actual = Iterators.toStream(emptyIterator);
 
-        //Then
         assertThat(actual.count()).isEqualTo(0);
     }
 
     @Test
     void toStreamShouldReturnSameContent() {
-        //Given
         UnmodifiableIterator<String> iterator = ImmutableList.of("a", "b", "c").iterator();
 
-        //When
         Stream<String> actual = Iterators.toStream(iterator);
 
-        //Then
         assertThat(actual.collect(toList())).containsExactly("a", "b", "c");
     }
 

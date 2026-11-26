@@ -40,9 +40,6 @@ import org.apache.james.mime4j.message.BodyFactory;
 import org.apache.james.mime4j.util.ByteArrayOutputStreamRecycler;
 import org.apache.james.mime4j.util.ContentUtil;
 
-/**
- * Factory for creating message bodies.
- */
 public class AvoidBinaryBodyReadingBodyFactory implements BodyFactory {
 
     public static final BasicBodyFactory INSTANCE = new BasicBodyFactory();

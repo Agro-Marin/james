@@ -60,7 +60,6 @@ interfaces to the MPT library.</description>
             <!-- We need to run a specific execution of sortpom after the shade plugin has
             generated the dependency reduced file and execution order is defined by order of
             declaration -->
-            <!-- Uber Jar -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>

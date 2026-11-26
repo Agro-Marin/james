@@ -18,7 +18,6 @@
   under the License.    
 -->
 
-<!-- Use this file to overwriting the annotations defined in the JPA domain classes -->
 
 <entity-mappings xmlns="http://java.sun.com/xml/ns/persistence/orm"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

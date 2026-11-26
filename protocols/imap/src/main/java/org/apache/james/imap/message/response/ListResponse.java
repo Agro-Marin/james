@@ -32,9 +32,6 @@ import org.apache.james.mailbox.model.MailboxPath;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Values an IMAP4rev1 <code>LIST</code> response.
- */
 public final class ListResponse extends AbstractListingResponse implements ImapResponseMessage {
 
     public static Builder builder() {
@@ -129,7 +126,6 @@ public final class ListResponse extends AbstractListingResponse implements ImapR
     }
 
 
-    // https://www.rfc-editor.org/rfc/rfc5258.html
     public enum ChildInfo {
         SUBSCRIBED
     }

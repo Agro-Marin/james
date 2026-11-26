@@ -24,9 +24,6 @@ import java.util.Optional;
 
 import com.google.common.base.Preconditions;
 
-/**
- * Result which get used for hooks
- */
 public final class HookResult {
 
     public static class Builder {
@@ -99,16 +96,10 @@ public final class HookResult {
         return result;
     }
     
-    /**
-     * Return the SMTPRetCode which should used. If not set return null.
-     */
     public String getSmtpRetCode() {
         return smtpRetCode;
     }
     
-    /**
-     * Return the SMTPDescription which should used. If not set return null
-     */
     public String getSmtpDescription() {
         return smtpDescription;
     }

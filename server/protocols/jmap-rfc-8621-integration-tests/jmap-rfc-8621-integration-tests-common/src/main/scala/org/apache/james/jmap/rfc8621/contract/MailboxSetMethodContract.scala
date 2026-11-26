@@ -2204,8 +2204,6 @@ trait MailboxSetMethodContract {
 
   @Test
   def mailboxSetShouldNotCreateChildMailboxWhenCreateMailboxRightIsRemovedByANegativeAclEntry(server: GuiceJamesServer): Unit = {
-    // Regression guard: child creation gates on EFFECTIVE CreateMailbox. Bob holds a raw positive
-    // CreateMailbox right negated by an IMAP-style negative ACL entry, so it must not be honoured.
     val path = MailboxPath.forUser(andreUsername, "mailbox")
     val mailboxId: MailboxId = server.getProbe(classOf[MailboxProbeImpl]).createMailbox(path)
 
@@ -2858,8 +2856,6 @@ trait MailboxSetMethodContract {
 
   @Test
   def deleteSharedMailboxShouldFailWhenDeleteMailboxRightIsRemovedByANegativeAclEntry(server: GuiceJamesServer): Unit = {
-    // Regression guard: Mailbox/set destroy gates on EFFECTIVE rights. Bob holds a raw positive
-    // DeleteMailbox right negated by an IMAP-style negative ACL entry, so it must not be honoured.
     val path = MailboxPath.forUser(andreUsername, "mailbox")
     val mailboxId: MailboxId = server.getProbe(classOf[MailboxProbeImpl]).createMailbox(path)
     server.getProbe(classOf[ACLProbeImpl])
@@ -2983,7 +2979,6 @@ trait MailboxSetMethodContract {
        .log().ifValidationFails()
        .statusCode(SC_OK)
        .contentType(JSON)
-        // We need to limit ourself to simple body assertions in order not to infer id allocation
         .body("methodResponses[0][1].created.C42.totalThreads", equalTo(0))
         .body("methodResponses[1][1].destroyed", hasSize(1))
   }
@@ -4793,7 +4788,6 @@ trait MailboxSetMethodContract {
       .statusCode(SC_OK)
       .contentType(JSON)
 
-    //Should be replaced with JMAP message query when it is available
     SoftAssertions.assertSoftly(softly => {
       softly.assertThat(server.getProbe(classOf[MessageIdProbe]).getMessages(messageId1.getMessageId, bobUsername)).isEmpty()
       softly.assertThat(server.getProbe(classOf[MessageIdProbe]).getMessages(messageId2.getMessageId, bobUsername)).isEmpty()
@@ -5303,7 +5297,6 @@ trait MailboxSetMethodContract {
     val childMailboxId: MailboxId = server.getProbe(classOf[MailboxProbeImpl])
       .createMailbox(childMailboxPath)
 
-    // subscribe to both parent and child mailboxes
     val subscribeToChildMailboxRequest =
       s"""{
          |	"using": ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail"],
@@ -5336,7 +5329,6 @@ trait MailboxSetMethodContract {
       .listSubscriptions(bobUsername.asString()))
       .contains(childMailboxPath.getName(), parentMailboxPath.getName()))
 
-    // unsubscribe parent mailbox
     val unsubscribeToParentMailboxRequest =
       s"""{
          |	"using": ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail"],
@@ -5365,7 +5357,6 @@ trait MailboxSetMethodContract {
       .statusCode(SC_OK)
       .contentType(JSON)
 
-    // should propagate unsubscription to child mailboxes
     awaitAtMostTenSeconds.untilAsserted(() => assertThat(server.getProbe(classOf[MailboxProbeImpl])
       .listSubscriptions(bobUsername.asString()))
       .doesNotContain(childMailboxPath.getName(), parentMailboxPath.getName()))
@@ -5800,7 +5791,6 @@ trait MailboxSetMethodContract {
       .statusCode(SC_OK)
       .contentType(JSON)
 
-    //Should be replaced with JMAP message query when it is available
     assertThat(server.getProbe(classOf[MessageIdProbe]).getMessages(messageId.getMessageId, bobUsername)).isNotEmpty
   }
 
@@ -6235,15 +6225,11 @@ trait MailboxSetMethodContract {
 
   @Test
   def updateShouldFailWhenEffectiveAdministerRightIsRemovedByANegativeAclEntry(server: GuiceJamesServer): Unit = {
-    // Andre owns the mailbox and delegates it to Bob.
     val path = MailboxPath.forUser(andreUsername, "mailbox")
     val mailboxId = server.getProbe(classOf[MailboxProbeImpl]).createMailbox(path)
 
-    // Bob is granted a raw positive Administer right...
     server.getProbe(classOf[ACLProbeImpl])
       .replaceRights(path, bobUsername.asString(), new MailboxACL.Rfc4314Rights(Right.Lookup, Right.Administer))
-    // ...but an IMAP-style negative ACL entry ("-bob a") removes Administer from his effective rights.
-    // JMAP does not let users set negative entries, but it must still enforce those defined through IMAP.
     server.getProbe(classOf[ACLProbeImpl])
       .replaceRights(path, "-" + bobUsername.asString(), new MailboxACL.Rfc4314Rights(Right.Administer))
 
@@ -6301,7 +6287,6 @@ trait MailboxSetMethodContract {
          |  ]
          |}""".stripMargin)
 
-    // The ACL mutation must not have happened: David has not been granted any right.
     assertThat(server.getProbe(classOf[ACLProbeImpl]).retrieveRights(path)
       .getEntries)
       .doesNotContainKeys(EntryKey.createUserEntryKey(DAVID))
@@ -7368,7 +7353,6 @@ trait MailboxSetMethodContract {
       .operationCount(1)
       .runSuccessfullyWithin(Duration.ofSeconds(10))
 
-    // Test a list all request
     val request =
       s"""
          |{
@@ -7406,7 +7390,6 @@ trait MailboxSetMethodContract {
         s"""{"id": "${mailboxId1.serialize}", "name":"mailbox1"}""",
         s"""{"id": "${mailboxId2.serialize}", "name":"mailbox2"}""")
 
-    //Test retrieving these mailboxes specifically
     val requestSpecific =
       s"""
          |{
@@ -7444,15 +7427,6 @@ trait MailboxSetMethodContract {
         s"""{"id": "${mailboxId1.serialize}", "name":"mailbox1"}""",
         s"""{"id": "${mailboxId2.serialize}", "name":"mailbox2"}""")
 
-    /*
-    Data race happens within the hierarchical level upon mailbox rename,
-    and might lead to missing intermediary mailboxes. This is because renaming
-    mailboxes is not concurrent proof.
-
-    This leads to a mailbox having no parentId in JMAP while in IMAP it has some.
-
-    The impact is very low. Note that the mailbox can still be accessed, renamed and moved.
-     */
   }
 
   @Test
@@ -9309,7 +9283,6 @@ trait MailboxSetMethodContract {
       .atMost(Duration.ofSeconds(100))
       .await
       .untilAsserted { () =>
-        // change subscription
         JmapRequests.subscribe(mailboxId.serialize(), bobUsername)
         Thread.sleep(200)
 

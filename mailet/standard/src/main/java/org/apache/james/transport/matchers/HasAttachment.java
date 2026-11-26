@@ -54,10 +54,6 @@ public class HasAttachment extends GenericMatcher {
             MimeMessage message = mail.getMessage();
             Object content;
             
-            /**
-             * if there is an attachment and no inline text,
-             * the content type can be anything
-             */
             if (message.getContentType() == null) {
                 return null;
             }
@@ -69,27 +65,26 @@ public class HasAttachment extends GenericMatcher {
                     try {
                         Part part = multipart.getBodyPart(i);
                         if (isAttachment(part)) {
-                            return mail.getRecipients(); // file found
+                            return mail.getRecipients();
                         }
                     } catch (MessagingException e) {
                         anException = e;
-                    } // ignore any messaging exception and process next bodypart
+                    }
                 }
             } else {
                 if (isAttachment(message)) {
-                    return mail.getRecipients(); // file found
+                    return mail.getRecipients();
                 }
             }
         } catch (Exception e) {
             anException = e;
         }
         
-        // if no attachment was found and at least one exception was catched rethrow it up
         if (anException != null) {
             throw new MessagingException("Malformed message", anException);
         }
         
-        return null; // no attachment found
+        return null;
     }
 
     private boolean isAttachment(Part part) throws MessagingException {

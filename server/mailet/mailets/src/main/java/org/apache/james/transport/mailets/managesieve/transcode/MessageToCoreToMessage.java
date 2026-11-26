@@ -47,10 +47,6 @@ public class MessageToCoreToMessage {
         if (message.getContentType().startsWith("multipart/")) {
             MimeMultipart parts = (MimeMultipart) message.getContent();
             boolean found = false;
-            // Find the first part with any of:
-            // - an attachment type of "application/sieve"
-            // - a file suffix of ".siv"
-            // - a file suffix of ".sieve"
             for (int i = 0; !found && i < parts.getCount(); i++) {
                 MimeBodyPart part = (MimeBodyPart) parts.getBodyPart(i);
                 found = part.isMimeType("application/sieve");
@@ -109,7 +105,6 @@ public class MessageToCoreToMessage {
     }
 
     private MimeMultipart computeMultiPartResponse(Session session, MimeMessage message) throws MessagingException {
-        // Extract the command and operands from the subject
         String subject = null == message.getSubject() ? "" : message.getSubject();
         if (subject.startsWith("HELP")) {
             return help();

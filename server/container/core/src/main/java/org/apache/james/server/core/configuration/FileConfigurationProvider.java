@@ -64,7 +64,6 @@ public class FileConfigurationProvider implements ConfigurationProvider {
         try {
             configStream.close();
         } catch (IOException ignored) {
-            // Ignored
         }
 
         return xmlConfiguration;

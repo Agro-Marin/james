@@ -28,10 +28,6 @@ import org.eclipse.jetty.util.thread.ThreadPool;
 import spark.embeddedserver.VirtualThreadAware;
 import spark.embeddedserver.jetty.JettyServerFactory;
 
-/**
- * Creates Jetty Server instances.
- * Clone from spark.embeddedserver.jetty.JettyServer
- */
 class JettyServer extends VirtualThreadAware.Base implements JettyServerFactory {
 
     /**

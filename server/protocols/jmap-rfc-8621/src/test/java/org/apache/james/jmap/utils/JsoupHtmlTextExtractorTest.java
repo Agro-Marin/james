@@ -70,7 +70,6 @@ public class JsoupHtmlTextExtractorTest {
         int count = 20000;
         String html = "<ul><li>a</li><li>a</li>".repeat(count) + "</ul>".repeat(count);
 
-        // Computation aborted
         assertThat(textExtractor.toPlainText(html))
             .isEqualTo(html);
     }

@@ -158,7 +158,6 @@ class DeletedMessageZipperTest {
             try {
                 zipper.zip(CONTENT_LOADER, Stream.of(DELETED_MESSAGE, DELETED_MESSAGE_2), new ByteArrayOutputStream());
             } catch (Exception e) {
-                // ignored
             }
 
             verify(zipOutputStreamReference.get(), times(1)).finish();
@@ -173,7 +172,6 @@ class DeletedMessageZipperTest {
             try {
                 zipper.zip(CONTENT_LOADER, Stream.of(DELETED_MESSAGE), outputStream);
             } catch (Exception e) {
-                // ignored
             }
 
             verify(outputStream, times(1)).close();
@@ -182,7 +180,6 @@ class DeletedMessageZipperTest {
         @Test
         void zipShouldStopLoadingResourcesWhenGettingException() throws Exception {
             doThrow(new IOException("mocked exception")).when(zipper).createEntry(any(), any());
-            // lambdas are final and thus can't be spied
             DeletedMessageContentLoader contentLoader = spy(new DeletedMessageContentLoader() {
                 @Override
                 public Optional<InputStream> load(DeletedMessage deletedMessage) {
@@ -193,7 +190,6 @@ class DeletedMessageZipperTest {
             try {
                 zipper.zip(contentLoader, Stream.of(DELETED_MESSAGE, DELETED_MESSAGE_2), new ByteArrayOutputStream());
             } catch (Exception e) {
-                // ignored
             }
 
             verify(contentLoader, times(1)).load(any());

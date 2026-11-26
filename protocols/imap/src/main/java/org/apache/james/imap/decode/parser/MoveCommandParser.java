@@ -26,9 +26,6 @@ import org.apache.james.imap.api.message.IdRange;
 import org.apache.james.imap.api.message.response.StatusResponseFactory;
 import org.apache.james.imap.message.request.MoveRequest;
 
-/**
- * Parse MOVE commands
- */
 public class MoveCommandParser extends AbstractMessageRangeCommandParser {
 
     @Inject

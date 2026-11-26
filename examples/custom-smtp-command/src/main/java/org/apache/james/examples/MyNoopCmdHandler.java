@@ -31,9 +31,6 @@ import org.apache.james.protocols.smtp.dsn.DSNStatus;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
-  * Copy of NoopCmdHandler
-  */
 public class MyNoopCmdHandler implements CommandHandler<SMTPSession> {
     private static final Collection<String> COMMANDS = ImmutableSet.of("MYNOOP");
 

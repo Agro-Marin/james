@@ -75,10 +75,6 @@ public class PlainSaslMechanism implements SaslMechanism {
         return new PlainSaslExchange(request.initialResponse(), this::parse, authenticator);
     }
 
-    /**
-     * Verifies cleartext credentials directly for protocols whose command already exposes username/password,
-     * for example IMAP LOGIN.
-     */
     public SaslStep authenticate(Username authenticationId, String password, SaslAuthenticator authenticator) {
         return verify(credentials(Optional.empty(), authenticationId, password), authenticator);
     }
@@ -132,7 +128,6 @@ public class PlainSaslMechanism implements SaslMechanism {
         ImmutableList<String> tokens = Arrays.stream(new String(clientResponse, StandardCharsets.UTF_8).split("\0", -1))
             .collect(ImmutableList.toImmutableList());
 
-        // Preserve legacy SMTP compatibility: some clients send a trailing NUL after the password.
         if (tokens.size() == 4 && tokens.get(3).isEmpty()) {
             return credentials(tokens.subList(0, 3));
         }

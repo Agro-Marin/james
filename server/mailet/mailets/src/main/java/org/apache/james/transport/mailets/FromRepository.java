@@ -55,16 +55,12 @@ public class FromRepository extends GenericMailet {
 
     private final MailRepositoryStore mailStore;
 
-    /** The repository from where this mailet spools mail. */
     private MailRepository repository;
 
-    /** Whether this mailet should delete messages after being spooled */
     private boolean delete = false;
 
-    /** The path to the repository */
     private MailRepositoryUrl repositoryPath;
 
-    /** The processor that will handle the re-spooled message(s) */
     private String processor;
 
     @Inject
@@ -80,7 +76,6 @@ public class FromRepository extends GenericMailet {
         try {
             delete = (getInitParameter("delete") == null) ? false : Boolean.parseBoolean(getInitParameter("delete"));
         } catch (Exception e) {
-            // Ignore exception, default to false
         }
 
         try {

@@ -28,9 +28,6 @@ import org.apache.commons.io.output.UnsynchronizedByteArrayOutputStream;
 import org.apache.james.core.MailAddress;
 import org.apache.james.core.MaybeSender;
 
-/**
- * MailEnvelope implementation which stores everything in memory
- */
 public class MailEnvelopeImpl implements MailEnvelope {
 
     private List<MailAddress> recipients;
@@ -57,16 +54,10 @@ public class MailEnvelopeImpl implements MailEnvelope {
         return sender;
     }
 
-    /**
-     * Set the recipients of the mail
-     */
     public void setRecipients(List<MailAddress> recipientCollection) {
         this.recipients = recipientCollection;
     }
 
-    /**
-     * Set the sender of the mail
-     */
     public void setSender(MaybeSender sender) {
         this.sender = sender;
     }
@@ -74,7 +65,6 @@ public class MailEnvelopeImpl implements MailEnvelope {
     @Override
     public OutputStream getMessageOutputStream() {
         if (outputStream == null) {
-            // use 100kb as default which should be enough for most emails
             this.outputStream = new UnsynchronizedByteArrayOutputStream(100 * 1024);
         }
         return outputStream;

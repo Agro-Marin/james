@@ -26,9 +26,6 @@ import jakarta.persistence.Table;
 
 import org.apache.james.core.Domain;
 
-/**
- * Domain class for the James Domain to be used for JPA persistence.
- */
 @Entity(name = "JamesDomain")
 @Table(name = "JAMES_DOMAIN")
 @NamedQuery(name = "findDomainByName", query = "SELECT domain FROM JamesDomain domain WHERE domain.name=:name")
@@ -37,20 +34,10 @@ import org.apache.james.core.Domain;
 @NamedQuery(name = "deleteDomainByName", query = "DELETE FROM JamesDomain domain WHERE domain.name=:name")
 public class JPADomain {
 
-    /**
-     * The name of the domain. column name is chosen to be compatible with the
-     * JDBCDomainList.
-     */
     @Id
     @Column(name = "DOMAIN_NAME", nullable = false, length = 100)
     private String name;
 
-    /**
-     * Default no-args constructor for JPA class enhancement.
-     * The constructor need to be public or protected to be used by JPA.
-     * See:  http://docs.oracle.com/javaee/6/tutorial/doc/bnbqa.html
-     * Do not us this constructor, it is for JPA only.
-     */
     protected JPADomain() {
     }
 

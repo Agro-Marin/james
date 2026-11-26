@@ -164,7 +164,6 @@ public class CassandraMailboxModule extends AbstractModule {
         bind(CassandraMailboxPathV3DAO.class).in(Scopes.SINGLETON);
         bind(CassandraMailboxRecentsDAO.class).in(Scopes.SINGLETON);
         bind(CassandraMessageDAOV3.class).in(Scopes.SINGLETON);
-        // Overridden by CachedBlobStore when the blob store cache is enabled.
         OptionalBinder.newOptionalBinder(binder(), BlobStoreCacheCallback.class)
             .setDefault().toInstance(BlobStoreCacheCallback.NOOP);
         bind(CassandraMessageIdDAO.class).in(Scopes.SINGLETON);

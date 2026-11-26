@@ -21,46 +21,28 @@ package org.apache.james.protocols.api.sasl;
 
 import java.util.Optional;
 
-/**
- * Server step produced by a SASL exchange.
- */
 public sealed interface SaslStep permits SaslStep.Challenge, SaslStep.Success, SaslStep.Failure {
-    /**
-     * Server challenge to send back to the client.
-     */
     record Challenge(Optional<byte[]> payload) implements SaslStep {
         public Challenge(Optional<byte[]> payload) {
             this.payload = payload.map(byte[]::clone);
         }
 
-        /**
-         * Returns a defensive copy of the decoded challenge payload.
-         */
         public Optional<byte[]> payload() {
             return payload.map(byte[]::clone);
         }
     }
 
-    /**
-     * Successful SASL exchange result.
-     */
     record Success(SaslIdentity identity, Optional<byte[]> serverData) implements SaslStep {
         public Success(SaslIdentity identity, Optional<byte[]> serverData) {
             this.identity = identity;
             this.serverData = serverData.map(byte[]::clone);
         }
 
-        /**
-         * Returns a defensive copy of the decoded final server data.
-         */
         public Optional<byte[]> serverData() {
             return serverData.map(byte[]::clone);
         }
     }
 
-    /**
-     * Failed SASL exchange result.
-     */
     record Failure(SaslFailure failure) implements SaslStep {
     }
 }

@@ -26,7 +26,6 @@ public class ActiveMQConfiguration {
     private static final String ADJUST_USAGE_LIMITS = "adjust.usage.limits";
     private static final boolean ADJUST_USAGE_LIMITS_DEFAULT = false;
 
-    // Artemis performance & async/batching parameters
     private static final String JOURNAL_SYNC_TRANSACTIONAL = "artemis.journal.sync.transactional";
     private static final boolean JOURNAL_SYNC_TRANSACTIONAL_DEFAULT = true;
 
@@ -34,11 +33,10 @@ public class ActiveMQConfiguration {
     private static final boolean JOURNAL_SYNC_NON_TRANSACTIONAL_DEFAULT = true;
 
     private static final String JOURNAL_BUFFER_TIMEOUT_NIO = "artemis.journal.buffer.timeout.nio";
-    // Default 1_500_000 ns (1.5 ms) enables group commit across concurrent threads
     private static final int JOURNAL_BUFFER_TIMEOUT_NIO_DEFAULT = 1_500_000;
 
     private static final String JOURNAL_BUFFER_SIZE_NIO = "artemis.journal.buffer.size.nio";
-    private static final int JOURNAL_BUFFER_SIZE_NIO_DEFAULT = 1024 * 1024; // 1 MB write buffer
+    private static final int JOURNAL_BUFFER_SIZE_NIO_DEFAULT = 1024 * 1024;
 
     private static final String JOURNAL_MAX_IO_NIO = "artemis.journal.max.io.nio";
     private static final int JOURNAL_MAX_IO_NIO_DEFAULT = 500;

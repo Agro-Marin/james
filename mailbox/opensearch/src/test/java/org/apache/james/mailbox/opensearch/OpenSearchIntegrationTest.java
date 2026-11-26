@@ -191,7 +191,6 @@ class OpenSearchIntegrationTest extends AbstractMessageSearchIndexTest {
 
     @Test
     void theDocumentShouldBeReindexWithNewMailboxWhenMoveMessages() throws Exception {
-        // Given mailboxA, mailboxB. Add message in mailboxA
         MailboxPath mailboxA = MailboxPath.forUser(USERNAME, "mailboxA");
         MailboxPath mailboxB = MailboxPath.forUser(USERNAME, "mailboxB");
         MailboxId mailboxAId = storeMailboxManager.createMailbox(mailboxA, session).get();
@@ -206,13 +205,10 @@ class OpenSearchIntegrationTest extends AbstractMessageSearchIndexTest {
 
         awaitUntilAsserted(mailboxAId, 1);
 
-        // When moving the message from mailboxA to mailboxB
         storeMailboxManager.moveMessages(MessageRange.from(composedMessageId.getUid()), mailboxAId, mailboxBId, session);
 
-        // Then the message is not anymore when searching with mailboxA, but is in mailboxB
         awaitUntilAsserted(mailboxAId, 0);
 
-        // verify the messageDocumentWasUpdated
         MessageUid bMessageUid = Flux.from(storeMailboxManager.getMailbox(mailboxBId, session).search(SearchQuery.matchAll(), session))
             .next().block();
 
@@ -235,7 +231,6 @@ class OpenSearchIntegrationTest extends AbstractMessageSearchIndexTest {
 
     @Test
     void theMessageShouldBeIndexedWhenMoveMessagesButIndexedDocumentNotFound() throws Exception {
-        // Given mailboxA, mailboxB. Add message in mailboxA
         MailboxPath mailboxA = MailboxPath.forUser(USERNAME, "mailboxA");
         MailboxPath mailboxB = MailboxPath.forUser(USERNAME, "mailboxB");
         MailboxId mailboxAId = storeMailboxManager.createMailbox(mailboxA, session).get();
@@ -250,7 +245,6 @@ class OpenSearchIntegrationTest extends AbstractMessageSearchIndexTest {
 
         awaitUntilAsserted(mailboxAId, 1);
 
-        // Try to delete the document manually to simulate a not found document.
         client.deleteByQuery(new DeleteByQueryRequest.Builder()
                 .index(indexName.getValue())
                 .query(new MatchAllQuery.Builder().build().toQuery())
@@ -258,10 +252,8 @@ class OpenSearchIntegrationTest extends AbstractMessageSearchIndexTest {
             .block();
         awaitUntilAsserted(mailboxAId, 0);
 
-        // When moving the message from mailboxA to mailboxB
         storeMailboxManager.moveMessages(MessageRange.from(composedMessageId.getUid()), mailboxAId, mailboxBId, session);
 
-        // Then the message should be indexed in mailboxB
         awaitUntilAsserted(mailboxBId, 1);
     }
 
@@ -320,9 +312,6 @@ class OpenSearchIntegrationTest extends AbstractMessageSearchIndexTest {
         ComposedMessageId composedMessageId = messageManager.appendMessage(MessageManager.AppendCommand.from(
                 Message.Builder.of()
                     .setTo(recipient)
-                    // 35.000 bytes: over the 32.766 bytes Lucene limit for a raw indexed term, thus exercising
-                    // subject truncation, while the resulting encoded header stays below the 65.536 bytes
-                    // header length limit MIME4J enforces.
                     .setSubject(Strings.repeat("0123456789", 3500))
                     .setBody("0123456789", StandardCharsets.UTF_8)),
             session).getId();

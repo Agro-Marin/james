@@ -42,11 +42,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Represents DSN parameters attached to the envelope of an Email transiting over SMTP
- *
- * See https://tools.ietf.org/html/rfc3461
- */
 public class DsnParameters {
     public static final String NOTIFY_PARAMETER = "NOTIFY";
     public static final String RFC_822_PREFIX = "rfc822;";
@@ -56,7 +51,6 @@ public class DsnParameters {
 
     public static class XText {
         private static final CharMatcher ESCAPE_CHAR = CharMatcher.isNot('+');
-        // https://datatracker.ietf.org/doc/html/rfc3461#section-4
         private static CharMatcher XCHAR_VALIDATOR = CharMatcher.inRange('!', '~')
             .and(CharMatcher.isNot('='))
             .and(ESCAPE_CHAR);
@@ -92,7 +86,6 @@ public class DsnParameters {
             while (i < chars.length) {
                 char c = chars[i];
                 if (c == 43) {
-                    // + escape sequence
                     char hex1 = chars[i + 1];
                     char hex2 = chars[i + 2];
                     char hexChar = (char) Integer.parseInt("" + hex1 + hex2, 16);
@@ -116,7 +109,6 @@ public class DsnParameters {
                 char c = chars[i];
                 if (!XCHAR_VALIDATOR.matches(c)) {
                     if (c == 43) {
-                        // + escape sequence
                         if (!isValidEscapeSequence(chars, i)) {
                             return false;
                         }
@@ -144,13 +136,6 @@ public class DsnParameters {
         }
     }
 
-    /**
-     * RET parameter allow the sender to control which part of the bounced message should be returned to the sender.
-     *
-     * Either headers or full.
-     *
-     * https://tools.ietf.org/html/rfc3461#section-4.3
-     */
     public enum Ret {
         FULL,
         HDRS;
@@ -179,11 +164,6 @@ public class DsnParameters {
         }
     }
 
-    /**
-     * ENVID allow the sender to correlate a bounce with a submission.
-     *
-     * https://tools.ietf.org/html/rfc3461#section-4.4
-     */
     public static class EnvId {
         public static Optional<EnvId> fromSMTPArgLine(Map<String, String> mailFromArgLine) {
             return Optional.ofNullable(mailFromArgLine.get(ENVID_PARAMETER))
@@ -239,11 +219,6 @@ public class DsnParameters {
         }
     }
 
-    /**
-     * NOTIFY controls in which situations a bounce should be emited for a given recipient.
-     *
-     * https://tools.ietf.org/html/rfc3461#section-4.1
-     */
     public enum Notify {
         NEVER,
         SUCCESS,
@@ -284,9 +259,6 @@ public class DsnParameters {
         }
     }
 
-    /**
-     * Holds NOTIFY and ORCPT parameters for a specific recipient.
-     */
     public static class RecipientDsnParameters {
         public static Optional<RecipientDsnParameters> fromSMTPArgLine(Map<String, String> rcptToArgLine) {
             Optional<EnumSet<Notify>> notifyParameter = Optional.ofNullable(rcptToArgLine.get(NOTIFY_PARAMETER))

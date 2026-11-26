@@ -42,9 +42,6 @@ import org.apache.james.lifecycle.api.Configurable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * This an abstract class implementing functionality for creating a file-store.
- */
 public abstract class AbstractFileRepository implements Configurable {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractFileRepository.class);
 
@@ -95,22 +92,16 @@ public abstract class AbstractFileRepository implements Configurable {
         String postfix = getExtensionDecorator();
         extension = "." + name + postfix;
         filter = new ExtensionFileFilter(extension);
-        // m_filter = new NumberedRepositoryFileFilter(getExtensionDecorator());
 
         FileUtils.forceMkdir(directory);
 
         LOGGER.info("{} opened in {}", getClass().getName(), baseDirectory);
 
-        // We will look for all numbered repository files in this
-        // directory and rename them to non-numbered repositories,
-        // logging all the way.
 
         FilenameFilter numFilter = new NumberedRepositoryFileFilter(getExtensionDecorator());
         final String[] names = directory.list(numFilter);
 
         for (String origFilename : names) {
-            // This needs to handle (skip over) the possible repository
-            // numbers
             int pos = origFilename.length() - postfix.length();
             while (pos >= 1 && Character.isDigit(origFilename.charAt(pos - 1))) {
                 pos--;
@@ -176,11 +167,6 @@ public abstract class AbstractFileRepository implements Configurable {
      *             get thrown on IO error
      */
     protected InputStream getInputStream(String key) throws IOException {
-        // This was changed to SharedFileInputStream but reverted to
-        // fix JAMES-559. Usign SharedFileInputStream should be a good
-        // performance improvement, but more checks have to be done
-        // on the repository side to avoid concurrency in reading and
-        // writing the same file.
         return new FileInputStream(encode(key));
     }
 
@@ -236,9 +222,6 @@ public abstract class AbstractFileRepository implements Configurable {
         }
     }
 
-    /**
-     * Returns the list of used keys.
-     */
     public Stream<String> list() {
         final File storeDir = new File(baseDirectory.getAbsolutePath());
         final String[] names = storeDir.list(filter);

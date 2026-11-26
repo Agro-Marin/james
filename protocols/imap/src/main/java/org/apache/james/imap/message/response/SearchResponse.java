@@ -26,9 +26,6 @@ import org.apache.james.mailbox.ModSeq;
 
 import it.unimi.dsi.fastutil.longs.LongList;
 
-/**
- * A <code>SEARCH</code> response.
- */
 public class SearchResponse implements ImapResponseMessage {
     private final LongList ids;
     private final ModSeq highestModSeq;

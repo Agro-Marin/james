@@ -131,7 +131,7 @@ class DomainsRoutesTest {
 
         RestAssured.requestSpecification = WebAdminUtils.buildRequestSpecification(webAdminServer)
             .setBasePath(DomainsRoutes.DOMAINS)
-            .setUrlEncodingEnabled(false) // no further automatically encoding by Rest Assured client. rf: https://issues.apache.org/jira/projects/JAMES/issues/JAMES-3936
+            .setUrlEncodingEnabled(false)
             .build();
     }
 
@@ -178,11 +178,9 @@ class DomainsRoutesTest {
 
         @Test
         void shouldDeleteAllUsersDataOfTheDomain() throws UsersRepositoryException {
-            // GIVEN localhost domain has 2 users
             usersRepository.addUser(Username.of("user1@localhost"), "secret");
             usersRepository.addUser(Username.of("user2@localhost"), "secret");
 
-            // THEN delete all users data of localhost domain
             String taskId = with()
                 .basePath("/domains")
                 .queryParam("action", "deleteData")
@@ -203,7 +201,6 @@ class DomainsRoutesTest {
                 .body("additionalInformation.failedUsersCount", is(0))
                 .body("additionalInformation.failedUsers", empty());
 
-            // then should delete data of the 2 users
             assertThat(recordProcessedUsersStep.processedUsers)
                 .containsExactlyInAnyOrder(Username.of("user1@localhost"), Username.of("user2@localhost"));
         }
@@ -238,12 +235,10 @@ class DomainsRoutesTest {
 
         @Test
         void shouldNotDeleteUsersDataOfOtherDomains() throws UsersRepositoryException {
-            // GIVEN localhost domain has 2 users and domain.tld domain has 1 user
             usersRepository.addUser(Username.of("user1@localhost"), "secret");
             usersRepository.addUser(Username.of("user2@localhost"), "secret");
             usersRepository.addUser(Username.of("user3@domain.tld"), "secret");
 
-            // WHEN delete users data of localhost domain
             String taskId = with()
                 .basePath("/domains")
                 .queryParam("action", "deleteData")
@@ -264,7 +259,6 @@ class DomainsRoutesTest {
                 .body("additionalInformation.failedUsersCount", is(0))
                 .body("additionalInformation.failedUsers", empty());
 
-            // THEN users data of domain.tld should not be clear
             assertThat(recordProcessedUsersStep.processedUsers)
                 .doesNotContain(Username.of("user3@domain.tld"));
         }

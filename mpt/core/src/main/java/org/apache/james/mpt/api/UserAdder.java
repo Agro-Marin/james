@@ -21,9 +21,6 @@ package org.apache.james.mpt.api;
 
 import org.apache.james.core.Username;
 
-/**
- * Adds users on demand.
- */
 public interface UserAdder {
     
     /**

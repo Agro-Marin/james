@@ -87,7 +87,6 @@ public class MimeBodyElement implements BodyElement {
             out.write(header.getValue().getBytes(US_ASCII));
             out.write(LINE_END_BYTES);
         }
-        // HeaderBodyElement#noBody drops the empty line of an empty header
         if (size > 0) {
             out.write(ImapConstants.LINE_END.getBytes());
         }

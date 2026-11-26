@@ -26,9 +26,6 @@
 
   <head>
 
-<!--
-    <script type="text/javascript" src="js/galleria/galleria.js"></script>
--->
     <script type="text/javascript" src="js/james/index.js?v=2"></script>
 
     <script type="text/javascript" src="js/james/functions.js"></script>

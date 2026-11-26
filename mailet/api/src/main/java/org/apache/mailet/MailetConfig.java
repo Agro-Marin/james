@@ -22,14 +22,6 @@ package org.apache.mailet;
 
 import java.util.Iterator;
 
-/**
- * A mailet configuration object used by the mailet container to pass
- * information to a mailet during initialization.
- * <p>
- * The configuration information consists of mailet-specific initialization
- * parameters in a set of name/value pairs, and a MailetContext object
- * which allows the mailet to interact with the mailet container.
- */
 public interface MailetConfig {
 
     /**

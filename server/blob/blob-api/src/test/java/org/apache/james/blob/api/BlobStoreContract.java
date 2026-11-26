@@ -279,7 +279,6 @@ public interface BlobStoreContract extends BucketBlobStoreContract {
         BlobStore store = testee();
         BucketName defaultBucketName = store.getDefaultBucketName();
 
-        // 12 MB of text
         BlobId blobId = Mono.from(store.save(defaultBucketName, TWELVE_MEGABYTES, storagePolicy)).block();
 
         InputStream read = store.read(defaultBucketName, blobId);

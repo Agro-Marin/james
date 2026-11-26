@@ -37,9 +37,6 @@ public class DefaultStager<A extends Annotation> implements DisposingStager<A> {
     private final Class<A> stage;
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DefaultStager.class);
-    /**
-     * Stack of elements have to be disposed.
-     */
     private final Queue<Stageable> stageables;
 
     /**
@@ -126,14 +123,8 @@ public class DefaultStager<A extends Annotation> implements DisposingStager<A> {
      * specifies ordering for a {@link DefaultStager}
      */
     public static enum Order {
-        /**
-         * FIFO
-         */
         FIRST_IN_FIRST_OUT,
 
-        /**
-         * FILO/LIFO
-         */
         FIRST_IN_LAST_OUT
     }
 

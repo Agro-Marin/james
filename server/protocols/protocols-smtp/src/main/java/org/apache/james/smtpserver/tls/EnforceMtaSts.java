@@ -28,13 +28,6 @@ import org.apache.james.util.MDCStructuredLogger;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * CF https://datatracker.ietf.org/doc/html/rfc8461
- *
- * SMTP MTA Strict Transport Security (MTA-STS)
- *
- * Aimed at enforcing mode enforce
- */
 public class EnforceMtaSts implements MailHook {
     private static final Logger LOGGER = LoggerFactory.getLogger(EnforceMtaSts.class);
 

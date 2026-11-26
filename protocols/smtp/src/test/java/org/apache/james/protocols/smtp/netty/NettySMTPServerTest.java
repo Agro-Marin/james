@@ -25,11 +25,6 @@ import org.apache.james.protocols.api.ProtocolServer;
 import org.apache.james.protocols.netty.NettyServer;
 import org.apache.james.protocols.smtp.AbstractSMTPServerTest;
 
-/**
- * Integration tests which use netty implementation
- * 
- *
- */
 public class NettySMTPServerTest extends AbstractSMTPServerTest {
 
     private static final String LOCALHOST_IP = "127.0.0.1";

@@ -18,14 +18,8 @@
  ****************************************************************/
 package org.apache.james.mailetcontainer.api.jmx;
 
-/**
- * JMX MBean for MailSpooler
- */
 public interface MailSpoolerMBean {
 
-    /**
-     * Return the number of threads used for spooling
-     */
     int getThreadCount();
 
     /**

@@ -152,7 +152,6 @@ class RemoteDeliveryErrorHandlingTest {
 
     @Test
     void remoteDeliveryShouldStoreTemporaryFailures(SMTPMessageSender smtpMessageSender, DockerMockSmtp dockerMockSmtp) throws Exception {
-        // Given a temporary failing remote server
         dockerMockSmtp.getConfigurationClient()
             .addNewBehavior()
             .expect(SMTPCommand.RCPT_TO)
@@ -161,12 +160,10 @@ class RemoteDeliveryErrorHandlingTest {
             .anyTimes()
             .post();
 
-        // When we relay a mail to this server
         smtpMessageSender.connect(LOCALHOST, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, RECIPIENT);
 
-        // Then the mail is stored in REMOTE_DELIVERY_TEMPORARY_ERROR_REPOSITORY
         awaitAtMostOneMinute
             .untilAsserted(() -> assertThat(jamesServer.getProbe(MailRepositoryProbeImpl.class)
                 .getRepositoryMailCount(REMOTE_DELIVERY_TEMPORARY_ERROR_REPOSITORY))
@@ -175,7 +172,6 @@ class RemoteDeliveryErrorHandlingTest {
 
     @Test
     void reprocessedTemporaryFailuresShouldEventuallySucceed(SMTPMessageSender smtpMessageSender, DockerMockSmtp dockerMockSmtp) throws Exception {
-        // Given a failed remote delivery
         dockerMockSmtp.getConfigurationClient()
             .addNewBehavior()
             .expect(SMTPCommand.RCPT_TO)
@@ -191,11 +187,9 @@ class RemoteDeliveryErrorHandlingTest {
                 .getRepositoryMailCount(REMOTE_DELIVERY_TEMPORARY_ERROR_REPOSITORY))
                 .isEqualTo(1));
 
-        // When the temporary error disappears
         dockerMockSmtp.getConfigurationClient()
             .clearBehaviors();
 
-        // Then we can reprocess the mail
         given()
             .spec(webAdminApi)
             .param("action", "reprocess")
@@ -209,7 +203,6 @@ class RemoteDeliveryErrorHandlingTest {
 
     @Test
     void remoteDeliveryShouldStorePermanentFailuresSeparately(SMTPMessageSender smtpMessageSender, DockerMockSmtp dockerMockSmtp) throws Exception {
-        // Given a permanent failing remote server
         dockerMockSmtp.getConfigurationClient()
             .addNewBehavior()
             .expect(SMTPCommand.RCPT_TO)
@@ -218,12 +211,10 @@ class RemoteDeliveryErrorHandlingTest {
             .anyTimes()
             .post();
 
-        // When we relay a mail to it
         smtpMessageSender.connect(LOCALHOST, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, RECIPIENT);
 
-        // Then mail should be stored in permanent error repository
         awaitAtMostOneMinute
             .untilAsserted(() -> assertThat(jamesServer.getProbe(MailRepositoryProbeImpl.class)
                 .getRepositoryMailCount(REMOTE_DELIVERY_PERMANENT_ERROR_REPOSITORY))
@@ -232,7 +223,6 @@ class RemoteDeliveryErrorHandlingTest {
 
     @Test
     void remoteDeliveryShouldStoreTemporaryFailureAsPermanentWhenExceedsMaximumRetries(SMTPMessageSender smtpMessageSender, DockerMockSmtp dockerMockSmtp) throws Exception {
-        // Given a failed remote delivery
         dockerMockSmtp.getConfigurationClient()
             .addNewBehavior()
             .expect(SMTPCommand.RCPT_TO)
@@ -248,7 +238,6 @@ class RemoteDeliveryErrorHandlingTest {
                 .getRepositoryMailCount(REMOTE_DELIVERY_TEMPORARY_ERROR_REPOSITORY))
                 .isEqualTo(1));
 
-        // When we retry and temporary problem is not solved
         Object taskId = given()
             .spec(webAdminApi)
             .param("action", "reprocess")
@@ -280,7 +269,6 @@ class RemoteDeliveryErrorHandlingTest {
             .spec(webAdminApi)
             .get("/tests/" + taskId2 + "/await");
 
-        // Then mail should be stored in permanent error repository
         awaitAtMostOneMinute
             .untilAsserted(() -> assertThat(jamesServer.getProbe(MailRepositoryProbeImpl.class)
                 .getRepositoryMailCount(REMOTE_DELIVERY_PERMANENT_ERROR_REPOSITORY))
@@ -289,12 +277,10 @@ class RemoteDeliveryErrorHandlingTest {
 
     @Test
     void remoteDeliveryErrorHandlingShouldIgnoreMailsNotTransitingByRemoteDelivery(SMTPMessageSender smtpMessageSender) throws Exception {
-        // When we relay a mail where some unexpected accident happens
         smtpMessageSender.connect(LOCALHOST, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(FROM, PASSWORD)
             .sendMessage(FROM, RECIPIENT2);
 
-        // Then mail should be stored in error repository
         awaitAtMostOneMinute
             .untilAsserted(() -> assertThat(jamesServer.getProbe(MailRepositoryProbeImpl.class)
                 .getRepositoryMailCount(ERROR_REPOSITORY))

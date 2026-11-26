@@ -175,7 +175,6 @@ public class IdleProcessor extends AbstractMailboxProcessor<IdleRequest> impleme
                 throw e;
             }
 
-            // Write continuation response after listener and handler are installed (IMAP-341), only if still active
             if (idleActive.get()) {
                 safeResponder.respond(new ContinuationResponse(HumanReadableText.IDLING));
                 safeResponder.flush();

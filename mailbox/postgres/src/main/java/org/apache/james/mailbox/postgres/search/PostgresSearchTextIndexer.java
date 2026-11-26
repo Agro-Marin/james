@@ -44,10 +44,6 @@ import org.reactivestreams.Publisher;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Keeps the text of each added message in message_search_text, once per message: a copy or a move adds no row. A message
- * deleted from the message table takes its row with it.
- */
 public class PostgresSearchTextIndexer implements EventListener.ReactiveGroupEventListener {
     public static class PostgresSearchTextIndexerGroup extends Group {
     }

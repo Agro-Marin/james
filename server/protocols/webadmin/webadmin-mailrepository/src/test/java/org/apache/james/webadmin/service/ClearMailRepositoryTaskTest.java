@@ -111,10 +111,6 @@ class ClearMailRepositoryTaskTest {
         assertThat(remainingCount(task)).isEqualTo(0);
     }
 
-    /**
-     * Repositories deleting in bulk report no intermediate progress: only their completion tells us the
-     * repository is now empty.
-     */
     @Test
     void detailsShouldReportAnEmptyRepositoryUponCompletionOfABulkRemoval() throws Exception {
         MailRepository repository = mock(MailRepository.class);

@@ -51,9 +51,6 @@ import com.google.common.collect.ImmutableList;
 
 import reactor.core.publisher.Mono;
 
-/**
- * LISTRIGHTS Processor.
- */
 public class ListRightsProcessor extends AbstractMailboxProcessor<ListRightsRequest> implements CapabilityImplementingProcessor {
     private static final Logger LOGGER = LoggerFactory.getLogger(ListRightsProcessor.class);
 
@@ -77,20 +74,9 @@ public class ListRightsProcessor extends AbstractMailboxProcessor<ListRightsRequ
 
         return Mono.from(mailboxManager.getMailboxReactive(mailboxPath, mailboxSession))
             .doOnNext(Throwing.<MessageManager>consumer(mailbox -> {
-                /*
-                 * RFC 4314 section 6.
-                 * An implementation MUST make sure the ACL commands themselves do
-                 * not give information about mailboxes with appropriately
-                 * restricted ACLs. For example, when a user agent executes a GETACL
-                 * command on a mailbox that the user has no permission to LIST, the
-                 * server would respond to that request with the same error that
-                 * would be used if the mailbox did not exist, thus revealing no
-                 * existence information, much less the mailbox’s ACL.
-                 */
                 if (!mailboxManager.hasRight(mailbox.getMailboxEntity(), MailboxACL.Right.Lookup, mailboxSession)) {
                     no(request, responder, HumanReadableText.MAILBOX_NOT_FOUND);
                 } else if (!mailboxManager.hasRight(mailbox.getMailboxEntity(), MailboxACL.Right.Administer, mailboxSession)) {
-                    /* RFC 4314 section 4. */
                     Object[] params = new Object[] {
                         MailboxACL.Right.Administer.toString(),
                         request.getCommand().getName(),
@@ -100,15 +86,6 @@ public class ListRightsProcessor extends AbstractMailboxProcessor<ListRightsRequ
                     no(request, responder, text);
                 } else {
 
-                    // FIXME check if request.getEntryKey() is a valid user or group
-                    // FIXME Servers, when processing a command that has an identifier as a
-                    // parameter (i.e., any of SETACL, DELETEACL, and LISTRIGHTS commands),
-                    // SHOULD first prepare the received identifier using "SASLprep" profile
-                    // [SASLprep] of the "stringprep" algorithm [Stringprep].  If the
-                    // preparation of the identifier fails or results in an empty string,
-                    // the server MUST refuse to perform the command with a BAD response.
-                    // Note that Section 6 recommends additional identifier’s verification
-                    // steps.
 
                     List<Rfc4314Rights> rights = mailboxManager.listRights(mailbox.getMailboxEntity(), request.getEntryKey(), mailboxSession);
                     ListRightsResponse aclResponse = new ListRightsResponse(mailboxName, request.getEntryKey(), rights);

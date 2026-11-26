@@ -35,21 +35,6 @@ import org.apache.mailet.AttributeUtils;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * <p>
- * Checks if the subject of a X509Certificate contains the supplied string. The
- * certificate is read from the specified mail attribute.
- * </p><p>
- * If the specified attribute contains more than one certificate the matcher matches if at
- * least one of the certificates contains the given string.
- * </p>
- * <p>
- * Configuration string:
- * <ul>
- * <li>mailAttribute;string</li>
- * </ul>
- * 
- */
 public class IsX509CertificateSubject extends GenericMatcher {
     protected AttributeName sourceAttribute;
     protected String check;
@@ -78,10 +63,7 @@ public class IsX509CertificateSubject extends GenericMatcher {
 
     private boolean hasCertificate(List<X509Certificate> certificates) {
         for (X509Certificate cert : certificates) {
-            // Here I should use the method getSubjectX500Principal, but
-            // that would break the compatibility with jdk13.
             Principal prin = cert.getSubjectDN();
-            // TODO: Maybe here a more strong check should be done ...
             if ((prin.toString().indexOf(check)) > 0) {
                 return true;
             }

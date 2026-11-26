@@ -26,7 +26,6 @@ public class InputStreamConsummer {
     public static void consume(InputStream inputStream) throws IOException {
         byte[] discard = new byte[4096];
         while (inputStream.read(discard) != -1) {
-            // consume the rest of the stream
         }
     }
 }

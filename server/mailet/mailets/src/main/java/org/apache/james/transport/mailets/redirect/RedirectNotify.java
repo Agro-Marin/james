@@ -274,11 +274,6 @@ public interface RedirectNotify extends Mailet, MailetConfig {
      */
     Optional<MailAddress> getSender(Mail originalMail) throws MessagingException;
 
-    /**
-     * Builds the subject of <i>newMail</i> appending the subject of
-     * <i>originalMail</i> to <i>subjectPrefix</i>. Is a "setX(Mail, Tx, Mail)"
-     * method.
-     */
     Optional<String> getSubjectPrefix(Mail newMail, String subjectPrefix, Mail originalMail) throws MessagingException;
 
     /**

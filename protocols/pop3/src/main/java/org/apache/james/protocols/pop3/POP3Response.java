@@ -25,18 +25,10 @@ import java.util.List;
 import org.apache.james.protocols.api.AbstractResponse;
 import org.apache.james.protocols.api.Response;
 
-/**
- * Contains an POP3 result
- */
 public class POP3Response extends AbstractResponse {
 
-    /** OK response. Requested content will follow */
     public static final String OK_RESPONSE = "+OK";
 
-    /**
-     * Error response. Requested content will not be provided. This prefix is
-     * followed by a more detailed error message.
-     */
     public static final String ERR_RESPONSE = "-ERR";
 
     public static final String WS = " ";
@@ -78,9 +70,6 @@ public class POP3Response extends AbstractResponse {
     }
 
 
-    /**
-     * Return a List of all responseLines stored in this POP3Response
-     */
     @Override
     public List<CharSequence> getLines() {
         List<CharSequence> responseList = new ArrayList<>();

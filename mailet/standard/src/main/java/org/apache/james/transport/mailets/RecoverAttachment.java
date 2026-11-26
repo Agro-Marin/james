@@ -43,26 +43,6 @@ import org.slf4j.LoggerFactory;
 
 import com.github.fge.lambdas.Throwing;
 
-/**
- * <p>
- * This mailet takes an attachment stored in an attribute and attach it back to
- * the message
- * </p>
- * <p>
- * This may be used to place back attachment stripped by StripAttachment and
- * stored in the attribute
- * <code>org.apache.james.mailet.standard.mailets.StripAttachment.saved</code>
- * </p>
- * <p>
- * 
- * <pre>
- *   &lt;mailet match=&quot;All&quot; class=&quot;RecoverAttachment&quot; &gt;
- *     &lt;attribute&gt;my.attribute.name&lt;/attribute&gt;
- *   &lt;/mailet &gt;
- * </pre>
- * 
- * </p>
- */
 @Experimental
 public class RecoverAttachment extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(RecoverAttachment.class);
@@ -129,9 +109,6 @@ public class RecoverAttachment extends GenericMailet {
                     String contentType = message.getContentType();
                     MimeMultipart mimeMultipart = new MimeMultipart();
                     message.setContent(mimeMultipart);
-                    // This saveChanges is required when the MimeMessage has
-                    // been created from
-                    // an InputStream, otherwise it is not saved correctly.
                     message.saveChanges();
                     mimeMultipart.setParent(message);
                     MimeBodyPart bodyPart = new MimeBodyPart();

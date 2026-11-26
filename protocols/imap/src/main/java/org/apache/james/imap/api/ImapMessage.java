@@ -19,14 +19,6 @@
 
 package org.apache.james.imap.api;
 
-/**
- * <p>
- * Marker interface for IMAP messages.
- * </p>
- * <p>
- * <strong>Note:</strong> this is a transitional API and is liable to change.
- * </p>
- */
 public interface ImapMessage {
 
 }

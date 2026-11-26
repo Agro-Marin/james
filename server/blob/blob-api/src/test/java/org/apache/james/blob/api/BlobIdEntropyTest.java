@@ -112,7 +112,6 @@ class BlobIdEntropyTest {
     @Nested
     class NinetySixBits {
         static final int ENTROPY_BYTES = 96 / 8;
-        // How the factory spells a truncated id: base64url, unpadded.
         static final BaseEncoding ENCODING = BaseEncoding.base64Url().omitPadding();
 
         @Test

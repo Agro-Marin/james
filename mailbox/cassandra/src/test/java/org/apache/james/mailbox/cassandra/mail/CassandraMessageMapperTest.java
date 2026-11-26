@@ -105,7 +105,6 @@ class CassandraMessageMapperTest extends MessageMapperTest {
             try {
                 messageMapper.deleteMessages(benwaInboxMailbox, ImmutableList.of(message1.getUid(), message2.getUid(), message3.getUid()));
             } catch (Exception e) {
-                // expected
             }
 
             StatementRecorder statementRecorder = cassandra.getConf().recordStatements();
@@ -244,7 +243,6 @@ class CassandraMessageMapperTest extends MessageMapperTest {
             try {
                 messageMapper.add(benwaInboxMailbox, message1);
             } catch (Exception e) {
-                // ignoring expected error
             }
 
             CassandraMessageIdDAO messageIdDAO = new CassandraMessageIdDAO(cassandra.getConf(), new PlainBlobId.Factory());
@@ -267,7 +265,6 @@ class CassandraMessageMapperTest extends MessageMapperTest {
             try {
                 messageMapper.add(benwaInboxMailbox, message1);
             } catch (Exception e) {
-                // ignoring expected error
             }
 
             CassandraMessageIdDAO messageIdDAO = new CassandraMessageIdDAO(cassandra.getConf(), new PlainBlobId.Factory());
@@ -290,7 +287,6 @@ class CassandraMessageMapperTest extends MessageMapperTest {
             try {
                 messageMapper.add(benwaInboxMailbox, message1);
             } catch (Exception e) {
-                // ignoring expected error
             }
 
             CassandraMessageIdDAO messageIdDAO = new CassandraMessageIdDAO(cassandra.getConf(), new PlainBlobId.Factory());
@@ -313,7 +309,6 @@ class CassandraMessageMapperTest extends MessageMapperTest {
             try {
                 messageMapper.add(benwaInboxMailbox, message1);
             } catch (Exception e) {
-                // ignoring expected error
             }
 
             CassandraMessageIdDAO messageIdDAO = new CassandraMessageIdDAO(cassandra.getConf(), new PlainBlobId.Factory());
@@ -336,7 +331,6 @@ class CassandraMessageMapperTest extends MessageMapperTest {
             try {
                 messageMapper.add(benwaInboxMailbox, message1);
             } catch (Exception e) {
-                // ignoring expected error
             }
 
             CassandraMessageIdToImapUidDAO imapUidDAO = new CassandraMessageIdToImapUidDAO(
@@ -375,14 +369,11 @@ class CassandraMessageMapperTest extends MessageMapperTest {
             saveMessages();
             FlagsUpdateCalculator newFlags = new FlagsUpdateCalculator(new Flags(Flags.Flag.SEEN), MessageManager.FlagsUpdateMode.REPLACE);
             messageMapper.updateFlags(benwaInboxMailbox, message1.getUid(), newFlags);
-            // Expected count of unseen is 4 see MessageMapperTest::mailboxUnSeenCountShouldBeDecrementedAfterAMessageIsMarkedSeen
 
-            // Create an inconsistency
             new CassandraMailboxCounterDAO(cassandra.getConf())
                 .incrementUnseenAndCount((CassandraId) benwaInboxMailbox.getMailboxId())
                 .block();
 
-            // 100 poll with a 0.1 probability to trigger read repair
             Awaitility.await()
                 .pollInterval(Duration.ofMillis(10))
                 .atMost(ONE_SECOND)
@@ -395,14 +386,11 @@ class CassandraMessageMapperTest extends MessageMapperTest {
             saveMessages();
             FlagsUpdateCalculator newFlags = new FlagsUpdateCalculator(new Flags(Flags.Flag.SEEN), MessageManager.FlagsUpdateMode.REPLACE);
             messageMapper.updateFlags(benwaInboxMailbox, message1.getUid(), newFlags);
-            // Expected count of unseen is 4 see MessageMapperTest::mailboxUnSeenCountShouldBeDecrementedAfterAMessageIsMarkedSeen
 
-            // Create an inconsistency
             new CassandraMailboxCounterDAO(cassandra.getConf())
                 .delete((CassandraId) benwaInboxMailbox.getMailboxId())
                 .block();
 
-            // 100 poll with a 0.1 probability to trigger read repair
             Awaitility.await()
                 .pollInterval(Duration.ofMillis(10))
                 .atMost(ONE_SECOND)
@@ -415,9 +403,7 @@ class CassandraMessageMapperTest extends MessageMapperTest {
             saveMessages();
             FlagsUpdateCalculator newFlags = new FlagsUpdateCalculator(new Flags(Flags.Flag.SEEN), MessageManager.FlagsUpdateMode.REPLACE);
             messageMapper.updateFlags(benwaInboxMailbox, message1.getUid(), newFlags);
-            // Expected count of unseen is 4 see MessageMapperTest::mailboxUnSeenCountShouldBeDecrementedAfterAMessageIsMarkedSeen
 
-            // Create an inconsistency
             new CassandraMailboxCounterDAO(cassandra.getConf())
                 .incrementUnseen((CassandraId) benwaInboxMailbox.getMailboxId())
                 .repeat(5)

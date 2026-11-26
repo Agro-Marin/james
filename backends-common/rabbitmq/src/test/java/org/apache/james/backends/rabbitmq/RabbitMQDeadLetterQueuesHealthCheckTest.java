@@ -126,7 +126,6 @@ class RabbitMQDeadLetterQueuesHealthCheckTest {
                 .subscribe();
 
             try {
-                // Well below the 60 seconds read timeout of the first, unanswered, request
                 Awaitility.await().atMost(Duration.ofSeconds(30))
                     .untilAsserted(() -> {
                         assertThat(firstServer.acceptedConnections()).isPositive();
@@ -170,10 +169,6 @@ class RabbitMQDeadLetterQueuesHealthCheckTest {
         });
     }
 
-    /**
-     * The second dead letter queue only exists in the second vhost: checking it with the configuration of the first
-     * one fails.
-     */
     private void declareQueues() throws Exception {
         declareQueue(FIRST_DEAD_LETTER_QUEUE);
         declareQueueInSecondVhost(SECOND_DEAD_LETTER_QUEUE);

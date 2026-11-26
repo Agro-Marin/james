@@ -88,8 +88,6 @@ public class MailDelivrer {
         } catch (SendFailedException sfe) {
             return handleSenderFailedException(mail, sfe);
         } catch (MessagingException ex) {
-            // We check whether this is a 5xx error message, which indicates a permanent failure (like account doesn't exist
-            // or mailbox is full or domain is setup wrong). We fail permanently if this was a 5xx error
             boolean isPermanent = new EnhancedMessagingException(ex).isServerError();
             return logAndReturn(mail, ExecutionResult.onFailure(isPermanent, ex));
         } catch (Exception ex) {
@@ -109,8 +107,6 @@ public class MailDelivrer {
 
         Domain host = retrieveTargetHostname(mail);
         try {
-            // Figure out which servers to try to send to. This collection
-            // will hold all the possible target servers
             Iterator<HostAddress> targetServers = dnsHelper.retrieveHostAddressIterator(host.asString(), configuration.isSSLEnable());
             if (!targetServers.hasNext()) {
                 return handleNoTargetServer(mail, host);
@@ -164,12 +160,6 @@ public class MailDelivrer {
                 }
             }
         }
-        // If we encountered an exception while looping through,
-        // throw the last MessagingException we caught. We only
-        // do this if we were unable to send the message to any
-        // server. If sending eventually succeeded, we exit
-        // deliver() though the return at the end of the try
-        // block.
         if (lastError != null) {
             throw lastError;
         }
@@ -188,14 +178,8 @@ public class MailDelivrer {
     private MessagingException handleMessagingException(Mail mail, MessagingException me) throws MessagingException {
         LOGGER.debug("Exception delivering message ({}) - {}", mail.getName(), me.getMessage());
         if (me.getNextException() instanceof IOException) {
-            // If it's an IO exception with no nested exception, it's probably
-            // some socket or weird I/O related problem.
             return me;
         } else {
-            // This was not a connection or I/O error particular to one SMTP server of an MX set. Instead, it is almost
-            // certainly a protocol level error. In this case we assume that this is an error we'd encounter with any of
-            // the SMTP servers associated with this MX record, and we pass the exception to the code in the outer block
-            // that determines its severity.
             throw me;
         }
     }
@@ -273,7 +257,6 @@ public class MailDelivrer {
             }
             return sfe;
         } else {
-            // There are no valid addresses left to send, so rethrow
             throw sfe;
         }
     }

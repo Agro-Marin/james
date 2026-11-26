@@ -42,13 +42,8 @@ public class ReceivedHeaderGenerator {
     private static final String ESMTPS = "ESMTPS";
     private final ProtocolSession.AttachmentKey<Integer> mtPriority = ProtocolSession.AttachmentKey.of("MT-PRIORITY", Integer.class);
 
-    /**
-     * Return the service type which will be used in the Received headers.
-     */
     protected String getServiceType(SMTPSession session, String heloMode) {
-        // Check if EHLO was used
         if (EHLO.equals(heloMode)) {
-            // Not successful auth
             if (session.getUsername() == null) {
                 if (session.isTLSStarted()) {
                     return ESMTPS;
@@ -56,9 +51,6 @@ public class ReceivedHeaderGenerator {
                     return ESMTP;
                 }
             } else {
-                // See RFC3848:
-                // The new keyword "ESMTPA" indicates the use of ESMTP when the SMTP
-                // AUTH [3] extension is also used and authentication is successfully achieved.
                 if (session.isTLSStarted()) {
                     return ESMTPSA;
                 } else {
@@ -76,7 +68,6 @@ public class ReceivedHeaderGenerator {
         Optional<String> heloMode = session.getAttachment(SMTPSession.CURRENT_HELO_MODE, ProtocolSession.State.Connection);
         Optional<String> heloName = session.getAttachment(SMTPSession.CURRENT_HELO_NAME, ProtocolSession.State.Connection);
 
-        // Put our Received header first
         headerLineBuffer.append("from ").append(session.getRemoteAddress().getHostName());
 
         if (heloName.isPresent() && heloMode.isPresent()) {
@@ -103,16 +94,12 @@ public class ReceivedHeaderGenerator {
             .map(p -> " (PRIORITY " + p + ")").orElse("");
 
         if (rcptList.size() == 1) {
-            // Only indicate a recipient if they're the only recipient
-            // (prevents email address harvesting and large headers in
-            // bulk email)
             header.add(headerLineBuffer.toString());
 
             headerLineBuffer = new StringBuilder();
             headerLineBuffer.append("for <").append(rcptList.getFirst().toString()).append(">");
             headerLineBuffer.append(priorityValue).append(";");
         } else {
-            // Put the ; on the end of the 'by' line
             headerLineBuffer.append(priorityValue).append(";");
         }
         header.add(headerLineBuffer.toString());

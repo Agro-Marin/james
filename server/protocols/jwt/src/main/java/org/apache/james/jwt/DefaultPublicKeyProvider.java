@@ -69,8 +69,6 @@ public class DefaultPublicKeyProvider implements PublicKeyProvider {
     }
 
     protected static String toCanonicalJwkJson(PublicKey key) {
-        // json, only required keys, lexicographically sorted keys,
-        // no whitespace, UTF8, base64url encoded unmodified raw values
         if (key instanceof RSAPublicKey rsa) {
             String n = b64u(unpad(rsa.getModulus().toByteArray()));
             String e = b64u(unpad(rsa.getPublicExponent().toByteArray()));
@@ -84,18 +82,13 @@ public class DefaultPublicKeyProvider implements PublicKeyProvider {
             return String.format("{\"crv\":\"%s\",\"kty\":\"EC\",\"x\":\"%s\",\"y\":\"%s\"}", crv, x, y);
         }
 
-        // ED key bits are more complicated to get from BigInteger
-        // (reversing, adding x bit, adding/removing padding to exact size,
-        // but we don't know the key size itself form the java instance)
-        // so we do very basic ASN.1 parsing ourselves to find the
-        // position and length of the raw bits (which differ in different curves)
         if (key instanceof EdECPublicKey ed) {
             String crv = ed.getParams().getName();
-            byte[] encoded = key.getEncoded(); // SubjectPublicKeyInfo structure, encoded using ASN.1 DER
-            int pos = 2; // skip outer SEQUENCE header
-            pos += 2 + encoded[pos + 1] + 1; // skip AlgorithmIdentifier SEQUENCE and BIT STRING tag (0x03)
-            int len = encoded[pos++]; // BIT STRING length (assume short form - less than 128 raw bytes)
-            pos++; // skip unused bits byte
+            byte[] encoded = key.getEncoded();
+            int pos = 2;
+            pos += 2 + encoded[pos + 1] + 1;
+            int len = encoded[pos++];
+            pos++;
             byte[] raw = new byte[len - 1];
             System.arraycopy(encoded, pos, raw, 0, raw.length);
             String x = b64u(raw);
@@ -106,8 +99,6 @@ public class DefaultPublicKeyProvider implements PublicKeyProvider {
     }
 
     public static String computeKid(PublicKey key) {
-        // calculate the JWK Thumbprint of the key (RFC 7638),
-        // which is base64url(sha256(canonicalJson(jwk(key))))
         String jwk = toCanonicalJwkJson(key);
         byte[] jwkBytes = jwk.getBytes(StandardCharsets.UTF_8);
         try {

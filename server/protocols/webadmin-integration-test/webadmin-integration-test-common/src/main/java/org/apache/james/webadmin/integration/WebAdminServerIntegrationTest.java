@@ -273,7 +273,6 @@ public abstract class WebAdminServerIntegrationTest {
         return loggingEventListAppender;
     }
 
-    // Not immutable: the export mails a link to the user, and that message stays on the server
     @Test
     void mailboxesExportTasksShouldBeExposed() throws Exception {
         dataProbe.addUser(EXPORT_USER, "anyPassword");

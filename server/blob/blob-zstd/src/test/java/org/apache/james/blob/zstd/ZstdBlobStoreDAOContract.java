@@ -71,7 +71,6 @@ public interface ZstdBlobStoreDAOContract extends BlobStoreDAOContract, Metadata
                 .build(),
             metricFactory());
 
-        // should compress and append content-transfer-encoding metadata, when threshold is met.
         Mono.from(localTestee.save(TEST_BUCKET_NAME, TEST_BLOB_ID, ELEVEN_KILOBYTES)).block();
 
         assertThat(Mono.from(localTestee.readBytes(TEST_BUCKET_NAME, TEST_BLOB_ID)).block().metadata().contentEncoding())

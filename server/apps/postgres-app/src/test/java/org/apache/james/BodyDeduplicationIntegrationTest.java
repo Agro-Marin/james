@@ -104,12 +104,10 @@ class BodyDeduplicationIntegrationTest implements MailsShouldBeWellReceived {
         Port smtpPort = server.getProbe(SmtpGuiceProbe.class).getSmtpPort();
         String message = Resources.toString(Resources.getResource("eml/htmlMail.eml"), StandardCharsets.UTF_8);
 
-        // Given a mail sent to 3 recipients
         smtpMessageSender.connect(JAMES_SERVER_HOST, smtpPort);
         sendUniqueMessageToUsers(smtpMessageSender, message, ImmutableList.of(JAMES_USER, OTHER_USER, YET_ANOTHER_USER));
         CALMLY_AWAIT.untilAsserted(() -> assertThat(server.getProbe(SpoolerProbe.class).processingFinished()).isTrue());
 
-        // When 3 mails are received
         testIMAPClient.connect(JAMES_SERVER_HOST, server.getProbe(ImapGuiceProbe.class).getImapPort())
             .login(JAMES_USER, PASSWORD)
             .select(TestIMAPClient.INBOX)
@@ -123,7 +121,6 @@ class BodyDeduplicationIntegrationTest implements MailsShouldBeWellReceived {
             .select(TestIMAPClient.INBOX)
             .awaitMessageCount(CALMLY_AWAIT, 1);
 
-        // Then the body blobs are deduplicated
         int distinctBlobCount = postgresExtension.getDefaultPostgresExecutor()
             .executeCount(dslContext -> Mono.from(dslContext.select(DSL.countDistinct(PostgresMessageDataDefinition.MessageTable.BODY_BLOB_ID))
                 .from(PostgresMessageDataDefinition.MessageTable.TABLE_NAME)))

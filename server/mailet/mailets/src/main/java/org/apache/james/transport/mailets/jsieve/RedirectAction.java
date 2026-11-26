@@ -29,11 +29,6 @@ import org.apache.mailet.Mail;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Performs the redirection of a mail. 
- * <h4>Thread Safety</h4>
- * <p>An instance maybe safe accessed concurrently by multiple threads.</p>
- */
 public class RedirectAction implements MailAction {
     private static final Logger LOGGER = LoggerFactory.getLogger(RedirectAction.class.getName());
 

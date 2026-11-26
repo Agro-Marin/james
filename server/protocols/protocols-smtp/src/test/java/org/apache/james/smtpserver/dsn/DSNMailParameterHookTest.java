@@ -78,7 +78,6 @@ class DSNMailParameterHookTest {
         DSNMailParameterHook hook = new DSNMailParameterHook();
         SMTPSession session = newSession();
 
-        // '=' is not a valid xtext character outside of a hex escape (RFC 3461 section 4).
         HookResult result = hook.doMailParameter(session, "ENVID", "invalid=value");
 
         assertThat(result.getResult().getAction()).isEqualTo(HookReturnCode.Action.DENY);

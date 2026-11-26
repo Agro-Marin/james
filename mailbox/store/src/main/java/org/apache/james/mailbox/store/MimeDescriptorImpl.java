@@ -55,8 +55,6 @@ public class MimeDescriptorImpl implements MimeDescriptor {
     private static final LenientFieldParser FIELD_PARSER = new LenientFieldParser();
 
     public static MimeDescriptorImpl build(InputStream stream) throws IOException, MimeException {
-        // Disable line length limit
-        // See https://issues.apache.org/jira/browse/IMAP-132
         MimeTokenStream parser = new MimeTokenStream(MimeConfig.PERMISSIVE,
             new DefaultBodyDescriptorBuilder(null, FIELD_PARSER, DecodeMonitor.SILENT));
 
@@ -356,7 +354,6 @@ public class MimeDescriptorImpl implements MimeDescriptor {
             }
         }
         
-        // Add for CLRF
         result += 2;
         return result;
     }

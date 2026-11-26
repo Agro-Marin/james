@@ -109,16 +109,13 @@ public class JPAUser implements User {
         }
     }
 
-    /** Prevents concurrent modification */
     @Version
     private int version;
 
-    /** Key by user name */
     @Id
     @Column(name = "USER_NAME", nullable = false, length = 100)
     private String name;
 
-    /** Hashed password */
     @Basic
     @Column(name = "PASSWORD", nullable = false, length = 128)
     private String password;

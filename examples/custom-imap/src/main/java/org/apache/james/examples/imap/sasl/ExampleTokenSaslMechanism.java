@@ -84,7 +84,6 @@ public class ExampleTokenSaslMechanism implements SaslMechanism {
             if (configuration.expectedToken().equals(token)) {
                 return success(Optional.empty());
             }
-            // allow client to request server to return data on success message, which may be used by Kerberos auth
             if ((configuration.expectedToken() + SUCCESS_DATA_TOKEN_SUFFIX).equals(token)) {
                 return success(Optional.of(SUCCESS_DATA.getBytes(StandardCharsets.UTF_8)));
             }

@@ -48,10 +48,6 @@ import com.google.inject.Singleton;
 import com.google.inject.multibindings.Multibinder;
 import com.google.inject.multibindings.ProvidesIntoSet;
 
-/**
- * Guice module for the Artemis-backed mail queue.
- * Replaces the legacy ActiveMQ embedded broker with Apache ActiveMQ Artemis.
- */
 public class ActiveMQQueueModule extends AbstractModule {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ActiveMQQueueModule.class);
@@ -61,10 +57,6 @@ public class ActiveMQQueueModule extends AbstractModule {
     protected void configure() {
         bind(EmbeddedActiveMQ.class).in(Scopes.SINGLETON);
         bind(ActiveMQMailQueueFactory.class).in(Scopes.SINGLETON);
-        // ActiveMQMetricCollector polled ActiveMQ Classic's proprietary Statistics Plugin advisory queues.
-        // Artemis does not use this plugin; James queue metrics (enqueued, dequeued, queueSize) continue
-        // to be gathered directly by JMSCacheableMailQueue via MetricFactory & GaugeRegistry.
-        // Broker-level Artemis metrics are exposed via native Artemis JMX / Micrometer plugins.
         bind(ActiveMQMetricCollector.class).to(ActiveMQMetricCollectorNoop.class);
         bind(ActiveMQMetricCollectorNoop.class).in(Scopes.SINGLETON);
 

@@ -99,15 +99,12 @@ class UsersRepositoryManagementTest {
 
         assertThat(usersRepository.test(Username.of("testpwduser"), "pwd1")).describedAs("initial password").isPresent();
 
-        // set empty pwd
         userManagement.setPassword("testpwduser", "");
         assertThat(usersRepository.test(Username.of("testpwduser"), "")).describedAs("password changed to empty").isPresent();
 
-        // change pwd
         userManagement.setPassword("testpwduser", "pwd2");
         assertThat(usersRepository.test(Username.of("testpwduser"), "pwd2")).describedAs("password not changed to pwd2").isPresent();
 
-        // assure case sensitivity
         userManagement.setPassword("testpwduser", "pWD2");
         assertThat(usersRepository.test(Username.of("testpwduser"), "pwd2")).describedAs("password no longer pwd2").isEmpty();
         assertThat(usersRepository.test(Username.of("testpwduser"), "pWD2")).describedAs("password changed to pWD2").isPresent();

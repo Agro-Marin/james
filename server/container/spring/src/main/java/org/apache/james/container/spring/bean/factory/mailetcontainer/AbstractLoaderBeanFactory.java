@@ -41,7 +41,6 @@ public abstract class AbstractLoaderBeanFactory<T> extends AbstractBeanFactory {
         } else {
             fullName = name;
         }
-        // Use the classloader which is used for bean instance stuff
         Class<T> c = (Class<T>) getBeanFactory().getBeanClassLoader().loadClass(fullName);
         @SuppressWarnings("deprecation")
         T t = (T) getBeanFactory().createBean(c, AutowireCapableBeanFactory.AUTOWIRE_AUTODETECT, true);

@@ -22,10 +22,6 @@ import org.apache.commons.configuration2.HierarchicalConfiguration;
 import org.apache.commons.configuration2.tree.ImmutableNode;
 import org.apache.james.lifecycle.api.Configurable;
 
-/**
- * Inject Commons Configuration to beans which implement the Configurable
- * interface
- */
 public class ConfigurableBeanPostProcessor extends AbstractLifecycleBeanPostProcessor<Configurable> {
 
     private ConfigurationProvider provider;
@@ -47,7 +43,6 @@ public class ConfigurableBeanPostProcessor extends AbstractLifecycleBeanPostProc
 
     @Override
     protected void executeLifecycleMethodAfterInit(Configurable bean, String beanname) throws Exception {
-        // Do nothing.
     }
 
 }

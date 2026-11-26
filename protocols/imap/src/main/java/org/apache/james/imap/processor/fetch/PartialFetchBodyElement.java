@@ -26,9 +26,6 @@ import java.util.Optional;
 
 import org.apache.james.imap.message.response.FetchResponse.BodyElement;
 
-/**
- * Wraps full content to implement a partial fetch.
- */
 final class PartialFetchBodyElement implements BodyElement {
     private final BodyElement delegate;
     private final long firstOctet;
@@ -84,15 +81,11 @@ final class PartialFetchBodyElement implements BodyElement {
          */
         private void checkOffset() throws IOException {
             if (offset > -1) {
-                // first try to skip on the InputStream as it is mostly faster
-                // the calling read in a loop
                 try {
                     offset -= in.skip(offset);
                 } catch (IOException e) {
-                    // maybe because skip is not supported
                 }
                 while (offset > 0) {
-                    // consume the stream till we reach the offset
                     in.read();
                     offset--;
                 }
@@ -142,8 +135,6 @@ final class PartialFetchBodyElement implements BodyElement {
 
         @Override
         public int available() throws IOException {
-            // Correctly calculate in available bytes.
-            // See IMAP-295
             checkOffset();
             if (pos >= length) {
                 return 0;
@@ -162,7 +153,6 @@ final class PartialFetchBodyElement implements BodyElement {
 
         @Override
         public void mark(int readlimit) {
-            // Don't do anything.
         }
 
         @Override
@@ -170,9 +160,6 @@ final class PartialFetchBodyElement implements BodyElement {
             throw new IOException("mark not supported");
         }
 
-        /**
-         * Return false as mark is not supported
-         */
         @Override
         public boolean markSupported() {
             return false;

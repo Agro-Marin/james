@@ -5,7 +5,7 @@
 
   outputs = { self, nixpkgs }:
     let 
-      javaVersion = 21; # Change this value to update the whole stack
+      javaVersion = 21;
 
       supportedSystems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
       forEachSupportedSystem = f: nixpkgs.lib.genAttrs supportedSystems (system: f {
@@ -21,20 +21,19 @@
         {
           inherit jdk;
           maven = prev.maven.override { jdk_headless = jdk; };
-          # gradle = prev.gradle.override { java = jdk; };
         };
 
       devShells = forEachSupportedSystem ({ pkgs }: {
         default = pkgs.mkShell {
           packages = with pkgs; [
-            antora  # build documentation
-            bundler # homepage and blog
+            antora
+            bundler
             bundix
-            cacert  # ssl certificate management
+            cacert
             dive    # explore generated docker images
-            git     # version control
-            jdk     # build and run james
-            maven   # build james
+            git
+            jdk
+            maven
           ];
           MAVEN_OPTS = "-Djna.library.path="  + pkgs.lib.makeLibraryPath [pkgs.udev];
           JAVA_HOME = "${pkgs.jdk}";

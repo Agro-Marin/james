@@ -19,9 +19,6 @@
 
 package org.apache.james.onami.lifecycle;
 
-/**
- * Object that knows how to stage some resources.
- */
 public interface Stageable {
 
     /**

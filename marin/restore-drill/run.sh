@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# The restore drill (drill.py), on the postgres-app the last build packaged.
-#
-#   marin/restore-drill/run.sh
 set -euo pipefail
 
 MARIN=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)

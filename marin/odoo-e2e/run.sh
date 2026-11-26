@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# The fork's end-to-end suite against a real Odoo (e2e.py), on the postgres-app the last build packaged.
-#
-#   marin/odoo-e2e/run.sh <odoo checkout> <odoo python> [test ...]
 set -euo pipefail
 
 MARIN=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)

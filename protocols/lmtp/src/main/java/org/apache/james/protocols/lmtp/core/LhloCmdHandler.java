@@ -28,9 +28,6 @@ import org.apache.james.protocols.smtp.core.esmtp.EhloCmdHandler;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Handles the LHLO command
- */
 public class LhloCmdHandler extends EhloCmdHandler {
 
     private static final Collection<String> COMMANDS = ImmutableSet.of("LHLO");

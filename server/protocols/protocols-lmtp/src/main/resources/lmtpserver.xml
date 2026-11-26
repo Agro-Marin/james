@@ -18,7 +18,6 @@
   under the License.                                           
  -->
 
-<!-- See http://james.apache.org/server/3/config.html for usage -->
 
 <lmtpservers>
     <lmtpserver enabled="false">

@@ -28,21 +28,6 @@ import org.apache.mailet.AttributeName;
 import org.apache.mailet.AttributeValue;
 import org.apache.mailet.Mail;
 
-/**
- * This class implements an SMTP hook to add attributes on incoming mails.
- *
- * It allows marking mails from a given SMTP port. Eg if I set up technical accounts for local apps on port 26
- * then I can disable rate limiting for this traffic.
- *
- * Example XML configuration:
- * <pre>{
- * <handler class="org.apache.james.smtpserver.SetMailAttributeMessageHook">
- *     <name>technicaluser</name>
- *     <value>true</value>
- * </handler>
- * }</pre>
- *
- */
 
 public class SetMailAttributeMessageHook implements JamesMessageHook {
     private String name;

@@ -23,15 +23,9 @@
        xsi:schemaLocation="http://www.springframework.org/schema/beans
        http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
 
-    <!-- Mailet Container Beans. -->
     <bean id="mailprocessor" name="processorRoute"
           class="org.apache.james.mailetcontainer.impl.CompositeProcessorImpl" autowire="byType"/>
 
-    <!-- 
-      mailcontext bean must be defined after mailProcessor 
-      otherwise LogEnabled injection via LogEnabledBeanPostProcessor will not occur before 
-      it is used - Seems like a Spring bug.
-    -->
     <bean id="mailetcontext" class="org.apache.james.mailetcontainer.impl.JamesMailetContext" autowire="byType"/>
     <bean id="localResources" class="org.apache.james.mailetcontainer.impl.LocalResourcesImpl" autowire="byType"/>
     <bean id="mailspooler" class="org.apache.james.mailetcontainer.impl.JamesMailSpooler" autowire="byType"/>

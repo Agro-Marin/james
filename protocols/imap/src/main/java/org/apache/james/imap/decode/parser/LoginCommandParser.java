@@ -32,9 +32,6 @@ import org.apache.james.imap.decode.ImapRequestLineReader;
 import org.apache.james.imap.decode.base.AbstractImapCommandParser;
 import org.apache.james.imap.message.request.LoginRequest;
 
-/**
- * Parse LOGIN commands
- */
 public class LoginCommandParser extends AbstractImapCommandParser {
 
     @Inject

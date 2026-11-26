@@ -89,7 +89,6 @@ public class DockerAwsS3TestRule implements GuiceModuleTestRule {
     }
 
     public void stop() {
-        //nothing to stop
     }
 }
 

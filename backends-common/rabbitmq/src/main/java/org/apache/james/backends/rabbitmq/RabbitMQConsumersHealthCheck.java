@@ -89,7 +89,6 @@ public class RabbitMQConsumersHealthCheck implements HealthCheck {
                 LOGGER.warn("No consumers on {} of {}, restarting them", queue, consumers.name());
                 return Mono.from(consumers.restart(connection));
             })
-            // Restarts may block, and the previous restart may have completed on a non-blocking thread
             .subscribeOn(ReactorUtils.BLOCKING_CALL_WRAPPER)
             .thenReturn(Result.degraded(COMPONENT_NAME, String.format("No consumers on %s of %s", queue, consumers.name())))
             .onErrorResume(e -> Mono.just(unhealthy(consumers, e)));

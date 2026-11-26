@@ -39,7 +39,6 @@ public class DispatchingFailureGroupTest {
 
     @Test
     void deserializeShouldNotReturnDispatchingFailureGroupWhenMissingDelimiter() throws Group.GroupDeserializationException {
-        // Without the delimiter the value is treated as a plain group identity, not as a DispatchingFailureGroup.
         assertThat(Group.deserialize(DispatchingFailureGroup.class.getName()))
             .isNotInstanceOf(DispatchingFailureGroup.class)
             .extracting(Group::asString)

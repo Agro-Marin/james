@@ -56,8 +56,6 @@ public class SolveMailboxInconsistenciesService {
     @FunctionalInterface
     public interface Inconsistency {
         static Mono<Inconsistency> detectMailboxDaoInconsistency(Mailbox mailboxEntry, Mono<Mailbox> pathEntry) {
-            // Read-repair entry point: never auto-merges (no merging runner available, and read paths
-            // must not trigger destructive ghost merges).
             return detectMailboxDaoInconsistency(mailboxEntry, pathEntry, null, false);
         }
 
@@ -68,7 +66,6 @@ public class SolveMailboxInconsistenciesService {
                     if (mailboxByPath.getMailboxId().equals(mailboxEntry.getMailboxId())) {
                         return NO_INCONSISTENCY;
                     }
-                    // Path entry references another mailbox.
                     return new ConflictingEntryInconsistency(mailboxEntry, mailboxByPath, mergingRunner, autoMerge);
                 })
                 .defaultIfEmpty(new OrphanMailboxDAOEntry(mailboxEntry));
@@ -76,7 +73,6 @@ public class SolveMailboxInconsistenciesService {
 
 
         static Mono<Inconsistency> detectMailboxPathDaoInconsistency(Mailbox mailboxByPathEntry, Mono<Mailbox> mailboxEntry) {
-            // Read-repair entry point: never auto-merges (this site only ever yields same-id conflicts anyway).
             return detectMailboxPathDaoInconsistency(mailboxByPathEntry, mailboxEntry, null, false);
         }
 
@@ -87,7 +83,6 @@ public class SolveMailboxInconsistenciesService {
                     if (mailboxByPathEntry.generateAssociatedPath().equals(mailboxById.generateAssociatedPath())) {
                         return NO_INCONSISTENCY;
                     }
-                    // Mailbox references another path
                     return new ConflictingEntryInconsistency(mailboxById, mailboxByPathEntry, mergingRunner, autoMerge);
                 })
                 .defaultIfEmpty(new OrphanMailboxPathDAOEntry(mailboxByPathEntry));
@@ -98,12 +93,6 @@ public class SolveMailboxInconsistenciesService {
 
     private static final Inconsistency NO_INCONSISTENCY = (context, mailboxDAO1, pathV2DAO) -> Mono.just(Result.COMPLETED);
 
-    /**
-     * The Mailbox is referenced in MailboxDAO but the corresponding
-     * reference is missing in MailboxPathDao.
-     *
-     * In order to solve this inconsistency, we can simply re-reference the mailboxPath.
-     */
     private static class OrphanMailboxDAOEntry implements Inconsistency {
         private final Mailbox mailbox;
 
@@ -140,20 +129,6 @@ public class SolveMailboxInconsistenciesService {
         }
     }
 
-    /**
-     * The Mailbox is referenced in MailboxPathDao but the corresponding
-     * entry is missing in MailboxDao.
-     *
-     * CassandraIds are guaranteed to be unique, and are immutable once set to a mailbox.
-     *
-     * This inconsistency arise if mailbox creation fails or upon partial deletes.
-     *
-     * The path table being the source of truth, we re-create the missing MailboxDao projection
-     * from the registered path entry rather than dropping the path registration: the mailbox may
-     * still hold messages (keyed by id) that would otherwise become unreachable. We re-read the
-     * path entry with STRONG consistency first, so a registration that has meanwhile been removed
-     * is left untouched.
-     */
     private static class OrphanMailboxPathDAOEntry implements Inconsistency {
         private final Mailbox mailbox;
 
@@ -210,11 +185,6 @@ public class SolveMailboxInconsistenciesService {
         @Override
         public Mono<Result> fix(Context context, CassandraMailboxDAO mailboxDAO, CassandraMailboxPathV3DAO pathV3DAO) {
             if (mailboxDaoEntry.getMailboxId().equals(mailboxPathEntry.getMailboxId())) {
-                // Same mailbox referenced by two different paths. This happens when a rename (or any
-                // partial path update) failed to drop the old path reference. As both registrations
-                // point to the same mailbox id, the messages (keyed by id) are safe regardless of the
-                // path we keep: we keep the most recently written path reference, realign the
-                // projection on it and drop the stale one.
                 return fixSameMailboxConflict(context, mailboxDAO, pathV3DAO);
             }
 
@@ -224,25 +194,10 @@ public class SolveMailboxInconsistenciesService {
             return reportConflict(context);
         }
 
-        // Two *different* mailboxes resolve to the same path (the historical "ghost mailbox"): the
-        // path table registers the winner, while the loser is a projection entry squatting that path.
-        // The path table being the source of truth, the registered mailbox wins and the squatting
-        // projection is merged into it (its messages and rights are moved over, then its projection
-        // row is dropped) using the same machinery as MailboxMergingTask.
-        //
-        // We only merge once re-reading (STRONG) confirms the clean-ghost picture: the winner still
-        // owns the path, the loser still resolves to it, and -- crucially -- the path table vouches
-        // for the loser *nowhere*. If the loser owns another path, it is a genuine mailbox with its
-        // own (same-id) conflict to resolve first, so we report rather than destroy it.
         private Mono<Result> autoMergeConflict(Context context, CassandraMailboxDAO mailboxDAO, CassandraMailboxPathV3DAO pathV3DAO) {
             return validateMergeNeeded(mailboxDAO, pathV3DAO)
                 .flatMap(mergeNeeded -> {
                     if (!mergeNeeded) {
-                        // State no longer matches the clean-ghost picture: either already reconciled,
-                        // or the loser owns another path. In the latter case the loser is a genuine
-                        // mailbox whose stale projection gets realigned onto its registered path by the
-                        // same-mailbox conflict resolution, making this ghost disappear without a merge.
-                        // We therefore leave it to that resolution rather than destroying or reporting it.
                         return Mono.just(Result.COMPLETED);
                     }
                     return mergeBothMailboxes(context);
@@ -297,7 +252,6 @@ public class SolveMailboxInconsistenciesService {
             context.addFixedInconsistency(winnerId());
         }
 
-        // The ghost is kept when the merge is partial: this is not a fix.
         private void notifyMergeFailure(Context context, MailboxMergingTask.Context mergingContext) {
             LOGGER.error("Failed auto-merging ghost mailbox {} into {} at path {}: {} message(s) moved, {} message(s) failed",
                 loserId().serialize(), winnerId().serialize(), conflictingPath().asString(),
@@ -317,14 +271,6 @@ public class SolveMailboxInconsistenciesService {
             return mailboxPathEntry.generateAssociatedPath();
         }
 
-        // Auto-resolution is restricted to the case where BOTH the conflicting path entry and the
-        // projection's path are registered to the same mailbox id: only then are they two genuine
-        // aliases of a single mailbox, hence safe to deduplicate without data loss. If the
-        // projection's path is unregistered or held by another mailbox (e.g. a reference loop), we
-        // fall back to the conservative reporting so an admin can merge.
-        //
-        // As fixes are applied sequentially, we re-read the current state first: a previous fix may
-        // already have reconciled this mailbox, in which case there is nothing left to do.
         private Mono<Result> fixSameMailboxConflict(Context context, CassandraMailboxDAO mailboxDAO, CassandraMailboxPathV3DAO pathV3DAO) {
             CassandraId mailboxId = (CassandraId) mailboxPathEntry.getMailboxId();
             MailboxPath conflictingPath = mailboxPathEntry.generateAssociatedPath();
@@ -333,7 +279,6 @@ public class SolveMailboxInconsistenciesService {
                 .filter(stillRegistered -> stillRegistered.getMailboxId().equals(mailboxId))
                 .flatMap(conflictingEntry -> mailboxDAO.retrieveMailbox(mailboxId)
                     .flatMap(currentProjection -> resolveSameMailboxConflict(context, mailboxDAO, pathV3DAO, currentProjection, conflictingEntry)))
-                // The conflicting path entry is gone (already reconciled): nothing left to do.
                 .switchIfEmpty(Mono.just(Result.COMPLETED));
         }
 
@@ -342,7 +287,6 @@ public class SolveMailboxInconsistenciesService {
             MailboxPath projectionPath = currentProjection.generateAssociatedPath();
             MailboxPath conflictingPath = conflictingEntry.generateAssociatedPath();
             if (projectionPath.equals(conflictingPath)) {
-                // The projection now matches this path: no longer inconsistent.
                 return Mono.just(Result.COMPLETED);
             }
             return pathV3DAO.retrieve(projectionPath, STRONG)
@@ -365,9 +309,6 @@ public class SolveMailboxInconsistenciesService {
                             }))
                             .thenReturn(Result.COMPLETED);
                     }))
-                // The projection points to a path it does not own (unregistered, or held by another
-                // mailbox), while the conflicting path *is* registered to this mailbox: the projection
-                // is simply stale. Realign it onto the path the source of truth vouches for.
                 .switchIfEmpty(Mono.defer(() -> realignStaleProjection(context, mailboxDAO, currentProjection, conflictingEntry)));
         }
 
@@ -641,11 +582,6 @@ public class SolveMailboxInconsistenciesService {
         return fixUntilStable(context, runningOptions.getMaxIterations(), runningOptions.isAutoMerge());
     }
 
-    // Reconciliation is run to a fixpoint: fixing an inconsistency in one pass (dropping a stale
-    // path, merging a ghost mailbox...) can surface a new inconsistency that only a subsequent pass
-    // detects. We re-run as long as a pass keeps applying fixes, bounded by maxIterations to guard
-    // against oscillation. As fixes only ever grow the fixedInconsistencies list, a pass that adds
-    // none means we reached a stable state.
     private Mono<Result> fixUntilStable(Context context, int remainingIterations, boolean autoMerge) {
         int fixedBefore = context.snapshot().getFixedInconsistencies().size();
         return runOnePass(context, autoMerge)
@@ -681,11 +617,6 @@ public class SolveMailboxInconsistenciesService {
         return mailboxPathV3DAO.listAll(STRONG)
             .flatMap(entry -> detectMailboxPathDaoInconsistency(entry, autoMerge), DEFAULT_CONCURRENCY)
             .doOnNext(any -> context.incrementProcessedMailboxPathEntries())
-            // Detect every inconsistency first, then fix them one at a time. Resolving a same-mailbox
-            // conflict may realign the projection, so a fully materialized detection set fixed
-            // sequentially prevents a fix from racing with the detection or resolution of a sibling
-            // path entry. Consistent entries are filtered out to keep the materialized set small;
-            // each fix re-confirms the inconsistency against the current state before acting.
             .filter(inconsistency -> inconsistency != NO_INCONSISTENCY)
             .collectList()
             .flatMapMany(inconsistencies -> Flux.fromIterable(inconsistencies)
@@ -696,9 +627,6 @@ public class SolveMailboxInconsistenciesService {
         return mailboxDAO.retrieveAllMailboxes()
             .flatMap(entry -> detectMailboxDaoInconsistency(entry, autoMerge), DEFAULT_CONCURRENCY)
             .doOnNext(any -> context.incrementProcessedMailboxEntries())
-            // Detect every inconsistency first, then fix them one at a time. Auto-merging a ghost
-            // mailbox mutates message and projection state, so a fully materialized detection set
-            // fixed sequentially prevents a fix from racing with the detection of a sibling entry.
             .filter(inconsistency -> inconsistency != NO_INCONSISTENCY)
             .collectList()
             .flatMapMany(inconsistencies -> Flux.fromIterable(inconsistencies)

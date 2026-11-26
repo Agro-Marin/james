@@ -179,7 +179,6 @@ class OpenSearchListeningMessageSearchIndexTest {
             if (addedEvent.isPresent() && !addedEvent.get().isAppended()) {
                 return Mono.empty();
             } else {
-                // Assume indexing the message when the message is appended
                 return Mono.empty();
             }
         }
@@ -331,7 +330,7 @@ class OpenSearchListeningMessageSearchIndexTest {
     @Test
     void addShouldPropagateExceptionWhenExceptionOccurs() throws Exception {
         openSearch.getDockerOpenSearch().pause();
-        Thread.sleep(Durations.FIVE_SECONDS.toMillis()); // Docker pause is asynchronous and we found no way to poll for it
+        Thread.sleep(Durations.FIVE_SECONDS.toMillis());
 
         assertThatThrownBy(() -> testee.add(session, mailbox, MESSAGE_1).block())
             .hasCauseInstanceOf(IOException.class);
@@ -341,7 +340,6 @@ class OpenSearchListeningMessageSearchIndexTest {
 
     @Test
     void addAOutdatedMessageInOutBoxShouldNotIndex() throws Exception {
-        // given
         MailboxPath outboxPath = MailboxPath.forUser(USERNAME, DefaultMailboxes.OUTBOX);
         Mailbox outbox = mapperFactory.getMailboxMapper(session).create(outboxPath, UidValidity.generate()).block();
         assert outbox != null;
@@ -360,7 +358,6 @@ class OpenSearchListeningMessageSearchIndexTest {
             .build();
         mapperFactory.getMessageMapper(session).add(inbox, outDatedMessage);
 
-        // when
         MessageMetaData outdatedMessageMetaData = new MessageMetaData(MESSAGE_UID_1,
             outDatedMessage.getModSeq(),
             outDatedMessage.metaData().getFlags(),
@@ -380,7 +377,6 @@ class OpenSearchListeningMessageSearchIndexTest {
 
         Mono.from(testee.reactiveEvent(addedOutDatedEvent)).block();
 
-        // then
         Thread.sleep(1000);
         assertThat(testee.search(session, outbox, SearchQuery.of(SearchQuery.all())).collectList().block())
             .isEmpty();
@@ -462,7 +458,7 @@ class OpenSearchListeningMessageSearchIndexTest {
     @Test
     void deleteShouldPropagateExceptionWhenExceptionOccurs() throws Exception {
         openSearch.getDockerOpenSearch().pause();
-        Thread.sleep(Durations.FIVE_SECONDS.toMillis()); // Docker pause is asynchronous and we found no way to poll for it
+        Thread.sleep(Durations.FIVE_SECONDS.toMillis());
 
         assertThatThrownBy(() -> testee.delete(session, mailbox.getMailboxId(), Lists.newArrayList(MESSAGE_UID_1)).block())
             .hasCauseInstanceOf(IOException.class);
@@ -536,7 +532,7 @@ class OpenSearchListeningMessageSearchIndexTest {
     @Test
     void updateShouldPropagateExceptionWhenExceptionOccurs() throws Exception {
         openSearch.getDockerOpenSearch().pause();
-        Thread.sleep(Durations.FIVE_SECONDS.toMillis()); // Docker pause is asynchronous and we found no way to poll for it
+        Thread.sleep(Durations.FIVE_SECONDS.toMillis());
 
         Flags newFlags = new Flags(Flags.Flag.ANSWERED);
         UpdatedFlags updatedFlags = UpdatedFlags.builder()

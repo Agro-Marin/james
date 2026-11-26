@@ -273,7 +273,6 @@ public abstract class WebAdminServerIntegrationImmutableTest {
 
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         try (ZipOutputStream zos = new ZipOutputStream(baos)) {
-            // empty zip
         }
         byte[] emptyZip = baos.toByteArray();
 

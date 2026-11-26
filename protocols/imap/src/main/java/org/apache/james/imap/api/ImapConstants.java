@@ -24,7 +24,6 @@ import static java.nio.charset.StandardCharsets.US_ASCII;
 import org.apache.james.imap.api.message.Capability;
 
 public interface ImapConstants {
-    // Basic response types
     String OK = "OK";
 
     byte[] NO = "NO".getBytes(US_ASCII);
@@ -33,9 +32,9 @@ public interface ImapConstants {
 
     String BYE = "BYE";
 
-    byte UNTAGGED = 0x2A; // *
+    byte UNTAGGED = 0x2A;
 
-    byte CONTINUATION = 0x2B; // +
+    byte CONTINUATION = 0x2B;
 
     byte SP = 0x20;
 
@@ -117,8 +116,6 @@ public interface ImapConstants {
 
     String MIME_SUBTYPE_RFC822 = "RFC822";
 
-    // RFC822 CONSTANTS:
-    // TODO: Consider switching to standard case
     String RFC822_BCC = "Bcc";
 
     String RFC822_CC = "Cc";
@@ -197,17 +194,14 @@ public interface ImapConstants {
     ImapCommand UNSELECT_COMMAND = ImapCommand.authenticatedStateCommand("UNSELECT");
     ImapCommand UNSUBSCRIBE_COMMAND = ImapCommand.authenticatedStateCommand("UNSUBSCRIBE");
     ImapCommand XLIST_COMMAND = ImapCommand.authenticatedStateCommand("XLIST");
-    // RFC-4314 IMAP ACL
     ImapCommand DELETEACL_COMMAND = ImapCommand.authenticatedStateCommand("DELETEACL");
     ImapCommand LISTRIGHTS_COMMAND = ImapCommand.authenticatedStateCommand("LISTRIGHTS");
     ImapCommand MYRIGHTS_COMMAND = ImapCommand.authenticatedStateCommand("MYRIGHTS");
     ImapCommand GETACL_COMMAND = ImapCommand.authenticatedStateCommand("GETACL");
     ImapCommand SETACL_COMMAND = ImapCommand.authenticatedStateCommand("SETACL");
-    // RFC-2087 IMAP Quota
     ImapCommand GETQUOTA_COMMAND = ImapCommand.authenticatedStateCommand("GETQUOTA");
     ImapCommand GETQUOTAROOT_COMMAND = ImapCommand.authenticatedStateCommand("GETQUOTAROOT");
     ImapCommand SETQUOTA_COMMAND = ImapCommand.authenticatedStateCommand("SETQUOTA");
-    // RFC-5464 IMAP Metadata (mailbox annotations)
     ImapCommand GETMETDATA_COMMAND = ImapCommand.authenticatedStateCommand("GETMETADATA");
     ImapCommand SETMETADATA_COMMAND = ImapCommand.authenticatedStateCommand("SETMETADATA");
 
@@ -255,7 +249,6 @@ public interface ImapConstants {
     long MAX_NZ_NUMBER = 4294967295L;
     long MIN_NZ_NUMBER = 1L;
 
-    // Quota resources definition
 
     String STORAGE_QUOTA_RESOURCE = "STORAGE";
 

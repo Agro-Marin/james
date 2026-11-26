@@ -107,7 +107,6 @@ public class ChannelImapResponseWriter implements ImapResponseWriter {
     public void write(Literal literal) throws IOException {
         flushCallback.run();
         if (channel.isActive()) {
-            // A SequencedLiteral's parts are written in one pass and flushed once, each keeping its best representation.
             List<Literal> parts = literal instanceof SequencedLiteral sequencedLiteral ? sequencedLiteral.parts() : List.of(literal);
             ImmutableList.Builder<Object> messages = ImmutableList.builder();
             for (Literal part : parts) {
@@ -129,9 +128,6 @@ public class ChannelImapResponseWriter implements ImapResponseWriter {
         InputStream in = literal.getInputStream();
         if (in instanceof FileInputStream) {
             FileChannel fc = ((FileInputStream) in).getChannel();
-            // Zero-copy is only possible if no SSL/TLS  and no COMPRESS is in place
-            //
-            // See JAMES-1305 and JAMES-1306
             ChannelPipeline cp = channel.pipeline();
             if (zeroCopy && cp.get(SslHandler.class) == null && cp.get(ZlibEncoder.class) == null) {
                 return new DefaultFileRegion(fc, fc.position(), literal.size());
@@ -146,11 +142,6 @@ public class ChannelImapResponseWriter implements ImapResponseWriter {
         writeInOrder(channel, channel::flush);
     }
 
-    // Netty runs a write made on the event loop at once but queues one made on another thread, so a tagged OK written
-    // on the event loop overtook the FETCH literal a reactor thread had queued just before. Writes queued from other
-    // threads are counted until the event loop reaches them, and an event-loop write waits behind them. Off the event
-    // loop the write stays Netty's own queued task, which counts its bytes against the channel's writability. Every
-    // write to an IMAP channel goes through here, the closes included, or it can overtake the responses.
     public static void writeInOrder(Channel channel, Runnable write) {
         AtomicInteger queued = writesQueued(channel);
         if (!channel.eventLoop().inEventLoop()) {
@@ -172,7 +163,6 @@ public class ChannelImapResponseWriter implements ImapResponseWriter {
         writeInOrder(channel, () -> channel.writeAndFlush(Unpooled.EMPTY_BUFFER).addListener(ChannelFutureListener.CLOSE));
     }
 
-    // A loop shutting down refuses tasks; run it here so the count goes down and Netty fails and releases the write.
     private static void executeOrRun(Channel channel, Runnable task) {
         try {
             channel.eventLoop().execute(task);

@@ -214,7 +214,6 @@ class PerRecipientRateLimitTest {
       .mailetContext(mailetContext)
       .build())
 
-    // acceptable
     val mail1: Mail = FakeMail.builder()
       .name("mail")
       .sender("sender1@domain.tld")
@@ -300,7 +299,6 @@ class PerRecipientRateLimitTest {
       .setProperty("exceededProcessor", "tooMuchMails")
       .build())
 
-    // acceptable
     val mail1: Mail = FakeMail.builder()
       .name("mail1")
       .sender("sender@domain.tld")
@@ -309,7 +307,6 @@ class PerRecipientRateLimitTest {
       .state("transport")
       .build()
 
-    // exceeded (size)
     val mail2: Mail = FakeMail.builder()
       .name("mail2")
       .sender("sender@domain.tld")
@@ -318,7 +315,6 @@ class PerRecipientRateLimitTest {
       .state("transport")
       .build()
 
-    // acceptable
     val mail3: Mail = FakeMail.builder()
       .name("mail3")
       .sender("sender@domain.tld")
@@ -327,7 +323,6 @@ class PerRecipientRateLimitTest {
       .state("transport")
       .build()
 
-    // exceeded (count)
     val mail4: Mail = FakeMail.builder()
       .name("mail4")
       .sender("sender@domain.tld")

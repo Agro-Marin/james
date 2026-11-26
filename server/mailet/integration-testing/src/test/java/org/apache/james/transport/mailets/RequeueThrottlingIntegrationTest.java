@@ -134,13 +134,11 @@ class RequeueThrottlingIntegrationTest {
                 .sender(SENDER)
                 .recipient(RECIPIENT1));
 
-        // await first message
         testIMAPClient.connect(LOCALHOST_IP, jamesServer.getProbe(ImapGuiceProbe.class).getImapPort())
             .login(RECIPIENT1, PASSWORD)
             .select(TestIMAPClient.INBOX)
             .awaitMessage(awaitAtMostOneMinute);
 
-        // the second message should exceed count limit and re-enqueued
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -149,11 +147,9 @@ class RequeueThrottlingIntegrationTest {
                 .sender(SENDER)
                 .recipient(RECIPIENT1));
 
-        // Then the second message should be sent to recipient after delay
         MailboxProbeImpl mailboxProbe = jamesServer.getProbe(MailboxProbeImpl.class);
         awaitAtMostOneMinute.until(() -> mailboxProbe.searchMessage(MultimailboxesSearchQuery.from(SearchQuery.of(SearchQuery.all())).build(), RECIPIENT1, Integer.MAX_VALUE).size() == 2);
 
-        // Checking the received dates of the emails to make sure emails were throttled
         ArrayList<MessageId> messageIds = new ArrayList<>(mailboxProbe.searchMessage(MultimailboxesSearchQuery.from(SearchQuery.of(SearchQuery.all())).build(), RECIPIENT1, Integer.MAX_VALUE));
         Username recipient = Username.of(RECIPIENT1);
         MessageIdProbe messageIdProbe = jamesServer.getProbe(MessageIdProbe.class);

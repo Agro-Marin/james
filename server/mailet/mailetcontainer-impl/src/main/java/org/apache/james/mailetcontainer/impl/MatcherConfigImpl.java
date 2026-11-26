@@ -22,18 +22,12 @@ package org.apache.james.mailetcontainer.impl;
 import org.apache.mailet.MailetContext;
 import org.apache.mailet.MatcherConfig;
 
-/**
- * Implements the configuration object for a Matcher.
- */
 public class MatcherConfigImpl implements MatcherConfig {
 
-    /** A String representation of the value for the matching condition */
     private String condition;
 
-    /** The name of the Matcher */
     private String name;
 
-    /** The MailetContext associated with the Matcher configuration */
     private MailetContext context;
 
     /**
@@ -47,9 +41,6 @@ public class MatcherConfigImpl implements MatcherConfig {
         return condition;
     }
 
-    /**
-     * Set the simple condition defined for this matcher configuration.
-     */
     public void setCondition(String newCondition) {
         condition = newCondition;
     }

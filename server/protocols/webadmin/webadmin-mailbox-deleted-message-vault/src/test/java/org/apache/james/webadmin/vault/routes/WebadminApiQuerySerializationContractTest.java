@@ -97,14 +97,6 @@ class WebadminApiQuerySerializationContractTest {
     private static final DeletedMessagesVaultRestoreTaskDTO.Factory factory = new DeletedMessagesVaultRestoreTaskDTO.Factory(restoreService, queryTranslator);
     private static final JsonTaskSerializer taskSerializer = JsonTaskSerializer.of(DeletedMessagesVaultRestoreTaskDTO.module(factory));
 
-    /**
-     * Enforce that the format of the query serialized in json in the body of the request to the webadmin is stable.
-     * For the time being the query are serialized in the same way for the webadmin API requests and for the EventSystem for the
-     * distributed task manager.
-     * If you break on of this test. It's time to use different serialization for the internal representation in the Event System
-     * and for the user facing format.
-     * You should then ensure than a query in one part of the system is interpretable in the other part.
-     */
     @ParameterizedTest
     @MethodSource
     void respectAPIContract(String jsonFilePath, QueryDTO expectedDeserializedValue) throws Exception {

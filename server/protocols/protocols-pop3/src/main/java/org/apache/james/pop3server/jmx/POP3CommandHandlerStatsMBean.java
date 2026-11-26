@@ -22,14 +22,8 @@ import org.apache.james.protocols.lib.jmx.CommandHandlerStatsMBean;
 
 public interface POP3CommandHandlerStatsMBean extends CommandHandlerStatsMBean {
 
-    /**
-     * Return the count of errors returned by the handler
-     */
     long getError();
 
-    /**
-     * Return the count of successful handling returned by the handler
-     */
     long getOk();
 
 }

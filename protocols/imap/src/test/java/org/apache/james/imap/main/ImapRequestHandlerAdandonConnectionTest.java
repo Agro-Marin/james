@@ -34,44 +34,30 @@ import org.junit.jupiter.api.Test;
 
 class ImapRequestHandlerAdandonConnectionTest {
 
-    /** System under test */
     ImapRequestStreamHandler subject;
     
-    // Fakes
-    /** Stores output */
     ByteArrayOutputStream fakeOutput;
     
-    // Stubs
     ImapDecoder decoderStub;
     ImapProcessor processorStub;
     ImapEncoder encoderStub;
     
     @BeforeEach
     void setUp() throws Exception {
-        // Fakes
         fakeOutput = new ByteArrayOutputStream();
-        // Stubs
         decoderStub = mock(ImapDecoder.class);
         processorStub = mock(ImapProcessor.class);
         encoderStub = mock(ImapEncoder.class);
-        // System under test
         subject = new ImapRequestStreamHandler(decoderStub, processorStub, encoderStub);
     }
     
     @Test
     void testWhenConsumeLineFailsShouldAbandonConnection() {
-        // Create input stream that will throw IOException after first read
         byte[] endOfStreamAfterOneCharacter = {'0'};
         ByteArrayInputStream fakeInput = new ByteArrayInputStream(endOfStreamAfterOneCharacter);
         
-        // 
-        // Exercise
-        //
         boolean result = subject.handleRequest(fakeInput, fakeOutput, new FakeImapSession());
         
-        //
-        // Verify output
-        //
         assertThat(result).describedAs("Connection should be abandoned").isFalse();
     }
 }

@@ -25,9 +25,6 @@ import org.apache.james.protocols.api.StartTlsResponse;
 import org.junit.jupiter.api.Test;
 
 class POP3StartTlsResponseTest {
-    /**
-     * Test for PROTOCOLS-89
-     */
     @Test
     void testImmutable() {
         POP3StartTlsResponse response = new POP3StartTlsResponse(POP3Response.OK_RESPONSE);

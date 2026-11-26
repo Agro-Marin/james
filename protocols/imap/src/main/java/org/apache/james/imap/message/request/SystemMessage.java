@@ -21,14 +21,7 @@ package org.apache.james.imap.message.request;
 
 import org.apache.james.imap.api.ImapMessage;
 
-/**
- * System messages do not correspond to IMAP commands.
- */
 public enum SystemMessage implements ImapMessage {
 
-    /**
-     * Indicate that an premature termination has forced a logout without a
-     * LOGOUT command
-     */
     FORCE_LOGOUT
 }

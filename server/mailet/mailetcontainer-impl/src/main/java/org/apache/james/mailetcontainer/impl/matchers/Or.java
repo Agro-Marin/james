@@ -32,12 +32,6 @@ import org.apache.mailet.Matcher;
 
 import com.github.fge.lambdas.Throwing;
 
-/**
- * This is the Or CompositeMatcher - consider it to be a union of the
- * results.
- *
- * It returns recipients from the Or composition results of the child matchers.
- */
 public class Or extends GenericCompositeMatcher {
 
     @Override

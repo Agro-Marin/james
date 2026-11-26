@@ -31,12 +31,6 @@ import org.apache.mailet.base.GenericMailet;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Rewrites recipient addresses to make sure email for the postmaster is
- * always handled.  This mailet is silently inserted at the top of the root
- * spool processor.  All recipients mapped to postmaster@<servernames> are
- * changed to the postmaster account as specified in the server conf.
- */
 public class PostmasterAlias extends GenericMailet {
 
     /**

@@ -56,7 +56,6 @@ class SearchCommandParserNestingDepthTest {
         return nestedNoEol(depth) + "\r\n";
     }
 
-    /** Same without trailing CRLF, for embedding inside compound commands (OR, NOT). */
     private String nestedNoEol(int depth) {
         return "(".repeat(depth) + "ALL" + ")".repeat(depth);
     }
@@ -85,9 +84,6 @@ class SearchCommandParserNestingDepthTest {
 
     @Test
     void deeplyNestedPayloadShouldBeRejectedWithoutStackOverflow() {
-        // 3998 levels fits in 8000 chars (the Netty line limit).
-        // Before the fix this caused StackOverflowError; after the fix it must
-        // throw a clean DecodingException well before the stack is exhausted.
         String payload = nested(3998);
         assertThatThrownBy(() ->
             parser.searchKey(null, reader(payload), new Context(), false))

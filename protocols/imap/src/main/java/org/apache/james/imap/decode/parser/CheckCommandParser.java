@@ -30,9 +30,6 @@ import org.apache.james.imap.decode.ImapRequestLineReader;
 import org.apache.james.imap.decode.base.AbstractImapCommandParser;
 import org.apache.james.imap.message.request.CheckRequest;
 
-/**
- * Parses CHECK commands
- */
 public class CheckCommandParser extends AbstractImapCommandParser {
 
     @Inject

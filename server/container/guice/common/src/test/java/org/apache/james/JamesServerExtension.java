@@ -55,7 +55,6 @@ public class JamesServerExtension implements BeforeAllCallback, BeforeEachCallba
     }
 
     public enum Lifecycle {
-        // Restarts the server for each class, including nested classes
         PER_CLASS(
             (extension, context) -> {
                 extension.setup(context);
@@ -67,7 +66,6 @@ public class JamesServerExtension implements BeforeAllCallback, BeforeEachCallba
                 extension.stop(context);
                 extension.tearDown(context);
             }),
-        // Restarts the server for the enclosing class, it will ignore nested classes
         PER_ENCLOSING_CLASS(
             (extension, context) -> {
                 if (!isNested(context)) {
@@ -83,7 +81,6 @@ public class JamesServerExtension implements BeforeAllCallback, BeforeEachCallba
                     extension.tearDown(context);
                 }
             }),
-        // Restarts the server for each test (default)
         PER_TEST(
             JamesServerExtension::setup,
             JamesServerExtension::start,

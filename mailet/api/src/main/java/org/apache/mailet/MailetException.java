@@ -22,9 +22,6 @@ package org.apache.mailet;
 
 import jakarta.mail.MessagingException;
 
-/**
- * Defines a general exception a mailet can throw when it encounters difficulty.
- */
 public class MailetException extends MessagingException {
 
     /**
@@ -32,9 +29,6 @@ public class MailetException extends MessagingException {
      */
     private static final long serialVersionUID = -2753505469139276160L;
 
-    /**
-     * Constructs a new mailet exception.
-     */
     public MailetException() {
         super();
     }

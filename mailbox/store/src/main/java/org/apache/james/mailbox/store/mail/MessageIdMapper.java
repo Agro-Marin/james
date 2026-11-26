@@ -66,7 +66,6 @@ public interface MessageIdMapper {
             .subscribeOn(ReactorUtils.BLOCKING_CALL_WRAPPER);
     }
 
-    // A backend whose UIDs could become visible out of order overrides this to take them with the copy.
     default Mono<MessageMetaData> copyInMailboxWithNewUidReactive(MailboxMessage mailboxMessage, Mailbox mailbox,
                                                                   UidProvider uidProvider, ModSeqProvider modSeqProvider) {
         return Mono.zip(modSeqProvider.nextModSeqReactive(mailbox.getMailboxId()), uidProvider.nextUidReactive(mailbox.getMailboxId()))

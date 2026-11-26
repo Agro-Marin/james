@@ -29,10 +29,6 @@ import org.apache.mailet.MailetConfig;
 import org.apache.mailet.base.Converter7Bit;
 import org.apache.mailet.base.GenericMailet;
 
-/**
- * Make sure the message stream is 7bit. Every 8bit part is encoded to
- * quoted-printable or base64 and the message is saved.
- */
 public class ConvertTo7Bit extends GenericMailet {
 
     private Converter7Bit converter7Bit;

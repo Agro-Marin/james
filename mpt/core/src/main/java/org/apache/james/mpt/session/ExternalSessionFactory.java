@@ -28,9 +28,6 @@ import org.apache.james.mpt.api.Session;
 import org.apache.james.mpt.api.SessionFactory;
 import org.apache.james.util.Port;
 
-/**
- * Session factory creates session which connection to a server port.
- */
 public class ExternalSessionFactory implements SessionFactory {
 
     public static final String IMAP_SHABANG = "* OK IMAP4rev1 Server ready";

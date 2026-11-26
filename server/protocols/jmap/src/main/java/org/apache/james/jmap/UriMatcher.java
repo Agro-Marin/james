@@ -55,7 +55,6 @@ public interface UriMatcher {
             Pattern.compile("\\{([^/]+?)\\}[\\*][\\*]");
 
         private static final Pattern NAME_PATTERN = Pattern.compile("\\{([^/]+?)\\}");
-        // JDK 6 doesn't support named capture groups
 
         private final List<String> pathVariables = new ArrayList<>();
 

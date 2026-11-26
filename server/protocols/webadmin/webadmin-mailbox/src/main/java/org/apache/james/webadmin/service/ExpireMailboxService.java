@@ -310,7 +310,6 @@ public class ExpireMailboxService {
         MailboxPath mailboxPath = MailboxPath.forUser(username, runningOptions.getMailbox());
 
         return Mono.from(mailboxManager.getMailboxReactive(mailboxPath, session))
-            // newly created users do not have mailboxes yet, just skip them
             .onErrorResume(MailboxNotFoundException.class, ignore -> Mono.empty())
             .map(messageManager -> Pair.of(messageManager, session));
     }

@@ -67,7 +67,6 @@ public class POP3ProtocolHandlerChain extends ProtocolHandlerChainImpl {
     
     protected List<ProtocolHandler> initDefaultHandlers(AbstractPassCmdHandler... authHandlers) {
         List<ProtocolHandler> handlers = new ArrayList<>();
-        // add all pass handlers
         Collections.addAll(handlers, authHandlers);
         
         handlers.add(new CapaCmdHandler(metricFactory));

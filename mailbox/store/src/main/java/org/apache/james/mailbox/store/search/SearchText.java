@@ -91,7 +91,6 @@ public record SearchText(String headers, String bodies, String attachments, Stri
     }
 
     private static String lines(Stream<String> strings) {
-        // PostgreSQL's text refuses NUL, which no needle holds
         return strings.map(string -> string.replace('\0', ' '))
             .collect(Collectors.joining(SEPARATOR));
     }

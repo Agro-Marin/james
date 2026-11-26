@@ -107,8 +107,6 @@ public class HasMailAttributeWithValueRegexTest extends AbstractHasMailAttribute
         try {
             assertThat(regexException).isEqualTo(exception);
         } catch (AssertionFailedError e) {
-            // NOTE the expected exception changes when the project is built/run
-            // against non java 1.4 jvm. 
             assertThat(regexException).isEqualTo(exception + " (org.apache.oro.text.regex.MalformedPatternException: Unmatched parentheses.)");
         }
     }

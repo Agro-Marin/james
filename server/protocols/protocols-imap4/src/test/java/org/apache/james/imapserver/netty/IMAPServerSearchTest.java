@@ -73,7 +73,6 @@ class IMAPServerSearchTest extends AbstractIMAPServerTest {
         imapServer.destroy();
     }
 
-    // Not an MPT test as ThreadId is a variable server-set and implementation specific
     @Test
     void imapSearchShouldSupportThreadId() throws Exception {
         MailboxSession mailboxSession = memoryIntegrationResources.getMailboxManager().createSystemSession(USER);
@@ -103,7 +102,6 @@ class IMAPServerSearchTest extends AbstractIMAPServerTest {
         readStringUntil(clientConnection, s -> s.contains(("* SEARCH " + appendResult.getId().getUid().asLong())));
     }
 
-    // Not an MPT test as ThreadId is a variable server-set and implementation specific
     @Test
     void imapSearchShouldSupportEmailId() throws Exception {
         MailboxSession mailboxSession = memoryIntegrationResources.getMailboxManager().createSystemSession(USER);
@@ -145,7 +143,7 @@ class IMAPServerSearchTest extends AbstractIMAPServerTest {
         readStringUntil(clientConnection, s -> s.contains("a1 OK"));
 
 
-        String literal = "a".repeat(32 * 1024); // 32 KB
+        String literal = "a".repeat(32 * 1024);
         clientConnection.write(ByteBuffer.wrap(("a2 SEARCH CHARSET UTF-8 TO {" + literal.length() + "+}\r\n").getBytes(StandardCharsets.UTF_8)));
 
         assertThatThrownBy(() -> {
@@ -177,7 +175,6 @@ class IMAPServerSearchTest extends AbstractIMAPServerTest {
             }
             clientConnection.write(ByteBuffer.wrap((literal + " ALL\r\n").getBytes(StandardCharsets.UTF_8)));
         } catch (IOException e) {
-            // ignore
         }
         readStringUntil(clientConnection, s -> s.contains(("a2 BAD ")));
     }

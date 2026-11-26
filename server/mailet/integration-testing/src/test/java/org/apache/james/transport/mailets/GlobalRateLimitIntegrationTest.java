@@ -168,13 +168,11 @@ public class GlobalRateLimitIntegrationTest {
                 .sender(SENDER2)
                 .recipient(RECIPIENT1));
 
-        // await first 2 message
         testIMAPClient.connect(LOCALHOST_IP, jamesServer.getProbe(ImapGuiceProbe.class).getImapPort())
             .login(RECIPIENT1, PASSWORD)
             .select(TestIMAPClient.INBOX)
             .awaitMessageCount(awaitAtMostOneMinute, 2);
 
-        // send third message should exceed count limit
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER1, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -249,7 +247,6 @@ public class GlobalRateLimitIntegrationTest {
 
     @Test
     void sendMessageShouldSucceedWhenSizeLimitIsAcceptable() throws Exception {
-        // sender1 and sender2 send 2 message with size ~ 5420 * 2 bytes < 13 KB
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER1, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -280,7 +277,6 @@ public class GlobalRateLimitIntegrationTest {
 
     @Test
     void sendMessageShouldFailWhenSizeLimitExceeded() throws Exception {
-        // sender1 send a message with size ~ 7420 bytes
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER1, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -291,7 +287,6 @@ public class GlobalRateLimitIntegrationTest {
                     .build())
                 .sender(SENDER1)
                 .recipients(RECIPIENT1));
-        // sender2 send a message with size ~ 7420 bytes should exceed 13 KB
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER2, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -312,7 +307,6 @@ public class GlobalRateLimitIntegrationTest {
 
     @Test
     void sendMessageShouldSucceedWhenTotalSizeLimitIsAcceptable() throws Exception {
-        // send 2 mail with totalSize ~ 5420 * 3 bytes <  20 KB
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER1, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -349,7 +343,6 @@ public class GlobalRateLimitIntegrationTest {
 
     @Test
     void sendMessageShouldFailWhenTotalSizeLimitExceeded() throws Exception {
-        // sender1 send first mail with totalSize ~ 7420 * 2 bytes = 14840 bytes
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER1, PASSWORD)
             .sendMessage(FakeMail.builder()
@@ -360,7 +353,6 @@ public class GlobalRateLimitIntegrationTest {
                     .build())
                 .sender(SENDER1)
                 .recipients(RECIPIENT1, RECIPIENT2));
-        // sender2 send second mail with totalSize ~ 7420 bytes should exceed 20 KB
         messageSender.connect(LOCALHOST_IP, jamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort())
             .authenticate(SENDER2, PASSWORD)
             .sendMessage(FakeMail.builder()

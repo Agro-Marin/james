@@ -31,33 +31,27 @@ pipeline {
     }
 
     environment {
-        // ... setup any environment variables ...
         BUILD_ID = UUID.randomUUID().toString()
         MVN_LOCAL_REPO_OPT = '-Dmaven.repo.local=.repository'
         MVN_TEST_FAIL_IGNORE = '-Dmaven.test.failure.ignore=true'
         MVN_SHOW_TIMESTAMPS="-Dorg.slf4j.simpleLogger.showDateTime=true -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss,SSS"
         CI = true
         LC_CTYPE = 'en_US.UTF-8'
-        // use james specific develocity key
         DEVELOCITY_ACCESS_KEY = credentials('JAMES_DEVELOCITY_ACCESS_KEY')
     }
 
     tools {
-        // ... tell Jenkins what java version, maven version or other tools are required ...
         maven 'maven_3_latest'
         jdk JDK_NAME
     }
 
     options {
-        // Configure an overall timeout for the build of 10 hours.
         timeout(time: 10, unit: 'HOURS')
-        // When we have test-fails e.g. we don't need to run the remaining steps
         skipStagesAfterUnstable()
         buildDiscarder(
                 logRotator(artifactNumToKeepStr: '10', numToKeepStr: '30')
         )
         disableConcurrentBuilds()
-        // This is better if you want to clean before build
         skipDefaultCheckout(true)
     }
 
@@ -74,7 +68,6 @@ pipeline {
         stage('Cleanup') {
             steps {
                 echo 'Cleaning up the workspace'
-                // cleanWs()
                 deleteDir()
             }
         }
@@ -140,9 +133,7 @@ pipeline {
             }
         }
    }
-// Do any post build stuff ... such as sending emails depending on the overall build result.
     post {
-        // If this build failed, send an email to the list.
         failure {
             script {
                 if (env.BRANCH_NAME == "master") {
@@ -168,7 +159,6 @@ Check console output at "<a href="${env.BUILD_URL}">${env.JOB_NAME} [${env.BRANC
             }
         }
 
-        // If this build didn't fail, but there were failing tests, send an email to the list.
         unstable {
             script {
                 if (env.BRANCH_NAME == "master") {
@@ -185,7 +175,6 @@ Check console output at "<a href="${env.BUILD_URL}">${env.JOB_NAME} [${env.BRANC
             }
         }
 
-        // Send an email, if the last build was not successful and this one is.
         success {
             script {
                 if (env.BRANCH_NAME == "master" && (currentBuild.previousBuild != null) && (currentBuild.previousBuild.result != 'SUCCESS')) {

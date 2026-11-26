@@ -56,7 +56,6 @@ case class StateChangeEventDTOFactory @Inject()(typeStateFactory: TypeStateFacto
 case class StateChangeEventDTO(@JsonProperty("type") getType: String,
                                @JsonProperty("eventId") getEventId: String,
                                @JsonProperty("username") getUsername: String,
-                               // Optionals are used here to maintain backward compatibility with old format
                                @JsonProperty("vacationResponseState") getVacationResponseState: Optional[String],
                                @JsonProperty("mailboxState") getMailboxState: Optional[String],
                                @JsonProperty("emailState") getEmailState: Optional[String],

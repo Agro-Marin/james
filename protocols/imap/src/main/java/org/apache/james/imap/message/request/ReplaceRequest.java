@@ -30,11 +30,6 @@ import org.apache.james.imap.message.Literal;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * RFC-8508: IMAP Replace extension
- *
- * https://www.rfc-editor.org/rfc/rfc8508.html
- */
 public class ReplaceRequest extends AbstractImapRequest implements Closeable {
     private final long id;
     private final String mailboxName;
