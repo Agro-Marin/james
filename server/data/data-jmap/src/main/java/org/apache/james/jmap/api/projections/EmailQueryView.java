@@ -79,73 +79,10 @@ public interface EmailQueryView {
         }
     }
 
-    /**
-     *
-     * Sample JMAP requests:
-     *
-     *    - RFC-8621:
-     *
-     *    ["Email/query",
-     *     {
-     *       "accountId": "29883977c13473ae7cb7678ef767cbfbaffc8a44a6e463d971d23a65c1dc4af6",
-     *       "filter: {
-     *           "inMailbox":"abcd"
-     *       }
-     *       "sort": [{
-     *         "property":"receivedAt",
-     *         "isAscending": false
-     *       }]
-     *     },
-     *     "c1"]
-     *
-     * @return messageIds of the messages in this mailbox, sorted by receivedAt.
-     */
     Flux<MessageId> listMailboxContentSortedByReceivedAt(MailboxId mailboxId, Limit limit, boolean collapseThreads);
 
-    /**
-     *  Sample JMAP requests:
-     *
-     *      - RFC-8621:
-     *
-     *    ["Email/query",
-     *     {
-     *       "accountId": "29883977c13473ae7cb7678ef767cbfbaffc8a44a6e463d971d23a65c1dc4af6",
-     *       "filter: {
-     *           "inMailbox":"abcd",
-     *           "after":"aDate"
-     *       }
-     *       "sort": [{
-     *         "property":"receivedAt",
-     *         "isAscending": false
-     *       }]
-     *     },
-     *     "c1"]
-     *
-     * @return messageIds of the messages in this mailbox, since being "after". Sorted by receivedAt.
-     */
     Flux<MessageId> listMailboxContentSinceAfterSortedByReceivedAt(MailboxId mailboxId, ZonedDateTime since, Limit limit, boolean collapseThreads);
 
-    /**
-     *  Sample JMAP requests:
-     *
-     *      - RFC-8621:
-     *
-     *    ["Email/query",
-     *     {
-     *       "accountId": "29883977c13473ae7cb7678ef767cbfbaffc8a44a6e463d971d23a65c1dc4af6",
-     *       "filter: {
-     *           "inMailbox":"abcd",
-     *           "before":"aDate"
-     *       }
-     *       "sort": [{
-     *         "property":"receivedAt",
-     *         "isAscending": false
-     *       }]
-     *     },
-     *     "c1"]
-     *
-     * @return messageIds of the messages in this mailbox, since being "after". Sorted by receivedAt.
-     */
     Flux<MessageId> listMailboxContentBeforeSortedByReceivedAt(MailboxId mailboxId, ZonedDateTime since, Limit limit, boolean collapseThreads);
 
     Mono<Void> delete(MailboxId mailboxId, ZonedDateTime receivedAt, MessageId messageId);

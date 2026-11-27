@@ -22,9 +22,6 @@ package org.apache.james.managesieve.api.commands;
 
 import org.apache.james.managesieve.api.Session;
 
-/**
- *  @see <a href=http://tools.ietf.org/html/rfc5804#section-2.9>RFC 5804 GETSCRIPT Command</a>
- */
 public interface GetScript {
     
     String getScript(Session session, String name);

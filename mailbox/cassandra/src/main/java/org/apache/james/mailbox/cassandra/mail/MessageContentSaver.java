@@ -27,8 +27,5 @@ import reactor.core.publisher.Mono;
 import reactor.util.function.Tuple2;
 
 public interface MessageContentSaver {
-    /**
-     * @return the blob id of the headers (T1) and the blob id of the body (T2).
-     */
     Mono<Tuple2<BlobId, BlobId>> saveContent(byte[] headerBytes, ByteSource bodyByteSource);
 }

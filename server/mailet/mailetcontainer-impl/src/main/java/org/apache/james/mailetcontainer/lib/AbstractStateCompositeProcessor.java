@@ -48,10 +48,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * Abstract base class for {@link CompositeProcessorImpl} which service the
- * {@link Mail} with a {@link ProcessorImpl} instances
- */
 public abstract class AbstractStateCompositeProcessor implements MailProcessor, Configurable {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractStateCompositeProcessor.class);
 
@@ -110,9 +106,6 @@ public abstract class AbstractStateCompositeProcessor implements MailProcessor, 
         }
     }
 
-    /**
-     * Return a {@link MailProcessor} for a given state
-     */
     public MailProcessor getProcessor(String state) {
         return processors.get(state);
     }
@@ -121,10 +114,6 @@ public abstract class AbstractStateCompositeProcessor implements MailProcessor, 
         return processors.keySet().toArray(String[]::new);
     }
 
-    /**
-     * Check if all needed Processors are configured and if not throw a
-     * {@link ConfigurationException}
-     */
     private void checkProcessors() throws ConfigurationException {
         if (!processors.containsKey(Mail.ERROR)) {
             throw new ConfigurationException("You need to configure a Processor with name " + Mail.ERROR);
@@ -199,25 +188,10 @@ public abstract class AbstractStateCompositeProcessor implements MailProcessor, 
         }
     }
 
-    /**
-     * Create a new {@link MailProcessor}
-     */
     protected abstract MailProcessor createMailProcessor(String state, HierarchicalConfiguration<ImmutableNode> config) throws Exception;
 
-    /**
-     * A Listener which will get called after
-     * {@link org.apache.james.mailetcontainer.api.MailProcessor#service(Mail)} was called
-     */
     public interface CompositeProcessorListener {
 
-        /**
-         * Get called after the processing via a {@link MailProcessor} was
-         * complete
-         * @param processTime
-         *            in ms
-         * @param e
-         *            or null if no exception was thrown
-         */
         void afterProcessor(MailProcessor processor, String mailName, long processTime, MessagingException e);
 
     }

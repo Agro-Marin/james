@@ -136,20 +136,6 @@ public class PostgresExecutor {
         return executeRows(queryFunction, !EAGER_FETCH);
     }
 
-    /**
-     * @param isEagerFetch
-     * Because an R2DBC postgres connection can only execute one query at a time, when `isEagerFetch` is set to `true`, all elements are fetched and stored in a list (using the `.collectList` API).
-     * <p>
-     * This approach allows the connection to early complete its current query and return to the pool, helping to avoid Reactor pipeline hanging caused by depleting the available connection pool.
-     * <p>
-     * It is recommended to set `isEagerFetch` to `true` when the number of elements to fetch is small, such as the number of mailboxes for a single user.
-     * <p>
-     * In cases where the number of elements is large, consider using pagination-based queries.
-     * <p>
-     * Reference:
-     * - <a href="https://github.com/apache/james-project/pull/2514#issuecomment-2490348291">james-project</a>
-     * - <a href="https://github.com/pgjdbc/r2dbc-postgresql/issues/650">r2dbc-postgresql</a>
-     */
     public Flux<Record> executeRows(Function<DSLContext, Flux<Record>> queryFunction, boolean isEagerFetch) {
         return Flux.from(metricFactory.decoratePublisherWithTimerMetric("postgres-execution",
             usingConnectionMany(
@@ -169,20 +155,6 @@ public class PostgresExecutor {
                 })));
     }
 
-    /**
-     * Streams a potentially large result set using keyset pagination.
-     * <p>
-     * Each page is a short query, fully read before being emitted: the connection is released between pages, no cursor nor
-     * transaction is held open, and the next page is only fetched upon downstream demand. This makes it safe for slow
-     * consumers (throttled tasks, re-indexing...) while keeping memory bounded to a couple of pages.
-     * <p>
-     * Streaming a single query instead would hold a connection (and a Postgres snapshot) for the whole duration of the
-     * consumption, and would trip the reactive timeout as soon as the consumer pauses for longer than it.
-     *
-     * @param pageQuery builds the query for a page given the last record of the previous page (empty for the first page).
-     *                  It MUST order results by a unique key and filter records strictly after the given record for that key.
-     *                  The limit is applied by this method.
-     */
     public Flux<Record> executeRowsPaginated(BiFunction<DSLContext, Optional<Record>, SelectLimitStep<? extends Record>> pageQuery) {
         return executeRowsPaginated(pageQuery, PostgresUtils.QUERY_BATCH_SIZE);
     }
@@ -287,9 +259,6 @@ public class PostgresExecutor {
         return usingConnection(this::cancelRunningQueryAndRelease, closure);
     }
 
-    /**
-     * Releasing the connection upon cancellation is not enough: see {@link #cancelRunningQuery(Connection)}.
-     */
     private <T> Mono<T> usingConnection(Function<Connection, Mono<Void>> onCancel, Function<Connection, Mono<T>> closure) {
         return Mono.usingWhen(getConnection(domain),
             closure,

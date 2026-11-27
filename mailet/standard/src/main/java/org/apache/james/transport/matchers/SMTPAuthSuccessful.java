@@ -29,16 +29,6 @@ import org.apache.mailet.base.GenericMatcher;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * <P>Matches mails that are sent by an SMTP authenticated user.</P>
- * <P>If the sender was not authenticated it will not match.</P>
- * <PRE><CODE>
- * &lt;mailet match=&quot;SMTPAuthSuccessful&quot; class=&quot;&lt;any-class&gt;&quot;&gt;
- * </CODE></PRE>
- *
- * @version CVS $Revision$ $Date$
- * @since 2.2.0
- */
 public class SMTPAuthSuccessful extends GenericMatcher {
     
 

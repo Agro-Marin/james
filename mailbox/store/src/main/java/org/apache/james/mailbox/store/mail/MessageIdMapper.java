@@ -98,14 +98,5 @@ public interface MessageIdMapper {
             .then();
     }
 
-    /**
-     * Updates the flags of the messages with the given MessageId in the supplied mailboxes
-     *
-     * More one message can be updated when a message is contained several time in the same mailbox with distinct
-     * MessageUid.
-     *
-     * @return Metadata of the update, indexed by mailboxIds.
-     * @throws MailboxException
-     */
     Mono<Multimap<MailboxId, UpdatedFlags>> setFlags(MessageId messageId, List<MailboxId> mailboxIds, Flags newState, MessageManager.FlagsUpdateMode updateMode);
 }

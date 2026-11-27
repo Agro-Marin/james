@@ -154,7 +154,6 @@ public abstract class ThreadIdGuessingAlgorithmContract {
 
         ThreadId threadId = testee.guessThreadIdReactive(newBasedMessageId, mimeMessageId, inReplyTo, references, subject, mailboxSession).block();
 
-        // guessing threadId should based on generated MessageId
         assertThat(threadId.getBaseMessageId()).isEqualTo(newBasedMessageId);
     }
 
@@ -179,7 +178,6 @@ public abstract class ThreadIdGuessingAlgorithmContract {
 
         ThreadId threadId = testee.guessThreadIdReactive(newBasedMessageId, mimeMessageId, inReplyTo, references, subject, mailboxSession).block();
 
-        // guess ThreadId should based on generated MessageId
         assertThat(threadId.getBaseMessageId()).isEqualTo(newBasedMessageId);
     }
 

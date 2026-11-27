@@ -34,20 +34,6 @@ import com.google.common.base.Splitter;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 
-/**
- * This mailet sets attributes on the Mail.
- * 
- * Sample configuration:
- * <pre><code>
- * &lt;mailet match="All" class="RemoveMailAttribute"&gt;
- *   &lt;name&gt;attribute_name1&lt;/name&gt;
- *   &lt;name&gt;attribute_name2&lt;/name&gt;
- * &lt;/mailet&gt;
- * </code></pre>
- *
- * @version CVS $Revision$ $Date$
- * @since 2.2.0
- */
 public class RemoveMailAttribute extends GenericMailet {
 
     private static final char ATTRIBUTE_SEPARATOR_CHAR = ',';

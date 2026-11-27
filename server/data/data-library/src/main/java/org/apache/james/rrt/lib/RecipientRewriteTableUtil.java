@@ -31,29 +31,12 @@ public class RecipientRewriteTableUtil {
     private RecipientRewriteTableUtil() {
     }
 
-    /**
-     * Returns the real recipient given a virtual username and domain.
-     *
-     * @param user
-     *            the virtual user
-     * @param domain
-     *            the virtual domain
-     * @return the real recipient address, or <code>null</code> if no mapping
-     *         exists
-     */
     public static String getTargetString(String user, Domain domain, Map<MappingSource, String> mappings) {
         return Optional.ofNullable(mappings.get(MappingSource.fromUser(user, domain)))
             .or(() -> Optional.ofNullable(mappings.get(MappingSource.fromDomain(domain))))
             .orElse(null);
     }
 
-    /**
-     * Returns a Map which contains the mappings
-     * 
-     * @param mapping
-     *            A String which contains a list of mappings
-     * @return Map which contains the mappings
-     */
     public static Map<MappingSource, String> getXMLMappings(String mapping) {
         Map<MappingSource, String> mappings = new HashMap<>();
         StringTokenizer tokenizer = new StringTokenizer(mapping, ",");

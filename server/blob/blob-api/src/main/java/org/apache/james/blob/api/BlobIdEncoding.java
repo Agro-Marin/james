@@ -24,14 +24,6 @@ import java.util.Optional;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.io.BaseEncoding;
 
-/**
- * How the payload of a blob id is spelled out, as set by the {@code james.blob.id.hash.encoding} system
- * property.
- *
- * <p>Truncated ids are left unpadded: they exist to be short, and padding them back up would give away
- * part of what {@link BlobIdEntropy} saved. Ids at full entropy keep the padding of their encoding, so
- * that a deployment pinned there keeps spelling ids the way releases up to 3.9.x did.</p>
- */
 public class BlobIdEncoding {
     public static final String ENCODING_PROPERTY = "james.blob.id.hash.encoding";
     private static final BaseEncoding DEFAULT_ENCODING = BaseEncoding.base64Url();

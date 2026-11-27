@@ -68,13 +68,6 @@ public class MailboxMetaData implements Comparable<MailboxMetaData> {
         return resolvedAcls;
     }
 
-    /**
-     * Gets the inferiors status of this mailbox.
-     *
-     * Is this mailbox <code>\Noinferiors</code> as per RFC3501.
-     *
-     * @return not null
-     */
     public final Children inferiors() {
         return inferiors;
     }

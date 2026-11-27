@@ -27,10 +27,5 @@ import org.apache.james.mailbox.model.MessageResult;
 
 public interface ArchiveService {
 
-    /**
-     * @param mailboxes   list of mailboxes and their annotations to be stored in the archive
-     * @param messages    a stream of MessageResult that will be consumed
-     * @param destination an OutputStream in which the zip will be written
-     */
     void archive(List<MailboxWithAnnotations> mailboxes, Stream<MessageResult> messages, OutputStream destination) throws IOException;
 }

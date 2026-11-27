@@ -26,16 +26,8 @@ import org.apache.james.imap.api.process.ImapSession;
 
 import reactor.core.publisher.Mono;
 
-/**
- * {@link CapabilityImplementingProcessor} which allows to ENABLE one ore more Capabilities
- */
 public interface PermitEnableCapabilityProcessor extends CapabilityImplementingProcessor {
 
-    /**
-     * Return the capabilities which supports to get ENABLED.
-     * 
-     * Be sure that these are also returned by {@link #getImplementedCapabilities(ImapSession)}
-     */
     List<Capability> getPermitEnableCapabilities(ImapSession session);
     
     Mono<Void> enable(ImapMessage message, Responder responder, ImapSession session, Capability capability);

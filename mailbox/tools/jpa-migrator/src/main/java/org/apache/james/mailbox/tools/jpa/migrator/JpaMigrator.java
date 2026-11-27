@@ -35,16 +35,6 @@ public class JpaMigrator {
     
     private static final String JPA_MIGRATION_COMMAND_PACKAGE = JpaMigrateCommand.class.getPackage().getName();
 
-    /**<p>Executes the database migration for the provided JIRAs numbers.
-     * For example, for the https://issues.apache.org/jira/browse/IMAP-165 JIRA, simply invoke
-     * with IMAP165 as parameter.
-     * You can also invoke with many JIRA at once. They will be all serially executed.</p>
-     * 
-     * TODO Extract the SQL in JAVA classes to XML file.
-     * 
-     * @param jiras the JIRAs numbers
-     * @throws JpaMigrateException 
-     */
     public static void main(String[] jiras) throws JpaMigrateException {
 
         try {

@@ -187,24 +187,11 @@ public class ProtocolSession implements ProtocolInteractor {
             this(-1, message);
         }
 
-        /**
-         * Initialises the ClientRequest, with a message and session number.
-         * 
-         * @param sessionNumber
-         * @param message
-         */
         public ClientRequest(int sessionNumber, String message) {
             this.sessionNumber = sessionNumber;
             this.message = message;
         }
 
-        /**
-         * Writes the request message to the PrintWriters. If the sessionNumber
-         * == -1, the request is written to *all* supplied writers, otherwise,
-         * only the writer for this session is writted to.
-         * 
-         * @throws Exception
-         */
         @Override
         public void testProtocol(Session[] sessions, boolean continueAfterFailure) throws Exception {
             if (sessionNumber < 0) {
@@ -237,30 +224,10 @@ public class ProtocolSession implements ProtocolInteractor {
 
         protected String location;
 
-        /**
-         * Sets up a server response.
-         * 
-         * @param expectedPattern
-         *            A Perl regular expression pattern used to test the line
-         *            received.
-         * @param location
-         *            A descriptive value to use in error messages.
-         */
         public ServerResponse(String expectedPattern, String location) {
             this(-1, expectedPattern, location, null);
         }
 
-        /**
-         * Sets up a server response.
-         * 
-         * @param sessionNumber
-         *            The number of session for a multi-session test
-         * @param expectedPattern
-         *            A Perl regular expression pattern used to test the line
-         *            received.
-         * @param location
-         *            A descriptive value to use in error messages.
-         */
         public ServerResponse(int sessionNumber, String expectedPattern, String location, String lastClientMessage) {
             this.sessionNumber = sessionNumber;
             this.expectedLine = expectedPattern;
@@ -268,16 +235,6 @@ public class ProtocolSession implements ProtocolInteractor {
             this.lastClientMessage = lastClientMessage;
         }
 
-        /**
-         * Reads a line from the supplied reader, and tests that it matches the
-         * expected regular expression. If the sessionNumber == -1, then all
-         * readers are tested, otherwise, only the reader for this session is
-         * tested.
-         *
-         * @throws InvalidServerResponseException
-         *             If the actual server response didn't match the regular
-         *             expression expected.
-         */
         @Override
         public void testProtocol(Session[] sessions, boolean continueAfterFailure) throws Exception {
             if (sessionNumber < 0) {
@@ -300,26 +257,10 @@ public class ProtocolSession implements ProtocolInteractor {
             }
         }
 
-        /**
-         * A convenience method which returns true if the actual string matches
-         * the expected regular expression.
-         * 
-         * @param expected
-         *            The regular expression used for matching.
-         * @param actual
-         *            The actual message to match.
-         * @return <code>true</code> if the actual matches the expected.
-         */
         protected boolean match(String expected, String actual) {
             return Pattern.matches(expected, actual);
         }
 
-        /**
-         * Grabs a line from the server and throws an error message if it
-         * doesn't work out
-         * 
-         * @return String of the line from the server
-         */
         protected String readLine(Session session) throws Exception {
             try {
                 return session.readLine();
@@ -338,48 +279,16 @@ public class ProtocolSession implements ProtocolInteractor {
     private class ServerUnorderedBlockResponse extends ServerResponse {
         private List<String> expectedLines = new ArrayList<>();
 
-        /**
-         * Sets up a ServerUnorderedBlockResponse with the list of expected
-         * lines.
-         * 
-         * @param expectedLines
-         *            A list containing a reqular expression for each expected
-         *            line.
-         * @param location
-         *            A descriptive location string for error messages.
-         */
         public ServerUnorderedBlockResponse(List<String> expectedLines, String location) {
             this(-1, expectedLines, location, null);
         }
 
-        /**
-         * Sets up a ServerUnorderedBlockResponse with the list of expected
-         * lines.
-         * 
-         * @param sessionNumber
-         *            The number of the session to expect this block, for a
-         *            multi-session test.
-         * @param expectedLines
-         *            A list containing a reqular expression for each expected
-         *            line.
-         * @param location
-         *            A descriptive location string for error messages.
-         */
         public ServerUnorderedBlockResponse(int sessionNumber, List<String> expectedLines, String location,
                 String lastClientMessage) {
             super(sessionNumber, "<Unordered Block>", location, lastClientMessage);
             this.expectedLines = expectedLines;
         }
 
-        /**
-         * Reads lines from the server response and matches them against the
-         * list of expected regular expressions. Each regular expression in the
-         * expected list must be matched by only one server response line.
-         *
-         * @throws InvalidServerResponseException
-         *             If a line is encountered which doesn't match one of the
-         *             expected lines.
-         */
         @Override
         protected void checkResponse(Session session, boolean continueAfterFailure) throws Exception {
             List<String> testLines = new ArrayList<>(expectedLines);
@@ -613,13 +522,6 @@ public class ProtocolSession implements ProtocolInteractor {
     }
 
     private interface ProtocolElement {
-        /**
-         * Executes the ProtocolElement against the supplied session.
-         * 
-         * @param continueAfterFailure
-         *            TODO
-         * @throws Exception
-         */
         void testProtocol(Session[] sessions, boolean continueAfterFailure) throws Exception;
 
         boolean isClient();
@@ -631,12 +533,6 @@ public class ProtocolSession implements ProtocolInteractor {
         }
     }
 
-    /**
-     * Constructs a <code>String</code> with all attributes in name = value
-     * format.
-     * 
-     * @return a <code>String</code> representation of this object.
-     */
     public String toString() {
         final String TAB = " ";
 

@@ -129,10 +129,6 @@ class IMAPServerAppendNonSynchronizedLitteralsTest extends AbstractIMAPServerTes
         assertThat(new String(readBytes(clientConnection), StandardCharsets.US_ASCII)).contains("APPEND completed.");
     }
 
-    /**
-     * See #3144. Unlike {@link #partialCommandAfterNonSynchronizedLiteralShouldNotFail}, this
-     * asserts the *second* pipelined command actually gets a response, not just the first.
-     */
     @Test
     void secondPipelinedAppendAfterLiteralShouldNotBeLost() throws Exception {
         clientConnection.write(ByteBuffer.wrap(String.format("a0 LOGIN %s %s\r\n", USER.asString(), USER_PASS).getBytes(StandardCharsets.UTF_8)));

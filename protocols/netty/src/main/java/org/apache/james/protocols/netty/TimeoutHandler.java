@@ -24,10 +24,6 @@ import io.netty.channel.ChannelHandlerContext;
 import io.netty.handler.timeout.IdleStateEvent;
 import io.netty.handler.timeout.IdleStateHandler;
 
-/**
- * {@link IdleStateHandler} implementation which disconnect the {@link Channel} after a configured
- * idle timeout. Be aware that this handle is not thread safe so it can't be shared across pipelines
- */
 @ChannelHandler.Sharable
 public class TimeoutHandler extends IdleStateHandler {
 

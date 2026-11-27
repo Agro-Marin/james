@@ -47,31 +47,6 @@ import com.github.fge.lambdas.Throwing;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 
-/**
- * MailHook that restricts which sender addresses can be used by unauthenticated
- * connections originating from the IP whitelist (authorizedAddresses).
- *
- * Useful for printers and 3rd-party apps that rely on IP-based relay whitelisting
- * rather than SMTP authentication.
- *
- * Configuration example:
- * <pre>{@code
- * <handler class="org.apache.james.smtpserver.fastfail.AllowedUnauthenticatedSender">
- *   <allowNullSender>false</allowNullSender>
- *   <allowedSenders>
- *     <allowedSender>printer@example.com</allowedSender>
- *     <allowedSender fromIps="192.168.1.0/24,10.0.0.1/32">scanner@example.com</allowedSender>
- *   </allowedSenders>
- * </handler>
- * }</pre>
- *
- * Entries without {@code fromIps} are allowed from any whitelisted IP.
- * Entries with {@code fromIps} are only allowed from the specified subnets.
- *
- * This hook only activates when relaying is allowed and the session has no
- * authenticated user. Authenticated sessions and non-relay connections are
- * not affected.
- */
 public class AllowedUnauthenticatedSender implements MailHook, ProtocolHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(AllowedUnauthenticatedSender.class);
 

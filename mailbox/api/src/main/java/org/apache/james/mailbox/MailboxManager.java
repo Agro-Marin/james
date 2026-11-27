@@ -81,32 +81,8 @@ public interface MailboxManager extends RequestAware, RightManager, MailboxAnnot
     
     EnumSet<SearchCapabilities> getSupportedSearchCapabilities();
 
-    /**
-     * Gets an object managing the given mailbox.
-     * 
-     * @param mailboxPath
-     *            the Path of the mailbox, not null
-     * @param session
-     *            the context for this call, not null
-     * @throws MailboxException
-     *            when the mailbox cannot be opened
-     * @throws MailboxNotFoundException
-     *            when the given mailbox does not exist
-     */
     MessageManager getMailbox(MailboxPath mailboxPath, MailboxSession session) throws MailboxException;
 
-    /**
-     * Gets an object managing the given mailbox.
-     * 
-     * @param mailboxId
-     *            the Id of the mailbox, not null
-     * @param session
-     *            the context for this call, not null
-     * @throws MailboxException
-     *            when the mailbox cannot be opened
-     * @throws MailboxNotFoundException
-     *            when the given mailbox does not exist
-     */
     MessageManager getMailbox(MailboxId mailboxId, MailboxSession session) throws MailboxException;
 
     Publisher<MessageManager> getMailboxReactive(MailboxId mailboxId, MailboxSession session);
@@ -120,17 +96,6 @@ public interface MailboxManager extends RequestAware, RightManager, MailboxAnnot
         NONE, CREATE_SUBSCRIPTION
     }
 
-    /**
-     * Creates a new mailbox. Any intermediary mailboxes missing from the
-     * hierarchy should be created.
-     *
-     * @param mailboxSession
-     *            the context for this call, not null
-     * @throws MailboxException
-     *            when creation fails
-     * @return Empty optional when the mailbox name is empty. If mailbox is created, the id of the mailboxPath specified as
-     *  parameter is returned (and potential mailboxIds of parent mailboxes created in the process will be omitted)
-     */
     default Optional<MailboxId> createMailbox(MailboxPath mailboxPath, MailboxSession mailboxSession) throws MailboxException {
         return createMailbox(mailboxPath, CreateOption.NONE, mailboxSession);
     }
@@ -152,11 +117,6 @@ public interface MailboxManager extends RequestAware, RightManager, MailboxAnnot
         return Mono.fromRunnable(Throwing.runnable(() -> deleteMailbox(mailboxPath, session)));
     }
 
-    /**
-     * Delete the mailbox with the given id
-     *
-     * @return the Mailbox when deleted
-     */
     Mailbox deleteMailbox(MailboxId mailboxId, MailboxSession session) throws MailboxException;
 
     default Mono<Mailbox> deleteMailboxReactive(MailboxId mailboxId, MailboxSession session) {
@@ -208,22 +168,6 @@ public interface MailboxManager extends RequestAware, RightManager, MailboxAnnot
         NONE, RENAME_SUBSCRIPTIONS
     }
 
-    /**
-     * Renames a mailbox.
-     * 
-     * @param from
-     *            original mailbox path
-     * @param to
-     *            new mailbox path
-     * @param session
-     *            the context for this call, not null
-     * @throws MailboxException
-     *            upon unexpected failure
-     * @throws MailboxExistsException
-     *            when the <code>to</code> mailbox exists
-     * @throws MailboxNotFoundException
-     *            when the <code>from</code> mailbox does not exist
-     */
     List<MailboxRenamedResult> renameMailbox(MailboxPath from, MailboxPath to, RenameOption option, MailboxSession session) throws MailboxException;
 
     default List<MailboxRenamedResult> renameMailbox(MailboxPath from, MailboxPath to, MailboxSession session) throws MailboxException {
@@ -234,22 +178,6 @@ public interface MailboxManager extends RequestAware, RightManager, MailboxAnnot
         return Mono.fromCallable(() -> renameMailbox(from, to, option, session));
     }
 
-    /**
-     * Renames a mailbox.
-     *
-     * @param mailboxId
-     *            original mailbox
-     * @param newMailboxPath
-     *            new mailbox path
-     * @param session
-     *            the context for this call, not null
-     * @throws MailboxException
-     *            upon unexpected failure
-     * @throws MailboxExistsException
-     *            when the <code>newMailboxPath</code> mailbox exists
-     * @throws MailboxNotFoundException
-     *            when the <code>mailboxId</code> original mailbox does not exist
-     */
     List<MailboxRenamedResult> renameMailbox(MailboxId mailboxId, MailboxPath newMailboxPath, RenameOption option, MailboxSession session) throws MailboxException;
 
     default List<MailboxRenamedResult> renameMailbox(MailboxId mailboxId, MailboxPath newMailboxPath, MailboxSession session) throws MailboxException {
@@ -260,21 +188,6 @@ public interface MailboxManager extends RequestAware, RightManager, MailboxAnnot
         return Mono.fromCallable(() -> renameMailbox(mailboxId, to, option, session));
     }
 
-    /**
-     * Copy the given {@link MessageRange} from one Mailbox to the other. 
-     * 
-     * Be aware that the copied Messages MUST get the \RECENT flag set!
-     * 
-     * @param set
-     *            messages to copy
-     * @param from
-     *            name of the source mailbox
-     * @param to
-     *            name of the destination mailbox
-     * @param session
-     *            <code>MailboxSession</code>, not null
-     * @return a list of MessageRange - uids assigned to copied messages
-     */
     List<MessageRange> copyMessages(MessageRange set, MailboxPath from, MailboxPath to, MailboxSession session) throws MailboxException;
 
     List<MessageRange> copyMessages(MessageRange set, MailboxId from, MailboxId to, MailboxSession session) throws MailboxException;
@@ -289,21 +202,6 @@ public interface MailboxManager extends RequestAware, RightManager, MailboxAnnot
             .flatMapIterable(Function.identity());
     }
     
-    /**
-     * Move the given {@link MessageRange} from one Mailbox to the other. 
-     * 
-     * Be aware that the moved Messages MUST get the \RECENT flag set!
-     * 
-     * @param set
-     *            messages to move
-     * @param from
-     *            name of the source mailbox
-     * @param to
-     *            name of the destination mailbox
-     * @param session
-     *            <code>MailboxSession</code>, not null
-     * @return a list of MessageRange - uids assigned to moved messages
-     */
     List<MessageRange> moveMessages(MessageRange set, MailboxPath from, MailboxPath to, MailboxSession session) throws MailboxException;
 
     List<MessageRange> moveMessages(MessageRange set, MailboxId from, MailboxId to, MailboxSession session) throws MailboxException;
@@ -333,70 +231,22 @@ public interface MailboxManager extends RequestAware, RightManager, MailboxAnnot
         Counters
     }
 
-    /**
-     * Searches for mailboxes matching the given query.
-     * 
-     * @param expression
-     *            not null
-     * @param session
-     *            the context for this call, not null
-     */
     default Flux<MailboxMetaData> search(MailboxQuery expression, MailboxSession session) {
         return search(expression, MailboxSearchFetchType.Counters, session);
     }
 
     Flux<MailboxMetaData> search(MailboxQuery expression, MailboxSearchFetchType fetchType, MailboxSession session);
 
-    /**
-     * Searches for messages matching the given query.
-     * 
-     * @param expression
-     *            not null
-     * @param session
-     *            the context for this call, not null
-     * @param searchOptions
-     *            options for the search
-     */
     Publisher<MessageId> search(MultimailboxesSearchQuery expression, MailboxSession session, SearchOptions searchOptions);
 
-    /**
-     * Returns the list of MessageId of messages belonging to that Thread
-     *
-     * @param threadId
-     *          target Thread
-     * @param session
-     *          the context for this call, not null
-     * @return  the list of MessageId of messages belonging to that Thread
-     */
     Publisher<MessageId> getThread(ThreadId threadId, MailboxSession session);
 
-    /**
-     * Does the given mailbox exist?
-     * 
-     * @param mailboxPath
-     *            not null
-     * @param session
-     *            the context for this call, not null
-     * @return A publisher holding true when the mailbox exists and is accessible for the given
-     *            user, false otherwise
-     */
     Publisher<Boolean> mailboxExists(MailboxPath mailboxPath, MailboxSession session);
 
-    /**
-     * Does the user INBOX exist?
-     *
-     * @param session
-     *            the context for this call, not null
-     * @return true when the INBOX exists and is accessible for the given
-     *            user, false otherwise
-     */
     default Publisher<Boolean> hasInbox(MailboxSession session) {
         return mailboxExists(MailboxPath.inbox(session), session);
     }
 
-    /**
-     * Return a unmodifiable {@link List} of {@link MailboxPath} objects
-     */
     List<MailboxPath> list(MailboxSession session) throws MailboxException;
 
     boolean hasChildren(MailboxPath mailboxPath, MailboxSession session) throws MailboxException;

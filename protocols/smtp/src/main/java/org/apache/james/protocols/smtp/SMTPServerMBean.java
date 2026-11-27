@@ -20,17 +20,7 @@
 package org.apache.james.protocols.smtp;
 
 public interface SMTPServerMBean {
-    /**
-    * Returns flag indicating it this service is enabled 
-    * 
-    * @return boolean The enabled flag     
-    */  
     boolean isEnabled();
     
-    /**
-    * Returns the server socket type, plain or SSL 
-    * 
-    * @return String The socket type, plain or SSL
-    */  
     String getSocketType();
 }

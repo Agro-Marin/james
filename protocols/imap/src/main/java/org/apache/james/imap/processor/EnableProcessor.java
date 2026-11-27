@@ -110,16 +110,10 @@ public class EnableProcessor extends AbstractMailboxProcessor<EnableRequest> imp
             });
     }
 
-    /**
-     * Add a {@link PermitEnableCapabilityProcessor} which can be enabled
-     */
     public void addProcessor(PermitEnableCapabilityProcessor implementor) {
         capabilities.add(implementor);
     }
 
-    /**
-     * Return all enabled <code>CAPABILITIES</code> for this {@link ImapSession}
-     */
     @SuppressWarnings("unchecked")
     public static Set<Capability> getEnabledCapabilities(ImapSession session) {
         Set<Capability> caps = (Set<Capability>) session.getAttribute(ENABLED_CAPABILITIES);

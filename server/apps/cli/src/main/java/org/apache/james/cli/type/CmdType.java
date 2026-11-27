@@ -77,24 +77,11 @@ public enum CmdType {
         this.arguments = arguments;
     }
 
-    /**
-     * Validate that the number of arguments match the passed value.
-     *
-     * @param arguments The number of argument to compare.
-     * @return true if values match, false otherwise.
-     */
     public boolean hasCorrectArguments(int arguments) {
         return this.arguments.length + 1 == arguments;
 
     }
 
-    /**
-     * Return a CmdType enumeration that matches the passed command.
-     *
-     * @param command The command to use for lookup.
-     * @return the CmdType enumeration that matches the passed command, or null
-     * if not found.
-     */
     public static CmdType lookup(String command) {
         if (command != null) {
             return Arrays.stream(values())
@@ -105,20 +92,10 @@ public enum CmdType {
         return null;
     }
 
-    /**
-     * Return the value of command.
-     *
-     * @return the value of command.
-     */
     public String getCommand() {
         return this.command;
     }
 
-    /**
-     * Return the value of arguments.
-     *
-     * @return the value of arguments.
-     */
     public int getArgumentCount() {
         return this.arguments.length + 1;
     }

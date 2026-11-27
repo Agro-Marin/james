@@ -20,14 +20,6 @@
     
  
 
-<!--
-<recipientrewritetable class="org.apache.james.rrt.file.XMLRecipientRewriteTable">
-   <recursiveMapping>true</recursiveMapping>
-   <mappingLimit>10</mappingLimit>
-    
-   <mapping>some@domain=someuser</mapping>
-</recipientrewritetable>
--->
     
 <recipientrewritetable class="org.apache.james.rrt.jpa.JPARecipientRewriteTable">
    <recursiveMapping>true</recursiveMapping>

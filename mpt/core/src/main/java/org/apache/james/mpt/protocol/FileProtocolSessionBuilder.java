@@ -27,11 +27,6 @@ import java.util.List;
 
 import org.apache.james.mpt.protocol.ProtocolSession.TimerCommand;
 
-/**
- * A builder which generates a ProtocolSession from a test file.
- * 
- * @version $Revision$
- */
 public class FileProtocolSessionBuilder extends ProtocolSessionBuilder {
 
     public static final String DEBUG = "DEBUG";
@@ -42,14 +37,6 @@ public class FileProtocolSessionBuilder extends ProtocolSessionBuilder {
     private static final int TIMER_COMMAND_START = TIMER.length() + 1;
     private static final int TIMER_COMMAND_END = TIMER_COMMAND_START + 5;
 
-    /**
-     * Builds a ProtocolSession by reading lines from the test file with the
-     * supplied name.
-     * 
-     * @param fileName
-     *            The name of the protocol session file.
-     * @return The ProtocolSession
-     */
     @Override
     public ProtocolSession buildProtocolSession(String fileName) throws Exception {
         ProtocolSession session = new ProtocolSession();
@@ -57,15 +44,6 @@ public class FileProtocolSessionBuilder extends ProtocolSessionBuilder {
         return session;
     }
 
-    /**
-     * Adds all protocol elements from a test file to the ProtocolSession
-     * supplied.
-     * 
-     * @param fileName
-     *            The name of the protocol session file.
-     * @param session
-     *            The ProtocolSession to add the elements to.
-     */
     public void addTestFile(String fileName, ProtocolSession session) throws Exception {
         try (InputStream is = this.getClass().getResourceAsStream(fileName)) {
             if (is == null) {
@@ -75,17 +53,6 @@ public class FileProtocolSessionBuilder extends ProtocolSessionBuilder {
         }
     }
 
-    /**
-     * Reads ProtocolElements from the supplied InputStream and adds them to the
-     * ProtocolSession.
-     * 
-     * @param is
-     *            The input stream containing the protocol definition.
-     * @param session
-     *            The ProtocolSession to add elements to.
-     * @param fileName
-     *            The name of the source file, for error messages.
-     */
     public void addProtocolLinesFromStream(InputStream is, ProtocolSession session, String fileName) throws Exception {
         int sessionNumber = -1;
 

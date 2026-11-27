@@ -26,10 +26,6 @@ public class MailboxNotFoundException extends MailboxException {
 
     private static final long serialVersionUID = -8493370806722264915L;
 
-    /**
-     * @param message
-     *            message, not null
-     */
     public MailboxNotFoundException(String message) {
         super(message);
     }
@@ -38,10 +34,6 @@ public class MailboxNotFoundException extends MailboxException {
         super(mailboxId.serialize() + " can not be found");
     }
 
-    /**
-     * @param mailboxPath
-     *            name of the mailbox, not null
-     */
     public MailboxNotFoundException(MailboxPath mailboxPath) {
         super(mailboxPath + " can not be found");
     }

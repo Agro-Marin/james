@@ -30,11 +30,6 @@ import java.util.Properties;
 import org.apache.james.mpt.api.ProtocolInteractor;
 
 
-/**
- * A builder which generates scripts from textual input.
- * 
- * @version $Revision$
- */
 public class ProtocolSessionBuilder {
 
     public static final String LOG = "LOG";
@@ -67,26 +62,10 @@ public class ProtocolSessionBuilder {
         variables = new Properties();
     }
     
-    /**
-     * Sets a substitution varaible.
-     * The value of a variable will be substituted whereever
-     * ${<code>NAME</code>} is found in the input
-     * where <code>NAME</code> is the name of the variable.
-     * @param name not null
-     * @param value not null
-     */
     public void setVariable(String name, String value) {
         variables.put(name, value);
     }
     
-    /**
-     * Builds a ProtocolSession by reading lines from the test file with the
-     * supplied name.
-     * 
-     * @param fileName
-     *            The name of the protocol session file.
-     * @return The ProtocolSession
-     */
     public ProtocolInteractor buildProtocolSession(String fileName)
             throws Exception {
         ProtocolInteractor session = new ProtocolSession();
@@ -94,13 +73,6 @@ public class ProtocolSessionBuilder {
         return session;
     }
     
-    /**
-     * Builds a ProtocolSession by reading lines from the reader.
-     * 
-     * @param scriptName not null
-     * @param reader not null
-     * @return The ProtocolSession
-     */
     public ProtocolInteractor buildProtocolSession(String scriptName, Reader reader)
             throws Exception {
         ProtocolInteractor session = new ProtocolSession();
@@ -109,15 +81,6 @@ public class ProtocolSessionBuilder {
     }
 
 
-    /**
-     * Adds all protocol elements from a test file to the ProtocolSession
-     * supplied.
-     * 
-     * @param fileName
-     *            The name of the protocol session file.
-     * @param session
-     *            The ProtocolSession to add the elements to.
-     */
     public void addTestFile(String fileName, ProtocolInteractor session)
             throws Exception {
         InputStream is = this.getClass().getResourceAsStream(fileName);
@@ -128,16 +91,6 @@ public class ProtocolSessionBuilder {
         addProtocolLines(fileName, is, session);
     }
 
-    /**
-     * Reads ProtocolElements from the supplied InputStream and adds them to the
-     * ProtocolSession.
-     * @param scriptName
-     *            The name of the source file, for error messages.
-     * @param is
-     *            The input stream containing the protocol definition.
-     * @param session
-     *            The ProtocolSession to add elements to.
-     */
     public void addProtocolLines(String scriptName, InputStream is, ProtocolInteractor session) throws Exception {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(is))) {
         
@@ -145,16 +98,6 @@ public class ProtocolSessionBuilder {
         }
     }
 
-    /**
-     * Reads ProtocolElements from the supplied Reader and adds them to the
-     * ProtocolSession.
-     * @param scriptName
-     *            The name of the source file, for error messages.
-     * @param reader
-     *            the reader containing the protocol definition.
-     * @param session
-     *            The ProtocolSession to add elements to.
-     */
     public void addProtocolLines(String scriptName, Reader reader, ProtocolInteractor session) throws Exception {
         final BufferedReader bufferedReader;
         if (reader instanceof BufferedReader) {
@@ -165,17 +108,6 @@ public class ProtocolSessionBuilder {
         doAddProtocolLines(session, scriptName, bufferedReader);
     }
     
-    /**
-     * Reads ProtocolElements from the supplied Reader and adds them to the
-     * ProtocolSession.
-     * 
-     * @param reader
-     *            the reader containing the protocol definition.
-     * @param session
-     *            The ProtocolSession to add elements to.
-     * @param scriptName
-     *            The name of the source file, for error messages.
-     */
     private void doAddProtocolLines(ProtocolInteractor session, String scriptName, BufferedReader reader) throws Exception {
         String line;
         int sessionNumber = -1;
@@ -235,11 +167,6 @@ public class ProtocolSessionBuilder {
         }
     }
 
-    /**
-     * Replaces ${<code>NAME</code>} with variable value.
-     * @param line not null
-     * @return not null
-     */
     private String substituteVariables(String line) {
         if (variables.size() > 0) {
             final StringBuilder builder = new StringBuilder(line);

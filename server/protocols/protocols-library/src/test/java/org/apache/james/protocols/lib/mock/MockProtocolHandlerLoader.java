@@ -81,10 +81,6 @@ public class MockProtocolHandlerLoader implements ProtocolHandlerLoader {
         }
     }
 
-    /**
-     * Dispose all loaded instances by calling the method of the instances which
-     * is annotated with @PreDestroy
-     */
     public synchronized void dispose() {
         for (Object aLoaderRegistry : loaderRegistry) {
             try {

@@ -20,25 +20,10 @@
 package org.apache.james.protocols.api;
 
 public interface ProtocolConfiguration {
-    /**
-     * Return the Greeting which should used.
-     * 
-     * @return the greeting
-     */
     String getGreeting();
     
-    /**
-     * Return the name of the software.
-     * 
-     * @return softwareName
-     */
     String getSoftwareName();
     
-    /**
-     * Returns the service wide hello name
-     *
-     * @return the hello name
-     */
     String getHelloName();
     
 }

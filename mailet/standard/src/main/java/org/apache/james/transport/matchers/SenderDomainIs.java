@@ -36,25 +36,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 
-/**
- * <P>
- * SenderDomainIs will look at the envelope sender's domain. If equal to
- * configured value, then all recipients will be returned. Overwise an empty
- * list will be returned.
- * </P>
- * <p>
- * Sample configuration:
- * </p>
- * 
- * <PRE>
- * <CODE>
- * &lt;mailet match=&quot;SenderDomainIs=&lt;domain.com&gt;&quot; class=&quot;&lt;any-class&gt;&quot;&gt;
- * </CODE>
- * </PRE>
- * 
- * @version CVS $Revision$ $Date$
- * @since 3.2.0
- */
 
 public class SenderDomainIs extends GenericMatcher {
     private static final Logger LOGGER = LoggerFactory.getLogger(SenderDomainIs.class);

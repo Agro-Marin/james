@@ -25,26 +25,6 @@ import jakarta.persistence.Query;
 
 import org.apache.james.mailbox.tools.jpa.migrator.exception.JpaMigrateException;
 
-/**
- * <p>
- * JIRA IMAP-168 is "mailboxes can't be identified 100% unambiguously using virtual hosting".
- * 
- * MAILBOX.NAME contains data such as 
- * "#mail.eric@localhost.net"
- * "#mail.eric@localhost.net.INBOX"
- * "#mail.eric@localhost.net.INBOX.test"
- * "#mail.eric@localhost.net.Trash"
- * 
- * It needs to be splitted into MAILBOX.NAMESPACE | MAILBOX.USER0 | MAILBOX.NAME with 
- * "#mail" | "eric@localhost.net" | "" ==> was created before, but is not used anymore
- * "#mail" | "eric@localhost.net" | "INBOX"
- * "#mail" | "eric@localhost.net" | "INBOX.test"
- * "#mail" | "eric@localhost.net" | "Trash"
- *</p>
- *
- * @link https://issues.apache.org/jira/browse/IMAP-168
- * 
- */
 public class IMAP168JpaMigrateCommand implements JpaMigrateCommand {
 
     @Override
@@ -78,9 +58,6 @@ public class IMAP168JpaMigrateCommand implements JpaMigrateCommand {
         protected String userName;
         protected String mailboxName;
 
-        /**
-         * @param name
-         */
         public MailboxPath(String name) {
             
             if (! name.startsWith("#mail")) {

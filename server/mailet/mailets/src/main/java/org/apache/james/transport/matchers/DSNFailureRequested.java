@@ -36,27 +36,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Returns the list of Recipients for which DSN FAILURE notifications
- * should be generated.
- *
- * This include only by default recipients explicitly positioning FAILURE value as part of the NOTIFY RCPT parameter,
- * as well as those not having specified NOTIFY RCPT parameters.
- *
- * Example:
- *
- * <pre>
- * &lt;mailet match="DSNFailureRequested" class="XXX"/&gt;
- * </pre>
- *
- * This can be configured to not include recipients not having specified NOTIFY RCPT parameters.
- *
- * Example:
- *
- * <pre>
- * &lt;mailet match="DSNFailureRequested=shouldNotMatchByDefault" class="XXX"/&gt;
- * </pre>
- */
 public class DSNFailureRequested extends GenericMatcher {
     private static final boolean DEFAULT_PRESENT = true;
     public static final String CONDITION = "shouldNotMatchByDefault";

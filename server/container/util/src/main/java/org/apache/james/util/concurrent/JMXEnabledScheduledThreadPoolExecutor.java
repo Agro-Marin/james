@@ -27,11 +27,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import javax.management.MBeanServer;
 import javax.management.ObjectName;
 
-/**
- * {@link ScheduledThreadPoolExecutor} which expose statistics via JMX
- * 
- *
- */
 public class JMXEnabledScheduledThreadPoolExecutor extends ScheduledThreadPoolExecutor implements JMXEnabledScheduledThreadPoolExecutorMBean {
 
     private final String jmxPath;

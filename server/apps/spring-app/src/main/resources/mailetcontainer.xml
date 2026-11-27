@@ -24,8 +24,6 @@
 <mailetcontainer enableJmx="true">
  
     <context>
-        <!-- When the domain part of the postmaster mailAddress is missing, the default domain is appended.
-        You can configure it to (for example) <postmaster>postmaster@myDomain.com</postmaster> -->
         <postmaster>postmaster</postmaster>
     </context>
 
@@ -61,17 +59,8 @@
        </mailet>
 
 
-       <!--
-       <mailet match="SenderIs=goodboy@goodhost"
-                 class="ToProcessor">
-          <processor>transport</processor>
-       </mailet>
-         -->
 
 
-       <!--
-       <mailet match="RecipientIs=badboy@badhost" class="Null"/>
-         -->
 
        <mailet match="All" class="ToProcessor">
           <processor>transport</processor>

@@ -36,10 +36,5 @@ public abstract class AbstractStageable<S> extends AbstractBasicStageable<S> {
         stageHandler.onSuccess(object);
     }
 
-    /**
-     * Does actual object staging.
-     *
-     * @throws Exception
-     */
     protected abstract void doStage() throws Exception;
 }

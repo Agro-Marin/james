@@ -123,14 +123,6 @@ public class MessageSearches implements Iterable<SimpleMessageSearchIndex.Search
                 mailboxMessage.getUid()));
     }
 
-    /**
-     * Does the row match the given criteria?
-     *
-     * @param message
-     *            <code>MailboxMessage</code>, not null
-     * @return <code>true</code> if the row matches the given criteria,
-     *         <code>false</code> otherwise
-     */
     private boolean isMatch(MailboxMessage message) throws MailboxException {
         final List<SearchQuery.Criterion> criteria = query.getCriteria();
         final Collection<MessageUid> recentMessageUids = query.getRecentMessageUids();
@@ -144,18 +136,6 @@ public class MessageSearches implements Iterable<SimpleMessageSearchIndex.Search
         return true;
     }
 
-    /**
-     * Does the row match the given criterion?
-     * 
-     * @param criterion
-     *            the criterion to use
-     * @param message
-     *            <code>MailboxMessage</code>, not null
-     * @param recentMessageUids
-     *            collection of recent message uids
-     * @return <code>true</code> if the row matches the given criterion,
-     *         <code>false</code> otherwise
-     */
     public boolean isMatch(SearchQuery.Criterion criterion, MailboxMessage message,
             final Collection<MessageUid> recentMessageUids) throws MailboxException {
         if (criterion instanceof SearchQuery.InternalDateCriterion) {
@@ -374,10 +354,6 @@ public class MessageSearches implements Iterable<SimpleMessageSearchIndex.Search
         }
     }
 
-    /**
-     * Match against a {@link AddressType} header
-     * @return containsAddress
-     */
     private boolean matchesAddress(SearchQuery.AddressOperator operator, String headerName,
                                    MailboxMessage message) throws MailboxException, IOException {
         String text = operator.getAddress();

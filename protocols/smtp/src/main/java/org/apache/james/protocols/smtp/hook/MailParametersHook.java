@@ -22,18 +22,7 @@ import org.apache.james.protocols.smtp.SMTPSession;
 
 public interface MailParametersHook extends Hook {
 
-    /**
-     * Return the HookResult after run the hook
-     * 
-     * @param session the SMTPSession
-     * @param paramName parameter name
-     * @param paramValue parameter value
-     * @return HockResult
-     */
     HookResult doMailParameter(SMTPSession session, String paramName, String paramValue);
     
-    /**
-     * @return an array of supported parameters
-     */
     String[] getMailParamNames();
 }

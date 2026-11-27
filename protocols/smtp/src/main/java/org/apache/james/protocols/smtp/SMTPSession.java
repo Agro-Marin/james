@@ -38,58 +38,24 @@ public interface SMTPSession extends ProtocolSession {
     AttachmentKey<String> CURRENT_HELO_NAME = AttachmentKey.of("CURRENT_HELO_NAME", String.class);
     AttachmentKey<Boolean> ALLOW_USE_OTHER_IDENTITY = AttachmentKey.of("ALLOW_USE_OTHER_IDENTITY", Boolean.class);
 
-    /**
-     * Whether this session is allowed to use MAIL FROM / From identities other than the one it authenticated with.
-     *
-     * Set upon authentication for accounts explicitly granted that right, this bypasses the identity checks
-     * performed by the sender identity verification hook (see the <code>verifyIdentity</code> setting).
-     *
-     * @return true if identity verification is to be bypassed for this session
-     */
     default boolean allowUseOtherIdentity() {
         return getAttachment(ALLOW_USE_OTHER_IDENTITY, State.Connection).orElse(false);
     }
 
-    /**
-     * Returns the service wide configuration
-     *
-     * @return the configuration
-     */
     @Override
     SMTPConfiguration getConfiguration();
     
     
-    /**
-     * Returns whether Relaying is allowed or not
-     *
-     * @return the relaying status
-     */
     boolean isRelayingAllowed();
     
     void setRelayingAllowed(boolean relayingAllowed);
 
-    /**
-     * Returns whether Authentication is required or not
-     *
-     * @return authentication required or not
-     */
     boolean isAuthAnnounced();
 
-    /**
-     Returns a boolean value indicating whether the user is unauthorized based on their priority level.
-    *
-    * @param priority the priority level of the user
-    * @return true if the user is unauthorized, false otherwise
-    */
     default boolean isUnAuthorized(int priority) {
         return this.getUsername() == null && priority > 0;
     }
 
-    /**
-     * Returns the recipient count
-     * 
-     * @return recipient count
-     */
     int getRcptCount();
 
 

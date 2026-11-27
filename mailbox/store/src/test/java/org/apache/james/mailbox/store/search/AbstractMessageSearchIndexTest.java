@@ -1423,9 +1423,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsExactly(m3.getUid(), m5.getUid(), m4.getUid(), m2.getUid());
-        // 3 : Cc : abc@abc.org
-        // 4 : zzz@bcd.org
-        // 5 : monkey@any.com
     }
 
     @Test
@@ -1437,10 +1434,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsExactly(m4.getUid(), m3.getUid(), m5.getUid(), m2.getUid());
-        // m4 : "abcd" <jira@apache.org>
-        // m3 : "efij" <jira1@apache.org>
-        // m5 : "Eric Charles (JIRA)" <mailet-api@james.apache.org>
-        // m2 : "Tellier Benoit (JIRA)" <jira2@apache.org>
     }
 
     @Test
@@ -1452,10 +1445,6 @@ public abstract class AbstractMessageSearchIndexTest {
 
         assertThat(messageSearchIndex.search(session, mailbox, searchQuery).toStream())
             .containsExactly(m3.getUid(), m2.getUid(), m4.getUid(), m5.getUid());
-        // 3 : "aaa" <a-server-dev@james.apache.org>
-        // 2 : "abc" <b-server-dev@james.apache.org>
-        // 4 : "server" <c-server-dev@james.apache.org>
-        // 5 : "zzz" <mailet-api@james.apache.org>
     }
 
     @Test

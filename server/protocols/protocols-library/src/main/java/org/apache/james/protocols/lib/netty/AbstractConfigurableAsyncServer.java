@@ -310,24 +310,12 @@ public abstract class AbstractConfigurableAsyncServer
     }
     
     
-    /**
-     * This method is called on init of the Server. Subclasses should override
-     * this method to init stuff
-     * 
-     * @throws Exception
-     */
     protected void preInit() throws Exception {
     }
 
     protected void doConfigure(HierarchicalConfiguration<ImmutableNode> config) throws ConfigurationException {
     }
 
-    /**
-     * Configure the helloName for the given Configuration
-     * 
-     * @param handlerConfiguration
-     * @throws ConfigurationException
-     */
     protected void configureHelloName(Configuration handlerConfiguration) throws ConfigurationException {
         String hostName;
         try {
@@ -351,21 +339,11 @@ public abstract class AbstractConfigurableAsyncServer
         LOGGER.info("{} handler hello name is: {}", getServiceType(), helloName);
     }
 
-    /**
-     * Return if the server is enabled by the configuration
-     * 
-     * @return enabled
-     */
     @Override
     public boolean isEnabled() {
         return enabled;
     }
 
-    /**
-     * Return helloName for this server
-     * 
-     * @return helloName
-     */
     public String getHelloName() {
         return helloName;
     }
@@ -374,11 +352,6 @@ public abstract class AbstractConfigurableAsyncServer
         return encryption;
     }
 
-    /**
-     * Build the SSLEngine
-     * 
-     * @throws Exception
-     */
     protected void buildSSLContext() throws Exception {
         if (sslConfig.useSSL() || sslConfig.useStartTLS()) {
             encryption = encryptionFactory.create(sslConfig);
@@ -389,20 +362,9 @@ public abstract class AbstractConfigurableAsyncServer
         buildSSLContext();
     }
 
-    /**
-     * Return the default port which will get used for this server if non is
-     * specify in the configuration
-     * 
-     * @return port
-     */
     protected abstract int getDefaultPort();
 
 
-    /**
-     * Return the socket type. The Socket type can be secure or plain
-     * 
-     * @return the socket type ('plain' or 'secure')
-     */
     @Override
     public String getSocketType() {
         if (getEncryption() != null && !getEncryption().isStartTLS()) {
@@ -422,12 +384,6 @@ public abstract class AbstractConfigurableAsyncServer
     }
 
 
-    /**
-     * Return the default name of the the server in JMX if none is configured
-     * via "jmxname" in the configuration
-     * 
-     * @return defaultJmxName
-     */
     protected abstract String getDefaultJMXName();
 
     @Override

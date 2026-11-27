@@ -1,6 +1,3 @@
-{{/*
-Contruct a temporary URL for Cassandra. This URL ends with a comma.
-*/}}
 {{- define "cassandra.url.list" -}}
   {{- $port := "9042" }}
   {{- $ns := .Values.cassandra.namespace }}
@@ -18,9 +15,6 @@ Contruct a temporary URL for Cassandra. This URL ends with a comma.
 {{- end -}}
 
 
-{{/*
-Contruct a temporary URLfor Elastic Search. This URL ends with a comma
-*/}}
 {{- define "elasticsearch.url.list" -}}
   {{- $port := "9200" }}
   {{- $ns := .Values.cassandra.namespace }}

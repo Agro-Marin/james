@@ -279,13 +279,6 @@ public abstract class AbstractDomainList implements DomainList, Configurable {
         return domain;
     }
 
-    /**
-     * Return a stream of all IP addresses of the given domains.
-     * 
-     * @param domains
-     *            Iterable of domains
-     * @return Stream of ipaddress for domains
-     */
     private static Stream<Domain> getDomainsIpStream(Collection<Domain> domains, DNSService dns, Logger log) {
         return domains.stream()
             .flatMap(domain -> getDomainIpStream(domain, dns, log))
@@ -321,11 +314,6 @@ public abstract class AbstractDomainList implements DomainList, Configurable {
             || domainsWithType.get(DomainType.DefaultDomain).contains(domain);
     }
 
-    /**
-     * Return domainList
-     * 
-     * @return List
-     */
     protected abstract List<Domain> getDomainListInternal() throws DomainListException;
 
     protected abstract boolean containsDomainInternal(Domain domain) throws DomainListException;

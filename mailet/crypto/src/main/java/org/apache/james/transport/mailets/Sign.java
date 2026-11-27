@@ -35,42 +35,9 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * <p>Puts a <I>server-side</I> signature on a message.
- * It is a concrete subclass of {@link AbstractSign}, with very few modifications to it.</p>
- * <p>A text file with an explanation text is attached to the original message,
- * and the resulting message with all its attachments is signed.
- * The resulting appearence of the message is almost unchanged: only an extra attachment
- * and the signature are added.</p>
- *<p>The kind of signuture depends on the value of the &lt;keyHolderClass&gt; init parameter.
- *
- *  <P>Handles the following init parameters (will comment only the differences from {@link AbstractSign}):</P>
- * <ul>
- * <li>&lt;keyHolderClass&gt;: Sets the class of the KeyHolder object that will handle the cryptography functions,
- * for example org.apache.james.security.SMIMEKeyHolder for SMIME.</li>
- * <li>&lt;debug&gt;.</li>
- * <li>&lt;keyStoreFileName&gt;.</li>
- * <li>&lt;keyStorePassword&gt;.</li>
- * <li>&lt;keyAlias&gt;.</li>
- * <li>&lt;keyAliasPassword&gt;.</li>
- * <li>&lt;keyStoreType&gt;.</li>
- * <li>&lt;postmasterSigns&gt;. The default is <CODE>true</CODE>.</li>
- * <li>&lt;rebuildFrom&gt;. The default is <CODE>true</CODE>.</li>
- * <li>&lt;signerName&gt;.</li>
- * <li>&lt;explanationText&gt;. There is a default explanation string template in English,
- * displaying also all the headers of the original message (see {@link #getExplanationText}).</li>
- * </ul>
- * @version CVS $Revision$ $Date$
- * @since 2.2.1
- */
 public class Sign extends AbstractSign {
     private static final Logger LOGGER = LoggerFactory.getLogger(Sign.class);
     
-    /**
-     * Return a string describing this mailet.
-     *
-     * @return a string describing this mailet
-     */
     @Override
     public String getMailetInfo() {
         return "Signature Mailet";
@@ -131,10 +98,6 @@ public class Sign extends AbstractSign {
     }
     
     
-    /**
-     * A text file with the massaged contents of {@link #getExplanationText}
-     * is attached to the original message.
-     */    
     @Override
     protected MimeBodyPart getWrapperBodyPart(Mail mail) throws MessagingException, IOException {
         

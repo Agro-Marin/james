@@ -27,22 +27,12 @@ import java.security.PrivilegedAction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * A {@link StageableMethod} is a reference to a stageable injectee
- * and related method to release resources.
- */
 final class StageableMethod extends AbstractBasicStageable<Object> {
 
     private final Method stageMethod;
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DefaultStager.class);
 
-    /**
-     * Creates a new {@link StageableMethod} reference.
-     *
-     * @param stageMethod the method to be invoked to stage resources.
-     * @param injectee    the target injectee has to stage the resources.
-     */
     StageableMethod(Method stageMethod, Object injectee) {
         super(injectee);
         this.stageMethod = stageMethod;

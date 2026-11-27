@@ -34,19 +34,6 @@ import org.slf4j.Logger;
 
 public class ProcessorUtil {
 
-    /**
-     * This is a helper method that updates the state of the mail object to
-     * Mail.ERROR as well as recording the exception to the log
-     * 
-     * @param me
-     *            the exception to be handled
-     * @param mail
-     *            the mail being processed when the exception was generated
-     * @param offendersName
-     *            the matcher or mailet than generated the exception
-     * @param nextState
-     *            the next state to set
-     */
     public static void handleException(Throwable me, Mail mail, String offendersName, String nextState, Logger logger) {
         mail.setState(nextState);
         StringWriter sout = new StringWriter();
@@ -68,13 +55,6 @@ public class ProcessorUtil {
         mail.setAttribute(new Attribute(Mail.MAILET_ERROR, AttributeValue.ofUnserializable(me)));
     }
 
-    /**
-     * Checks that all objects in this class are of the form MailAddress.
-     * 
-     * @throws MessagingException
-     *             when the <code>Collection</code> contains objects that are
-     *             not <code>MailAddress</code> objects
-     */
     public static void verifyMailAddresses(Collection<MailAddress> col) throws MessagingException {
         try {
             MailAddress[] addresses = col.toArray(MailAddress[]::new);

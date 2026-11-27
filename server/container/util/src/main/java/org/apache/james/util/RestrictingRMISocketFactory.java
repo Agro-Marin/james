@@ -26,10 +26,6 @@ import java.rmi.server.RMISocketFactory;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * {@link RMISocketFactory} implementation which allow to bind JMX to a specific
- * IP
- */
 public class RestrictingRMISocketFactory extends RMISocketFactory {
 
     private final String address;
@@ -44,11 +40,6 @@ public class RestrictingRMISocketFactory extends RMISocketFactory {
         this("localhost");
     }
 
-    /**
-     * Create a {@link ServerSocket} which is bound to an specific address and
-     * the given port. The address can be specified by the System Property
-     * james.jmx.address. If none is given it will use localhost
-     */
     @Override
     public ServerSocket createServerSocket(int port) throws IOException {
         ServerSocket socket = new ServerSocket();
@@ -57,9 +48,6 @@ public class RestrictingRMISocketFactory extends RMISocketFactory {
         return socket;
     }
 
-    /**
-     * Create a new {@link Socket} for the given host and port
-     */
     @Override
     public Socket createSocket(String host, int port) throws IOException {
         return new Socket(host, port);

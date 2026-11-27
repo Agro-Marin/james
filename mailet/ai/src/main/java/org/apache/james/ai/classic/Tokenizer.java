@@ -27,11 +27,6 @@ public abstract class Tokenizer {
 
     private String header = "";
    
-    /**
-     * Tokenizes a stream.
-     * 
-     * @param stream not null
-     */
     protected void doTokenize(Reader stream) throws IOException {
 
         String token;
@@ -61,10 +56,6 @@ public abstract class Tokenizer {
         }
     }
     
-    /**
-     * Process next token.
-     * @param token not null
-     */
     protected abstract void next(String token);
 
     private boolean allDigits(String s) {

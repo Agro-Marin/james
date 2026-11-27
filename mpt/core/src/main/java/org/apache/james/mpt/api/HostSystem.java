@@ -22,37 +22,10 @@ package org.apache.james.mpt.api;
 import org.apache.james.core.Username;
 import org.apache.james.mpt.host.ExternalHostSystem;
 
-/**
- * <p>Host system under test.</p>
- * <p>
- * This interface encapsulates the interaction between the server
- * under test and the test framework. MPT can be used to test components
- * without the need to serve the protocol though a socket by creating a 
- * suitable implementation of this interface.
- * </p>
- * @see ExternalHostSystem  ExternalHostSystem (a <code>HostSystem</code> for servers
- * running independently)
- * @see Session Session (supports multiple connection to the host system)
- */
 public interface HostSystem extends SessionFactory {
 
-    /**
-     * Add a user for testing.
-     * 
-     * @param user
-     *            user name
-     * @param password
-     *            user password
-     * @throws Exception
-     */
     boolean addUser(Username user, String password) throws Exception;
 
-    /**
-     * Creates a new session for functional testing.
-     * 
-     * @return <code>Session</code>, not null
-     * @throws Exception
-     */
     @Override
     Session newSession(Continuation continuation) throws Exception;
 

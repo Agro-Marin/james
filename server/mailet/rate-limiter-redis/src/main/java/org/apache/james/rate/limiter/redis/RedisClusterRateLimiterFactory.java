@@ -32,9 +32,6 @@ import io.lettuce.core.ReadFrom;
 import io.lettuce.core.cluster.RedisClusterClient;
 import io.lettuce.core.cluster.api.StatefulRedisClusterConnection;
 
-/**
- * Copy of {@link es.moki.ratelimitj.redis.request.RedisClusterRateLimiterFactory}, with readFrom support.
- */
 public class RedisClusterRateLimiterFactory extends AbstractRequestRateLimiterFactory<RedisSlidingWindowRequestRateLimiter> {
 
     private final RedisClusterClient client;

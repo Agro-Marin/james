@@ -131,11 +131,6 @@ public class FetchScheduler implements FetchSchedulerMBean, Configurable {
         }
     }
 
-    /**
-     * Describes whether this service is enabled by configuration.
-     *
-     * @return is the service enabled.
-     */
     @Override
     public final boolean isEnabled() {
         return enabled;

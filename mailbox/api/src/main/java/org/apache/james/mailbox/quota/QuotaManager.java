@@ -28,10 +28,6 @@ import org.apache.james.mailbox.model.QuotaRoot;
 import org.reactivestreams.Publisher;
 
 
-/**
- * Allows to get quotas for {@link QuotaRoot} which are bound to a user.
- * Part of RFC 2087 implementation
- */
 public interface QuotaManager {
     class Quotas {
         private final Quota<QuotaCountLimit, QuotaCountUsage> messageQuota;
@@ -51,21 +47,9 @@ public interface QuotaManager {
         }
     }
 
-    /**
-     * Return the message count {@link Quota} for the given {@link QuotaRoot} (which in fact is
-     * bound to a user)
-     *
-     * @param quotaRoot Quota root argument from RFC 2087 ( correspond to the user owning this mailbox )
-     */
     Quota<QuotaCountLimit, QuotaCountUsage> getMessageQuota(QuotaRoot quotaRoot) throws MailboxException;
 
 
-    /**
-     * Return the message storage {@link Quota} for the given {@link QuotaRoot} (which in fact is
-     * bound to a user)
-     *
-     * @param quotaRoot Quota root argument from RFC 2087 ( correspond to the user owning this mailbox )
-     */
     Quota<QuotaSizeLimit, QuotaSizeUsage> getStorageQuota(QuotaRoot quotaRoot) throws MailboxException;
 
     Quotas getQuotas(QuotaRoot quotaRoot) throws MailboxException;

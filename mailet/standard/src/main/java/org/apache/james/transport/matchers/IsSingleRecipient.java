@@ -28,10 +28,6 @@ import org.apache.james.core.MailAddress;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * Matches mail where the number of recipients is exactly one.
- * @version 1.0.0, 04/12/2000
- */
 public class IsSingleRecipient extends GenericMatcher {
 
     @Override

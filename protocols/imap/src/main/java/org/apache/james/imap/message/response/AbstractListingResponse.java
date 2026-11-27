@@ -43,20 +43,10 @@ public abstract class AbstractListingResponse {
         this.type = type;
     }
 
-    /**
-     * Gets hierarchy delimiter.
-     * 
-     * @return hierarchy delimiter, or Character.UNASSIGNED if no hierarchy exists
-     */
     public final char getHierarchyDelimiter() {
         return hierarchyDelimiter;
     }
 
-    /**
-     * Gets the listed name.
-     * 
-     * @return name of the listed mailbox, not null
-     */
     public final String getName() {
         return name;
     }

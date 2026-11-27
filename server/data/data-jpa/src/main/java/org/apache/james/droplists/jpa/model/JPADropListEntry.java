@@ -138,12 +138,6 @@ public class JPADropListEntry {
             .toString();
     }
 
-    /**
-     * Converts this JPADropListEntry instance to a DropListEntry instance.
-     *
-     * @return the converted DropListEntry instance
-     * @throws IllegalArgumentException if the denied entity cannot be parsed as a MailAddress
-     */
     public DropListEntry toDropListEntry() {
         try {
             DropListEntry.Builder builder = DropListEntry.builder();
@@ -163,12 +157,6 @@ public class JPADropListEntry {
         }
     }
 
-    /**
-     * Creates a new JPADropListEntry instance from the specified DropListEntry instance.
-     *
-     * @param dropListEntry the DropListEntry instance to create a JPADropListEntry from
-     * @return the created JPADropListEntry instance
-     */
     public static JPADropListEntry fromDropListEntry(DropListEntry dropListEntry) {
         JPADropListEntry jpaDropListEntry = new JPADropListEntry();
         jpaDropListEntry.setOwnerScope(dropListEntry.getOwnerScope().name());

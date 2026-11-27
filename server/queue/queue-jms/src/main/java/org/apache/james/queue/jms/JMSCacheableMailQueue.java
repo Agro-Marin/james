@@ -89,17 +89,6 @@ import com.google.common.collect.Iterators;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * <p>
- * {@link MailQueue} implementation which use a JMS Queue for the<br>
- * {@link MailQueue}. This implementation should work with every JMS 1.1.0
- * implementation
- * </p>
- * <p>
- * It use {@link ObjectMessage} with a byte array as payload to store the
- * {@link Mail} objects.
- * </p>
- */
 public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, MailPrioritySupport, Disposable {
 
     private final Flux<MailQueueItem> flux;
@@ -184,7 +173,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
                     i += 6;
                     continue;
                 } catch (NumberFormatException e) {
-                    // Not encoded hex, fall through
                 }
             }
             sb.append(encoded.charAt(i));
@@ -229,10 +217,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
         flux = Mono.defer(this::deQueueOneItem).repeat();
     }
 
-    /**
-     * To allow connection reuse (the queue is cacheable), we don't close the queue
-     * on close(), use {@link JMSCacheableMailQueue#dispose} to release resources
-     */
     @Override
     public void close() {
     }
@@ -242,18 +226,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
         return queueName;
     }
 
-    /**
-     * <p>
-     * Dequeues a mail when it is ready to process. As JMS does not support delay scheduling out-of-the box,
-     * we use a messageselector to check if a mail is ready. For this a
-     * {@link MessageConsumer#receive(long)} is used with a timeout of 10
-     * seconds.
-     * </p>
-     * <p>
-     * Many JMS implementations support better solutions for this, so this
-     * should get overridden by these implementations
-     * </p>
-     */
     @Override
     public Flux<MailQueueItem> deQueue() {
         return flux;
@@ -426,27 +398,10 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
         return props;
     }
 
-    /**
-     * Create the complete Mail from the JMS Message. So the created
-     * {@link Mail} is completely populated
-     *
-     * @param message
-     * @return the complete mail
-     * @throws MessagingException
-     * @throws JMSException
-     */
     protected final Mail createMail(Message message) throws MessagingException, JMSException {
         return populateMail(message).mimeMessage(mimeMessage(message)).build();
     }
 
-    /**
-     * Return a MimeMessage extracted from the input Message. The
-     * {@link MimeMessage} is read from the JMS Message. This implementation use
-     * a {@link BytesMessage}
-     *
-     * @param message
-     * @throws MessagingException
-     */
     protected MimeMessage mimeMessage(Message message) throws MessagingException, JMSException {
         if (message instanceof ObjectMessage) {
             return new MimeMessageWrapper(new MimeMessageObjectMessageSource((ObjectMessage) message));
@@ -455,13 +410,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
         }
     }
 
-    /**
-     * Populate Mail with values from Message. This exclude the
-     * {@link MimeMessage}
-     *
-     * @param message
-     * @throws JMSException
-     */
     protected MailImpl.Builder populateMail(Message message) throws JMSException {
         String name = message.getStringProperty(JAMES_MAIL_NAME);
         MailImpl.Builder builder = MailImpl.builder().name(name);
@@ -560,16 +508,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
         return "MailQueue:" + queueName.asString();
     }
 
-    /**
-     * Create a {@link org.apache.james.queue.api.MailQueue.MailQueueItem} for the given parameters
-     *
-     * @param session
-     * @param consumer
-     * @param message
-     * @return item
-     * @throws JMSException
-     * @throws MessagingException
-     */
     protected Mono<MailQueueItem> createMailQueueItem(Session session, MessageConsumer consumer, Message message) throws JMSException, MessagingException {
         Mail mail = createMail(message);
         JMSMailQueueItem jmsMailQueueItem = new JMSMailQueueItem(mail, session, consumer);
@@ -640,12 +578,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
         }
     }
 
-    /**
-     * Remove messages with the given selector
-     *
-     * @param selector
-     * @return messages
-     */
     public List<Message> removeWithSelector(String selector) throws MailQueueException {
         boolean first = true;
         List<Message> messages = new ArrayList<>();
@@ -675,15 +607,6 @@ public class JMSCacheableMailQueue implements ManageableMailQueue, JMSSupport, M
         }
     }
 
-    /**
-     * Create a copy of the given {@link Message}. This includes the properties
-     * and the payload
-     *
-     * @param session
-     * @param m
-     * @return copy
-     * @throws JMSException
-     */
     @SuppressWarnings("unchecked")
     protected Message copy(Session session, Message m) throws JMSException {
         ObjectMessage message = (ObjectMessage) m;

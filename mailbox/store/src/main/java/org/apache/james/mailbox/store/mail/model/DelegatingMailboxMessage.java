@@ -43,12 +43,6 @@ public abstract class DelegatingMailboxMessage implements MailboxMessage {
         return FlagsFactory.createFlags(this, createUserFlags());
     }
 
-    /**
-     * Return all stored user flags or null if none are stored. By default this return null as no user flags are stored
-     * permanent. This method SHOULD get overridden, If the implementation supports to store user flags.
-     * 
-     * @return userFlags
-     */
     protected String[] createUserFlags() {
         return null;
     }

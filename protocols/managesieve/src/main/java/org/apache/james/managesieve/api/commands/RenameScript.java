@@ -22,9 +22,6 @@ package org.apache.james.managesieve.api.commands;
 
 import org.apache.james.managesieve.api.Session;
 
-/**
- *  @see <a href=http://tools.ietf.org/html/rfc5804#section-2.11>RFC 5804 RENAMESCRIPT Command</a>
- */
 public interface RenameScript {
    
     String renameScript(Session session, String oldName, String newName);

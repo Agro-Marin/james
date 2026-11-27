@@ -85,54 +85,6 @@ import com.google.common.collect.ImmutableSet;
 
 import scala.collection.mutable.StringBuilder;
 
-/**
- * <p>
- * Generates a Delivery Status Notification (DSN) as per RFC-3464 An Extensible Message Format for Delivery Status
- * Notifications (https://tools.ietf.org/html/rfc3464).</p>
- *
- * <p>Note that this is different than a mail-client's reply, which would use the Reply-To or From header.</p>
- * <p>
- * Bounced messages are attached in their entirety (headers and content) and the
- * resulting MIME part type is "message/rfc822".<br>
- * The reverse-path and the Return-Path header of the response is set to "null"
- * ("<>"), meaning that no reply should be sent.
- * </p>
- * <p>
- * A sender of the notification message can optionally be specified. If one is
- * not specified, the postmaster's address will be used.<br>
- * <p>
- * Supports the <code>passThrough</code> init parameter (true if missing).
- * </p>
- * <p/>
- * <p>
- * Sample configuration:
- * </p>
- * <p/>
- * <pre>
- * <code>
- * &lt;mailet match="All" class="DSNBounce">
- *   &lt;sender&gt;<i>an address or postmaster or sender or unaltered,
- *  default=postmaster</i>&lt;/sender&gt;
- *   &lt;prefix&gt;<i>optional subject prefix prepended to the original
- *  message</i>&lt;/prefix&gt;
- *   &lt;attachment&gt;<i>message, heads or none, default=message</i>&lt;/attachment&gt;
- *   &lt;messageString&gt;<i>the message sent in the bounce, the first occurrence of the pattern [machine] is replaced with the name of the executing machine, default=Hi. This is the James mail server at [machine] ... </i>&lt;/messageString&gt;
- *   &lt;passThrough&gt;<i>true or false, default=true</i>&lt;/passThrough&gt;
- *   &lt;debug&gt;<i>true or false, default=false</i>&lt;/debug&gt;
- *   &lt;action&gt;<i>failed, delayed, delivered, expanded or relayed, default=failed</i>&lt;/action&gt;
- *   &lt;defaultStatus&gt;<i>status code (RFC 3463) used when the SMTP reply carries none. Try to adapt it to the mailet position: 2.0.0 for success, 4.0.0 for delays, 5.0.0 for failures, default=the class of the SMTP reply code, else of the action</i>&lt;/defaultStatus&gt;  &lt;!-- See https://tools.ietf.org/html/rfc3463 --&gt;
- * &lt;/mailet&gt;
- * </code>
- * </pre>
- *
- * Possible values for defaultStatus (X being a digit):
- *  - General structure is X.XXX.XXX
- *  - 2.XXX.XXX indicates success and is suitable for relayed, delivered and expanded actions. 2.0.0 provides no further information.
- *  - 4.XXX.XXX indicates transient failures and is suitable for delayed action. 4.0.0 provides no further information.
- *  - 5.XXX.XXX indicates permanent failures and is suitable for failed. 5.0.0 provides no further information.
- *
- * @see RedirectNotify
- */
 
 public class DSNBounce extends GenericMailet implements RedirectNotify {
     private static final Logger LOGGER = LoggerFactory.getLogger(DSNBounce.class);

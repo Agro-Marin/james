@@ -39,15 +39,6 @@ class SqlResources {
     private static final Map<String, String> stringTable = java.util.Collections.synchronizedMap(new HashMap<>());
 
 
-    /**
-     * Configures a SqlResources object from an xml document.
-     * 
-     * @param sqlDoc
-     * @param sqlDefsSection
-     * @param conn
-     * @param configParameters
-     * @throws SQLException
-     */
     protected void init(Document sqlDoc, String sqlDefsSection, Connection conn, Map<String, String> configParameters) throws SQLException {
         Element dbMatcherElement = (Element) (sqlDoc.getElementsByTagName("dbMatchers").item(0));
         String dbProduct = null;
@@ -143,21 +134,6 @@ class SqlResources {
         sql.putAll(dbProductSqlStatements);
     }
 
-    /**
-     * Compares the DatabaseProductName value for a jdbc Connection against a
-     * set of regular expressions defined in XML.<br>
-     * The first successful match defines the name of the database product
-     * connected to. This value is then used to choose the specific SQL
-     * expressions to use.
-     * 
-     * @param conn
-     *            the JDBC connection being tested
-     * @param dbMatchersElement
-     *            the XML element containing the database type information
-     * 
-     * @return the type of database to which James is connected
-     * 
-     */
     private String matchDbConnection(Connection conn, Element dbMatchersElement) throws SQLException {
         String dbProductName = conn.getMetaData().getDatabaseProductName();
 
@@ -174,18 +150,6 @@ class SqlResources {
         return null;
     }
 
-    /**
-     * Gets all the name/value pair db option couples related to the dbProduct,
-     * and put them into the dbOptionsMap.
-     * 
-     * @param dbProduct
-     *            the db product used
-     * @param dbOptionsElement
-     *            the XML element containing the options
-     * @param dbOptionsMap
-     *            the <code>Map</code> to populate
-     * 
-     */
     private void populateDbOptions(String dbProduct, Element dbOptionsElement, Map<String, String> dbOptionsMap) {
         NodeList dbOptions = dbOptionsElement.getElementsByTagName("dbOption");
         for (int i = 0; i < dbOptions.getLength(); i++) {
@@ -197,18 +161,6 @@ class SqlResources {
         }
     }
 
-    /**
-     * Replace substrings of one string with another string and return altered
-     * string.
-     * 
-     * @param input
-     *            input string
-     * @param find
-     *            the string to replace
-     * @param replace
-     *            the string to replace with
-     * @return the substituted string
-     */
     private String substituteSubString(String input, String find, String replace) {
         int findLength = find.length();
         int replaceLength = replace.length();
@@ -227,31 +179,10 @@ class SqlResources {
         return output.toString();
     }
 
-    /**
-     * Returns a named SQL string for the specified connection, replacing
-     * parameters with the values set.
-     * 
-     * @param name
-     *            the name of the SQL resource required.
-     * @return the requested resource
-     */
     public String getSqlString(String name) {
         return sql.get(name);
     }
 
-    /**
-     * Returns a named SQL string for the specified connection, replacing
-     * parameters with the values set.
-     * 
-     * @throws RuntimeException
-     *             if a required resource cannot be found.
-     * 
-     * @param name
-     *            the name of the SQL resource required.
-     * @param required
-     *            true if the resource is required
-     * @return the requested resource
-     */
     public String getSqlString(String name, boolean required) {
         String sql = getSqlString(name);
 
@@ -265,13 +196,6 @@ class SqlResources {
         return sql;
     }
 
-    /**
-     * Returns the dbOption string value set for the specified dbOption name.
-     * 
-     * @param name
-     *            the name of the dbOption required.
-     * @return the requested dbOption value
-     */
     public String getDbOption(String name) {
         return dbOptions.get(name);
     }

@@ -22,14 +22,6 @@ import jakarta.persistence.EntityManager;
 
 import org.apache.james.mailbox.tools.jpa.migrator.exception.JpaMigrateException;
 
-/**
- * JIRA IMAP-172 is "Cleanup JPAMailbox".
- * 
- * Simply drop the MAILBOX.MESSAGECOUNT and MAILBOX.SIZE columns.
- * 
- * @link https://issues.apache.org/jira/browse/IMAP-172
- * 
- */
 public class IMAP172JpaMigrateCommand implements JpaMigrateCommand {
 
     @Override

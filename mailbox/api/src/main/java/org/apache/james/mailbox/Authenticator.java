@@ -26,13 +26,5 @@ import org.apache.james.mailbox.exception.MailboxException;
 
 public interface Authenticator {
 
-    /**
-     * Is the given user authentic?
-     * 
-     * @param userid not null
-     * @param passwd not null
-     * @return Optional of Username when the user is authentic,
-     * empty Optional otherwise
-     */
     Optional<Username> isAuthentic(Username userid, CharSequence passwd) throws MailboxException;
 }

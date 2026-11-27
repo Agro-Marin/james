@@ -36,13 +36,6 @@ import org.apache.james.mailbox.model.MailboxPath;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * Test class for the {@link MailboxCopierImpl} implementation.
- *
- * The InMemoryMailboxManager will be used as source and destination
- * Mailbox Manager.
- *
- */
 class MailboxCopierTest {
     MailboxCopierImpl mailboxCopier;
 
@@ -59,17 +52,6 @@ class MailboxCopierTest {
 
     }
 
-    /**
-     * Feed the source MailboxManager with the number of mailboxes and
-     * messages per mailbox.
-     *
-     * Copy the mailboxes to the destination Mailbox Manager, and assert the number
-     * of mailboxes and messages per mailbox is the same as in the source
-     * Mailbox Manager.
-     *
-     * @throws MailboxException
-     * @throws IOException
-     */
     @Test
     void testMailboxCopy() throws MailboxException, IOException {
         DataProvisioner.feedMailboxManager(srcMemMailboxManager);
@@ -84,13 +66,6 @@ class MailboxCopierTest {
 
     }
 
-    /**
-     * Utility method to assert the number of mailboxes and messages per mailbox
-     * are the ones expected.
-     *
-     * @throws MailboxException
-     * @throws BadCredentialsException
-     */
     private void assertMailboxManagerSize(MailboxManager mailboxManager, int multiplicationFactor) throws BadCredentialsException, MailboxException {
         MailboxSession mailboxSession = mailboxManager.createSystemSession(Username.of("manager"));
         mailboxManager.startProcessingRequest(mailboxSession);
@@ -109,12 +84,6 @@ class MailboxCopierTest {
         mailboxManager.endProcessingRequest(mailboxSession);
     }
 
-    /**
-     * Utility method to instantiate a new InMemoryMailboxManger with
-     * the needed MailboxSessionMapperFactory, Authenticator and UidProvider.
-     *
-     * @return a new InMemoryMailboxManager
-     */
     private MailboxManager newInMemoryMailboxManager() {
         return InMemoryIntegrationResources.defaultResources().getMailboxManager();
     }

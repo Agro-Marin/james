@@ -21,11 +21,6 @@ package org.apache.mailet;
 
 import java.util.Optional;
 
-/** 
- * Attribute
- * 
- * @since Mailet API v3.2
- */
 public class AttributeUtils {
     public static <T> Optional<T> getValueAndCastFromMail(Mail mail, AttributeName name, Class<T> type) {
         return mail.getAttribute(name)

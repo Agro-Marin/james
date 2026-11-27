@@ -24,24 +24,10 @@ import java.util.Hashtable;
 public class Lock {
     private final Hashtable<Object, Object> locks = new Hashtable<>();
 
-    /**
-     * Check to see if the object is locked
-     * 
-     * @param key
-     *            the Object on which to check the lock
-     * @return true if the object is locked, false otherwise
-     */
     public boolean isLocked(Object key) {
         return (locks.get(key) != null);
     }
 
-    /**
-     * Lock on a given object.
-     * 
-     * @param key
-     *            the Object on which to lock
-     * @return true if the locking was successful, false otherwise
-     */
     public boolean lock(Object key) {
         Object theLock;
 
@@ -57,13 +43,6 @@ public class Lock {
         }
     }
 
-    /**
-     * Release the lock on a given object.
-     * 
-     * @param key
-     *            the Object on which the lock is held
-     * @return true if the unlocking was successful, false otherwise
-     */
     public boolean unlock(Object key) {
         Object theLock;
         synchronized (this) {
@@ -80,11 +59,6 @@ public class Lock {
         }
     }
 
-    /**
-     * Private helper method to abstract away caller ID.
-     * 
-     * @return the id of the caller (i.e. the Thread reference)
-     */
     private Object getCallerId() {
         return Thread.currentThread();
     }

@@ -134,7 +134,6 @@ class GuiceSaslMechanismResolverTest {
                 secondConfiguration)
             .getFirst();
 
-        // THEN each mechanism is created from that server's configuration, not from a global singleton
         assertThat(firstMechanism.name()).isEqualTo("FIRST");
         assertThat(secondMechanism.name()).isEqualTo("SECOND");
     }

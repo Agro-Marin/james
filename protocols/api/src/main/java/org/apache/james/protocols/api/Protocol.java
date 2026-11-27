@@ -24,21 +24,11 @@ import org.apache.james.protocols.api.handler.ProtocolHandlerChain;
 public interface Protocol {
     String getName();
 
-    /**
-     * Return the {@link ProtocolHandlerChain} which is defined for the {@link Protocol}
-     * @return protocol handler chain
-     */
     ProtocolHandlerChain getProtocolChain();
 
-    /**
-     * Return the {@link ProtocolConfiguration}
-     */
     ProtocolConfiguration getConfiguration();
     
     
-    /**
-     * Create a new {@link ProtocolSession} for the given {@link ProtocolTransport}
-     */
     ProtocolSession newSession(ProtocolTransport transport);
 
 }

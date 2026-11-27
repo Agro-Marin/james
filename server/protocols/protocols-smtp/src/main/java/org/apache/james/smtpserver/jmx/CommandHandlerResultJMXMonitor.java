@@ -25,9 +25,6 @@ import org.apache.james.protocols.lib.jmx.AbstractCommandHandlerResultJMXMonitor
 import org.apache.james.protocols.lib.jmx.AbstractCommandHandlerStats;
 import org.apache.james.protocols.smtp.SMTPSession;
 
-/**
- * Expose JMX statistics for {@link org.apache.james.protocols.api.handler.CommandHandler}
- */
 public class CommandHandlerResultJMXMonitor extends AbstractCommandHandlerResultJMXMonitor<SMTPSession> {
 
     @Override

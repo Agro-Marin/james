@@ -31,13 +31,6 @@ public interface InitializationOperation {
 
     void initModule() throws Exception;
 
-    /**
-     * In order to initialize components in the right order, every
-     * {@link InitializationOperation} is supposed to declare which
-     * class it will initialize.
-     *
-     * @return the Class that this object will initialize.
-     */
     Class<? extends Startable> forClass();
 
     default List<Class<?>> requires() {

@@ -21,8 +21,5 @@ package org.apache.james.mpt.api;
 
 public interface DomainAdder {
     
-    /**
-     * @param domain not null
-     */
     void addDomain(String domain) throws Exception;
 }

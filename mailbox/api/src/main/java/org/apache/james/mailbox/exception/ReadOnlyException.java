@@ -21,9 +21,6 @@ package org.apache.james.mailbox.exception;
 
 import org.apache.james.mailbox.model.MailboxPath;
 
-/**
- * {@link MailboxException} which should get thrown if someone tries to modify a READ-ONLY Mailbox
- */
 public class ReadOnlyException extends MailboxException {
     private static final long serialVersionUID = 5016914557908202113L;
 

@@ -41,11 +41,6 @@ import org.apache.james.mime4j.dom.address.Mailbox;
 import org.apache.james.mime4j.field.address.LenientAddressParser;
 import org.apache.james.mime4j.util.MimeUtil;
 
-/**
- * What an index keeps of a message so that its candidates for a text criterion hold every message
- * {@link MessageSearches} matches: each string the matcher compares, in the case the matcher compares it in, one a line.
- * A criterion's needle, in the same case, can only be found in a column holding a string it is found in.
- */
 public record SearchText(String headers, String bodies, String attachments, String attachmentNames) {
     private static final String SEPARATOR = "\n";
 

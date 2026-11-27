@@ -28,14 +28,6 @@ import org.apache.james.mailbox.model.Header;
 
 public class MessageResultUtils {
 
-    /**
-     * Gets all header lines.
-     * 
-     * @param iterator
-     *            {@link Header} <code>Iterator</code>
-     * @return <code>List</code> of <code>MessageResult.Header<code>'s,
-     * in their natural order
-     */
     public static List<Header> getAll(Iterator<Header> iterator) {
         final List<Header> results = new ArrayList<>();
         if (iterator != null) {
@@ -46,17 +38,6 @@ public class MessageResultUtils {
         return results;
     }
 
-    /**
-     * Gets header lines whose header names matches (ignoring case) any of those
-     * given.
-     * 
-     * @param names
-     *            header names to be matched, not null
-     * @param iterator
-     *            {@link Header} <code>Iterator</code>
-     * @return <code>List</code> of <code>MessageResult.Header</code>'s, in
-     *         their natural order
-     */
     public static List<Header> getMatching(Collection<String> names, Iterator<Header> iterator) {
         return matching(names, iterator, false);
     }
@@ -88,32 +69,10 @@ public class MessageResultUtils {
         return false;
     }
 
-    /**
-     * Gets header lines whose header names matches (ignoring case) any of those
-     * given.
-     * 
-     * @param names
-     *            header names to be matched, not null
-     * @param iterator
-     *            {@link Header} <code>Iterator</code>
-     * @return <code>List</code> of <code>MessageResult.Header</code>'s, in
-     *         their natural order
-     */
     public static List<Header> getNotMatching(Collection<String> names, Iterator<Header> iterator) {
         return matching(names, iterator, true);
     }
 
-    /**
-     * Gets a header matching the given name. The matching is case-insensitive.
-     * 
-     * @param name
-     *            name to be matched, not null
-     * @param iterator
-     *            <code>Iterator</code> of <code>MessageResult.Header</code>'s,
-     *            not null
-     * @return <code>MessageResult.Header</code>, or null if the header does not
-     *         exist
-     */
     public static Header getMatching(String name, Iterator<Header> iterator) {
         Header result = null;
         if (name != null) {

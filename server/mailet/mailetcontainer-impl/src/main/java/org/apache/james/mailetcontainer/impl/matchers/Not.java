@@ -31,14 +31,6 @@ import org.apache.mailet.Matcher;
 
 import com.google.common.collect.Lists;
 
-/**
- * This is the Not CompositeMatcher - consider what wasn't in the result set
- * of each child matcher. Of course it is easier to understand if it only
- * includes one matcher in the composition, the normal recommended use. @See
- * CompositeMatcher interface.
- *
- * It returns recipients from the negated composition of the child Matcher(s).
- */
 public class Not extends GenericCompositeMatcher {
 
     @Override

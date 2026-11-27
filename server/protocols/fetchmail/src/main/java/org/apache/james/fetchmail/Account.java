@@ -53,18 +53,6 @@ class Account implements Comparable<Account> {
         super();
     }
 
-    /**
-     * Constructor for Account.
-     * 
-     * @param sequenceNumber
-     * @param parsedConfiguration
-     * @param user
-     * @param password
-     * @param recipient
-     * @param ignoreRecipientHeader
-     * @param session
-     * @throws ConfigurationException
-     */
 
     public Account(int sequenceNumber, ParsedConfiguration parsedConfiguration, String user, String password, String recipient, boolean ignoreRecipientHeader, String customRecipientHeader, Session session) throws ConfigurationException {
         this();
@@ -78,78 +66,34 @@ class Account implements Comparable<Account> {
         setSession(session);
     }
 
-    /**
-     * Returns the custom recipient header.
-     * 
-     * @return String
-     */
     public String getCustomRecipientHeader() {
         return this.customRecipientHeader;
     }
 
-    /**
-     * Returns the password.
-     * 
-     * @return String
-     */
     public String getPassword() {
         return fieldPassword;
     }
 
-    /**
-     * Returns the recipient.
-     * 
-     * @return MailAddress
-     */
     public MailAddress getRecipient() {
         return fieldRecipient;
     }
 
-    /**
-     * Returns the user.
-     * 
-     * @return String
-     */
     public String getUser() {
         return fieldUser;
     }
 
-    /**
-     * Sets the custom recipient header.
-     * 
-     * @param customRecipientHeader
-     *            The header to be used
-     */
     public void setCustomRecipientHeader(String customRecipientHeader) {
         this.customRecipientHeader = customRecipientHeader;
     }
 
-    /**
-     * Sets the password.
-     * 
-     * @param password
-     *            The password to set
-     */
     protected void setPassword(String password) {
         fieldPassword = password;
     }
 
-    /**
-     * Sets the recipient.
-     * 
-     * @param recipient
-     *            The recipient to set
-     */
     protected void setRecipient(MailAddress recipient) {
         fieldRecipient = recipient;
     }
 
-    /**
-     * Sets the recipient.
-     * 
-     * @param recipient
-     *            The recipient to set
-     */
     protected void setRecipient(String recipient) throws ConfigurationException {
         if (null == recipient) {
             fieldRecipient = null;
@@ -163,50 +107,22 @@ class Account implements Comparable<Account> {
         }
     }
 
-    /**
-     * Sets the user.
-     * 
-     * @param user
-     *            The user to set
-     */
     protected void setUser(String user) {
         fieldUser = user;
     }
 
-    /**
-     * Sets the ignoreRecipientHeader.
-     * 
-     * @param ignoreRecipientHeader
-     *            The ignoreRecipientHeader to set
-     */
     protected void setIgnoreRecipientHeader(boolean ignoreRecipientHeader) {
         fieldIgnoreRecipientHeader = ignoreRecipientHeader;
     }
 
-    /**
-     * Returns the ignoreRecipientHeader.
-     * 
-     * @return boolean
-     */
     public boolean isIgnoreRecipientHeader() {
         return fieldIgnoreRecipientHeader;
     }
 
-    /**
-     * Returns the sequenceNumber.
-     * 
-     * @return int
-     */
     public int getSequenceNumber() {
         return fieldSequenceNumber;
     }
 
-    /**
-     * Sets the sequenceNumber.
-     * 
-     * @param sequenceNumber
-     *            The sequenceNumber to set
-     */
     protected void setSequenceNumber(int sequenceNumber) {
         fieldSequenceNumber = sequenceNumber;
     }
@@ -236,11 +152,6 @@ class Account implements Comparable<Account> {
         return 31 * 17 + getSequenceNumber();
     }
 
-    /**
-     * Returns the deferredRecipientNotFoundMessageIDs. lazily initialised.
-     * 
-     * @return List
-     */
     public List<String> getDeferredRecipientNotFoundMessageIDs() {
         List<String> messageIDs;
         if (null == (messageIDs = getDeferredRecipientNotFoundMessageIDsBasic())) {
@@ -250,20 +161,10 @@ class Account implements Comparable<Account> {
         return messageIDs;
     }
 
-    /**
-     * Returns the deferredRecipientNotFoundMessageIDs.
-     * 
-     * @return List
-     */
     private List<String> getDeferredRecipientNotFoundMessageIDsBasic() {
         return fieldDeferredRecipientNotFoundMessageIDs;
     }
 
-    /**
-     * Returns a new List of deferredRecipientNotFoundMessageIDs.
-     * 
-     * @return List
-     */
     protected List<String> computeDeferredRecipientNotFoundMessageIDs() {
         return new ArrayList<>(DEFAULT_INITIAL_SIZE_OF_DEFERRED_RECIPIENT_ARRAY);
     }
@@ -272,50 +173,22 @@ class Account implements Comparable<Account> {
         setDeferredRecipientNotFoundMessageIDs(computeDeferredRecipientNotFoundMessageIDs());
     }
 
-    /**
-     * Sets the defferedRecipientNotFoundMessageIDs.
-     * 
-     * @param defferedRecipientNotFoundMessageIDs
-     *            The defferedRecipientNotFoundMessageIDs to set
-     */
     protected void setDeferredRecipientNotFoundMessageIDs(List<String> defferedRecipientNotFoundMessageIDs) {
         fieldDeferredRecipientNotFoundMessageIDs = defferedRecipientNotFoundMessageIDs;
     }
 
-    /**
-     * Returns the parsedConfiguration.
-     * 
-     * @return ParsedConfiguration
-     */
     public ParsedConfiguration getParsedConfiguration() {
         return fieldParsedConfiguration;
     }
 
-    /**
-     * Sets the parsedConfiguration.
-     * 
-     * @param parsedConfiguration
-     *            The parsedConfiguration to set
-     */
     protected void setParsedConfiguration(ParsedConfiguration parsedConfiguration) {
         fieldParsedConfiguration = parsedConfiguration;
     }
 
-    /**
-     * Returns the session.
-     * 
-     * @return Session
-     */
     public Session getSession() {
         return fieldSession;
     }
 
-    /**
-     * Sets the session.
-     * 
-     * @param session
-     *            The session to set
-     */
     protected void setSession(Session session) {
         fieldSession = session;
     }

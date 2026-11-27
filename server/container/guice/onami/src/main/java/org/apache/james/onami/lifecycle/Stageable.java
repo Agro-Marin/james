@@ -21,17 +21,8 @@ package org.apache.james.onami.lifecycle;
 
 public interface Stageable {
 
-    /**
-     * Stage allocated resources, tracking progresses in the
-     * input {@code StageHandler}.
-     *
-     * @param stageHandler the handler to track progresses.
-     */
     void stage(StageHandler stageHandler);
 
-    /**
-     * @return Description of a stageable resource.
-     */
     @Override
     String toString();
 }

@@ -31,17 +31,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 
-/**
- * Manages the persistence of the spam bayesian analysis corpus using a JDBC
- * database.
- * 
- * <p>
- * This class is abstract to allow implementations to take advantage of
- * different logging capabilities/interfaces in different parts of the code.
- * </p>
- * 
- * @since 2.3.0
- */
 
 public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
     private static final Logger LOGGER = LoggerFactory.getLogger(JDBCBayesianAnalyzer.class);
@@ -58,11 +47,6 @@ public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
 
     private static long lastDatabaseUpdateTime;
 
-    /**
-     * Getter for static lastDatabaseUpdateTime.
-     * 
-     * @return Value of property lastDatabaseUpdateTime.
-     */
     public static long getLastDatabaseUpdateTime() {
 
         return lastDatabaseUpdateTime;
@@ -78,56 +62,26 @@ public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
         super();
     }
 
-    /**
-     * Getter for property sqlFileName.
-     * 
-     * @return Value of property sqlFileName.
-     */
     public String getSqlFileName() {
 
         return this.sqlFileName;
     }
 
-    /**
-     * Setter for property sqlFileName.
-     * 
-     * @param sqlFileName
-     *            New value of property sqlFileName.
-     */
     public void setSqlFileName(String sqlFileName) {
 
         this.sqlFileName = sqlFileName;
     }
 
-    /**
-     * Getter for property sqlParameters.
-     * 
-     * @return Value of property sqlParameters.
-     */
     public Map<String, String> getSqlParameters() {
 
         return this.sqlParameters;
     }
 
-    /**
-     * Setter for property sqlParameters.
-     * 
-     * @param sqlParameters
-     *            New value of property sqlParameters.
-     */
     public void setSqlParameters(Map<String, String> sqlParameters) {
 
         this.sqlParameters = sqlParameters;
     }
 
-    /**
-     * Loads the token frequencies from the database.
-     * 
-     * @param conn
-     *            The connection for accessing the database
-     * @throws SQLException
-     *             If a database error occurs
-     */
     public void loadHamNSpam(Connection conn) throws java.sql.SQLException {
         PreparedStatement pstmt = null;
         ResultSet rs = null;
@@ -199,42 +153,18 @@ public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
         }
     }
 
-    /**
-     * Updates the database with new "ham" token frequencies.
-     * 
-     * @param conn
-     *            The connection for accessing the database
-     * @throws SQLException
-     *             If a database error occurs
-     */
     public void updateHamTokens(Connection conn) throws java.sql.SQLException {
         updateTokens(conn, getHamTokenCounts(), sqlQueries.getSqlString("insertHamToken", true), sqlQueries.getSqlString("updateHamToken", true));
 
         setMessageCount(conn, sqlQueries.getSqlString("updateHamMessageCounts", true), getHamMessageCount());
     }
 
-    /**
-     * Updates the database with new "spam" token frequencies.
-     * 
-     * @param conn
-     *            The connection for accessing the database
-     * @throws SQLException
-     *             If a database error occurs
-     */
     public void updateSpamTokens(Connection conn) throws java.sql.SQLException {
         updateTokens(conn, getSpamTokenCounts(), sqlQueries.getSqlString("insertSpamToken", true), sqlQueries.getSqlString("updateSpamToken", true));
 
         setMessageCount(conn, sqlQueries.getSqlString("updateSpamMessageCounts", true), getSpamMessageCount());
     }
 
-    /**
-     * Reset all trained data
-     * 
-     * @param conn
-     *            The connection for accessing the database
-     * @throws SQLException
-     *             If a database error occours
-     */
     public void resetData(Connection conn) throws SQLException {
         deleteData(conn, sqlQueries.getSqlString("deleteHamTokens", true));
         deleteData(conn, sqlQueries.getSqlString("deleteSpamTokens", true));
@@ -317,17 +247,6 @@ public class JDBCBayesianAnalyzer extends BayesianAnalyzer {
         }
     }
 
-    /**
-     * Initializes the sql query environment from the SqlResources file. Will
-     * look for conf/sqlResources.xml.
-     * 
-     * @param conn
-     *            The connection for accessing the database
-     * @param sqlConfiguration
-     *            The sqlResources configuration document
-     * @throws Exception
-     *             If any error occurs
-     */
     public void initSqlQueries(Connection conn, Document sqlConfiguration) throws Exception {
         try {
             if (conn.getAutoCommit()) {

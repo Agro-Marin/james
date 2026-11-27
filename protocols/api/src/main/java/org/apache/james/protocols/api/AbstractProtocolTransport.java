@@ -27,10 +27,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 
-/**
- * Abstract base class for {@link ProtocolTransport} implementation which already takes care of all the complex
- * stuff when handling {@link Response}'s.
- */
 public abstract class AbstractProtocolTransport implements ProtocolTransport {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractProtocolTransport.class);
     private static final String CRLF = "\r\n";
@@ -68,10 +64,6 @@ public abstract class AbstractProtocolTransport implements ProtocolTransport {
         }
     }
 
-    /**
-     * Take the {@link Response} and encode it to a <code>byte</code> array
-     * @return bytes
-     */
     protected static byte[] toBytes(Response response) {
         StringBuilder builder = new StringBuilder();
         List<CharSequence> lines = response.getLines();
@@ -84,22 +76,8 @@ public abstract class AbstractProtocolTransport implements ProtocolTransport {
         return builder.toString().getBytes(StandardCharsets.US_ASCII);
     }
 
-    /**
-     * Write the given <code>byte's</code> to the remote peer
-     * 
-     * @param bytes    the bytes to write 
-     * @param session  the {@link ProtocolSession} for the write request
-     * @param startTLS true if startTLS should be started after the bytes were written to the client
-     */
     protected abstract void writeToClient(byte[] bytes, ProtocolSession session, boolean startTLS);
     
-    /**
-     * Write the given {@link InputStream} to the remote peer
-     * 
-     * @param in       the {@link InputStream} which should be written back to the client
-     * @param session  the {@link ProtocolSession} for the write request
-     * @param startTLS true if startTLS should be started after the {@link InputStream} was written to the client
-     */
     protected abstract void writeToClient(InputStream in, ProtocolSession session, boolean startTLS);
     
     protected abstract void close();

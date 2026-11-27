@@ -26,7 +26,4 @@
     <algorithm>SHA-512</algorithm>
     <enableVirtualHosting>true</enableVirtualHosting>
 
-    <!--
-         <administratorId>bob@domain.tld</administratorId>
-    -->
 </usersrepository>

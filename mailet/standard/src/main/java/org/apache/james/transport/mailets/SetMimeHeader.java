@@ -29,20 +29,6 @@ import org.apache.mailet.base.GenericMailet;
 
 import com.google.common.base.Strings;
 
-/**
- * <p>Adds a specified header and value to the message.</p>
- *
- * <p>Sample configuration:</p>
- *
- * <pre><code>
- * &lt;mailet match="All" class="SetMimeHeader"&gt;
- *   &lt;name&gt;X-MailetHeader&lt;/name&gt;
- *   &lt;value&gt;TheHeaderValue&lt;/value&gt;
- * &lt;/mailet&gt;
- * </code></pre>
- *
- * @version 1.0.0, 2002-09-11
- */
 public class SetMimeHeader extends GenericMailet {
     private String headerName;
     private String headerValue;

@@ -24,9 +24,6 @@ import org.apache.james.protocols.api.ProtocolTransport;
 import org.apache.james.protocols.api.Response;
 import org.apache.james.protocols.pop3.mailbox.Mailbox;
 
-/**
- * {@link POP3Session} implementation which use Netty
- */
 public class POP3SessionImpl extends ProtocolSessionImpl implements POP3Session {
 
     private static final Response LINE_TOO_LONG = new POP3Response(POP3Response.ERR_RESPONSE, "Exceed maximal line length").immutable();

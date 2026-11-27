@@ -44,11 +44,6 @@ public class StoreRequest extends AbstractImapRequest {
         this.unchangedSince = unchangedSince;
     }
 
-    /**
-     * Is this store silent?
-     * 
-     * @return true if store silent, false otherwise
-     */
     public final boolean isSilent() {
         return silent;
     }

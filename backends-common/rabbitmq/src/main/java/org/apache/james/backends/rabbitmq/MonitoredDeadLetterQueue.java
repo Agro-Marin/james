@@ -19,10 +19,5 @@
 
 package org.apache.james.backends.rabbitmq;
 
-/**
- * A dead letter queue watched by {@link RabbitMQDeadLetterQueuesHealthCheck}.
- *
- * @param configuration of the RabbitMQ server hosting the queue
- */
 public record MonitoredDeadLetterQueue(RabbitMQConfiguration configuration, String queue) {
 }

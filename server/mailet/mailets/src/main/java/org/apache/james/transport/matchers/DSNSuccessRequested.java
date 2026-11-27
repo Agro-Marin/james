@@ -35,26 +35,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Returns the list of Recipients for which DSN SUCCESS notifications
- * should be generated.
- *
- * This include only by default recipients explicitly positioning SUCCESS value as part of the NOTIFY RCPT parameter.
- *
- * Example:
- *
- * <pre>
- * &lt;mailet match="DSNSuccessRequested" class="XXX"/&gt;
- * </pre>
- *
- * This can be configured to also include recipients not having specified NOTIFY RCPT parameters.
- *
- * Example:
- *
- * <pre>
- * &lt;mailet match="DSNSuccessRequested=shouldMatchByDefault" class="XXX"/&gt;
- * </pre>
- */
 public class DSNSuccessRequested extends GenericMatcher {
     private static final boolean DEFAULT_PRESENT = true;
     public static final String CONDITION = "shouldMatchByDefault";

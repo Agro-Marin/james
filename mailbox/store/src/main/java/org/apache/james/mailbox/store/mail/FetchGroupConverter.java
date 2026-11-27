@@ -29,10 +29,6 @@ import org.apache.james.mailbox.model.FetchGroup.Profile;
 import com.google.common.collect.ImmutableList;
 
 public class FetchGroupConverter {
-    /**
-     * Use the passed {@link FetchGroup} and calculate the right
-     * {@link MessageMapper.FetchType} for it
-     */
     public static MessageMapper.FetchType getFetchType(FetchGroup group) {
         if (!group.getPartContentDescriptors().isEmpty()) {
             return MessageMapper.FetchType.FULL;

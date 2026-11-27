@@ -72,38 +72,18 @@ public class FetchMail implements Runnable, Configurable {
             return getUserName().hashCode() ^ getSequenceNumber();
         }
 
-        /**
-         * Returns the sequenceNumber.
-         *
-         * @return int
-         */
         public int getSequenceNumber() {
             return fieldSequenceNumber;
         }
 
-        /**
-         * Returns the userName.
-         *
-         * @return String
-         */
         public String getUserName() {
             return fieldUserName;
         }
 
-        /**
-         * Sets the sequenceNumber.
-         *
-         * @param sequenceNumber The sequenceNumber to set
-         */
         protected void setSequenceNumber(int sequenceNumber) {
             fieldSequenceNumber = sequenceNumber;
         }
 
-        /**
-         * Sets the userName.
-         *
-         * @param userName The userName to set
-         */
         protected void setUserName(String userName) {
             fieldUserName = userName;
         }
@@ -139,146 +119,66 @@ public class FetchMail implements Runnable, Configurable {
             setCustomRecipientHeader(configuration.getString("[@customrcpt-header]", ""));
         }
 
-        /**
-         * Returns the custom recipient header.
-         *
-         * @return String
-         */
         public String getCustomRecipientHeader() {
             return this.customRecipientHeader;
         }
 
-        /**
-         * Returns the recipientprefix.
-         *
-         * @return String
-         */
         public String getRecipientPrefix() {
             return fieldRecipientPrefix;
         }
 
-        /**
-         * Returns the recipientsuffix.
-         *
-         * @return String
-         */
         public String getRecipientSuffix() {
             return fieldRecipientSuffix;
         }
 
-        /**
-         * Returns the userprefix.
-         *
-         * @return String
-         */
         public String getUserPrefix() {
             return fieldUserPrefix;
         }
 
-        /**
-         * Returns the userSuffix.
-         *
-         * @return String
-         */
         public String getUserSuffix() {
             return fieldUserSuffix;
         }
 
-        /**
-         * Sets the custom recipient header.
-         *
-         * @param customRecipientHeader The header to be used
-         */
         public void setCustomRecipientHeader(String customRecipientHeader) {
             this.customRecipientHeader = customRecipientHeader;
         }
 
-        /**
-         * Sets the recipientprefix.
-         *
-         * @param recipientprefix The recipientprefix to set
-         */
         protected void setRecipientPrefix(String recipientprefix) {
             fieldRecipientPrefix = recipientprefix;
         }
 
-        /**
-         * Sets the recipientsuffix.
-         *
-         * @param recipientsuffix The recipientsuffix to set
-         */
         protected void setRecipientSuffix(String recipientsuffix) {
             fieldRecipientSuffix = recipientsuffix;
         }
 
-        /**
-         * Sets the userprefix.
-         *
-         * @param userprefix The userprefix to set
-         */
         protected void setUserPrefix(String userprefix) {
             fieldUserPrefix = userprefix;
         }
 
-        /**
-         * Sets the userSuffix.
-         *
-         * @param userSuffix The userSuffix to set
-         */
         protected void setUserSuffix(String userSuffix) {
             fieldUserSuffix = userSuffix;
         }
 
-        /**
-         * Returns the password.
-         *
-         * @return String
-         */
         public String getPassword() {
             return fieldPassword;
         }
 
-        /**
-         * Sets the ignoreRecipientHeader.
-         *
-         * @param ignoreRecipientHeader The ignoreRecipientHeader to set
-         */
         protected void setIgnoreRecipientHeader(boolean ignoreRecipientHeader) {
             fieldIgnoreRecipientHeader = ignoreRecipientHeader;
         }
 
-        /**
-         * Sets the password.
-         *
-         * @param password The password to set
-         */
         protected void setPassword(String password) {
             fieldPassword = password;
         }
 
-        /**
-         * Returns the ignoreRecipientHeader.
-         *
-         * @return boolean
-         */
         public boolean isIgnoreRecipientHeader() {
             return fieldIgnoreRecipientHeader;
         }
 
-        /**
-         * Returns the sequenceNumber.
-         *
-         * @return int
-         */
         public int getSequenceNumber() {
             return fieldSequenceNumber;
         }
 
-        /**
-         * Sets the sequenceNumber.
-         *
-         * @param sequenceNumber The sequenceNumber to set
-         */
         protected void setSequenceNumber(int sequenceNumber) {
             fieldSequenceNumber = sequenceNumber;
         }
@@ -405,56 +305,26 @@ public class FetchMail implements Runnable, Configurable {
         }
     }
 
-    /**
-     * Returns the fetching.
-     *
-     * @return boolean
-     */
     protected boolean isFetching() {
         return fieldFetching;
     }
 
-    /**
-     * Sets the fetching.
-     *
-     * @param fetching The fetching to set
-     */
     protected void setFetching(boolean fetching) {
         fieldFetching = fetching;
     }
 
-    /**
-     * Returns the configuration.
-     *
-     * @return ParsedConfiguration
-     */
     protected ParsedConfiguration getConfiguration() {
         return fieldConfiguration;
     }
 
-    /**
-     * Sets the configuration.
-     *
-     * @param configuration The configuration to set
-     */
     protected void setParsedConfiguration(ParsedConfiguration configuration) {
         fieldConfiguration = configuration;
     }
 
-    /**
-     * Returns the localUsers.
-     *
-     * @return UsersRepository
-     */
     protected UsersRepository getLocalUsers() {
         return fieldLocalUsers;
     }
 
-    /**
-     * Returns the DNSService.
-     *
-     * @return DNSService
-     */
     protected DNSService getDNSService() {
         return dnsServer;
     }
@@ -467,11 +337,6 @@ public class FetchMail implements Runnable, Configurable {
         this.fieldLocalUsers = urepos;
     }
 
-    /**
-     * Returns the accounts. Initializes if required.
-     *
-     * @return List
-     */
     protected List<Account> getStaticAccounts() {
         if (null == getStaticAccountsBasic()) {
             updateStaticAccounts();
@@ -480,20 +345,10 @@ public class FetchMail implements Runnable, Configurable {
         return fieldStaticAccounts;
     }
 
-    /**
-     * Returns the staticAccounts.
-     *
-     * @return List
-     */
     private List<Account> getStaticAccountsBasic() {
         return fieldStaticAccounts;
     }
 
-    /**
-     * Sets the accounts.
-     *
-     * @param accounts The accounts to set
-     */
     protected void setStaticAccounts(List<Account> accounts) {
         fieldStaticAccounts = accounts;
     }
@@ -543,11 +398,6 @@ public class FetchMail implements Runnable, Configurable {
         return newAccounts;
     }
 
-    /**
-     * Returns the dynamicAccounts. Initializes if required.
-     *
-     * @return Map
-     */
     protected Map<DynamicAccountKey, DynamicAccount> getDynamicAccounts() throws ConfigurationException {
         if (null == getDynamicAccountsBasic()) {
             updateDynamicAccounts();
@@ -556,33 +406,14 @@ public class FetchMail implements Runnable, Configurable {
         return fieldDynamicAccounts;
     }
 
-    /**
-     * Returns the dynamicAccounts.
-     *
-     * @return Map
-     */
     private Map<DynamicAccountKey, DynamicAccount> getDynamicAccountsBasic() {
         return fieldDynamicAccounts;
     }
 
-    /**
-     * Sets the dynamicAccounts.
-     *
-     * @param dynamicAccounts The dynamicAccounts to set
-     */
     protected void setDynamicAccounts(Map<DynamicAccountKey, DynamicAccount> dynamicAccounts) {
         fieldDynamicAccounts = dynamicAccounts;
     }
 
-    /**
-     * Compute the dynamicAccounts for the passed parameters. Accounts for
-     * existing users are copied and accounts for new users are created.
-     *
-     * @param oldAccounts
-     * @param parameters
-     * @return Map - The current Accounts
-     * @throws ConfigurationException
-     */
     protected Map<DynamicAccountKey, DynamicAccount> computeDynamicAccounts(Map<DynamicAccountKey, DynamicAccount> oldAccounts, ParsedDynamicAccountParameters parameters) throws ConfigurationException {
 
         Map<DynamicAccountKey, DynamicAccount> accounts;
@@ -611,11 +442,6 @@ public class FetchMail implements Runnable, Configurable {
         setDynamicAccounts(null);
     }
 
-    /**
-     * Returns the ParsedDynamicAccountParameters.
-     *
-     * @return List
-     */
     protected List<ParsedDynamicAccountParameters> getParsedDynamicAccountParameters() {
         if (null == getParsedDynamicAccountParametersBasic()) {
             updateParsedDynamicAccountParameters();
@@ -624,29 +450,14 @@ public class FetchMail implements Runnable, Configurable {
         return fieldParsedDynamicAccountParameters;
     }
 
-    /**
-     * Returns the ParsedDynamicAccountParameters.
-     *
-     * @return List
-     */
     private List<ParsedDynamicAccountParameters> getParsedDynamicAccountParametersBasic() {
         return fieldParsedDynamicAccountParameters;
     }
 
-    /**
-     * Sets the ParsedDynamicAccountParameters.
-     *
-     * @param parsedDynamicAccountParameters The ParsedDynamicAccountParameters to set
-     */
     protected void setParsedDynamicAccountParameters(List<ParsedDynamicAccountParameters> parsedDynamicAccountParameters) {
         fieldParsedDynamicAccountParameters = parsedDynamicAccountParameters;
     }
 
-    /**
-     * Returns the session, lazily initialized if required.
-     *
-     * @return Session
-     */
     protected Session getSession() {
         Session session;
         if (null == (session = getSessionBasic())) {
@@ -656,20 +467,10 @@ public class FetchMail implements Runnable, Configurable {
         return session;
     }
 
-    /**
-     * Returns the session.
-     *
-     * @return Session
-     */
     private Session getSessionBasic() {
         return fieldSession;
     }
 
-    /**
-     * Answers a new Session.
-     *
-     * @return Session
-     */
     protected Session computeSession() {
         return Session.getInstance(new Properties(System.getProperties()));
     }
@@ -678,21 +479,10 @@ public class FetchMail implements Runnable, Configurable {
         setSession(computeSession());
     }
 
-    /**
-     * Sets the session.
-     *
-     * @param session The session to set
-     */
     protected void setSession(Session session) {
         fieldSession = session;
     }
 
-    /**
-     * Propagate any Session parameters in the configuration to the Session.
-     *
-     * @param configuration The configuration containing the parameters
-     * @throws ConfigurationException
-     */
     protected void setSessionParameters(HierarchicalConfiguration<ImmutableNode> configuration) {
 
         if (configuration.getKeys("javaMailProperties.property").hasNext()) {

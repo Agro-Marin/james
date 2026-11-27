@@ -40,11 +40,6 @@ public class PartContentDescriptor extends Profiles<PartContentDescriptor> {
         return new PartContentDescriptor(enumSet, path);
     }
 
-    /**
-     * Path describing the part to be fetched.
-     *
-     * @return path describing the part, not null
-     */
     public MimePath path() {
         return path;
     }

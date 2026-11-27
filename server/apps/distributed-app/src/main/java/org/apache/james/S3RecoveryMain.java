@@ -41,24 +41,6 @@ import com.google.inject.Module;
 import com.google.inject.Scopes;
 import com.google.inject.util.Modules;
 
-/**
- * Alternate entrypoint for the distributed server that rebuilds messages from the blob store alone.
- *
- * <p>It reuses the production mailbox, DAO and blob store Guice modules (hence the existing
- * {@code blobstore.properties}: AES encryption and compression are applied transparently) but starts
- * neither the protocol servers nor RabbitMQ: the in-VM event bus is used because the RabbitMQ override
- * of {@link CassandraRabbitMQJamesServerMain} is intentionally not applied.</p>
- *
- * <p>Run it by overriding the docker entrypoint main class, e.g.:</p>
- * <pre>
- * docker run --rm --entrypoint java \
- *   -v /path/conf:/root/conf \
- *   apache/james:distributed-latest \
- *   -Dworking.directory=/root -Dextra.props=/root/conf/jvm.properties \
- *   -cp '/app/resources:/app/classes:/app/libs/*' \
- *   org.apache.james.S3RecoveryMain --restore-after=2026-01-01T00:00:00Z
- * </pre>
- */
 public class S3RecoveryMain {
     private static final Logger LOGGER = LoggerFactory.getLogger(S3RecoveryMain.class);
 

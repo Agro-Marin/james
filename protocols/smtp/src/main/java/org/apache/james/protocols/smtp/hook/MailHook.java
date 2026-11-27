@@ -39,13 +39,6 @@ public interface MailHook extends Hook {
         return doMail(session, MaybeSender.of(sender));
     }
 
-    /**
-     * Return the HookResult after run the hook
-     *
-     * This strongly typed version of do mail is safer to use.
-     *
-     * @since James 3.2.0
-     */
     default HookResult doMail(SMTPSession session, MaybeSender sender) {
         return doMail(session, sender.asOptional().orElse(MailAddress.nullSender()));
     }

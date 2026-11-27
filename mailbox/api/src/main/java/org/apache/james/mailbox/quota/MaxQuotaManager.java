@@ -38,102 +38,46 @@ import reactor.core.publisher.Mono;
 
 public interface MaxQuotaManager {
 
-    /**
-     * Method allowing you to set the maximum storage quota for a given user
-     *
-     * @param quotaRoot Quota root argument from RFC 2087 ( correspond to the user owning this mailbox )
-     * @param maxStorageQuota The new storage quota ( in bytes ) for this user
-     */
     void setMaxStorage(QuotaRoot quotaRoot, QuotaSizeLimit maxStorageQuota) throws MailboxException;
 
     Publisher<Void> setMaxStorageReactive(QuotaRoot quotaRoot, QuotaSizeLimit maxStorageQuota);
 
-    /**
-     * Method allowing you to set the maximum message count allowed for this quotaroot
-     *
-     * @param quotaRoot Quota root argument from RFC 2087
-     * @param maxMessageCount The new message count allowed.
-     */
     void setMaxMessage(QuotaRoot quotaRoot, QuotaCountLimit maxMessageCount) throws MailboxException;
 
     Publisher<Void> setMaxMessageReactive(QuotaRoot quotaRoot, QuotaCountLimit maxMessageCount);
 
-    /**
-     * Method allowing you to remove the maximum messages count allowed for this quotaroot
-     *
-     * @param quotaRoot Quota root argument from RFC 2087
-     */
     void removeMaxMessage(QuotaRoot quotaRoot) throws MailboxException;
 
     Publisher<Void> removeMaxMessageReactive(QuotaRoot quotaRoot);
 
-    /**
-     * Method allowing you to remove the maximum messages size allowed for this quotaroot
-     *
-     * @param quotaRoot Quota root argument from RFC 2087
-     */
     void removeMaxStorage(QuotaRoot quotaRoot) throws MailboxException;
 
     Publisher<Void> removeMaxStorageReactive(QuotaRoot quotaRoot);
 
-    /**
-     * Method allowing you to set the global maximum storage in bytes.
-     *
-     * @param globalMaxStorage new global maximum storage
-     */
     void setGlobalMaxStorage(QuotaSizeLimit globalMaxStorage) throws MailboxException;
 
     Publisher<Void> setGlobalMaxStorageReactive(QuotaSizeLimit globalMaxStorage);
 
-    /**
-     * Method allowing you to remove the global maximum messages size in bytes.
-     */
     void removeGlobalMaxStorage() throws MailboxException;
 
     Publisher<Void> removeGlobalMaxStorageReactive();
 
-    /**
-     * Method allowing you to set the global maximum message count allowed
-     *
-     * @param globalMaxMessageCount new global message count
-     */
     void setGlobalMaxMessage(QuotaCountLimit globalMaxMessageCount) throws MailboxException;
 
     Publisher<Void> setGlobalMaxMessageReactive(QuotaCountLimit globalMaxMessageCount);
 
-    /**
-     * Method allowing you to remove the global maximum messages count.
-     */
     void removeGlobalMaxMessage() throws MailboxException;
 
     Publisher<Void> removeGlobalMaxMessageReactive();
 
-    /**
-     * Method allowing you to get the global maximum storage in bytes.
-     *
-     * @return global maximum storage, if defined
-     */
     Optional<QuotaSizeLimit> getGlobalMaxStorage() throws MailboxException;
 
     Publisher<QuotaSizeLimit> getGlobalMaxStorageReactive();
 
-    /**
-     * Method allowing you to get the global maximum message count allowed
-     *
-     * @return global maximum message count, if defined
-     */
     Optional<QuotaCountLimit> getGlobalMaxMessage() throws MailboxException;
 
     Publisher<QuotaCountLimit> getGlobalMaxMessageReactive();
 
-    /**
-     * Return the maximum storage which is allowed for the given {@link QuotaRoot} (in fact the user which the session is bound to)
-     *
-     * The returned valued must be in <strong>bytes</strong>
-     *
-     * @param quotaRoot Quota root argument from RFC 2087 ( correspond to the user owning this mailbox )
-     * @return The maximum storage in bytes if any
-     */
     default Optional<QuotaSizeLimit> getMaxStorage(QuotaRoot quotaRoot) throws MailboxException {
         Map<Scope, QuotaSizeLimit> maxStorageDetails = listMaxStorageDetails(quotaRoot);
         return getMaxStorage(maxStorageDetails);
@@ -146,12 +90,6 @@ public interface MaxQuotaManager {
             .findFirst();
     }
 
-    /**
-     * Return the maximum message count which is allowed for the given {@link QuotaRoot} (in fact the user which the session is bound to)
-     *
-     * @param quotaRoot Quota root argument from RFC 2087 ( correspond to the user owning this mailbox )
-     * @return maximum of allowed message count
-     */
     default Optional<QuotaCountLimit> getMaxMessage(QuotaRoot quotaRoot) throws MailboxException {
         Map<Scope, QuotaCountLimit> maxMessagesDetails = listMaxMessagesDetails(quotaRoot);
         return getMaxMessage(maxMessagesDetails);

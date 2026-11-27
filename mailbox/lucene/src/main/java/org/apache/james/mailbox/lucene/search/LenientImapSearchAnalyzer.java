@@ -26,10 +26,6 @@ import org.apache.lucene.analysis.core.WhitespaceTokenizerFactory;
 import org.apache.lucene.analysis.custom.CustomAnalyzer;
 import org.apache.lucene.analysis.shingle.ShingleFilterFactory;
 
-/**
- * This {@link Analyzer} is not 100% conform with RFC3501 but does
- * most times exactly what the user would expect.
- */
 public final class LenientImapSearchAnalyzer {
 
     public static final int DEFAULT_MAX_TOKEN_LENGTH = 4;

@@ -38,18 +38,6 @@ import io.netty.handler.ssl.SslContextBuilder;
 import io.netty.handler.ssl.SslHandler;
 import io.netty.handler.ssl.SslProvider;
 
-/**
- * {@link Encryption.Factory} that delegates to BoringSSL via Netty's tcnative for raw TLS connections
- * (PEM-based, no clientAuth, no STARTTLS).
- *
- * <p>Falls back to {@link LegacyJavaEncryptionFactory} when any of the following apply:
- * <ul>
- *   <li>Client certificate authentication is required</li>
- *   <li>A keystore (JKS/PKCS12) is used instead of PEM files</li>
- * </ul>
- *
- * <p>Requires {@code netty-tcnative-boringssl-static} on the runtime classpath.
- */
 public class TCNativeEncryptionFactory implements Encryption.Factory {
     private static final Logger LOGGER = LoggerFactory.getLogger(TCNativeEncryptionFactory.class);
 

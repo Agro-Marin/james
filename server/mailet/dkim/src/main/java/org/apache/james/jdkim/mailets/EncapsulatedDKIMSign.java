@@ -67,16 +67,10 @@ public class EncapsulatedDKIMSign extends GenericMailet {
         this.fileSystem = fileSystem;
     }
 
-    /**
-     * @return the signatureTemplate
-     */
     private String getSignatureTemplate() {
         return signatureTemplate;
     }
 
-    /**
-     * @return the privateKey
-     */
     private PrivateKey getPrivateKey() {
         return privateKey;
     }

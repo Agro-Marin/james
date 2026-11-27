@@ -33,35 +33,12 @@ public class DefaultUser implements User, Serializable {
     private Algorithm currentAlgorithm;
     private final Algorithm preferredAlgorithm;
 
-    /**
-     * Standard constructor.
-     * 
-     * @param name
-     *            the String name of this user
-     * @param verifyAlg
-     *            the algorithm used to verify the hash of the password
-     * @param updateAlg
-     *            the algorithm used to update the hash of the password
-     */
     public DefaultUser(Username name, Algorithm verifyAlg, Algorithm updateAlg) {
         userName = name;
         currentAlgorithm = verifyAlg;
         preferredAlgorithm = updateAlg;
     }
 
-    /**
-     * Constructor for repositories that are construcing user objects from
-     * separate fields, e.g. databases.
-     * 
-     * @param name
-     *            the String name of this user
-     * @param passwordHash
-     *            the String hash of this users current password
-     * @param verifyAlg
-     *            the algorithm used to verify the hash of the password
-     * @param updateAlg
-     *            the algorithm used to update the hash of the password
-     */
     public DefaultUser(Username name, String passwordHash, Algorithm verifyAlg, Algorithm updateAlg) {
         userName = name;
         hashedPassword = passwordHash;
@@ -89,32 +66,14 @@ public class DefaultUser implements User, Serializable {
 
 
 
-    /**
-     * Method to access hash of password
-     * 
-     * @return the String of the hashed Password
-     */
     public String getHashedPassword() {
         return hashedPassword;
     }
 
-    /**
-     * Method to access the hashing algorithm of the password.
-     * 
-     * @return the name of the hashing algorithm used for this user's password
-     */
     public Algorithm getHashAlgorithm() {
         return currentAlgorithm;
     }
 
-    /**
-     * Calculate digest of given String using given algorithm. Encode digest in
-     * MIME-like base64.
-     *
-     * @param pass the String to be hashed
-     * @param algorithm the algorithm to be used
-     * @return String Base-64 encoding of digest
-     */
     static String digestString(String pass, Algorithm algorithm, String salt) {
         return algorithm.digest(pass, salt);
     }

@@ -65,18 +65,6 @@ public class RcptCmdHandler extends AbstractHookableCmdHandler<RcptHook> impleme
         super(metricFactory);
     }
 
-    /**
-     * Handler method called upon receipt of a RCPT command. Reads recipient.
-     * Does some connection validation.
-     * 
-     * 
-     * @param session
-     *            SMTP session object
-     * @param command
-     *            command passed
-     * @param parameters
-     *            parameters passed in with the command by the SMTP client
-     */
     @Override
     protected Response doCoreCmd(SMTPSession session, String command, String parameters) {
         List<MailAddress> rcptColl = session.getAttachment(SMTPSession.RCPT_LIST, State.Transaction).orElseGet(ArrayList::new);
@@ -95,12 +83,6 @@ public class RcptCmdHandler extends AbstractHookableCmdHandler<RcptHook> impleme
 
     }
 
-    /**
-     * @param session
-     *            SMTP session object
-     * @param argument
-     *            the argument passed in with the command by the SMTP client
-     */
     @Override
     protected Response doFilterChecks(SMTPSession session, String command,
                                       String argument) {

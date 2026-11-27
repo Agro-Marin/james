@@ -24,9 +24,6 @@ import org.apache.james.imap.api.message.request.ImapRequest;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * {@link ImapRequest} which request the deletion of a mailbox
- */
 public class DeleteRequest extends AbstractImapRequest {
     private final String mailboxName;
 
@@ -35,11 +32,6 @@ public class DeleteRequest extends AbstractImapRequest {
         this.mailboxName = mailboxName;
     }
 
-    /**
-     * Return the name of the mailbox to delete
-     * 
-     * @return mailboxName
-     */
     public final String getMailboxName() {
         return mailboxName;
     }

@@ -32,15 +32,7 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * Mapper for {@link Subscription}
- *
- */
 public interface SubscriptionMapper extends Mapper {
-    /**
-     * Saves the given subscription.
-     * @param subscription not null
-     */
     void save(Subscription subscription) throws SubscriptionException;
 
     default Mono<Void> saveReactive(Subscription subscription) {
@@ -49,11 +41,6 @@ public interface SubscriptionMapper extends Mapper {
             .then();
     }
 
-    /**
-     * Finds subscriptions for the given user.
-     * @param user not null
-     * @return not null
-     */
     List<Subscription> findSubscriptionsForUser(Username user) throws SubscriptionException;
 
     default Flux<Subscription> findSubscriptionsForUserReactive(Username user) {
@@ -62,10 +49,6 @@ public interface SubscriptionMapper extends Mapper {
             .subscribeOn(Schedulers.boundedElastic());
     }
 
-    /**
-     * Deletes the given subscription.
-     * @param subscription not null
-     */
     void delete(Subscription subscription) throws SubscriptionException;
 
     default Mono<Void> deleteReactive(Subscription subscription) {

@@ -75,28 +75,11 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         this.bodyModified = false;
     }
 
-    /**
-     * A constructor that instantiates a MimeMessageWrapper based on a
-     * MimeMessageSource
-     * 
-     * @param source
-     *            the MimeMessageSource
-     * @throws MessagingException
-     */
     public MimeMessageWrapper(Session session, MimeMessageSource source) {
         this(session);
         this.source = source;
     }
 
-    /**
-     * A constructor that instantiates a MimeMessageWrapper based on a
-     * MimeMessageSource
-     * 
-     * @param source
-     *            the MimeMessageSource
-     * @throws MessagingException
-     * @throws MessagingException
-     */
     public MimeMessageWrapper(MimeMessageSource source) {
         this(Session.getDefaultInstance(System.getProperties()), source);
     }
@@ -156,22 +139,10 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         }
     }
 
-    /**
-     * Returns the source ID of the MimeMessageSource that is supplying this
-     * with data.
-     * 
-     * @see MimeMessageSource
-     */
     public String getSourceId() {
         return source != null ? source.getSourceId() : null;
     }
 
-    /**
-     * Load the message headers from the internal source.
-     * 
-     * @throws MessagingException
-     *             if an error is encountered while loading the headers
-     */
     protected void loadHeaders() throws MessagingException {
         if (headers != null) {
         } else if (source != null) {
@@ -199,12 +170,6 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         }
     }
 
-    /**
-     * Load the complete MimeMessage from the internal source.
-     * 
-     * @throws MessagingException
-     *             if an error is encountered while loading the message
-     */
     public void loadMessage() throws MessagingException {
         if (messageParsed) {
         } else if (source != null) {
@@ -228,29 +193,14 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         }
     }
 
-    /**
-     * Get whether the message has been modified.
-     * 
-     * @return whether the message has been modified
-     */
     public boolean isModified() {
         return headersModified || bodyModified || modified;
     }
 
-    /**
-     * Get whether the body of the message has been modified
-     * 
-     * @return bodyModified
-     */
     public boolean isBodyModified() {
         return bodyModified;
     }
 
-    /**
-     * Get whether the header of the message has been modified
-     * 
-     * @return headersModified
-     */
     public boolean isHeaderModified() {
         return headersModified;
     }
@@ -312,11 +262,6 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         }
     }
 
-    /**
-     * This is the MimeMessage implementation - this should return ONLY the
-     * body, not the entire message (should not count headers). This size will
-     * never change on {@link #saveChanges()}
-     */
     @Override
     public int getSize() throws MessagingException {
         if (source != null && !bodyModified) {
@@ -578,15 +523,6 @@ public class MimeMessageWrapper extends MimeMessage implements Disposable {
         }
     }
 
-    /**
-     * Return an {@link InputStream} which holds the full content of the
-     * message. This method tries to optimize this call as far as possible. This
-     * stream contains the updated {@link MimeMessage} content if something was
-     * changed
-     * 
-     * @return messageInputStream
-     * @throws MessagingException
-     */
 
     public InputStream getMessageInputStream() throws MessagingException {
         if (!messageParsed && !isModified() && source != null) {

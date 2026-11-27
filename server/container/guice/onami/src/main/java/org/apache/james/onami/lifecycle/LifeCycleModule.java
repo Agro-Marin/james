@@ -37,31 +37,14 @@ import com.google.inject.spi.TypeEncounter;
 
 public abstract class LifeCycleModule extends AbstractModule {
 
-    /**
-     * Binds lifecycle listener.
-     *
-     * @param annotation the lifecycle annotation to be searched.
-     */
     protected final void bindLifeCycle(Class<? extends Annotation> annotation) {
         bindLifeCycle(annotation, any());
     }
 
-    /**
-     * Binds lifecycle listener.
-     *
-     * @param annotation  the lifecycle annotation to be searched.
-     * @param typeMatcher the filter for injectee types.
-     */
     protected final void bindLifeCycle(Class<? extends Annotation> annotation, Matcher<? super TypeLiteral<?>> typeMatcher) {
         bindLifeCycle(asList(annotation), typeMatcher);
     }
 
-    /**
-     * Binds lifecycle listener.
-     *
-     * @param annotations the lifecycle annotations to be searched in the order to be searched.
-     * @param typeMatcher the filter for injectee types.
-     */
     protected final void bindLifeCycle(List<? extends Class<? extends Annotation>> annotations, Matcher<? super TypeLiteral<?>> typeMatcher) {
         bindListener(typeMatcher, new AbstractMethodTypeListener(annotations) {
             @Override

@@ -36,11 +36,6 @@ public abstract class JPATransactionalMapper extends TransactionalMapper {
         this.entityManagerFactory = entityManagerFactory;
     }
 
-    /**
-     * Return the currently used {@link EntityManager} or a new one if none exists.
-     * 
-     * @return entitymanger
-     */
     public EntityManager getEntityManager() {
         if (entityManager != null) {
             return entityManager;
@@ -75,9 +70,6 @@ public abstract class JPATransactionalMapper extends TransactionalMapper {
         }
     }
 
-    /**
-     * Close open {@link EntityManager}
-     */
     @Override
     public void endRequest() {
         EntityManagerUtils.safelyClose(entityManager);

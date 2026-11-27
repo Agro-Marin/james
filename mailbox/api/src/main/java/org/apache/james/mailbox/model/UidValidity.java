@@ -31,13 +31,6 @@ public class UidValidity {
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final long UPPER_EXCLUSIVE_BOUND = 1L << 32;
 
-    /**
-     * Despite RFC-3501 recommendations, we chose random as a UidVality generation mechanism.
-     * Timestamp base approach can lead to UidValidity being the same for two mailboxes simultaneously generated, leading
-     * to some IMPA clients not being able to detect changes.
-     *
-     * See https://issues.apache.org/jira/browse/JAMES-3074 for details
-     */
     public static UidValidity generate() {
         return fromSupplier(RANDOM::nextLong);
     }
@@ -49,12 +42,6 @@ public class UidValidity {
         return of(sanitizedRandomValue);
     }
 
-    /**
-     * This method allows deserialization of potentially invalid already stored UidValidity, and should only be used for
-     * compatibility purposes.
-     *
-     * Strongly favor uses of  {@link #ofValid(long)}
-     */
     public static UidValidity of(long uidValidity) {
         Preconditions.checkArgument(isValid(uidValidity), "uidValidity needs to be a non-zero unsigned 32-bit integer, got %s", uidValidity);
         return new UidValidity(uidValidity);

@@ -25,15 +25,7 @@ import org.apache.james.imap.api.message.Capability;
 import org.apache.james.imap.api.process.ImapProcessor;
 import org.apache.james.imap.api.process.ImapSession;
 
-/**
- * {@link ImapProcessor} which implements one ore more Capabilities
- */
 public interface CapabilityImplementingProcessor extends ImapProcessor {
 
-    /**
-     * Return a list of all Capabilities that are implemented by the Processor
-     *
-     * @return list not null
-     */
     List<Capability> getImplementedCapabilities(ImapSession session);
 }

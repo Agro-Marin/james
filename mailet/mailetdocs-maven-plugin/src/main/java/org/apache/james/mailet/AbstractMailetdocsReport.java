@@ -237,20 +237,10 @@ public abstract class AbstractMailetdocsReport extends AbstractMavenReport {
         return "mailet-report";
     }
 
-    /**
-     * @param siteRenderer
-     *                The siteRenderer to set.
-     */
     public void setSiteRenderer(Renderer siteRenderer) {
         this.siteRenderer = siteRenderer;
     }
 
-    /**
-     * For testing purpose only.
-     * 
-     * @param project
-     *                The project to set.
-     */
     public void setProject(MavenProject project) {
         this.project = project;
     }

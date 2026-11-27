@@ -46,14 +46,6 @@ import io.netty.handler.ssl.SslContext;
 import io.netty.handler.ssl.SslContextBuilder;
 import io.netty.handler.ssl.SslProvider;
 
-/**
- * BoringSSL (Netty tcnative) counterpart of the driver's {@link DefaultSslEngineFactory}, reading the same
- * {@code advanced.ssl-engine-factory} options.
- *
- * <p>Keystore reloading ({@code keystore-reload-interval}) is not supported.
- *
- * <p>Requires {@code netty-tcnative-boringssl-static} on the runtime classpath.
- */
 public class TcNativeSslEngineFactory implements SslEngineFactory {
     public static boolean supports(DriverExecutionProfile profile) {
         return profile.isDefined(DefaultDriverOption.SSL_ENGINE_FACTORY_CLASS)

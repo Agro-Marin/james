@@ -29,9 +29,6 @@ import io.netty.handler.codec.haproxy.HAProxyMessageDecoder;
 import io.netty.handler.stream.ChunkedWriteHandler;
 import io.netty.util.concurrent.EventExecutorGroup;
 
-/**
- * Abstract base class for {@link ChannelInitializer} implementations
- */
 @ChannelHandler.Sharable
 public abstract class AbstractChannelPipelineFactory<C extends SocketChannel> extends ChannelInitializer<C> {
     public static final int MAX_LINE_LENGTH = 8192;
@@ -76,11 +73,6 @@ public abstract class AbstractChannelPipelineFactory<C extends SocketChannel> ex
     }
 
     
-    /**
-     * Create the core {@link ChannelInboundHandlerAdapter} to use
-     *
-     * @return coreHandler
-     */
     protected abstract ChannelInboundHandlerAdapter createHandler();
 
 }

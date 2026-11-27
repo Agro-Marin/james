@@ -47,27 +47,10 @@ import com.google.inject.spi.ProvisionListener;
 import com.google.inject.spi.TypeEncounter;
 import com.google.inject.util.Types;
 
-/**
- * Guice module to register methods to be invoked when {@link Stager#stage()} is invoked.
- * <p/>
- * Module instance have has so it must not be used to construct more than one {@link com.google.inject.Injector}.
- */
 public abstract class LifeCycleStageModule extends LifeCycleModule {
 
     private List<BindingBuilder<?>> bindings;
 
-    /**
-     * Convenience to generate the correct key for retrieving stagers from an injector.
-     * E.g.
-     * <p/>
-     * <code><pre>
-     * Stager&lt;MyAnnotation&gt; stager = injector.getInstance( LifeCycleStageModule.key( MyAnnotation.class ) );
-     * </pre></code>
-     *
-     * @param stage the annotation that represents this stage and the methods with this annotation
-     * @param <A>   the Annotation type
-     * @return the Guice key to use for accessing the stager for the input stage
-     */
     public static <A extends Annotation> Key<Stager<A>> key(Class<A> stage) {
         return Key.get(type(stage));
     }
@@ -175,20 +158,10 @@ public abstract class LifeCycleStageModule extends LifeCycleModule {
     }
 
     protected interface MatcherBinding {
-        /**
-         * Sets the filter for injectee types.
-         *
-         * @param typeMatcher the filter for injectee types.
-         */
         void matching(Matcher<? super TypeLiteral<?>> typeMatcher);
     }
 
     protected interface MapperBinding extends MatcherBinding {
-        /**
-         * Sets the container to register mappings from {@link Stageable}s to the types that created them.
-         *
-         * @param typeMapper container to map {@link Stageable}s to types.
-         */
         MatcherBinding mappingWith(StageableTypeMapper typeMapper);
     }
 

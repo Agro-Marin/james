@@ -49,50 +49,6 @@ import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * <p>
- * Replaces incoming recipients with those specified, and resends the message
- * unaltered.
- * </p>
- * <p>
- * Can be totally replaced by an equivalent usage of {@link Resend} (see below),
- * simply replacing <i>&lt;forwardto&gt;</i> with <i>&lt;recipients&gt</i>.
- * 
- * <p>
- * Sample configuration:
- * </p>
- * 
- * <pre>
- * <code>
- * &lt;mailet match="All" class="Forward">
- *   &lt;forwardTo&gt;<i>comma delimited list of email addresses</i>&lt;/forwardTo&gt;
- *   &lt;passThrough&gt;<i>true or false, default=false</i>&lt;/passThrough&gt;
- *   &lt;fakeDomainCheck&gt;<i>true or false, default=true</i>&lt;/fakeDomainCheck&gt;
- *   &lt;debug&gt;<i>true or false, default=false</i>&lt;/debug&gt;
- * &lt;/mailet&gt;
- * </code>
- * </pre>
- * 
- * <p>
- * The behaviour of this mailet is equivalent to using Resend with the following
- * configuration:
- * </p>
- * 
- * <pre>
- * <code>
- * &lt;mailet match="All" class="Resend">
- *   &lt;forwardTo&gt;comma delimited list of email addresses&lt;/recipients&gt;
- *   &lt;passThrough&gt;true or false&lt;/passThrough&gt;
- *   &lt;fakeDomainCheck&gt;<i>true or false</i>&lt;/fakeDomainCheck&gt;
- *   &lt;debug&gt;<i>true or false</i>&lt;/debug&gt;
- * &lt;/mailet&gt;
- * </code>
- * </pre>
- * <p>
- * <i>forwardto</i> can be used instead of <i>forwardTo</i>; such name is kept
- * for backward compatibility.
- * </p>
- */
 public class Forward extends GenericMailet implements RedirectNotify {
     private static final Logger LOGGER = LoggerFactory.getLogger(Forward.class);
 

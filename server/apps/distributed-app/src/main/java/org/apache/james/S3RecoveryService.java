@@ -59,18 +59,6 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * Walks the header blobs of the blob store (written by {@code CassandraMessageDAOV3} when
- * {@code mailbox.blob.recovery.mode} is enabled) and restores the associated messages into a
- * {@code Restored-messages} mailbox of each local {@code Delivered-To} recipient.
- *
- * <p>Header blobs are told apart by their {@code _hdr} suffix and carry the id of their body blob as
- * metadata. A blob matching the suffix without that metadata is simply skipped, so an unlucky collision
- * costs nothing.</p>
- *
- * <p>Reads go through the decorated {@link BlobStoreDAO}, so AES decryption and decompression are applied
- * transparently, exactly as the write path did.</p>
- */
 public class S3RecoveryService {
     public record Report(long processed, long restored, long skippedByDate, long skippedNoLocalUser,
                          long skippedNoRecoveryInfo, long failed) {

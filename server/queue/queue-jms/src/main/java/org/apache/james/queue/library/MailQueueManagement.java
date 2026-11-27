@@ -45,10 +45,6 @@ import org.apache.mailet.Mail;
 
 import com.google.common.collect.ImmutableMap;
 
-/**
- * JMX MBean implementation which expose management functions by wrapping a
- * {@link ManageableMailQueue}
- */
 public class MailQueueManagement extends StandardMBean implements MailQueueManagementMBean {
     private final ManageableMailQueue queue;
 

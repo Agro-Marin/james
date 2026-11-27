@@ -25,20 +25,8 @@ import org.apache.james.imap.message.Literal;
 
 public interface ImapResponseWriter {
 
-    /**
-     * Writes literal content to the client
-     * 
-     * @param literal
-     *            <code>Literal</code> to be written, not null
-     */
     void write(Literal literal) throws IOException;
 
-    /**
-     * Write a byte[] to the client
-     * 
-     * @param buffer
-     *            <code>byte array</code> to be written, not null
-     */
     void write(byte[] buffer) throws IOException;
 
 }

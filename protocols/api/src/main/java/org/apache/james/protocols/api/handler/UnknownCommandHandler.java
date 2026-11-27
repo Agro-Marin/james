@@ -24,15 +24,8 @@ import org.apache.james.protocols.api.ProtocolSession;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * A special {@link CommandHandler} implementation which should be extended by {@link CommandHandler}'s which should get called for unknown command. So this is some kind
- * of a <strong>fallback</strong> {@link CommandHandler} which will get executed if no other matching {@link CommandHandler} could be found for a given command.
- */
 public abstract class UnknownCommandHandler<S extends ProtocolSession> implements CommandHandler<S> {
 
-    /**
-     * Identifier which is used in {@link #getImplCommands()} 
-     */
     public static final String COMMAND_IDENTIFIER = "UNKNOWN_CMD";
     
     

@@ -25,13 +25,6 @@ import java.util.List;
 import org.apache.james.protocols.api.AbstractResponse;
 
 public class SMTPResponse extends AbstractResponse {
-    /**
-     * Construct a new SMTPResponse. The given code and description can not be null, if null an IllegalArgumentException
-     * get thrown
-     * 
-     * @param code the returnCode
-     * @param description the description 
-     */
     public SMTPResponse(String code, CharSequence description) {
         super(code, description);
     }

@@ -120,24 +120,10 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * Base class for {@link MessageManager}
- * implementations.
- * 
- * This base class take care of dispatching events to the registered
- * {@link EventListener} and so help with handling concurrent
- * {@link MailboxSession}'s.
- */
 public class StoreMessageManager implements MessageManager {
     public static final boolean HANDLE_RECENT = Optional.ofNullable(System.getProperty("james.mailbox.handleRecent"))
         .map(Boolean::parseBoolean)
         .orElse(true);
-    /**
-     * The minimal Permanent flags the {@link MessageManager} must support. <br>
-     * 
-     * <strong>Be sure this static instance will never get modifed
-     * later!</strong>
-     */
     protected static final Flags MINIMAL_PERMANET_FLAGS;
     private static final SearchQuery LIST_ALL_QUERY = SearchQuery.of(SearchQuery.all());
     private static final SearchQuery LIST_FROM_ONE = SearchQuery.of(SearchQuery.uid(new SearchQuery.UidRange(MessageUid.MIN_VALUE, MessageUid.MAX_VALUE)));
@@ -184,27 +170,11 @@ public class StoreMessageManager implements MessageManager {
         this.messageStorer = messageStorer;
     }
 
-    /**
-     * Return the underlying {@link Mailbox}
-     */
 
     public Mailbox getMailboxEntity() {
         return mailbox;
     }
 
-    /**
-     * Return {@link Flags} which are permanent stored by the mailbox. By
-     * default this are the following flags: <br>
-     * {@link Flag#ANSWERED}, {@link Flag#DELETED}, {@link Flag#DRAFT},
-     * {@link Flag#FLAGGED}, {@link Flag#RECENT}, {@link Flag#SEEN} <br>
-     * 
-     * Which in fact does not allow to permanent store user flags / keywords.
-     * 
-     * If the sub-class does allow to store "any" user flag / keyword it MUST
-     * override this method and add {@link Flag#USER} to the list of returned
-     * {@link Flags}. If only a special set of user flags / keywords should be
-     * allowed just add them directly.
-     */
     public Flags getPermanentFlags(MailboxSession session) {
 
         return new Flags(MINIMAL_PERMANET_FLAGS);
@@ -228,14 +198,6 @@ public class StoreMessageManager implements MessageManager {
         return Mono.just(MailboxCounters.empty(mailbox.getMailboxId()));
     }
 
-    /**
-     * Returns the flags which are shared for the current mailbox, i.e. the
-     * flags set up so that changes to those flags are visible to another user.
-     * See RFC 4314 section 5.2.
-     * 
-     * In this implementation, all permanent flags are shared, ergo we simply
-     * return {@link #getPermanentFlags(MailboxSession)}
-     */
     protected Flags getSharedPermanentFlags(MailboxSession session) {
         return getPermanentFlags(session);
     }
@@ -556,15 +518,6 @@ public class StoreMessageManager implements MessageManager {
         return storeRightManager.getResolvedMailboxACL(mailbox, mailboxSession);
     }
 
-    /**
-     * Check if the given {@link Flags} contains {@link Flags} which are not
-     * included in the returned {@link Flags} of
-     * {@link #getPermanentFlags(MailboxSession)}. If any are found, these are
-     * removed from the given {@link Flags} instance. The only exception is the
-     * {@link Flag#RECENT} flag.
-     * 
-     * This flag is never removed!
-     */
     private void trimFlags(Flags flags, MailboxSession session) {
 
         Flags permFlags = getPermanentFlags(session);
@@ -703,9 +656,6 @@ public class StoreMessageManager implements MessageManager {
             });
     }
 
-    /**
-     * Copy the {@link MessageRange} to the {@link StoreMessageManager}
-     */
     public Flux<MessageRange> copyTo(MessageRange set, StoreMessageManager toMailbox, MailboxSession session) {
         if (!toMailbox.isWriteable(session)) {
             return Flux.error(new ReadOnlyException(toMailbox.getMailboxPath()));
@@ -777,9 +727,6 @@ public class StoreMessageManager implements MessageManager {
             });
     }
 
-    /**
-     * Move the {@link MessageRange} to the {@link StoreMessageManager}
-     */
     public Flux<MessageRange> moveTo(MessageRange set, StoreMessageManager toMailbox, MailboxSession session) {
         if (!isWriteable(session)) {
             return Flux.error(new ReadOnlyException(toMailbox.getMailboxPath()));

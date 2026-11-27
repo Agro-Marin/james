@@ -25,15 +25,6 @@ import org.apache.james.core.MailAddress;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * <P>Matches mails that are sent by a null sender.</P>
- * <PRE><CODE>
- * &lt;mailet match=&quot;SenderIsNull&quot; class=&quot;&lt;any-class&gt;&quot;&gt;
- * </CODE></PRE>
- *
- * @version CVS $Revision$ $Date$
- * @since 2.2.0
- */
 public class SenderIsNull extends GenericMatcher {
     @Override
     public Collection<MailAddress> match(Mail mail) {

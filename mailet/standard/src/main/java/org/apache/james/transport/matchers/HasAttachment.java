@@ -34,17 +34,8 @@ import org.apache.mailet.base.GenericMatcher;
 
 import com.google.common.base.Objects;
 
-/**
- * Checks whether this message has an attachment
- *
- * @version CVS $Revision$ $Date$
- */
 public class HasAttachment extends GenericMatcher {
 
-    /** 
-     * Either every recipient is matching or neither of them.
-     * @throws MessagingException if no attachment is found and at least one exception was thrown
-     */
     @Override
     public Collection<MailAddress> match(Mail mail) throws MessagingException {
         

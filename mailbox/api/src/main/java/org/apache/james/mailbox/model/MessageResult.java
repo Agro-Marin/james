@@ -56,79 +56,18 @@ public interface MessageResult extends Comparable<MessageResult> {
 
     MailboxId getMailboxId();
 
-    /**
-     * Iterates the message headers for the given part in a multipart message.
-     * 
-     * @param path
-     *            describing the part's position within a multipart message
-     * @return <code>Header</code> <code>Iterator</code>, or null when
-     *         {@link FetchGroup#profiles()} does not include the index and
-     *         when the mime part cannot be found
-     */
     Iterator<Header> iterateHeaders(MimePath path) throws MailboxException;
 
-    /**
-     * Iterates the MIME headers for the given part in a multipart message.
-     * 
-     * @param path
-     *            describing the part's position within a multipart message
-     * @return <code>Header</code> <code>Iterator</code>, or null when
-     *         {@link FetchGroup#profiles()} does not include the index and
-     *         when the mime part cannot be found
-     */
     Iterator<Header> iterateMimeHeaders(MimePath path) throws MailboxException;
 
-    /**
-     * Gets the full message including headers and body. The message data should
-     * have normalised line endings (CRLF).
-     * 
-     * @return <code>Content</code>, or or null if
-     *         {@link FetchGroup#FULL_CONTENT} has not been included in the
-     *         results
-     */
     Content getFullContent() throws MailboxException, IOException;
 
-    /**
-     * Gets the full content of the given mime part.
-     * 
-     * @param path
-     *            describes the part
-     * @return <code>Content</code>, or null when
-     *         {@link FetchGroup#profiles()} did not been include the given
-     *         index and when the mime part cannot be found
-     */
     Content getFullContent(MimePath path) throws MailboxException;
 
-    /**
-     * Gets the body of the message excluding headers. The message data should
-     * have normalised line endings (CRLF).
-     * 
-     * @return <code>Content</code>, or or null if
-     *         {@link FetchGroup#FULL_CONTENT} has not been included in the
-     *         results
-     */
     Content getBody() throws MailboxException, IOException;
 
-    /**
-     * Gets the body of the given mime part.
-     * 
-     * @param path
-     *            describes the part
-     * @return <code>Content</code>, or null when
-     *         {@link FetchGroup#profiles()} did not been include the given
-     *         index and when the mime part cannot be found
-     */
     Content getBody(MimePath path) throws MailboxException;
 
-    /**
-     * Gets the body of the given mime part.
-     * 
-     * @param path
-     *            describes the part
-     * @return <code>Content</code>, or null when
-     *         {@link FetchGroup#profiles()} did not been include the given
-     *         index and when the mime part cannot be found
-     */
     Content getMimeBody(MimePath path) throws MailboxException;
 
     

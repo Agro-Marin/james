@@ -37,22 +37,10 @@ public class SetMimeHeaderHandler implements JamesMessageHook, ProtocolHandler {
     private String headerName;
     private String headerValue;
 
-    /**
-     * Set the header name
-     * 
-     * @param headerName
-     *            String which represent the header name
-     */
     public void setHeaderName(String headerName) {
         this.headerName = headerName;
     }
 
-    /**
-     * Set the header value
-     * 
-     * @param headerValue
-     *            String which represents the header value
-     */
     public void setHeaderValue(String headerValue) {
         this.headerValue = headerValue;
     }

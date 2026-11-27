@@ -38,13 +38,6 @@ public class JamesDataCmdHandler extends DataCmdHandler {
         super(metricFactory);
     }
 
-    /**
-     * Handler method called upon receipt of a DATA command. Reads in message
-     * data, creates header, and delivers to mail server service for delivery.
-     *
-     * @param session  SMTP session object
-     * @param argument the argument passed in with the command by the SMTP client
-     */
     @Override
     protected SMTPResponse doDATA(SMTPSession session, String argument) {
         try {

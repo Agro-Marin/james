@@ -40,9 +40,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.annotations.VisibleForTesting;
 
-/**
- * {@link Comparator} which works like stated in RFC5256 2.2 Sent Date
- */
 public class SentDateComparator extends AbstractHeaderComparator {
 
     public static final Comparator<MailboxMessage> SENTDATE = new SentDateComparator();

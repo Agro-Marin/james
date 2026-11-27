@@ -26,12 +26,6 @@ public class NumberedRepositoryFileFilter implements FilenameFilter {
     private final String postfix;
     private final String prefix;
 
-    /**
-     * Default Constructor
-     * 
-     * @param extension
-     *            the extension for which checked
-     */
     public NumberedRepositoryFileFilter(String extension) {
         postfix = extension;
         prefix = ".Repository";

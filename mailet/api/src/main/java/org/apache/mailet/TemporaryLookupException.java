@@ -19,11 +19,6 @@
 package org.apache.mailet;
 
 
-/**
- * Defines a general exception raised by the MailetContext dns lookup methods.
- * 
- * @since Mailet API v2.5
- */
 public class TemporaryLookupException extends LookupException {
 
     private static final long serialVersionUID = 6732299701194103662L;
@@ -32,11 +27,6 @@ public class TemporaryLookupException extends LookupException {
         super();
     }
 
-    /**
-     * Constructs a new lookup exception with the specified message.
-     *
-     * @param message the exception message
-     */
     public TemporaryLookupException(String message) {
         super(message);
     }

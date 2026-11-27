@@ -27,9 +27,6 @@ import org.apache.james.queue.api.MailQueue.MailQueueException;
 import org.apache.james.queue.api.MailQueue.MailQueueItem;
 import org.apache.mailet.Mail;
 
-/**
- * JMS {@link MailQueueItem} implementation
- */
 public class JMSMailQueueItem implements MailQueueItem {
 
     protected final Mail mail;

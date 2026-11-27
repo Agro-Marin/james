@@ -24,15 +24,6 @@ import org.springframework.beans.factory.config.AutowireCapableBeanFactory;
 
 public abstract class AbstractLoaderBeanFactory<T> extends AbstractBeanFactory {
 
-    /**
-     * Load the class for the given name. If the name is not a full classname
-     * (including package) it will get suffixed with
-     * {@link #getStandardPackage()}
-     * 
-     * @param name
-     * @return instance
-     * @throws ClassNotFoundException
-     */
     @SuppressWarnings("unchecked")
     protected T load(String name) throws ClassNotFoundException {
         String fullName;
@@ -48,25 +39,10 @@ public abstract class AbstractLoaderBeanFactory<T> extends AbstractBeanFactory {
 
     }
 
-    /**
-     * Constructs an appropriate exception with an appropriate message.
-     * 
-     * @param name
-     *            not null
-     * @param e
-     *            not null
-     * @return not null
-     */
     protected MailetException loadFailed(String name, String type, Exception e) {
         return new MailetException("Could not load " + type + " (" + name + ")", e);
     }
 
-    /**
-     * Return the package name which will be used as suffix if the name provided
-     * for {@link #load(String)} does not contain a package name
-     * 
-     * @return stdPackage
-     */
     protected abstract String getStandardPackage();
 
 }

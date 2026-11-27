@@ -23,8 +23,5 @@ import org.apache.james.mailbox.exception.SubscriptionException;
 
 public interface SubscriptionMapperFactory {
 
-    /**
-     * Create a {@link SubscriptionMapper} instance or return the one which exists for the {@link MailboxSession} already
-     */
     SubscriptionMapper getSubscriptionMapper(MailboxSession session) throws SubscriptionException;
 }

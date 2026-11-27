@@ -101,17 +101,6 @@ public class NettyStreamImapRequestLineReader extends AbstractNettyImapRequestLi
         }
     }
 
-    /**
-     * Reads the next character in the current line. This method will continue
-     * to return the same character until the {@link #consume()} method is
-     * called.
-     * 
-     * @return The next character TODO: character encoding is variable and
-     *         cannot be determine at the token level; this char is not accurate
-     *         reported; should be an octet
-     * @throws DecodingException
-     *             If the end-of-stream is reached.
-     */
     @Override
     public char nextChar() throws DecodingException {
         if (!nextSeen) {
@@ -140,17 +129,6 @@ public class NettyStreamImapRequestLineReader extends AbstractNettyImapRequestLi
     
     }
 
-    /**
-     * Reads and consumes a number of characters from the underlying reader,
-     * filling the char array provided.
-     * 
-     * @param size
-     *            number of characters to read and consume
-     * @param extraCRLF
-     *            Add extra CRLF
-     * @throws DecodingException
-     *             If a char can't be read into each array element.
-     */
     @Override
     public Literal read(int size, boolean extraCRLF) throws DecodingException {
 

@@ -92,32 +92,10 @@ public interface ProtocolSession extends CommandDetectionSession {
         }
     }
 
-    /**
-     * Store the given value with the given key in the specified {@link State}.
-     * 
-     * @param key the key under which the value should get stored
-     * @param value the value which will get stored under the given key
-     * @param state the {@link State} to which the mapping belongs
-     * @return oldValue the value which was stored before for this key or <code>null</code> if non was stored before.
-     */
     <T> Optional<T> setAttachment(AttachmentKey<T> key, T value, State state);
 
-    /**
-     * Remove a value stored for the given key in the specified {@link State}.
-     *
-     * @param key the key under which the value should get stored
-     * @param state the {@link State} to which the mapping belongs
-     * @return oldValue the value which was stored before for this key or <code>null</code> if non was stored before.
-     */
     <T> Optional<T> removeAttachment(AttachmentKey<T> key,State state);
 
-    /**
-     * Return the value which is stored for the given key in the specified {@link State} or <code>null</code> if non was stored before.
-     * 
-     * @param key the key under which the value should be searched
-     * @param state the {@link State} in which the value was stored for the key
-     * @return value the stored value for the key
-     */
     <T> Optional<T> getAttachment(AttachmentKey<T> key, State state);
     
     
@@ -144,92 +122,36 @@ public interface ProtocolSession extends CommandDetectionSession {
     void resetState();
 
     
-    /**
-     * Return the {@link InetSocketAddress} of the remote peer. If proxy support
-     * is enabled, then it returns the remote peer given by the proxy.
-     */
     InetSocketAddress getRemoteAddress();
 
-    /**
-     * Sets the proxy information if proxying is enabled.
-     *
-     * @param proxyInformation proxy information including source and destination addresses
-     */
     void setProxyInformation(ProxyInformation proxyInformation);
 
-    /**
-     * Gets the proxy information if proxying is enabled.
-     * @return
-     */
     Optional<ProxyInformation> getProxyInformation();
 
-    /**
-     * Return the {@link InetSocketAddress} of the local bound address
-     */
     InetSocketAddress getLocalAddress();
     
     String getSessionID();
 
-    /**
-     * Define a response object to be used as reply for a too long input line
-     * 
-     * @return Response or null if no response should be written before closing the connection
-     */
     Response newLineTooLongResponse();
 
-    /**
-     * Define a response object to be used as reply during a fatal error.
-     * Connection will be closed after this response.
-     * 
-     * @return Response or null if no response should be written before closing the connection
-     */
     Response newFatalErrorResponse();
 
     Response newCommandNotFoundErrorResponse();
     
-    /**
-     * Returns the user name associated with this interaction.
-     *
-     * @return the user name
-     */
     Username getUsername();
 
-    /**
-     * Sets the user name associated with this interaction.
-     *
-     * @param username the user name
-     */
     void setUsername(Username username);
 
-    /**
-     * Return true if StartTLS is supported by the configuration
-     * 
-     * @return supported
-     */
     boolean isStartTLSSupported();
     
     boolean isTLSStarted();
     
-    /**
-     * Return the {@link SSLSession} of this protocol session. Empty if it does not use SSL/TLS. 
-     */
     Optional<SSLSession> getSSLSession();
     
-    /**
-     * Return the {@link ProtocolConfiguration}
-     */
     ProtocolConfiguration getConfiguration();
     
-    /**
-     * Return the {@link Charset} which is used by the {@link ProtocolSession}
-     */
     Charset getCharset();
     
-    /**
-     * Return the line delimiter which is used
-     * 
-     * @return delimiter
-     */
     String getLineDelimiter();
     
     <T extends ProtocolSession> void pushLineHandler(LineHandler<T> overrideCommandHandler);

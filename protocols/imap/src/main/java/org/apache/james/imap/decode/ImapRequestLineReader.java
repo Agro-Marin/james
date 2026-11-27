@@ -58,13 +58,6 @@ import com.google.common.base.CharMatcher;
 
 public abstract class ImapRequestLineReader {
     public interface CharacterValidator {
-        /**
-         * Validates the supplied character.
-         *
-         * @param chr
-         *            The character to validate.
-         * @return <code>true</code> if chr is valid, <code>false</code> if not.
-         */
         boolean isValid(char chr);
     }
 
@@ -210,13 +203,6 @@ public abstract class ImapRequestLineReader {
             }
         }
 
-        /**
-         * Decodes contents of the byte buffer to the character buffer. The
-         * character buffer will be replaced by a larger one if required.
-         *
-         * @param endOfInput
-         *            is the input ended
-         */
         private CoderResult decodeByteBufferToCharacterBuffer(boolean endOfInput) throws DecodingException {
             buffer.flip();
             return decodeMoreBytesToCharacterBuffer(endOfInput);
@@ -266,45 +252,12 @@ public abstract class ImapRequestLineReader {
     protected boolean nextSeen = false;
     private final StringBuilder stringBuilder = new StringBuilder();
 
-    /**
-     * Reads the next character in the current line. This method will continue
-     * to return the same character until the {@link #consume()} method is
-     * called.
-     *
-     * @return The next character TODO: character encoding is variable and
-     *         cannot be determine at the token level; this char is not accurate
-     *         reported; should be an octet
-     * @throws DecodingException
-     *             If the end-of-stream is reached.
-     */
     public abstract char nextChar() throws DecodingException;
 
-    /**
-     * Reads and consumes a number of characters from the underlying reader,
-     * filling the char array provided. TODO: remove unnecessary copying of
-     * bits; line reader should maintain an internal ByteBuffer;
-     *
-     * @param size
-     *            count of characters to read and consume
-     * @param extraCRLF
-     *            <code>true</code> if extra CRLF is wanted, <code>false</code> else
-     * @throws DecodingException
-     *             If a char can't be read into each array element.
-     */
     public abstract Literal read(int size, boolean extraCRLF) throws IOException;
 
     protected abstract void commandContinuationRequest() throws DecodingException;
 
-    /**
-     * Reads the next regular, non-space character in the current line. Spaces
-     * are skipped over, but end-of-line characters will cause a
-     * {@link DecodingException} to be thrown. This method will continue to
-     * return the same character until the {@link #consume()} method is called.
-     * 
-     * @return The next non-space character.
-     * @throws DecodingException
-     *             If the end-of-line or end-of-stream is reached.
-     */
     public char nextWordChar() throws DecodingException {
         char next = nextChar();
         while (next == ' ') {
@@ -333,14 +286,6 @@ public abstract class ImapRequestLineReader {
         return Optional.of(next);
     }
 
-    /**
-     * Moves the request line reader to end of the line, checking that no
-     * non-space character are found.
-     * 
-     * @throws DecodingException
-     *             If more non-space tokens are found in this line, or the
-     *             end-of-file is reached.
-     */
     public void eol() throws DecodingException {
         char next = nextChar();
 
@@ -359,17 +304,6 @@ public abstract class ImapRequestLineReader {
         }
     }
 
-    /**
-     * Consumes the current character in the reader, so that subsequent calls to
-     * the request will provide a new character. This method does *not* read the
-     * new character, or check if such a character exists. If no current
-     * character has been seen, the method moves to the next character, consumes
-     * it, and moves on to the subsequent one.
-     * 
-     * @throws DecodingException
-     *             if a the current character can't be obtained (eg we're at
-     *             end-of-file).
-     */
     public char consume() throws DecodingException {
         char current = nextChar();
         nextSeen = false;
@@ -427,15 +361,6 @@ public abstract class ImapRequestLineReader {
         }
     }
 
-    /**
-     * 
-     * Reads the mailbox name via {@link #mailboxUTF7()} but also decode it via {@link ModifiedUtf7#decodeModifiedUTF7(String)}
-     * 
-     * If you really want to get the modified UTF7 version you should use {@link #mailboxUTF7()}
-     * 
-     * @return decodedMailbox
-     * 
-     */
     public String mailbox() throws DecodingException {
         String mailboxUTF7 = mailboxUTF7();
         try {
@@ -454,11 +379,6 @@ public abstract class ImapRequestLineReader {
         }
     }
     
-    /**
-     * Reads one <code>date</code> argument from the request.
-     * 
-     * @return <code>DayMonthYear</code>, not null
-     */
     public DayMonthYear date() throws DecodingException {
 
         final char one = consume();
@@ -539,15 +459,6 @@ public abstract class ImapRequestLineReader {
         return (next == ' ' || next == '\n' || next == '\r' || next == '\t');
     }
 
-    /**
-     * Reads an argument of type "literal" from the request, in the format: "{"
-     * charCount "}" CRLF *CHAR8 Note before calling, the request should be
-     * positioned so that nextChar is '{'. Leading whitespace is not skipped in
-     * this method.
-     * 
-     * @param charset
-     *            , or null for <code>US-ASCII</code>
-     */
     public String consumeLiteral(Charset charset) throws DecodingException {
         if (charset == null) {
             return consumeLiteral(US_ASCII);
@@ -577,9 +488,6 @@ public abstract class ImapRequestLineReader {
         }
     }
 
-    /**
-     * @return the literal data and its expected size
-     */
     public ImmutablePair<Integer, Literal> consumeLiteral(boolean extraCRLF) throws IOException {
         consumeChar('{');
 
@@ -681,21 +589,10 @@ public abstract class ImapRequestLineReader {
         return flags;
     }
 
-    /**
-     * Calls {@link #number(boolean)} with argument of false
-     * 
-     * @return number
-     */
     public long number() throws DecodingException {
         return number(false);
     }
 
-    /**
-     * Reads an argument of type "number" from the request
-     * 
-     * @param stopOnParen true if it should stop to parse on the first closing paren
-     * @return number
-     */
     public long number(boolean stopOnParen) throws DecodingException {
         return readDigits(0, 0, true, stopOnParen);
     }
@@ -833,14 +730,6 @@ public abstract class ImapRequestLineReader {
             Long.parseLong(upValString));
     }
     
-    /**
-     * Reads the first non-space character in the current line. This method will continue
-     * to resume if meet space character until meet the non-space character.
-     *
-     * @return The next first non-space character
-     * @throws DecodingException
-     *             If the end-of-stream is reached.
-     */
     public char nextNonSpaceChar() throws DecodingException {
         char next = nextChar();
         while (next == ' ') {
@@ -850,11 +739,6 @@ public abstract class ImapRequestLineReader {
         return next;
     }
     
-    /**
-     * Parse a range which use a ":" as delimiter
-     *
-     * @return idRange
-     */
     private IdRange parseRange(String range) throws DecodingException {
         int pos = range.indexOf(':');
         try {

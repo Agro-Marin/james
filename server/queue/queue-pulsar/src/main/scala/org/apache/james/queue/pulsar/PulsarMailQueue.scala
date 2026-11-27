@@ -303,14 +303,6 @@ class PulsarMailQueue(
     (dequeueControl, dequeuePublisher, scheduledConsumerControl)
   }
 
-  /**
-   * For now, filtersCommandFlow always rereads the whole topic from the start by using a random subscription name.
-   * Filters are never removed from the topic.
-   * This means that the FilterStage will get slower to start as the number of filter increases, it will also consume
-   * an increasing amount of RAM until the first mail is processed which will invalidate and purge the expired filters.
-   *
-   * @see [[FilterStage]]
-   */
   private def filtersCommandFlow(topic: Topic, filterSubscription: Subscription, filteringStage: ActorRef) = {
     val logInvalidFilterPayload = Flow.apply[Either[Error, Filter]]
       .collect { case Left(error) => error }
@@ -337,19 +329,10 @@ class PulsarMailQueue(
   }
 
 
-  /**
-   * @inheritdoc
-   */
   override val getName: MailQueueName = config.name
 
-  /**
-   * @inheritdoc
-   */
   override def enQueue(mail: Mail, delay: JavaDuration): Unit = syncEnqueue(mail, delay.toScala)
 
-  /**
-   * @inheritdoc
-   */
   override def enQueue(mail: Mail): Unit = syncEnqueue(mail, Duration.Undefined)
 
   private def syncEnqueue(mail: Mail, delay: Duration): Unit = {
@@ -359,9 +342,6 @@ class PulsarMailQueue(
     )
   }
 
-  /**
-   * @inheritdoc
-   */
   override def enqueueReactive(mail: Mail): Publisher[Void] = {
     metricFactory.decoratePublisherWithTimerMetric(
       ENQUEUED_TIMER_METRIC_NAME_PREFIX + config.name.asString,
@@ -377,14 +357,8 @@ class PulsarMailQueue(
     } yield null
   }
 
-  /**
-   * @inheritdoc
-   */
   override def deQueue(): Publisher[MailQueue.MailQueueItem] = dequeuePublisher
 
-  /**
-   * @inheritdoc
-   */
   override def close(): Unit = {
     enqueue.complete()
     requeue.complete()
@@ -394,9 +368,6 @@ class PulsarMailQueue(
     scheduledFiltersCommandFlowControl.complete()
   }
 
-  /**
-   * @inheritdoc
-   */
   override def getSize: Long = getSize(outTopic, subscription) + getSize(scheduledTopic, scheduledSubscription)
 
 
@@ -410,9 +381,6 @@ class PulsarMailQueue(
     }
   }
 
-  /**
-   * @inheritdoc
-   */
   override def flush(): Long = {
     def lastScheduledMessageId(f: MessageId => Long): Long = lastMessage(scheduledTopic)
       .map(_.messageId)
@@ -456,9 +424,6 @@ class PulsarMailQueue(
       close = reader => reader.closeAsync.map(_ => Done))
 
 
-  /**
-   * @inheritdoc
-   */
   override def clear(): Long = {
     val count = getSize()
     admin.topics().delete(outTopic.name, true)
@@ -479,22 +444,6 @@ class PulsarMailQueue(
       None
   }
 
-  /**
-   * Remove all mails from the queue that match
-   *
-   * The intent of remove is to allow operators to clear some emails from the mailqueue
-   * in an emergency situation such as a DOS attempt or a configuration error which creates a mail loop
-   * or a bounce loop.
-   *
-   * The chosen implementation is to insert a filter which will very quickly dequeue matching emails while continuing
-   * to process normal traffic. This means that the count() method will not immediately account for the removed emails
-   * but will eventually converge once all the matching emails in the mailqueue have been processed.
-   *
-   * We will use actor interop patterns from akka stream to interoperate with a filtering actor
-   * https://doc.akka.io/docs/akka/current/stream/actor-interop.html
-   *
-   * @return 0 because this is an async and distributed process running on several nodes on the cluster
-   */
   override def remove(`type`: ManageableMailQueue.Type, value: String): Long = {
     val maybeLastSequenceId = lastMessage(outTopic).map(_.sequenceId)
     val maybeLastScheduledSequenceId = lastMessage(scheduledTopic).map(_.sequenceId)
@@ -523,20 +472,8 @@ class PulsarMailQueue(
     }
   }
 
-  /**
-   * The publish filter implementation optimizes for the local/single instance case.
-   *
-   * This is reliant on the FilterStage implementation being able to deduplicate
-   * filters. The current implementation defined filters as value objects and stores
-   * them in a Set which will effectively dedpulicate them.
-   *
-   * @see org.apache.james.queue.pulsar.FilterStage.filters
-   * @param producer
-   * @param filter
-   */
   private def publishFilter(producer: Producer[String])(filter: Filter): Unit = {
     import Filter._
-    // filters are stored in a set @see org.apache.james.queue.pulsar.FilterStage.filters
     filterStage ! filter
     producer.send(filter.asJson.noSpaces)
   }
@@ -544,9 +481,6 @@ class PulsarMailQueue(
   private def jsonStringToMailMetadata(json: String): MailMetadata =
     decode[MailMetadata](json).toOption.get
 
-  /**
-   * @inheritdoc
-   */
   override def browse(): ManageableMailQueue.MailQueueIterator = {
     val outTopicReader = PulsarReader.forTopic(outTopic, lastMessage(outTopic).map(_.sequenceId))
     val scheduledTopicReader = PulsarReader.forTopic(scheduledTopic, lastMessage(scheduledTopic).map(_.sequenceId))
@@ -579,9 +513,6 @@ class PulsarMailQueue(
       private val javaStream = browseableMails.runWith(StreamConverters.asJavaStream[Mail]())
       private val iterator = javaStream.iterator()
 
-      /**
-       * @inheritdoc
-       */
       override def close(): Unit = javaStream.close()
 
       override def hasNext: Boolean = iterator.hasNext

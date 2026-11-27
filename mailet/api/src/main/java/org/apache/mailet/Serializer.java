@@ -57,11 +57,6 @@ import com.fasterxml.jackson.databind.node.TextNode;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 
-/** 
- * Controlled Json serialization/deserialization.
- * 
- * @since Mailet API v3.2
- */
 @SuppressWarnings("EqualsHashCode")
 public interface Serializer<T> {
     Optional<JsonNode> serialize(T object);

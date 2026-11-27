@@ -66,21 +66,10 @@ public class BodyFetchElement {
         return this.name;
     }
 
-    /**
-     * Gets field names.
-     * 
-     * @return <code>String</code> collection, when {@link SectionType#HEADER_FIELDS} or
-     *         {@link SectionType#HEADER_NOT_FIELDS} or null otherwise
-     */
     public final Collection<String> getFieldNames() {
         return fieldNames;
     }
 
-    /**
-     * Gets the MIME path.
-     * 
-     * @return the path, or null if the section is the base message
-     */
     public final int[] getPath() {
         return path;
     }
@@ -89,20 +78,10 @@ public class BodyFetchElement {
         return sectionType;
     }
 
-    /**
-     * Gets the first octet for a partial fetch.
-     * 
-     * @return the firstOctet when this is a partial fetch or null
-     */
     public final Long getFirstOctet() {
         return firstOctet;
     }
 
-    /**
-     * For a partial fetch, gets the number of octets to be returned.
-     * 
-     * @return the lastOctet, or null
-     */
     public final Long getNumberOfOctets() {
         return numberOfOctets;
     }

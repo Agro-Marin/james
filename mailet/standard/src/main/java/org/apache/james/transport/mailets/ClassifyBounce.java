@@ -49,12 +49,6 @@ public class ClassifyBounce extends GenericMailet {
         }
     }
 
-    /**
-     * Takes the message and adds a header to it.
-     *
-     * @param mail the mail being processed
-     * @throws MessagingException if an error arises during message processing
-     */
     @Override
     public void service(Mail mail) throws MessagingException {
         MimeMessage message = mail.getMessage();

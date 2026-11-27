@@ -46,10 +46,6 @@ public class PasswordFilter implements AuthenticationFilter {
     private final Optional<List<String>> passwords;
     private final Optional<List<String>> readOnlyPasswords;
 
-    /**
-     * @param passwordString optional comma-separated list of full-access passwords
-     * @param readOnlyPasswordString optional comma-separated list of read-only passwords
-     */
     @Inject
     public PasswordFilter(Optional<String> passwordString, Optional<String> readOnlyPasswordString) {
         this.passwords = splitOptionalPasswords(passwordString);

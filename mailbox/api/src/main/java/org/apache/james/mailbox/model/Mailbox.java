@@ -45,66 +45,34 @@ public class Mailbox {
         this.acl = new MailboxACL(mailbox.getACL().getEntries());
     }
 
-    /**
-     * Gets the unique mailbox ID.
-     * @return mailbox id
-     */
     public MailboxId getMailboxId() {
         return id;
     }
 
-    /**
-     * Gets the current namespace for this mailbox.
-     * @return not null
-     */
     public String getNamespace() {
         return path.getNamespace();
     }
 
-    /**
-     * Sets the current namespace for this mailbox.
-     * @param namespace not null
-     */
     public void setNamespace(String namespace) {
         this.path = new MailboxPath(namespace, path.getUser(), path.getName());
     }
 
-    /**
-     * Gets the current user for this mailbox.
-     * @return not null
-     */
     public Username getUser() {
         return path.getUser();
     }
 
-    /**
-     * Sets the current user for this mailbox.
-     * @param user not null
-     */
     public void setUser(Username user) {
         this.path = new MailboxPath(path.getNamespace(), user, path.getName());
     }
 
-    /**
-     * Gets the current name for this mailbox.
-     * @return not null
-     */
     public String getName() {
         return path.getName();
     }
 
-    /**
-     * Sets the current name for this mailbox.
-     * @param name not null
-     */
     public void setName(String name) {
         this.path = new MailboxPath(path.getNamespace(), path.getUser(), name);
     }
 
-    /**
-     * Gets the current UID VALIDITY for this mailbox.
-     * @return uid validity
-     */
     public UidValidity getUidValidity() {
         return uidValidity;
     }

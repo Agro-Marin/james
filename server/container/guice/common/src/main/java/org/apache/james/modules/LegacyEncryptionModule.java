@@ -25,10 +25,6 @@ import org.apache.james.protocols.netty.Encryption;
 import com.google.inject.AbstractModule;
 import com.google.inject.Scopes;
 
-/**
- * Default Guice module that binds {@link Encryption.Factory} to {@link LegacyJavaEncryptionFactory}.
- * Override this binding to supply a custom SSL strategy.
- */
 public class LegacyEncryptionModule extends AbstractModule {
     @Override
     protected void configure() {

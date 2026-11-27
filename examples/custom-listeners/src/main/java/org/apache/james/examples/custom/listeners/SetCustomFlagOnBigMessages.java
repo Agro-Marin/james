@@ -36,13 +36,6 @@ import org.apache.james.mailbox.model.MessageRange;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * A Listener to determine the size of added messages.
- *
- * If the size is greater or equals than the BIG_MESSAGE size threshold ({@value ONE_MB}).
- * Then it will be considered as a big message and added BIG_MESSAGE {@value BIG_MESSAGE} flag
- *
- */
 class SetCustomFlagOnBigMessages implements EventListener.GroupEventListener {
     public static class PositionCustomFlagOnBigMessagesGroup extends Group {
 

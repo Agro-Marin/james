@@ -24,32 +24,6 @@ import jakarta.mail.MessagingException;
 import org.apache.mailet.Mail;
 
 public interface MailProcessor {
-    /**
-     * <p>
-     * Called by the mailet container to allow the mailet to process to a
-     * message.
-     * </p>
-     * <p>
-     * This method is only called after the mailet's init() method has completed
-     * successfully.
-     * </p>
-     * <p>
-     * Mailets typically run inside multithreaded mailet containers that can
-     * handle multiple requests concurrently. Developers must be aware to
-     * synchronize access to any shared resources such as files, network
-     * connections, as well as the mailet's class and instance variables. More
-     * information on multithreaded programming in Java is available in <a href=
-     * "http://java.sun.com/Series/Tutorial/java/threads/multithreaded.html">the
-     * Java tutorial on multi-threaded programming</a>.
-     * </p>
-     * 
-     * @param mail
-     *            - the Mail object that contains the message and routing
-     *            information
-     * @throws MessagingException
-     *             - if a message or address parsing exception occurs or an
-     *             exception that interferes with the mailet's normal operation
-     */
     void service(Mail mail) throws MessagingException;
 
 }

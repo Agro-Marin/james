@@ -22,9 +22,6 @@ package org.apache.james.managesieve.api.commands;
 
 import org.apache.james.managesieve.api.Session;
 
-/**
- *  @see <a href=http://tools.ietf.org/html/rfc5804#section-2.5>RFC 5804 HAVESPACE Command</a>
- */
 public interface HaveSpace {
     
     String haveSpace(Session session, String name, long size);

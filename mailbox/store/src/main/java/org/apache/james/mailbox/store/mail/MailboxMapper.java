@@ -35,55 +35,29 @@ import org.apache.james.mailbox.store.transaction.Mapper;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Mapper for {@link Mailbox} actions. A {@link MailboxMapper} has a lifecycle from the start of a request 
- * to the end of the request.
- *
- */
 public interface MailboxMapper extends Mapper {
 
-    /**
-     * Create a {@link Mailbox} with the given {@link MailboxPath} and uid to the underlying storage
-     */
     Mono<Mailbox> create(MailboxPath mailboxPath, UidValidity uidValidity);
 
-    /**
-     * Rename the given {@link Mailbox} to the underlying storage
-     */
     default Mono<MailboxId> rename(Mailbox mailbox, MailboxPath previousPath) {
         return rename(mailbox);
     }
 
     Mono<MailboxId> rename(Mailbox mailbox);
 
-    /**
-     * Delete the given {@link Mailbox} from the underlying storage
-     */
     Mono<Void> delete(Mailbox mailbox);
 
   
-    /**
-     * Return the {@link Mailbox} for the given name
-     */
     Mono<Mailbox> findMailboxByPath(MailboxPath mailboxName);
 
     default Mono<Boolean> pathExists(MailboxPath mailboxName) {
         return findMailboxByPath(mailboxName).hasElement();
     }
 
-    /**
-     * Return the {@link Mailbox} for the given name
-     */
     Mono<Mailbox> findMailboxById(MailboxId mailboxId);
 
-    /**
-     * Return a List of {@link Mailbox} for the given userName and matching the right
-     */
     Flux<Mailbox> findNonPersonalMailboxes(Username userName, Right right);
 
-    /**
-     * Return a List of {@link Mailbox} which name is like the given name
-     */
     Flux<Mailbox> findMailboxWithPathLike(MailboxQuery.UserBound query);
 
     default Flux<MailboxId> userMailboxes(Username username) {
@@ -97,32 +71,11 @@ public interface MailboxMapper extends Mapper {
             .map(Mailbox::getMailboxId);
     }
 
-    /**
-     * Return if the given {@link Mailbox} has children
-     * 
-     * @param mailbox not null
-     * @param delimiter path delimiter
-     * @return true when the mailbox has children, false otherwise
-     */
     Mono<Boolean> hasChildren(Mailbox mailbox, char delimiter);
 
-    /**
-     * Update the ACL of the stored mailbox.
-     * @param mailbox Mailbox for whom we want to update ACL
-     * @param mailboxACLCommand Update to perform
-     */
     Mono<ACLDiff> updateACL(Mailbox mailbox, MailboxACL.ACLCommand mailboxACLCommand);
 
-    /**
-     * Reset the ACL of the stored mailbox.
-     *  @param mailbox Mailbox for whom we want to update ACL
-     * @param mailboxACL New value of the ACL for this mailbox
-     * @return
-     */
     Mono<ACLDiff> setACL(Mailbox mailbox, MailboxACL mailboxACL);
 
-    /**
-     * Return a unmodifable {@link List} of all {@link Mailbox}
-     */
     Flux<Mailbox> list();
 }

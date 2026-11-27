@@ -55,10 +55,6 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * {@link MessageSearchIndex} which needs to get registered as global {@link EventListener} and so get
- * notified about message changes. This will then allow to update the underlying index.
- */
 public abstract class ListeningMessageSearchIndex implements MessageSearchIndex, EventListener.ReactiveGroupEventListener {
     private static final Logger LOGGER = LoggerFactory.getLogger(ListeningMessageSearchIndex.class);
 
@@ -97,10 +93,6 @@ public abstract class ListeningMessageSearchIndex implements MessageSearchIndex,
         return INTERESTING_EVENTS.contains(event.getClass());
     }
 
-    /**
-     * Process the {@link Event} and update the index if
-     * something relevant is received
-     */
     @Override
     public Mono<Void> reactiveEvent(Event event) {
         MailboxSession systemSession = sessionProvider.createSystemSession(event.getUsername());
@@ -153,43 +145,16 @@ public abstract class ListeningMessageSearchIndex implements MessageSearchIndex,
 
     protected abstract Flux<MessageUid> doSearch(MailboxSession session, Mailbox mailbox, SearchQuery searchQuery) throws MailboxException;
 
-    /**
-     * Add the {@link MailboxMessage} for the given {@link Mailbox} to the index
-     *
-     * @param session The mailbox session performing the message addition
-     * @param mailbox mailbox on which the message addition was performed
-     * @param message The added message
-     */
     public abstract Mono<Void> add(MailboxSession session, Mailbox mailbox, MailboxMessage message);
 
     public Mono<Void> add(MailboxSession session, Mailbox mailbox, MailboxMessage message, Optional<Added> added) {
         return add(session, mailbox, message);
     }
 
-    /**
-     * Delete the concerned UIDs for the given {@link Mailbox} from the index
-     *
-     * @param session      The mailbox session performing the expunge
-     * @param mailboxId    mailboxId on which the expunge was performed
-     * @param expungedUids UIDS to be deleted
-     */
     public abstract Mono<Void> delete(MailboxSession session, MailboxId mailboxId, Collection<MessageUid> expungedUids);
 
-    /**
-     * Delete the messages contained in the given {@link Mailbox} from the index
-     *
-     * @param session The mailbox session performing the expunge
-     * @param mailboxId mailboxId on which the expunge was performed
-     */
     public abstract Mono<Void> deleteAll(MailboxSession session, MailboxId mailboxId);
 
-    /**
-     * Update the messages concerned by the updated flags list for the given {@link Mailbox}
-     *
-     * @param session          session that performed the update
-     * @param mailboxId        mailboxId on which the expunge was performed
-     * @param updatedFlagsList list of flags that were updated
-     */
     public abstract Mono<Void> update(MailboxSession session, MailboxId mailboxId, List<UpdatedFlags> updatedFlagsList);
 
     public abstract Mono<Flags> retrieveIndexedFlags(Mailbox mailbox, MessageUid uid);

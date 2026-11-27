@@ -24,10 +24,6 @@ import java.io.IOException;
 import org.apache.james.filesystem.api.JamesDirectoriesProvider;
 import org.springframework.core.io.ResourceLoader;
 
-/**
- * {@link ResourceLoader} which offer extra methods to retrieve the Path to all
- * important Directories, which are in use by JAMES.
- */
 public interface JamesResourceLoader extends ResourceLoader, JamesDirectoriesProvider {
     default void validate(File file) throws IOException {
 

@@ -103,9 +103,6 @@ public class DockerCassandra {
         DockerfileBuilder applyStep(DockerfileBuilder builder);
     }
 
-    /**
-     * @return a string to append to image names in order to avoid conflict with concurrent builds
-     */
     private static String buildSpecificImageDiscriminator() {
         return getFixedBuildId()
             .orElse(UUID.randomUUID().toString());

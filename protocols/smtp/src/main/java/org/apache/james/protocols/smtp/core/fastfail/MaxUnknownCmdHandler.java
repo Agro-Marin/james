@@ -27,9 +27,6 @@ import org.apache.james.protocols.smtp.hook.HookResult;
 import org.apache.james.protocols.smtp.hook.HookReturnCode;
 import org.apache.james.protocols.smtp.hook.UnknownHook;
 
-/**
- * {@link UnknownHook} implementation which disconnect the client after a issue to many unknown commands
- */
 public class MaxUnknownCmdHandler implements UnknownHook {
 
     public static final int DEFAULT_MAX_UNKOWN = 5;

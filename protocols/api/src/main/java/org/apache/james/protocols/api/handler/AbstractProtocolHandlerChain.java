@@ -24,18 +24,8 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 
-/**
- * Abstract base class for {@link ProtocolHandlerChain} implementations
- * 
- *
- */
 public abstract class AbstractProtocolHandlerChain implements ProtocolHandlerChain {
 
-    /**
-     * Return an immutable List of all Handlers
-     * 
-     * @return handlerList
-     */
     protected abstract List<ProtocolHandler> getHandlers();
 
     @Override

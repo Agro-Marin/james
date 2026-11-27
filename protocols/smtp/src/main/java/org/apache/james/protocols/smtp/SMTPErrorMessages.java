@@ -24,22 +24,6 @@ import java.util.Optional;
 import org.apache.commons.configuration2.Configuration;
 import org.apache.james.core.MailAddress;
 
-/**
- * Human readable texts returned to the client upon rejection of a command.
- *
- * Those can be overridden by the administrator - typically in order to translate them - through the
- * {@code errorMessages} section of the server configuration:
- *
- * <pre>{@code
- * <errorMessages>
- *     <oversizedMail>Message size exceeds fixed maximum message size</oversizedMail>
- *     <unknownUser>The recipient does not exist.</unknownUser>
- * </errorMessages>
- * }</pre>
- *
- * Only the human readable part of the SMTP response is customizable: return codes and DSN statuses
- * are left untouched as remote servers do rely on them.
- */
 public record SMTPErrorMessages(Optional<String> oversizedMail, Optional<String> unknownUser) {
     public static final String DEFAULT_OVERSIZED_MAIL = "Message size exceeds fixed maximum message size";
     public static final String DEFAULT_UNKNOWN_USER = "Unknown user:";

@@ -44,10 +44,6 @@ import org.slf4j.LoggerFactory;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * {@link MailQueueFactory} abstract base class which take care of register the
- * {@link MailQueue} implementations via JMX (if possible)
- */
 public abstract class AbstractMailQueueFactory<T extends MailQueue> implements MailQueueFactory<T> {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractMailQueueFactory.class);
 
@@ -115,10 +111,6 @@ public abstract class AbstractMailQueueFactory<T extends MailQueue> implements M
         return queue;
     }
 
-    /**
-     * Create a {@link MailQueue} for the given name that happens to do nothing on close()
-     * to be able to cache the instance
-     */
     protected abstract T createCacheableMailQueue(MailQueueName name);
 
     protected synchronized void registerMBean(MailQueueName queuename, MailQueue queue) {

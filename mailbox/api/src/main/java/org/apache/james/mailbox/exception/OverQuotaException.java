@@ -21,9 +21,6 @@ package org.apache.james.mailbox.exception;
 import org.apache.james.core.quota.QuotaLimitValue;
 import org.apache.james.core.quota.QuotaUsageValue;
 
-/**
- * {@link MailboxException} which identicate that a user was over-quota
- */
 public class OverQuotaException extends MailboxException {
 
     private static final long serialVersionUID = 532673188582481689L;

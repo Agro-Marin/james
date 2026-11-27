@@ -24,16 +24,5 @@ import org.apache.james.imap.api.Tag;
 import org.apache.james.imap.api.process.ImapSession;
 
 public interface ImapCommandParser {
-    /**
-     * Parses IMAP request. TODO: consider error handling
-     * 
-     * @param request
-     *            <code>ImapRequestLineReader</code>, not null
-     * @param tag
-     *            not null
-     * @param session
-     *            the {@link ImapSession}
-     * @return <code>ImapCommandMessage</code>
-     */
     ImapMessage parse(ImapRequestLineReader request, Tag tag, ImapSession session);
 }

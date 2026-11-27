@@ -42,13 +42,6 @@ public class RsetCmdHandler implements CommandHandler<SMTPSession> {
     }
 
 
-    /**
-     * Handler method called upon receipt of a RSET command.
-     * Resets message-specific, but not authenticated user, state.
-     *
-     * @param session SMTP session object
-     * @param argument the argument passed in with the command by the SMTP client
-     */
     private Response doRSET(SMTPSession session, String argument) {
         if ((argument == null) || (argument.length() == 0)) {
             session.resetState();

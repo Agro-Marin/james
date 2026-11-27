@@ -20,11 +20,6 @@ package org.apache.mailet;
 
 import java.io.IOException;
 
-/**
- * Defines a general exception raised by the MailetContext dns lookup methods. 
- * 
- * @since Mailet API v2.5
- */
 public class LookupException extends IOException {
 
     private static final long serialVersionUID = -2016705390234811363L;
@@ -33,11 +28,6 @@ public class LookupException extends IOException {
         super();
     }
 
-    /**
-     * Constructs a new lookup exception with the specified message.
-     *
-     * @param message the exception message
-     */
     public LookupException(String message) {
         super(message);
     }

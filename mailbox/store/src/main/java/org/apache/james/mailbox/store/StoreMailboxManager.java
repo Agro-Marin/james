@@ -108,13 +108,6 @@ import reactor.core.scheduler.Schedulers;
 import reactor.util.retry.Retry;
 import reactor.util.retry.RetryBackoffSpec;
 
-/**
- * This base class of an {@link MailboxManager} implementation provides a high-level api for writing your own
- * {@link MailboxManager} implementation. If you plan to write your own {@link MailboxManager} its most times so easiest
- * to extend just this class or use it directly.
- * <p/>
- * If you need a more low-level api just implement {@link MailboxManager} directly
- */
 public class StoreMailboxManager implements MailboxManager {
     private static final Logger LOGGER = LoggerFactory.getLogger(StoreMailboxManager.class);
     public static final char SQL_WILDCARD_CHAR = '%';
@@ -197,25 +190,14 @@ public class StoreMailboxManager implements MailboxManager {
         return index.getSupportedCapabilities(getSupportedMessageCapabilities());
     }
 
-    /**
-     * Return the {@link EventBus} which is used by this {@link MailboxManager}
-     *
-     * @return delegatingListener
-     */
     public EventBus getEventBus() {
         return eventBus;
     }
 
-    /**
-     * Return the {@link MessageSearchIndex} used by this {@link MailboxManager}
-     */
     protected MessageSearchIndex getMessageSearchIndex() {
         return index;
     }
 
-    /**
-     * Return the {@link MailboxSessionMapperFactory} used by this {@link MailboxManager}
-     */
     public MailboxSessionMapperFactory getMapperFactory() {
         return mailboxSessionMapperFactory;
     }
@@ -264,12 +246,6 @@ public class StoreMailboxManager implements MailboxManager {
         return sessionProvider.authenticate(givenUserid);
     }
 
-    /**
-     * Create a {@link MailboxManager} for the given Mailbox. By default this will return a {@link StoreMessageManager}. If
-     * your implementation needs something different, just override this method
-     *
-     * @return storeMailbox
-     */
     protected StoreMessageManager createMessageManager(Mailbox mailbox, MailboxSession session) throws MailboxException {
         return new StoreMessageManager(DEFAULT_NO_MESSAGE_CAPABILITIES, getMapperFactory(), getMessageSearchIndex(), getEventBus(),
             getLocker(), mailbox, quotaManager,

@@ -31,10 +31,6 @@ import org.apache.james.imap.api.ImapConstants;
 import org.apache.james.imap.message.response.FetchResponse.BodyElement;
 import org.apache.james.mailbox.model.Header;
 
-/**
- * {@link BodyElement} which represent a MIME element specified by for example (BODY[1.MIME])
- *
- */
 public class MimeBodyElement implements BodyElement {
     private static final String NAME_DELIMITER = ": ";
     private static final byte[] NAME_DELIMITER_BYTES = NAME_DELIMITER.getBytes(US_ASCII);

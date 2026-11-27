@@ -73,12 +73,6 @@ final class PartialFetchBodyElement implements BodyElement {
             this.offset = offset;
         }
 
-        /**
-         * Check if the offset was reached. If not move the wrapped
-         * {@link InputStream} to the needed offset
-         * 
-         * @throws IOException
-         */
         private void checkOffset() throws IOException {
             if (offset > -1) {
                 try {

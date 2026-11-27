@@ -71,16 +71,6 @@ public class SearchCommandParser extends AbstractUidCommandParser {
         super(ImapConstants.SEARCH_COMMAND, statusResponseFactory);
     }
 
-    /**
-     * Parses the request argument into a valid search term.
-     * 
-     * @param request
-     *            <code>ImapRequestLineReader</code>, not null
-     * @param context
-     *            Holder for <code>Charset</code> or null if there is no charset
-     * @param isFirstToken
-     *            true when this is the first token read, false otherwise
-     */
     protected SearchKey searchKey(ImapSession session, ImapRequestLineReader request, Context context, boolean isFirstToken) throws DecodingException, IllegalCharsetNameException, UnsupportedCharsetException {
         return searchKey(session, request, context, isFirstToken, 0);
     }
@@ -1018,9 +1008,6 @@ public class SearchCommandParser extends AbstractUidCommandParser {
         return taggedNo(tag, ImapConstants.SEARCH_COMMAND, HumanReadableText.BAD_CHARSET, badCharset);
     }
 
-    /**
-     * Parse the {@link SearchResultOption}'s which are used for ESEARCH
-     */
     Pair<List<SearchResultOption>, Optional<PartialRange>> parseOptions(ImapRequestLineReader reader) throws DecodingException {
         List<SearchResultOption> options = new ArrayList<>();
         Optional<PartialRange> partialRange = Optional.empty();

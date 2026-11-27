@@ -115,11 +115,6 @@ public class Quota<T extends QuotaLimitValue<T>, U extends QuotaUsageValue<U, T>
         return new Quota<>(used.add(value), limit, limitByScope);
     }
 
-    /**
-     * Tells us if the quota is reached
-     *
-     * @return True if the user over uses the resource of this quota
-     */
     public boolean isOverQuota() {
         return isOverQuotaWithAdditionalValue(0);
     }

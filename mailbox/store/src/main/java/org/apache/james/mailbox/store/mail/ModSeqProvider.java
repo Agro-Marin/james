@@ -26,33 +26,12 @@ import org.apache.james.mailbox.model.MailboxId;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * Take care of provide mod-seqences for a given {@link Mailbox}. Be aware that implementations
- * need to be thread-safe!
- */
 public interface ModSeqProvider {
 
-    /**
-     * Return the next mod-sequence which can be used for the {@link Mailbox}.
-     * Its important that the returned mod-sequence is higher then the last used and that the next call of this method does return a higher
-     * one. 
-     * 
-     * The first mod-seq must be >= 1
-     */
     ModSeq nextModSeq(Mailbox mailbox) throws MailboxException;
 
-    /**
-     * Return the next mod-sequence which can be used for the {@link Mailbox}.
-     * Its important that the returned mod-sequence is higher then the last used and that the next call of this method does return a higher
-     * one. 
-     * 
-     * The first mod-seq must be >= 1
-     */
     ModSeq nextModSeq(MailboxId mailboxId) throws MailboxException;
 
-    /**
-     * Return the highest mod-sequence which were used for the {@link Mailbox}
-     */
     ModSeq highestModSeq(Mailbox mailbox) throws MailboxException;
 
     default Mono<ModSeq> highestModSeqReactive(Mailbox mailbox) {
@@ -60,9 +39,6 @@ public interface ModSeqProvider {
             .subscribeOn(Schedulers.boundedElastic());
     }
 
-    /**
-     * Return the highest mod-sequence which were used for the {@link Mailbox}
-     */
     ModSeq highestModSeq(MailboxId mailboxId) throws MailboxException;
 
     default Mono<ModSeq> nextModSeqReactive(MailboxId mailboxId) {

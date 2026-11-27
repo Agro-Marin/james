@@ -53,15 +53,6 @@ import com.google.common.collect.ImmutableSet;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * {@link ListeningMessageSearchIndex} implementation which wraps another {@link ListeningMessageSearchIndex} and will forward all calls to it.
- * 
- * The only special thing about this is that it will index all the mails in the mailbox on the first call of {@link #search(MailboxSession, Mailbox, SearchQuery)}
- * 
- * This class is mostly useful for in-memory indexes or for indexed that should be recreated on every server restart.
- * 
- *
- */
 public class LazyMessageSearchIndex extends ListeningMessageSearchIndex {
     public static class LazyMessageSearchIndexGroup extends Group {
 
@@ -110,12 +101,6 @@ public class LazyMessageSearchIndex extends ListeningMessageSearchIndex {
         index.postReindexing();
     }
 
-    /**
-     * Lazy index the mailbox on first search request if it was not indexed before. After indexing is done it delegate the search request to the wrapped
-     * {@link MessageSearchIndex}. Be aware that concurrent search requests are blocked on the same "not-yet-indexed" mailbox till it the index process was 
-     * complete
-     * 
-     */
     @Override
     public Flux<MessageUid> doSearch(MailboxSession session, Mailbox mailbox, SearchQuery searchQuery) throws MailboxException {
         Preconditions.checkArgument(session != null, "'session' is mandatory");

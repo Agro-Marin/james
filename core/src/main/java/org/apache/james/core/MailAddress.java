@@ -29,42 +29,6 @@ import jakarta.mail.internet.InternetAddress;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * A representation of an email address.
- * <p/>
- * <p>This class encapsulates functionality to access different
- * parts of an email address without dealing with its parsing.</p>
- * <p/>
- * <p>A MailAddress is an address specified in the MAIL FROM and
- * RCPT TO commands in SMTP sessions.  These are either passed by
- * an external server to the mailet-compliant SMTP server, or they
- * are created programmatically by the mailet-compliant server to
- * send to another (external) SMTP server.  Mailets and matchers
- * use the MailAddress for the purpose of evaluating the sender
- * and recipient(s) of a message.</p>
- * <p/>
- * <p>MailAddress parses an email address as defined in RFC 821
- * (SMTP) p. 30 and 31 where addresses are defined in BNF convention.
- * As the mailet API does not support the aged "SMTP-relayed mail"
- * addressing protocol, this leaves all addresses to be a {@code <mailbox>},
- * as per the spec.
- * <p/>
- * <p>This class is a good way to validate email addresses as there are
- * some valid addresses which would fail with a simpler approach
- * to parsing address. It also removes the parsing burden from
- * mailets and matchers that might not realize the flexibility of an
- * SMTP address. For instance, "serge@home"@lokitech.com is a valid
- * SMTP address (the quoted text serge@home is the local-part and
- * lokitech.com is the domain). This means all current parsing to date
- * is incorrect as we just find the first '@' and use that to separate
- * local-part from domain.</p>
- * <p/>
- * <p>This parses an address as per the BNF specification for <mailbox>
- * from RFC 821 on page 30 and 31, section 4.1.2. COMMAND SYNTAX.
- * <a href="http://www.freesoft.org/CIE/RFC/821/15.htm">...</a></p>
- *
- * @version 1.0
- */
 public class MailAddress implements java.io.Serializable {
     public static final Logger LOGGER = LoggerFactory.getLogger(MailAddress.class);
     public static final long serialVersionUID = 2779163542539434916L;
@@ -111,9 +75,6 @@ public class MailAddress implements java.io.Serializable {
         return NULL_SENDER;
     }
 
-    /**
-     * Prefer using {@link MaybeSender#getMailSender(String)}
-     */
     @Deprecated
     public static  MailAddress getMailSender(String sender) {
         if (sender == null || sender.trim().length() <= 0) {
@@ -138,14 +99,6 @@ public class MailAddress implements java.io.Serializable {
         domain = null;
     }
 
-    /**
-     * Strips source routing. According to RFC-2821 it is a valid approach
-     * to handle mails containing RFC-821 source-route information.
-     *
-     * @param address the address to strip
-     * @param pos     current position
-     * @return new pos
-     */
     private int stripSourceRoute(String address, int pos) {
         if (pos < address.length()) {
             if (address.charAt(pos) == '@') {
@@ -158,12 +111,6 @@ public class MailAddress implements java.io.Serializable {
         return pos;
     }
 
-    /**
-     * Constructs a MailAddress by parsing the provided address.
-     *
-     * @param address the email address, compliant to the RFC2822 3.4.1. addr-spec specification
-     * @throws AddressException if the parse failed
-     */
     public MailAddress(String address) throws AddressException {
         address = address.trim();
         int pos = 0;
@@ -269,16 +216,6 @@ public class MailAddress implements java.io.Serializable {
         return pos;
     }
 
-    /**
-     * Constructs a MailAddress with the provided local part and domain.
-     *
-     * @param localPart the local-part portion. This is a domain dependent string.
-     *                  In addresses, it is simply interpreted on the particular host as a
-     *                  name of a particular mailbox. per RFC2822 3.4.1. addr-spec specification
-     * @param domain    the domain portion. This identifies the point to which the mail
-     *                  is delivered  per RFC2822 3.4.1. addr-spec specification
-     * @throws AddressException if the parse failed
-     */
     public MailAddress(String localPart, String domain) throws AddressException {
         this(new InternetAddress(localPart + "@" + domain));
     }
@@ -288,14 +225,6 @@ public class MailAddress implements java.io.Serializable {
         this.domain = domain;
     }
 
-    /**
-     * Constructs a MailAddress from an InternetAddress, using only the
-     * email address portion (an "addr-spec", not "name-addr", as
-     * defined in the RFC2822 3.4. Address Specification)
-     *
-     * @param address the address
-     * @throws AddressException if the parse failed
-     */
     public MailAddress(InternetAddress address) throws AddressException {
         this(address.getAddress());
     }
@@ -313,14 +242,6 @@ public class MailAddress implements java.io.Serializable {
         return domain.asString();
     }
 
-    /**
-     * Returns the domain part per RFC2822 3.4.1. addr-spec specification.
-     *
-     * @return the domain part of this email address. If the domain is of
-     *         the domain-literal form  (e.g. [yyy.yyy.yyy.yyy]), the braces will
-     *         have been stripped returning the raw IP address.
-     * @since Mailet API 2.4
-     */
     public Domain getDomain() {
         return domain;
     }
@@ -337,17 +258,6 @@ public class MailAddress implements java.io.Serializable {
         return getLocalPart();
     }
 
-    /**
-     * Returns the local-part per RFC2822 3.4.1. addr-spec specification.
-     *
-     * @return the local-part of this email address as defined by the
-     *         RFC2822 3.4.1. addr-spec specification.
-     *         The local-part portion is a domain dependent string.
-     *         In addresses, it is simply interpreted on the particular
-     *         host as a name of a particular mailbox
-     *         (the part before the "@" character)
-     * @since Mailet API 2.4
-     */
     public String getLocalPart() {
         return localPart;
     }
@@ -388,12 +298,6 @@ public class MailAddress implements java.io.Serializable {
         return '<' + asString() + '>';
     }
 
-    /**
-     * Returns an InternetAddress representing the same address
-     * as this MailAddress.
-     *
-     * @return the address
-     */
     public Optional<InternetAddress> toInternetAddress() {
         try {
             return Optional.of(new InternetAddress(toString()));
@@ -403,16 +307,6 @@ public class MailAddress implements java.io.Serializable {
         }
     }
 
-    /**
-     * Indicates whether some other object is "equal to" this one.
-     * <p/>
-     * Note that this implementation breaks the general contract of the
-     * <code>equals</code> method by allowing an instance to equal to a
-     * <code>String</code>. It is recommended that implementations avoid
-     * relying on this design which may be removed in a future release.
-     *
-     * @returns true if the given object is equal to this one, false otherwise
-     */
     @Override
     public final boolean equals(Object obj) {
         if (obj == null) {
@@ -447,15 +341,6 @@ public class MailAddress implements java.io.Serializable {
         return a.equalsIgnoreCase(b);
     }
 
-    /**
-     * Returns a hash code value for this object.
-     * <p/>
-     * This method is implemented by returning the hash code of the canonical
-     * string representation of this address, so that all instances representing
-     * the same address will return an identical hash code.
-     *
-     * @return the hashcode.
-     */
     @Override
     public final int hashCode() {
         return toString().toLowerCase(Locale.US).hashCode();

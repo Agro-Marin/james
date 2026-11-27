@@ -26,21 +26,10 @@ public interface SMTPServerMBean extends org.apache.james.protocols.smtp.SMTPSer
 
     void setMaximalMessageSize(long maxSize);
 
-    /**
-     * Return true if brackets around addresses in the MAIL and RCPT are
-     * required
-     * 
-     * @return bracketsEnforcement
-     */
     boolean getAddressBracketsEnforcement();
 
     void setAddressBracketsEnforcement(boolean enforceAddressBrackets);
 
-    /**
-     * Return true if a HELO/EHLO is required when connecting to this server
-     * 
-     * @return heloEhloEnforcement
-     */
     boolean getHeloEhloEnforcement();
 
     void setHeloEhloEnforcement(boolean enforceHeloEHlo);

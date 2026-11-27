@@ -36,21 +36,6 @@ import reactor.core.publisher.Mono;
 import reactor.util.function.Tuple2;
 import reactor.util.function.Tuples;
 
-/**
- * Carries the recovery information within the header blob itself, rather than in a companion object.
- *
- * <p>The body is written first, then the headers are written under a randomly generated blob id carrying
- * the body blob id as metadata. Recovering a message therefore only requires walking the header blobs of
- * the bucket: the {@value #HEADER_BLOB_ID_SUFFIX} suffix tells them apart, and the
- * {@code body-blob-id} metadata points at their body.</p>
- *
- * <p>The header blob id is random rather than content addressed, so that a header and its recovery
- * information stay paired. Headers are consequently not deduplicated, which they hardly ever were.</p>
- *
- * <p>Headers go through the {@link BlobStoreDAO} rather than the {@link BlobStore} because only the
- * former exposes metadata. That DAO is the decorated one, so compression and encryption still apply; the
- * caching a {@code SIZE_BASED} save would have performed is restored by {@link BlobStoreCacheCallback}.</p>
- */
 public class ContentRecoveryMessageContentSaver implements MessageContentSaver {
     public static final String HEADER_BLOB_ID_SUFFIX = "_hdr";
     public static final BlobMetadataName BODY_BLOB_ID = new BlobMetadataName("body-blob-id");
@@ -85,10 +70,6 @@ public class ContentRecoveryMessageContentSaver implements MessageContentSaver {
             .thenReturn(headerId);
     }
 
-    /**
-     * Leaves the family and generation prefixes to the configured {@link BlobId.Factory}, so that the
-     * header blob stays generation aware and is garbage collected like any other blob.
-     */
     private BlobId generateHeaderBlobId() {
         return blobIdFactory.random().withSuffix(HEADER_BLOB_ID_SUFFIX);
     }

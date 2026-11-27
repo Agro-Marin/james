@@ -34,33 +34,6 @@ import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Mailet which should get used when using RecipientRewriteTable-Store to
- * implementations for mappings of forwards and aliases.
- *
- * By specifying an 'errorProcessor' you can specify your logic upon RecipientRewriteTable failures.
- *
- * Exemple:
- *
- * <pre>
- * <code>
- *  &lt;mailet match=&quot;All&quot; class=&quot;RecipientRewriteTable&quot;&gt;
- *    &lt;errorProcessor&gt;x@rrt-errors&lt;/errorProcessor&gt;
- *  &lt;/mailet&gt;
- * </code>
- * </pre>
- *
- * The <b>rewriteSenderUponForward</b> option (default to true) can be used to prevent senders to be rewritten upon forwards in the transport enveloppe
- * (JAMES 3.8.0 default behaviour). <b>WARNING</b>: Please note that not rewriting the sender will cause issues forwarding emails
- * from external senders to external addresses as the DKIM and SPF records will not be matching the ones of the sending
- * domain.
- *
- * The <b>forwardAutoSubmittedEmails</b> option (default to false) can be used to prevent forwarding bounces as such a scenario
- * can lead to an infinite loop if the forward recipient bounces the email.
- *
- * When <b>rewriteSenderUponForward</b> is enabled, forwarded copies have the {@code org.apache.james.forwarded} mail attribute set to {@code true},
- * allowing downstream mailets to condition their behaviour on forwarded traffic without heuristics.
- */
 public class RecipientRewriteTable extends GenericMailet {
     public static final String ERROR_PROCESSOR = "errorProcessor";
 

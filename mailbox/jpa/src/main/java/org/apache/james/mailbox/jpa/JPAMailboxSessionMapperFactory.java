@@ -44,10 +44,6 @@ import org.apache.james.mailbox.store.mail.ModSeqProvider;
 import org.apache.james.mailbox.store.mail.UidProvider;
 import org.apache.james.mailbox.store.user.SubscriptionMapper;
 
-/**
- * JPA implementation of {@link MailboxSessionMapperFactory}
- *
- */
 public class JPAMailboxSessionMapperFactory extends MailboxSessionMapperFactory implements AttachmentMapperFactory {
 
     private final EntityManagerFactory entityManagerFactory;
@@ -87,11 +83,6 @@ public class JPAMailboxSessionMapperFactory extends MailboxSessionMapperFactory 
         return new JPASubscriptionMapper(entityManagerFactory);
     }
 
-    /**
-     * Return a new {@link EntityManager} instance
-     * 
-     * @return manager
-     */
     private EntityManager createEntityManager() {
         return entityManagerFactory.createEntityManager();
     }

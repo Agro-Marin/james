@@ -22,9 +22,6 @@ package org.apache.james.protocols.api;
 import java.util.LinkedList;
 import java.util.List;
 
-/**
- * Abstract base implementation of {@link Response}
- */
 public abstract class AbstractResponse implements Response {
 
 
@@ -36,13 +33,6 @@ public abstract class AbstractResponse implements Response {
         
     }
     
-    /**
-     * Construct a new SMTPResponse. The given code and description can not be null, if null an IllegalArgumentException
-     * get thrown
-     * 
-     * @param code the returnCode
-     * @param description the description 
-     */
     public AbstractResponse(String code, CharSequence description) {
         if (code == null) {
             throw new IllegalArgumentException("code can not be null");
@@ -51,40 +41,20 @@ public abstract class AbstractResponse implements Response {
         this.appendLine(description);
     }
 
-    /**
-     * Append the responseLine to the SMTPResponse
-     * 
-     * @param line the responseLine to append
-     */
     public void appendLine(CharSequence line) {
         lines.add(line);
     }
     
-    /**
-     * Return the SMTPCode 
-     * 
-     * @return the SMTPCode
-     */
     @Override
     public String getRetCode() {
         return retCode;
     }
 
-    /**
-     * Set the SMTPCode
-     *  
-     * @param retCode the SMTPCode
-     */
     public void setRetCode(String retCode) {
         this.retCode = retCode.trim();
     }
 
    
-    /**
-     * Return true if the session is ended
-     * 
-     * @return true if session is ended
-     */
     @Override
     public boolean isEndSession() {
         return endSession;
@@ -99,11 +69,6 @@ public abstract class AbstractResponse implements Response {
         return getLines().toString();
     }
     
-    /**
-     * Return a immutable instance of this {@link AbstractResponse}
-     * 
-     * @return immutable
-     */
     public Response immutable() {
         return new Response() {
             

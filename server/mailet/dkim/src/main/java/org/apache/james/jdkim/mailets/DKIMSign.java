@@ -73,9 +73,6 @@ public class DKIMSign extends GenericMailet {
         this.fileSystem = fileSystem;
     }
 
-    /**
-     * @return the privateKey
-     */
     private PrivateKey getPrivateKey() {
         return privateKey;
     }

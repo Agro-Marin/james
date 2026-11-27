@@ -37,13 +37,6 @@ import org.apache.james.util.MDCBuilder;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Encapsulates all state held for an ongoing Imap session, which commences when
- * a client first establishes a connection to the Imap server, and continues
- * until that connection is closed.
- * 
- * @version $Revision: 109034 $
- */
 public interface ImapSession extends CommandDetectionSession {
     String MDC_KEY = "bound_MDC";
 
@@ -90,11 +83,6 @@ public interface ImapSession extends CommandDetectionSession {
 
     String MAILBOX_SESSION_ATTRIBUTE_SESSION_KEY = "org.apache.james.api.imap.MAILBOX_SESSION_ATTRIBUTE_SESSION_KEY";
 
-    /**
-     * @return a unique identifier for this session.
-     *
-     * One of its usage is log correlation.
-     */
     SessionId sessionId();
 
     default void executeSafely(Runnable runnable) {
@@ -111,146 +99,44 @@ public interface ImapSession extends CommandDetectionSession {
 
     }
 
-    /**
-     * Allows implementation to apply back pressure on heavy senders.
-     *
-     * Return true if the sender needs to be throttled.
-     * Return false if backpressure do not need to be applied.
-     * @param restoreBackpressure will be called to restore backpressure to its current state when backpressure
-     *                            is no longer needed.
-     */
     default boolean backpressureNeeded(Runnable restoreBackpressure) {
         return false;
     }
 
-    /**
-     * Return true if the underlying transport connection is currently open and active.
-     *
-     * @return true if connected
-     */
     default boolean isConnected() {
         return true;
     }
 
-    /**
-     * Gets the current client state.
-     * 
-     * @return Returns the current state of this session.
-     */
     ImapSessionState getState();
 
-    /**
-     * Moves the session into {@link ImapSessionState#AUTHENTICATED} state.
-     */
     void authenticated();
 
-    /**
-     * Moves this session into {@link ImapSessionState#SELECTED} state and sets
-     * the supplied mailbox to be the currently selected mailbox.
-     * 
-     * @param mailbox
-     *            The selected mailbox.
-     */
     Mono<Void> selected(SelectedMailbox mailbox);
 
-    /**
-     * Moves the session out of {@link ImapSessionState#SELECTED} state and back
-     * into {@link ImapSessionState#AUTHENTICATED} state. The selected mailbox
-     * is cleared.
-     */
     Mono<Void> deselect();
 
-    /**
-     * Provides the selected mailbox for this session, or <code>null</code> if
-     * this session is not in {@link ImapSessionState#SELECTED} state.
-     * 
-     * @return the currently selected mailbox.
-     */
     SelectedMailbox getSelected();
 
-    /**
-     * Gets an attribute of this session by name. Implementations should ensure
-     * that access is thread safe.
-     * 
-     * @param key
-     *            name of the key, not null
-     * @return <code>Object</code> value or null if this attribute has unvalued
-     */
     Object getAttribute(String key);
 
-    /**
-     * Sets an attribute of this session by name. Implementations should ensure
-     * that access is thread safe.
-     * 
-     * @param key
-     *            name of the key, not null
-     * @param value
-     *            <code>Object</code> value or null to set this attribute as
-     *            unvalued
-     */
     void setAttribute(String key, Object value);
 
-    /**
-     * Start TLS encryption of the session after the next response was written.
-     * So you must make sure the next response will get send in clear text
-     * 
-     * @return true if the encryption of the session was successfully
-     */
     boolean startTLS(Runnable runnable);
 
-    /**
-     * Return true if the session is bound to a TLS encrypted socket.
-     * 
-     * @return tlsActive
-     */
     boolean isTLSActive();
  
-    /**
-     * Support startTLS ?
-     * 
-     * @return true if startTLS is supported
-     */
     boolean supportStartTLS();
 
-    /**
-     * Return the {@link SSLSession} of this protocol session. Empty if it does not use SSL/TLS.
-     * 
-     * @return SSLSession
-     */
     Optional<SSLSession> getSSLSession();
     
-    /**
-     * Return true if compression is active
-     * 
-     * @return compActive
-     */
     boolean isCompressionActive();
 
-    /**
-     * Return true if compression is supported. This is related to COMPRESS extension.
-     * See http://www.ietf.org/rfc/rfc4978.txt
-     * 
-     * @return compressSupport
-     */
     boolean isCompressionSupported();
 
-    /**
-     * Start the compression
-     * 
-     * @return success
-     */
     boolean startCompression(Runnable runnable);
 
-    /**
-     * Push in a new {@link ImapLineHandler} which is called for the next line received.
-     * Implementations must ensure that if an exception is thrown during push,
-     * the handler does not remain installed on the session.
-     */
     void pushLineHandler(ImapLineHandler lineHandler);
 
-    /**
-     * Pop the current {@link ImapLineHandler}
-     */
     void popLineHandler();
 
     default void withMDC(Runnable runnable) {
@@ -268,9 +154,6 @@ public interface ImapSession extends CommandDetectionSession {
         return MDCBuilder.create();
     }
 
-    /**
-     * Return the {@link InetSocketAddress} of the remote peer
-     */
     InetSocketAddress getRemoteAddress();
 
     default void setMailboxSession(MailboxSession mailboxSession) {

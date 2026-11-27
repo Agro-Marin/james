@@ -92,12 +92,6 @@ public class CapabilityProcessor extends AbstractMailboxProcessor<CapabilityRequ
             .then(Mono.fromRunnable(() -> okComplete(request, responder)));
     }
 
-    /**
-     * Add a {@link CapabilityImplementingProcessor} which will get queried for
-     * implemented capabilities
-     * 
-     * @param implementor
-     */
     public void addProcessor(CapabilityImplementingProcessor implementor) {
         capabilities.add(implementor);
     }
@@ -107,12 +101,6 @@ public class CapabilityProcessor extends AbstractMailboxProcessor<CapabilityRequ
         return CAPS;
     }
     
-    /**
-     * Return all supported <code>CAPABILITIES</code> for this {@link ImapSession}
-     * 
-     * @param session
-     * @return supported
-     */
     public Set<Capability> getSupportedCapabilities(ImapSession session) {
         Set<Capability> caps = new HashSet<>();
         for (CapabilityImplementingProcessor capability : capabilities) {

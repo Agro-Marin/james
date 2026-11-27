@@ -58,10 +58,6 @@ import org.slf4j.LoggerFactory;
 import com.github.fge.lambdas.Throwing;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Abstract base class for {@link MailProcessor} implementations which want to
- * process {@link Mail} via {@link Matcher} and {@link Mailet}
- */
 public abstract class AbstractStateMailetProcessor implements MailProcessor, Configurable {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractStateMailetProcessor.class);
 
@@ -148,18 +144,12 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
         return state;
     }
 
-    /**
-     * Return a unmodifiable {@link List} of the configured {@link Mailet}'s
-     */
     public List<Mailet> getMailets() {
         return pairs.stream()
             .map(MatcherMailetPair::getMailet)
             .collect(ImmutableList.toImmutableList());
     }
 
-    /**
-     * Return a unmodifiable {@link List} of the configured {@link Matcher}'s
-     */
     public List<Matcher> getMatchers() {
         return pairs.stream()
             .map(MatcherMailetPair::getMatcher)
@@ -174,9 +164,6 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
         return ImmutableList.copyOf(listeners);
     }
 
-    /**
-     * Create a {@link MailetConfig} for the given mailetname and configuration
-     */
     private MailetConfig createMailetConfig(String mailetName, HierarchicalConfiguration<ImmutableNode> configuration) {
 
         final MailetConfigImpl configImpl = new MailetConfigImpl();
@@ -186,9 +173,6 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
         return configImpl;
     }
 
-    /**
-     * Create a {@link MatcherConfig} for the given "match=" attribute.
-     */
     private MatcherConfig createMatcherConfig(String matchName) {
         String condition = null;
         int i = matchName.indexOf('=');
@@ -204,14 +188,6 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
 
     }
 
-    /**
-     * Load {@link CompositeMatcher} implementations and their child
-     * {@link Matcher}'s
-     * 
-     * CompositeMatcher were added by JAMES-948
-     *
-     * @return compositeMatchers
-     */
     private List<Matcher> loadCompositeMatchers(String state, Map<String, Matcher> compMap, List<HierarchicalConfiguration<ImmutableNode>> compMatcherConfs) throws ConfigurationException, MessagingException {
         List<Matcher> matchers = new ArrayList<>();
 
@@ -328,39 +304,13 @@ public abstract class AbstractStateMailetProcessor implements MailProcessor, Con
             .orElseGet(Throwing.supplier(() -> matcherLoader.getMatcher(createMatcherConfig(matcherName))));
     }
 
-    /**
-     * Setup the routing for the configured {@link MatcherMailetPair}'s for this
-     * {@link ProcessorImpl}
-     */
     protected abstract void setupRouting(List<MatcherMailetPair> pairs) throws MessagingException;
 
 
-    /**
-     * A Listener which will get notified after
-     * {@link Mailet#service(org.apache.mailet.Mail)} and
-     * {@link Matcher#match(org.apache.mailet.Mail)} methods are called from the
-     * container
-     */
     public interface MailetProcessorListener {
 
-        /**
-         * Get called after each {@link Mailet} call was complete
-         *
-         * @param processTime
-         *            in ms
-         * @param e
-         *            or null if no Exception was thrown
-         */
         void afterMailet(Mailet m, String mailName, String state, long processTime, Throwable e);
 
-        /**
-         * Get called after each {@link Matcher} call was complete
-         *
-         * @param processTime
-         *            in ms
-         * @param e
-         *            or null if no Exception was thrown
-         */
         void afterMatcher(Matcher m, String mailName, Collection<MailAddress> recipients, Collection<MailAddress> matches, long processTime, Throwable e);
 
     }

@@ -33,10 +33,6 @@ import io.netty.handler.timeout.IdleStateEvent;
 import io.netty.handler.timeout.IdleStateHandler;
 import reactor.core.publisher.Mono;
 
-/**
- * {@link IdleStateHandler} which will call {@link ImapSession#logout()} if the
- * connected client did not receive or send any traffic in a given timeframe.
- */
 @ChannelHandler.Sharable
 public class ImapIdleStateHandler extends IdleStateHandler implements NettyConstants {
     private static final Logger LOGGER = LoggerFactory.getLogger(ImapIdleStateHandler.class);

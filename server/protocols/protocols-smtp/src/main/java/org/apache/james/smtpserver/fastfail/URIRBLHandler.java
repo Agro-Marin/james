@@ -62,42 +62,19 @@ public class URIRBLHandler implements JamesMessageHook, ProtocolHandler {
 
     private boolean getDetail = false;
 
-    /**
-     * Gets the DNS service.
-     * 
-     * @return the dnsService
-     */
     public final DNSService getDNSService() {
         return dnsService;
     }
 
-    /**
-     * Sets the DNS service.
-     * 
-     * @param dnsService
-     *            the dnsService to set
-     */
     @Inject
     public final void setDNSService(DNSService dnsService) {
         this.dnsService = dnsService;
     }
 
-    /**
-     * Set the UriRBL Servers
-     * 
-     * @param uriRbl
-     *            The Collection holding the servers
-     */
     public void setUriRblServer(Collection<String> uriRbl) {
         this.uriRbl = uriRbl;
     }
 
-    /**
-     * Set for try to get a TXT record for the blocked record.
-     * 
-     * @param getDetail
-     *            Set to ture for enable
-     */
     public void setGetDetail(boolean getDetail) {
         this.getDetail = getDetail;
     }
@@ -135,17 +112,6 @@ public class URIRBLHandler implements JamesMessageHook, ProtocolHandler {
         }
     }
 
-    /**
-     * Recursively scans all MimeParts of an email for domain strings. Domain
-     * strings that are found are added to the supplied HashSet.
-     * 
-     * @param part
-     *            MimePart to scan
-     * @param session
-     *            not null
-     * @return domains The HashSet that contains the domains which were
-     *         extracted
-     */
     private HashSet<String> scanMailForDomains(MimePart part, SMTPSession session) throws MessagingException, IOException {
         HashSet<String> domains = new HashSet<>();
         LOGGER.debug("mime type is: \"{}\"", part.getContentType());

@@ -21,13 +21,6 @@ package org.apache.james.mailbox;
 
 import org.apache.james.mailbox.model.MailboxAnnotationKey;
 
-/**
- * Extension point allowing modules to declare annotation keys that are
- * server-computed and must not be modified by clients via SETMETADATA.
- *
- * Implementations are collected via Guice multibinding and aggregated by
- * {@link org.apache.james.mailbox.store.AggregatedReadOnlyAnnotationPredicate}.
- */
 @FunctionalInterface
 public interface ReadOnlyAnnotationPredicate {
 

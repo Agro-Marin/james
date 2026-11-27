@@ -37,11 +37,6 @@ import org.apache.james.mime4j.stream.Field;
 import org.apache.james.mime4j.stream.RawField;
 import org.apache.james.mime4j.util.MimeUtil;
 
-/**
- * Default {@link BodyDescriptorBuilder} implementation.
- *
- * See https://github.com/apache/james-mime4j/pull/94
- */
 public class JamesBodyDescriptorBuilder implements BodyDescriptorBuilder {
 
     private static final String CONTENT_TYPE = FieldName.CONTENT_TYPE.toLowerCase(Locale.US);

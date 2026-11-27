@@ -67,12 +67,6 @@ public interface MailboxMessage extends Message, Comparable<MailboxMessage> {
 
     void setSaveDate(Date saveDate);
 
-    /**
-     * Creates a new flags instance populated
-     * with the current flag data.
-     * 
-     * @return new instance, not null
-     */
     Flags createFlags();
 
     default MessageMetaData metaData() {

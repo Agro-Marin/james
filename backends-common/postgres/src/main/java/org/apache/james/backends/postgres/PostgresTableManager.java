@@ -49,10 +49,6 @@ public class PostgresTableManager implements Startable {
     private final PostgresDataDefinition module;
     private final RowLevelSecurity rowLevelSecurity;
 
-    /**
-     * @param connectionFactory the non pooled factory the pool of {@code postgresExecutor} is backed by. The hstore
-     *                          extension is created with it, see {@link #initializePostgresExtension()}.
-     */
     @Inject
     public PostgresTableManager(PostgresExecutor postgresExecutor,
                                 ConnectionFactory connectionFactory,

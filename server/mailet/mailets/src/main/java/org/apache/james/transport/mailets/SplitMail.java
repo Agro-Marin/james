@@ -36,24 +36,6 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.util.function.Tuple2;
 
-/**
- * A mailet to split email with too much recipients. The first batch is sent directly, while the remaining batches are sent asynchronously.
- * The batch size can be configured via the <b>batchSize</b> parameter (optional, defaults to 100).
- *
- * <h3>Configuration</h3>
- * <pre><code>
- * {@code
- * <matcher name="notify-matcher" match="org.apache.james.mailetcontainer.impl.matchers.And">
- *     <matcher match="SenderIs=admin@gov.org"/>
- *     <matcher match="RecipientIs=all@gov.org"/>
- * </matcher>
- * <mailet match="notify-matcher" class="SplitMail">
- *     <batchSize>100</batchSize>
- * </mailet>
- * }
- * </code></pre>
- *
- */
 public class SplitMail extends GenericMailet {
     private static final int DEFAULT_BATCH_SIZE = 100;
     private int batchSize;

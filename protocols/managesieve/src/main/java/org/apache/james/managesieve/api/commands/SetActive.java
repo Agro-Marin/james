@@ -22,9 +22,6 @@ package org.apache.james.managesieve.api.commands;
 
 import org.apache.james.managesieve.api.Session;
 
-/**
- *  @see <a href=http://tools.ietf.org/html/rfc5804#section-2.8>RFC 5804 SETACTIVE Command</a>
- */
 public interface SetActive {
     
     String setActive(Session session, String name);

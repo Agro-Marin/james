@@ -24,9 +24,6 @@ import java.util.List;
 
 public interface Response {
     
-    /**
-     * Special {@link Response} implementation which will just disconnect the client
-     */
     Response DISCONNECT = new Response() {
 
         @Override
@@ -47,27 +44,12 @@ public interface Response {
     };
     
     
-    /**
-     * Return return-code
-     * @return the return code
-     */
     String getRetCode();
 
    
-    /**
-     * Return a List of all response lines stored in this Response. This should be used for encoding
-     * the {@link Response} before sending it to the client.
-     * 
-     * @return all responseLines
-     */
     List<CharSequence> getLines();
 
 
-    /**
-     * Return true if the session is ended
-     * 
-     * @return true if session is ended
-     */
     boolean isEndSession();
 
 }

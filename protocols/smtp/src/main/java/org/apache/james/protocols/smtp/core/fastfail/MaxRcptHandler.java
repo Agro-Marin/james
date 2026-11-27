@@ -44,12 +44,6 @@ public class MaxRcptHandler implements RcptHook {
     private int maxRcpt = 0;
 
 
-    /**
-     * Set the max rcpt for which a mail should be accepted
-     * 
-     * @param maxRcpt
-     *            The max rcpt count
-     */
     public void setMaxRcpt(int maxRcpt) {
         this.maxRcpt = maxRcpt;
     }

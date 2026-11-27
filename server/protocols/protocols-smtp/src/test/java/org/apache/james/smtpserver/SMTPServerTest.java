@@ -1594,7 +1594,6 @@ public class SMTPServerTest {
 
         smtpProtocol.setSender("mail@sample.com");
 
-        // left out for test smtpProtocol.rcpt(new Address("mail@localhost"));
 
         smtpProtocol.sendShortMessageData("Subject: test\r\n\r\nTest body testNoRecepientSpecified\r\n");
         assertThat(SMTPReply.isNegativePermanent(smtpProtocol.getReplyCode()))

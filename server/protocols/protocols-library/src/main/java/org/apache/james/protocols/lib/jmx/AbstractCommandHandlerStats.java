@@ -33,9 +33,6 @@ import org.apache.james.lifecycle.api.Disposable;
 import org.apache.james.protocols.api.Response;
 import org.apache.james.protocols.api.handler.CommandHandler;
 
-/**
- * Expose statistics for {@link CommandHandler} via JMX
- */
 public abstract class AbstractCommandHandlerStats extends StandardMBean implements CommandHandlerStatsMBean, Disposable {
 
     private final AtomicLong all = new AtomicLong(0);

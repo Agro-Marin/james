@@ -39,15 +39,6 @@ import spark.utils.Assert;
 
 public class SocketConnectorFactory {
 
-    /**
-     * Creates an ordinary, non-secured Jetty server jetty.
-     *
-     * @param server  Jetty server
-     * @param host    host
-     * @param port    port
-     * @param usHTTP2 if true use HTTP2 connection, else HTTP1.x
-     * @return - a server jetty
-     */
     public static ServerConnector createSocketConnector(Server server, String host, int port, boolean usHTTP2, boolean trustForwardHeaders) {
         Assert.notNull(server, "'server' must not be null");
         Assert.notNull(host, "'host' must not be null");
@@ -81,17 +72,6 @@ public class SocketConnectorFactory {
         }
     }
 
-    /**
-     * Creates a ssl jetty socket jetty. Keystore required, truststore
-     * optional. If truststore not specified keystore will be reused.
-     *
-     * @param server    Jetty server
-     * @param sslStores the security sslStores.
-     * @param host      host
-     * @param port      port
-     * @param useHTTP2  if true return HTTP2 enabled connector, else return HTTP1.x connector
-     * @return a ssl socket jetty
-     */
     public static ServerConnector createSecureSocketConnector(Server server,
                                                               String host,
                                                               int port,

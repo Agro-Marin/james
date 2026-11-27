@@ -30,11 +30,6 @@ import org.apache.james.mailbox.model.UidValidity;
 
 import com.google.common.base.Preconditions;
 
-/**
- * {@link ImapRequest} which selects a Mailbox. 
- * 
- * This supports also the <code>CONDSTORE</code> and the <code>QRESYNC</code> extension
- */
 public abstract class AbstractMailboxSelectionRequest extends AbstractImapRequest {
     public interface ClientSpecifiedUidValidity {
         ClientSpecifiedUidValidity UNKNOWN = new ClientSpecifiedUidValidity() {
@@ -173,40 +168,18 @@ public abstract class AbstractMailboxSelectionRequest extends AbstractImapReques
         this.knownSequenceSet = knownSequenceSet;
     }
 
-    /**
-     * Return the mailbox to select
-     * 
-     * @return mailboxName
-     */
     public final String getMailboxName() {
         return mailboxName;
     }
     
-    /**
-     * Return true if the <code>CONDSTORE</code> option was used while selecting the mailbox
-     * 
-     * @return condstore
-     */
     public final boolean getCondstore() {
         return condstore;
     }
     
-    /**
-     * Return the last known <code>UIDVALIDITY</code> or null if it was not given. This is a MUST parameter when
-     * using the <code>QRESYNC</code> option. So if this returns null you can be sure the <code>QRESYNC</code> was not used
-     * 
-     * @return lastKnownUidValidity
-     */
     public final ClientSpecifiedUidValidity getLastKnownUidValidity() {
         return lastKnownUidValidity;
     }
     
-    /**
-     * Return the known <code>MODSEQ</code> or null if it was not given. This is a MUST parameter when
-     * using the <code>QRESYNC</code> option. So if this returns null you can be sure the <code>QRESYNC</code> was not used
-     * 
-     * @return knownModSeq
-     */
     public final Long getKnownModSeq() {
         return knownModSeq;
     }
@@ -216,21 +189,11 @@ public abstract class AbstractMailboxSelectionRequest extends AbstractImapReques
         return uidSet;
     }
     
-    /**
-     * Return the known sequence-set or null if it was not given. This known sequence-set has the corresponding uids in {@link #getKnownUidSet()}. This is a OPTIONAL parameter when
-     * using the <code>QRESYNC</code> option. 
-     * 
-     * @return knownSequenceSet
-     */
     public final IdRange[] getKnownSequenceSet() {
         return knownSequenceSet;
     }
     
     
-    /**
-     * Return the known uid set or null if it was not given. This known uid set has the corresponding message numbers in {@link #getKnownSequenceSet()}. This is a OPTIONAL parameter when
-     * using the <code>QRESYNC</code> option. 
-     */
     public final UidRange[] getKnownUidSet() {
         return knownUidSet;
     }

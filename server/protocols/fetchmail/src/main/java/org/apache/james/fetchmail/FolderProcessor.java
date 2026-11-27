@@ -34,14 +34,6 @@ public class FolderProcessor extends ProcessorAbstract {
 
     private Boolean fieldMarkSeenPermanent;
 
-    /**
-     * Constructor for FolderProcessor.
-     * 
-     * @param folder
-     *            The folder to be fetched
-     * @param account
-     *            The account being processed
-     */
     protected FolderProcessor(Folder folder, Account account) {
         super(account);
         setFolder(folder);
@@ -92,22 +84,12 @@ public class FolderProcessor extends ProcessorAbstract {
         }
     }
 
-    /**
-     * Method close.
-     * 
-     * @throws MessagingException
-     */
     protected void close() throws MessagingException {
         if (null != getFolder() && getFolder().isOpen()) {
             getFolder().close(true);
         }
     }
 
-    /**
-     * Method recurse.
-     * 
-     * @throws MessagingException
-     */
     protected void recurse() throws MessagingException {
         if ((getFolder().getType() & Folder.HOLDS_FOLDERS) == Folder.HOLDS_FOLDERS) {
             Folder[] folders = getFolder().list();
@@ -119,11 +101,6 @@ public class FolderProcessor extends ProcessorAbstract {
         }
     }
 
-    /**
-     * Method open.
-     * 
-     * @throws MessagingException
-     */
     protected void open() throws MessagingException {
         int openFlag = Folder.READ_WRITE;
 
@@ -134,22 +111,10 @@ public class FolderProcessor extends ProcessorAbstract {
         getFolder().open(openFlag);
     }
 
-    /**
-     * Returns the folder.
-     * 
-     * @return Folder
-     */
     protected Folder getFolder() {
         return fieldFolder;
     }
 
-    /**
-     * Answer if <code>aMessage</code> has been SEEN.
-     * 
-     * @param aMessage
-     * @return boolean
-     * @throws MessagingException
-     */
     protected boolean isSeen(MimeMessage aMessage) throws MessagingException {
         boolean isSeen;
         if (isMarkSeenPermanent()) {
@@ -160,50 +125,18 @@ public class FolderProcessor extends ProcessorAbstract {
         return isSeen;
     }
 
-    /**
-     * Answer the result of computing markSeenPermanent.
-     * 
-     * @return Boolean
-     */
     protected Boolean computeMarkSeenPermanent() {
         return getFolder().getPermanentFlags().contains(Flags.Flag.SEEN);
     }
 
-    /**
-     * <p>
-     * Handler for when the folder does not support the SEEN flag. The default
-     * behaviour implemented here is to answer the value of the SEEN flag
-     * anyway.
-     * </p>
-     * 
-     * <p>
-     * Subclasses may choose to override this method and implement their own
-     * solutions.
-     * </p>
-     * 
-     * @param aMessage
-     * @return boolean
-     * @throws MessagingException
-     */
     protected boolean handleMarkSeenNotPermanent(MimeMessage aMessage) throws MessagingException {
         return aMessage.isSet(Flags.Flag.SEEN);
     }
 
-    /**
-     * Sets the folder.
-     * 
-     * @param folder
-     *            The folder to set
-     */
     protected void setFolder(Folder folder) {
         fieldFolder = folder;
     }
 
-    /**
-     * Returns the isMarkSeenPermanent.
-     * 
-     * @return Boolean
-     */
     protected Boolean isMarkSeenPermanent() {
         Boolean markSeenPermanent;
         if (null == (markSeenPermanent = isMarkSeenPermanentBasic())) {
@@ -213,21 +146,10 @@ public class FolderProcessor extends ProcessorAbstract {
         return markSeenPermanent;
     }
 
-    /**
-     * Returns the markSeenPermanent.
-     * 
-     * @return Boolean
-     */
     private Boolean isMarkSeenPermanentBasic() {
         return fieldMarkSeenPermanent;
     }
 
-    /**
-     * Sets the markSeenPermanent.
-     * 
-     * @param markSeenPermanent
-     *            The isMarkSeenPermanent to set
-     */
     protected void setMarkSeenPermanent(Boolean markSeenPermanent) {
         fieldMarkSeenPermanent = markSeenPermanent;
     }

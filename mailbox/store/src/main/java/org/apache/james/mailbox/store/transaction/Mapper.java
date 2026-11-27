@@ -23,9 +23,6 @@ import org.apache.james.mailbox.exception.MailboxException;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Mapper which execute units of work in a {@link Transaction}
- */
 public interface Mapper {
     
     default void endRequest() {

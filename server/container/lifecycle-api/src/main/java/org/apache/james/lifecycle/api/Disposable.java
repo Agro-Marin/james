@@ -31,10 +31,6 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Classes which implement this interface need some special handling on destroy.
- * So the {@link #dispose()} method need to get called
- */
 public interface Disposable {
 
     void dispose();

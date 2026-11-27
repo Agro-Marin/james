@@ -36,17 +36,10 @@ public class ProxyInformation {
         this.destination = destination;
     }
 
-    /**
-     * Return the {@link InetSocketAddress} of the proxy peer or null if proxy support is disabled.
-     */
     public InetSocketAddress getDestination() {
         return destination;
     }
 
-    /**
-     * Return the {@link InetSocketAddress} of the remote peer if proxy is enabled or null if proxy
-     * support is disabled.
-     */
     public InetSocketAddress getSource() {
         return source;
     }

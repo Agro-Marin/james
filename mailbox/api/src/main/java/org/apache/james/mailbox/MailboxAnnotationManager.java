@@ -29,82 +29,25 @@ import org.apache.james.mailbox.model.MailboxAnnotationKey;
 import org.apache.james.mailbox.model.MailboxPath;
 import org.reactivestreams.Publisher;
 
-/**
- * <p>
- * This class intends to manage mailbox annotations.
- *
- * Work will be delegated to it by {@link MailboxManager}
- * </p>
- */
 
 public interface MailboxAnnotationManager {
 
-    /**
-     * Return all mailbox's annotation as the {@link List} of {@link MailboxAnnotation} without order and
-     * do not contain any two annotations with the same key
-     * 
-     * @param mailboxPath   the current mailbox
-     * @param session       the current session
-     * @return              List<MailboxAnnotation>
-     * @throws MailboxException in case of selected mailbox does not exist
-     */
     List<MailboxAnnotation> getAllAnnotations(MailboxPath mailboxPath, MailboxSession session) throws MailboxException;
 
     Publisher<MailboxAnnotation> getAllAnnotationsReactive(MailboxPath mailboxPath, MailboxSession session);
 
-    /**
-     * Return all mailbox's annotation filter by the list of the keys without order and
-     * do not contain any two annotations with the same key
-     * 
-     * @param mailboxPath   the current mailbox
-     * @param session       the current session
-     * @param keys          list of the keys should be filter
-     * @return              List<MailboxAnnotation>
-     * @throws MailboxException in case of selected mailbox does not exist
-     */
     List<MailboxAnnotation> getAnnotationsByKeys(MailboxPath mailboxPath, MailboxSession session, Set<MailboxAnnotationKey> keys) throws MailboxException;
 
     Publisher<MailboxAnnotation> getAnnotationsByKeysReactive(MailboxPath mailboxPath, MailboxSession session, Set<MailboxAnnotationKey> keys);
 
-    /**
-     * Return all mailbox's annotation by the list of the keys and its children entries without order and
-     * do not contain any two annotations with the same key
-     *
-     * @param mailboxPath   the current mailbox
-     * @param session       the current session
-     * @param keys          list of the keys should be filter
-     * @return              List<MailboxAnnotation>
-     * @throws MailboxException in case of selected mailbox does not exist
-     */
     List<MailboxAnnotation> getAnnotationsByKeysWithOneDepth(MailboxPath mailboxPath, MailboxSession session, Set<MailboxAnnotationKey> keys) throws MailboxException;
 
     Publisher<MailboxAnnotation> getAnnotationsByKeysWithOneDepthReactive(MailboxPath mailboxPath, MailboxSession session, Set<MailboxAnnotationKey> keys);
 
-    /**
-     * Return all mailbox's annotation by the list of the keys and its below entries without order and
-     * do not contain any two annotations with the same key
-     *
-     * @param mailboxPath   the current mailbox
-     * @param session       the current session
-     * @param keys          list of the keys should be filter
-     * @return              List<MailboxAnnotation>
-     * @throws MailboxException in case of selected mailbox does not exist
-     */
     List<MailboxAnnotation> getAnnotationsByKeysWithAllDepth(MailboxPath mailboxPath, MailboxSession session, Set<MailboxAnnotationKey> keys) throws MailboxException;
 
     Publisher<MailboxAnnotation> getAnnotationsByKeysWithAllDepthReactive(MailboxPath mailboxPath, MailboxSession session, Set<MailboxAnnotationKey> keys);
 
-    /**
-     * Update the mailbox's annotations. This method can:
-     * - Insert new annotation if it does not exist
-     * - Update the new value for existed annotation
-     * - Delete the existed annotation if its value is nil
-     * 
-     * @param mailboxPath   the current mailbox
-     * @param session       the current session
-     * @param mailboxAnnotations    the list of annotation should be insert/udpate/delete
-     * @throws MailboxException in case of selected mailbox does not exist
-     */
     void updateAnnotations(MailboxPath mailboxPath, MailboxSession session, List<MailboxAnnotation> mailboxAnnotations) throws MailboxException, AnnotationException;
 
     Publisher<Void> updateAnnotationsReactive(MailboxPath mailboxPath, MailboxSession session, List<MailboxAnnotation> mailboxAnnotations);

@@ -44,17 +44,6 @@ public final class ImapRequestStreamHandler extends AbstractImapRequestHandler {
         super(decoder, processor, encoder);
     }
 
-    /**
-     * This method parses IMAP commands read off the wire in handleConnection.
-     * Actual processing of the command (possibly including additional back and
-     * forth communication with the client) is delegated to one of a number of
-     * command specific handler methods. The primary purpose of this method is
-     * to parse the raw command string to determine exactly which handler should
-     * be called. It returns true if expecting additional commands, false
-     * otherwise.
-     * 
-     * @return whether additional commands are expected.
-     */
     public boolean handleRequest(InputStream input, OutputStream output, ImapSession session) {
         final boolean result;
         if (isSelectedMailboxDeleted(session)) {

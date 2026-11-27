@@ -28,16 +28,10 @@ import org.reactivestreams.Publisher;
 
 import reactor.core.publisher.Flux;
 
-/**
- * Just an Empty {@link Content}
- */
 public class EmptyContent implements Content {
 
     private static final byte[] EMPTY_ARRAY = new byte[0];
 
-    /**
-     * Return 0 as this {@link Content} is empty
-     */
     @Override
     public long size() {
         return 0;

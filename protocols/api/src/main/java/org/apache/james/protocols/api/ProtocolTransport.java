@@ -27,22 +27,10 @@ import javax.net.ssl.SSLSession;
 
 import org.apache.james.protocols.api.handler.LineHandler;
 
-/**
- * ProtocolTransport is used by each ProtocolSession to communicate with the underlying transport.
- * Transport implementations will provide their own implementation of the transport.
- * 
- * Every new connection gets a new instance of {@link ProtocolTransport}. So its not shared between connections.
- */
 public interface ProtocolTransport {
 
-    /**
-     * Return the {@link InetSocketAddress} of the remote peer
-     */
     InetSocketAddress getRemoteAddress();
 
-    /**
-     * Return the {@link InetSocketAddress} of the local bound address
-     */
     InetSocketAddress getLocalAddress();
 
     
@@ -50,41 +38,19 @@ public interface ProtocolTransport {
 
     boolean isTLSStarted();
 
-    /**
-     * Return <code>true</code> if <code>STARTTLS</code> is supported by this {@link ProtocolTransport}
-     */
     boolean isStartTLSSupported();
 
-    /*
-     * Return the {@link SSLSession} of this transport. Empty if it does not use SSL/TLS. 
-     */
     Optional<SSLSession> getSSLSession();
 
-    /**
-     * Return <code>true</code> if <code>PROXY</code> is required by this {@link ProtocolTransport}
-     */
     boolean isProxyRequired();
 
-    /**
-     * Write the {@link Response} to the {@link ProtocolTransport} which will forward it to the connected
-     * peer
-     */
     void writeResponse(Response response, ProtocolSession session);
 
-    /**
-     * Pop a {@link LineHandler} of the stack
-     */
     void popLineHandler();
 
-    /**
-     * Push a {@link LineHandler} in.
-     */
     void pushLineHandler(LineHandler<? extends ProtocolSession> overrideCommandHandler, ProtocolSession session);
     
     
-    /**
-     * Set the {@link ProtocolTransport} readable or not. If its not readable then no new lines should get processed
-     */
     void setReadable(boolean readable);
 
     boolean isReadable();

@@ -148,9 +148,6 @@ import com.google.common.collect.ImmutableSet;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Lucene based {@link ListeningMessageSearchIndex} which offers message searching via a Lucene index
- */
 public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
     private static final Logger log = LoggerFactory.getLogger(LuceneMessageSearchIndex.class);
 
@@ -255,9 +252,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
             SearchCapabilities.HighlightSearch);
     }
 
-    /**
-     * Set the max count of results which will get returned from a query. The default is {@link #DEFAULT_MAX_QUERY_RESULTS}
-     */
     public void setMaxQueryResults(int maxQueryResults) {
         this.maxQueryResults = maxQueryResults;
     }
@@ -272,13 +266,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         return config;
     }
 
-    /**
-     * If set to true this implementation will use {@link WildcardQuery} to match suffix and prefix. This is what RFC3501 expects but is often not what the user does.
-     * It also slow things a lot if you have complex queries which use many "TEXT" arguments. If you want the implementation to behave strict like RFC3501 says, you should
-     * set this to true.
-     * <p>
-     * The default is false for performance reasons
-     */
     public void setEnableSuffixMatch(boolean suffixMatch) {
         this.suffixMatch = suffixMatch;
     }
@@ -431,9 +418,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         };
     }
 
-    /**
-     * Return a {@link Query} which is build based on the given {@link SearchQuery.InternalDateCriterion}
-     */
     private Query createInternalDateQuery(SearchQuery.InternalDateCriterion crit) {
         DateOperator dop = crit.getOperator();
         DateResolution res = dop.getDateResultion();
@@ -441,9 +425,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         return createQuery(field, dop);
     }
 
-    /**
-     * Return a {@link Query} which is build based on the given {@link SearchQuery.SaveDateCriterion}
-     */
     private Query createSaveDateQuery(SearchQuery.SaveDateCriterion crit) {
         DateOperator dop = crit.getOperator();
         DateResolution res = dop.getDateResultion();
@@ -451,9 +432,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         return createQuery(field, dop);
     }
 
-    /**
-     * Return a {@link Query} which is build based on the given {@link SearchQuery.SizeCriterion}
-     */
     private Query createSizeQuery(SearchQuery.SizeCriterion crit) {
         NumericOperator op = crit.getOperator();
         return switch (op.getType()) {
@@ -463,9 +441,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         };
     }
 
-    /**
-     * This method will return the right {@link Query} depending if {@link #suffixMatch} is enabled
-     */
     private Query createTermQuery(String fieldName, String value) {
         if (suffixMatch) {
             return new WildcardQuery(new Term(fieldName, "*" + value + "*"));
@@ -474,9 +449,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         }
     }
 
-    /**
-     * Return a {@link Query} which is build based on the given {@link SearchQuery.HeaderCriterion}
-     */
     private Query createHeaderQuery(SearchQuery.HeaderCriterion crit) throws UnsupportedSearchException {
         if (crit.getOperator() == null) {
             throw new UnsupportedSearchException();
@@ -517,9 +489,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         };
     }
 
-    /**
-     * Return a {@link Query} which is build based on the given {@link SearchQuery.UidCriterion}
-     */
     private Query createUidQuery(SearchQuery.UidCriterion crit) {
         UidRange[] ranges = crit.getOperator().getRange();
         if (ranges.length == 1) {
@@ -535,9 +504,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
     }
 
 
-    /**
-     * Return a {@link Query} which is build based on the given {@link SearchQuery.UidCriterion}
-     */
     private Query createModSeqQuery(SearchQuery.ModSeqCriterion crit) {
         NumericOperator op = crit.getOperator();
         return switch (op.getType()) {
@@ -551,10 +517,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         return new TermQuery(new Term(HAS_ATTACHMENT_FIELD, Boolean.toString(isSet)));
     }
 
-    /**
-     * Return a {@link Query} which is build based on the given {@link SearchQuery.FlagCriterion}. This is kind of a hack
-     * as it will do a search for the flags in this method and
-     */
     private Query createFlagQuery(String flag, boolean isSet, Query inMailboxes, Collection<MessageUid> recentUids) throws MailboxException {
         BooleanQuery.Builder queryBuilder = new BooleanQuery.Builder();
 
@@ -651,9 +613,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         };
     }
 
-    /**
-     * Convert the given {@link Flag} to a String
-     */
     private String toString(Flag flag) {
         if (Flag.ANSWERED.equals(flag)) {
             return "\\ANSWERED";
@@ -672,9 +631,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         }
     }
 
-    /**
-     * Return a {@link Query} which is build based on the given {@link SearchQuery.TextCriterion}
-     */
     private Query createTextQuery(SearchQuery.TextCriterion crit) {
         String value = crit.getOperator().getValue().toUpperCase(Locale.US);
         return switch (crit.getType()) {
@@ -691,9 +647,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         };
     }
 
-    /**
-     * Return a {@link Query} which is build based on the given {@link SearchQuery.AllCriterion}
-     */
     private Query createAllQuery() {
         BooleanQuery.Builder queryBuilder = new BooleanQuery.Builder();
 
@@ -703,9 +656,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         return queryBuilder.build();
     }
 
-    /**
-     * Return a {@link Query} which is build based on the given {@link SearchQuery.ConjunctionCriterion}
-     */
     private Query createConjunctionQuery(SearchQuery.ConjunctionCriterion crit, Query inMailboxes, Collection<MessageUid> recentUids) throws MailboxException {
         List<Criterion> crits = crit.getCriteria();
         BooleanQuery.Builder conQuery = new BooleanQuery.Builder();
@@ -734,9 +684,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         }
     }
 
-    /**
-     * Return a {@link Query} which is builded based on the given {@link Criterion}
-     */
     private Query createQuery(Criterion criterion, Query inMailboxes, Collection<MessageUid> recentUids) throws MailboxException {
         if (criterion instanceof SearchQuery.InternalDateCriterion crit) {
             return createInternalDateQuery(crit);
@@ -880,9 +827,6 @@ public class LuceneMessageSearchIndex extends ListeningMessageSearchIndex {
         }
     }
 
-    /**
-     * Convert the given {@link Flag} to a String
-     */
     private Optional<Flag> fromString(String flag) {
         return switch (flag) {
             case "\\ANSWERED" -> Optional.of(Flag.ANSWERED);

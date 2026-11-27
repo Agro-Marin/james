@@ -24,10 +24,6 @@ import org.apache.james.core.MailAddress;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * Matches all mail.
- * @version 1.0.0, 24/04/1999
- */
 public class All extends GenericMatcher {
     
 

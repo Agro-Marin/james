@@ -27,12 +27,6 @@ import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import org.springframework.core.Ordered;
 import org.springframework.core.PriorityOrdered;
 
-/**
- * Abstract base class which BeanPostProcessors should extend if they provide an
- * LifeCycle handling.
- * 
- * @param <T>
- */
 public abstract class AbstractLifecycleBeanPostProcessor<T> implements BeanPostProcessor, PriorityOrdered, BeanFactoryAware {
 
     private int order = Ordered.HIGHEST_PRECEDENCE;
@@ -75,40 +69,12 @@ public abstract class AbstractLifecycleBeanPostProcessor<T> implements BeanPostP
         return bean;
     }
 
-    /**
-     * Return the class which mark the lifecycle.
-     * 
-     * @return interfaceClass
-     */
     protected abstract Class<T> getLifeCycleInterface();
 
-    /**
-     * Method which gets executed if the bean implement the LifeCycleInterface.
-     * Override this if you wish perform any action. Default is to do nothing
-     * 
-     * @param bean
-     *            the actual bean
-     * @param beanname
-     *            then name of the bean
-     * @throws Exception
-     */
     protected abstract void executeLifecycleMethodBeforeInit(T bean, String beanname) throws Exception;
 
-    /**
-     * Method which gets executed if the bean implement the LifeCycleInterface.
-     * Override this if you wish perform any action. Default is to do nothing
-     * 
-     * @param bean
-     *            the actual bean
-     * @param beanname
-     *            then name of the bean
-     * @throws Exception
-     */
     protected abstract void executeLifecycleMethodAfterInit(T bean, String beanname) throws Exception;
 
-    /**
-     * @param order
-     */
     public void setOrder(int order) {
         this.order = order;
     }

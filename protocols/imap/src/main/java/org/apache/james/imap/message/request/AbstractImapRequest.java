@@ -22,9 +22,6 @@ import org.apache.james.imap.api.ImapCommand;
 import org.apache.james.imap.api.Tag;
 import org.apache.james.imap.api.message.request.ImapRequest;
 
-/**
- * Abstract base class for {@link ImapRequest} implementations
- */
 public abstract class AbstractImapRequest implements ImapRequest {
 
     private final Tag tag;

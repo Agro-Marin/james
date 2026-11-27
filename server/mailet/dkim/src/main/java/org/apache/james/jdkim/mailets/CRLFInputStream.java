@@ -30,9 +30,6 @@ public class CRLFInputStream extends FilterInputStream {
     private static final int LAST_WAS_CR = 1;
     private static final int LAST_WAS_LF = 2;
 
-    /**
-     * Aligned with {@link java.io.InputStream#DEFAULT_BUFFER_SIZE}
-      */
     private static final int DEFAULT_BUFFER_SIZE = 16384;
 
     private int statusLast;

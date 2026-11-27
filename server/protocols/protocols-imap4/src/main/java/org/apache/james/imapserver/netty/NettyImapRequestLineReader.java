@@ -35,12 +35,6 @@ import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufInputStream;
 import io.netty.channel.Channel;
 
-/**
- * {@link ImapRequestLineReader} implementation which will write to a
- * {@link Channel} and read from a {@link ByteBuf}. Please see the docs on
- * {@link #nextChar()} and {@link #read(int, boolean)} to understand the special behavior
- * of this implementation
- */
 public class NettyImapRequestLineReader extends AbstractNettyImapRequestLineReader {
     public static final int MAXIMUM_LITERAL_COUNT = Optional.ofNullable(System.getProperty("james.imap.literal.count.max"))
         .map(Integer::parseInt)
@@ -62,14 +56,6 @@ public class NettyImapRequestLineReader extends AbstractNettyImapRequestLineRead
     }
     
 
-    /**
-     * Return the next char to read. This will return the same char on every
-     * call till {@link #consume()} was called.
-     * 
-     * This implementation will throw a {@link NotEnoughDataException} if the
-     * wrapped {@link ByteBuf} contains not enough data to read the next
-     * char
-     */
     @Override
     public char nextChar() throws DecodingException {
         if (!nextSeen) {
@@ -87,11 +73,6 @@ public class NettyImapRequestLineReader extends AbstractNettyImapRequestLineRead
         return nextChar;
     }
 
-    /**
-     * Return a {@link ByteBufInputStream} if the wrapped
-     * {@link ByteBuf} contains enough data. If not it will throw a
-     * {@link NotEnoughDataException}
-     */
     @Override
     public Literal read(int size, boolean extraCRLF) throws DecodingException {
         int crlf = 0;
@@ -126,12 +107,6 @@ public class NettyImapRequestLineReader extends AbstractNettyImapRequestLineRead
         }
     }
 
-    /**
-     * {@link RuntimeException} which will get thrown by
-     * {@link NettyImapRequestLineReader#nextChar()} and
-     * {@link NettyImapRequestLineReader#read(int, boolean)} if not enough data is
-     * readable in the underlying {@link ByteBuf}
-     */
     public static final class NotEnoughDataException extends RuntimeException {
         public static final int UNKNOWN_SIZE = -1;
         private static final String NO_MESSAGE = null;
@@ -149,11 +124,6 @@ public class NettyImapRequestLineReader extends AbstractNettyImapRequestLineRead
             this(UNKNOWN_SIZE);
         }
 
-        /**
-         * Return the size of the data which is needed
-         * 
-         * @return size
-         */
         public int getNeededSize() {
             return size;
         }

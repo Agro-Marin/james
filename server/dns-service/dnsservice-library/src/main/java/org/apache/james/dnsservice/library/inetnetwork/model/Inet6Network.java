@@ -31,13 +31,6 @@ public class Inet6Network implements InetNetwork {
 
     private final Integer netmask;
 
-    /**
-     * You need a IP address (InetAddress) and an subnetmask (Integer) to
-     * construct an Inet6Network.
-     *
-     * @param ip      the InetAddress to init the class
-     * @param netmask the InetAddress represent the netmask to init the class
-     */
     public Inet6Network(InetAddress ip, Integer netmask) {
         network = maskIP(ip, netmask);
         this.netmask = netmask;
@@ -81,14 +74,6 @@ public class Inet6Network implements InetNetwork {
         return maskIP(ip.getAddress(), maskBytes);
     }
 
-    /**
-     * Return InetAddress generated of the passed arguments. Return Null if any
-     * error occurs
-     *
-     * @param ip   the byte[] represent the ip
-     * @param mask the byte[] represent the netmask
-     * @return inetAddress the InetAddress generated of the passed arguments.
-     */
     private static InetAddress maskIP(byte[] ip, byte[] mask) {
         if (ip.length != mask.length) {
             throw new IllegalArgumentException("IP address and mask must be of the same length.");
@@ -107,13 +92,6 @@ public class Inet6Network implements InetNetwork {
         }
     }
 
-    /**
-     * Return InetAddress which represent the given byte[]
-     *
-     * @param ip the byte[] represent the ip
-     * @return ip the InetAddress generated of the given byte[]
-     * @throws java.net.UnknownHostException
-     */
     private static InetAddress getByAddress(byte[] ip) throws UnknownHostException {
 
         InetAddress addr = Inet6Address.getByAddress(ip);

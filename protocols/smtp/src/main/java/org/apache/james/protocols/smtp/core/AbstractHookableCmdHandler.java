@@ -89,17 +89,6 @@ public abstract class AbstractHookableCmdHandler<HookT extends org.apache.james.
         return metricFactory.timer("SMTP-" + request.getCommand().toLowerCase(Locale.US));
     }
 
-    /**
-     * Process all hooks for the given command
-     * 
-     * @param session
-     *            the SMTPSession object
-     * @param command
-     *            the command
-     * @param parameters
-     *            the parameters
-     * @return SMTPResponse
-     */
     private Response processHooks(SMTPSession session, String command,
             String parameters) {
         List<HookT> hooks = getHooks();
@@ -155,22 +144,8 @@ public abstract class AbstractHookableCmdHandler<HookT extends org.apache.james.
         return null;
     }
 
-    /**
-     * Must be implemented by hookable cmd handlers to make the effective call to an hook.
-     * 
-     * @param rawHook the hook
-     * @param session the session
-     * @param parameters the parameters
-     * @return the HookResult, will be calculated using HookResultToSMTPResponse.
-     */
     protected abstract HookResult callHook(HookT rawHook, SMTPSession session, String parameters);
 
-    /**
-     * Convert the HookResult to SMTPResponse using default values. Should be override for using own values
-     * 
-     * @param result HookResult
-     * @return SMTPResponse
-     */
     public static SMTPResponse calcDefaultSMTPResponse(HookResult result) {
         if (result != null) {
             HookReturnCode returnCode = result.getResult();
@@ -238,26 +213,9 @@ public abstract class AbstractHookableCmdHandler<HookT extends org.apache.james.
         return Optional.empty();
     }
 
-    /**
-     * Execute Syntax checks and return a SMTPResponse if a syntax error was
-     * detected, otherwise null.
-     * 
-     * @param session
-     * @param command
-     * @param parameters
-     * @return smtp response if a syntax error was detected, otherwise <code>null</code>
-     */
     protected abstract Response doFilterChecks(SMTPSession session,
             String command, String parameters);
 
-    /**
-     * Execute the core commandHandling.
-     * 
-     * @param session
-     * @param command
-     * @param parameters
-     * @return smtp response
-     */
     protected abstract Response doCoreCmd(SMTPSession session,
             String command, String parameters);
     
@@ -270,11 +228,6 @@ public abstract class AbstractHookableCmdHandler<HookT extends org.apache.james.
         return classes;
     }
 
-    /**
-     * Return the interface which hooks need to implement to hook in
-     * 
-     * @return interface
-     */
     protected abstract Class<HookT> getHookInterface();
 
     @Override
@@ -288,11 +241,6 @@ public abstract class AbstractHookableCmdHandler<HookT extends org.apache.james.
 
     }
 
-    /**
-     * Return a list which holds all hooks for the cmdHandler
-     * 
-     * @return list containing all hooks for the cmd handler
-     */
     protected List<HookT> getHooks() {
         return hooks;
     }

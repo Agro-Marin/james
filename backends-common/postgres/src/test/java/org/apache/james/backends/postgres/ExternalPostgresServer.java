@@ -26,11 +26,6 @@ import org.junit.jupiter.api.Assumptions;
 
 import com.google.common.base.Preconditions;
 
-/**
- * A PostgreSQL server the tests do not own, named by {@code -Djames.postgres.external=host:port}. It must have the
- * superuser of {@link Database#DEFAULT_DATABASE}. Each JVM works in databases suffixed with its pid, as each JVM gets
- * its own container otherwise; nothing drops them, so point it at a throwaway server.
- */
 class ExternalPostgresServer implements PostgresServer {
     static ExternalPostgresServer parse(String hostAndPort) {
         int separator = hostAndPort.lastIndexOf(':');

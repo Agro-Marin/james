@@ -32,10 +32,6 @@ import org.apache.james.mailbox.store.transaction.Mapper;
 import org.apache.james.mailbox.store.user.SubscriptionMapper;
 import org.apache.james.mailbox.store.user.SubscriptionMapperFactory;
 
-/**
- * Maintain mapper instances by {@link MailboxSession}. So only one mapper instance is used
- * in a {@link MailboxSession}
- */
 public abstract class MailboxSessionMapperFactory implements RequestAware, MailboxMapperFactory, MessageMapperFactory, SubscriptionMapperFactory {
 
     protected static final String MESSAGEMAPPER = "MESSAGEMAPPER";
@@ -75,11 +71,6 @@ public abstract class MailboxSessionMapperFactory implements RequestAware, Mailb
 
     public abstract AnnotationMapper createAnnotationMapper(MailboxSession session);
 
-    /**
-     * Create a {@link MessageMapper} instance which will get reused during the whole {@link MailboxSession}
-     * 
-     * @return messageMapper
-     */
     public abstract MessageMapper createMessageMapper(MailboxSession session);
 
 
@@ -95,18 +86,8 @@ public abstract class MailboxSessionMapperFactory implements RequestAware, Mailb
         return mapper;
     }
 
-    /**
-     * Create a {@link MailboxMapper} instance which will get reused during the whole {@link MailboxSession}
-     * 
-     * @return mailboxMapper
-     */
     public abstract MailboxMapper createMailboxMapper(MailboxSession session);
 
-    /**
-     * Create a {@link SubscriptionMapper} instance or return the one which exists for the {@link MailboxSession} already
-     * 
-     * @return mapper
-     */
     @Override
     public SubscriptionMapper getSubscriptionMapper(MailboxSession session) {
         SubscriptionMapper mapper = (SubscriptionMapper) session.getAttributes().get(SUBSCRIPTIONMAPPER);
@@ -117,20 +98,12 @@ public abstract class MailboxSessionMapperFactory implements RequestAware, Mailb
         return mapper;
     }
     
-    /**
-     * Create a {@link SubscriptionMapper} instance which will get reused during the whole {@link MailboxSession}
-     *
-     * @return subscriptionMapper
-     */
     public abstract SubscriptionMapper createSubscriptionMapper(MailboxSession session);
 
     public abstract UidProvider getUidProvider(MailboxSession session);
 
     public abstract ModSeqProvider getModSeqProvider(MailboxSession session);
 
-    /**
-     * Call endRequest on {@link Mapper} instances
-     */
     @Override
     public void endProcessingRequest(MailboxSession session) {
         if (session == null) {

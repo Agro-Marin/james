@@ -44,10 +44,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * {@link org.apache.james.mailetcontainer.lib.AbstractStateMailetProcessor} implementation which use Camel DSL for
- * the {@link Matcher} / {@link Mailet} routing
- */
 public class MailetProcessorImpl extends AbstractStateMailetProcessor {
     private static class ProcessingStep {
         private static class Builder {

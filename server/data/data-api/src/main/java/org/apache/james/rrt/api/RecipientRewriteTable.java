@@ -90,35 +90,14 @@ public interface RecipientRewriteTable {
 
     void removeAliasMapping(MappingSource source, String address) throws RecipientRewriteTableException;
 
-    /**
-     * Return the Mappings for the given source. Return empty object if no
-     * matched mapping was found
-     *
-     * @throws ErrorMappingException
-     *             get thrown if an error mapping was found
-     */
     default Mappings getResolvedMappings(String user, Domain domain) throws ErrorMappingException, RecipientRewriteTableException {
             return getResolvedMappings(user, domain, EnumSet.allOf(Mapping.Type.class));
     }
 
     Mappings getResolvedMappings(String user, Domain domain, EnumSet<Mapping.Type> mappingTypes) throws ErrorMappingException, RecipientRewriteTableException;
 
-    /**
-     * Return the explicit mapping stored for the given user and domain. Return empty object
-     * if no matched mapping was found
-     * 
-     * @return the collection which holds the mappings.
-     * @throws RecipientRewriteTableException
-     */
     Mappings getStoredMappings(MappingSource source) throws RecipientRewriteTableException;
 
-    /**
-     * Return a Map which holds all mappings. The key is the user@domain and the
-     * value is a Collection which holds all mappings
-     * 
-     * @return Map which holds all mappings
-     * @throws RecipientRewriteTableException
-     */
     Map<MappingSource, Mappings> getAllMappings() throws RecipientRewriteTableException;
 
     RecipientRewriteTableConfiguration getConfiguration();

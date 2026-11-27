@@ -25,12 +25,5 @@ import org.apache.mailet.Mail;
 
 public interface MailAction {
     
-    /**
-     * Executes the given action.
-     * @param action not null
-     * @param mail not null
-     * @param context not null
-     * @throws MessagingException when action cannot be executed
-     */
     public void execute(final Action action, final Mail mail, final ActionContext context) throws MessagingException;
 }

@@ -120,25 +120,6 @@ public class DelaysAndMaxRetry {
         return maxRetries;
     }
 
-    /**
-     * <p>
-     * This method expands an ArrayList containing Delay objects into an array
-     * holding the only delaytime in the order.
-     * </p>
-     * <p/>
-     * So if the list has 2 Delay objects the first having attempts=2 and
-     * delaytime 4000 the second having attempts=1 and delaytime=300000 will be
-     * expanded into this array:
-     * <p/>
-     * <pre>
-     * long[0] = 4000
-     * long[1] = 4000
-     * long[2] = 300000
-     * </pre>
-     *
-     * @param list the list to expand
-     * @return the expanded list
-     */
     public ImmutableList<Duration> getExpandedDelays() {
         ImmutableList.Builder<Duration> builder = ImmutableList.builder();
         for (Delay delay: delays) {

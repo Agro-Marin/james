@@ -136,29 +136,14 @@ public interface MailRepository {
         }
     }
 
-    /**
-     * @return Number of mails stored in that repository
-     */
     long size() throws MessagingException;
 
     default Publisher<Long> sizeReactive() {
         return Mono.fromCallable(this::size);
     }
 
-    /**
-     * Stores a message in this repository.
-     * 
-     * @param mc
-     *            the mail message to store
-     */
     MailKey store(Mail mc) throws MessagingException;
 
-    /**
-     * List string keys of messages in repository.
-     * 
-     * @return an <code>Iterator</code> over the list of keys in the repository
-     * 
-     */
     Iterator<MailKey> list() throws MessagingException;
 
     default Iterator<MailKey> list(Condition condition) throws MessagingException {
@@ -176,22 +161,8 @@ public interface MailRepository {
             }).iterator();
     }
 
-    /**
-     * Retrieves a message given a key. At the moment, keys can be obtained from
-     * list() in superinterface Store.Repository
-     * 
-     * @param key
-     *            the key of the message to retrieve
-     * @return the mail corresponding to this key, null if none exists
-     */
     Mail retrieve(MailKey key) throws MessagingException;
 
-    /**
-     * Removes a message identified by key.
-     * 
-     * @param key
-     *            the key of the message to be removed from the repository
-     */
     void remove(MailKey key) throws MessagingException;
 
     default void remove(Collection<MailKey> keys) throws MessagingException {
@@ -200,11 +171,6 @@ public interface MailRepository {
         }
     }
 
-    /**
-     * Removes all mails from this repository
-     *
-     * @throws MessagingException
-     */
     void removeAll() throws MessagingException;
 
     default void removeAll(Consumer<MailKey> progressCallback) throws MessagingException {

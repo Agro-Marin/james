@@ -22,14 +22,6 @@ import jakarta.persistence.EntityManager;
 
 import org.apache.james.mailbox.tools.jpa.migrator.exception.JpaMigrateException;
 
-/**
- * JIRA IMAP-184 is "Remove size of MailboxMembership".
- * 
- * Simply drop the MAILBOXMEMBERSHIP.SIZE column.
- * 
- * @link https://issues.apache.org/jira/browse/IMAP-184
- * 
- */
 public class IMAP184JpaMigrateCommand implements JpaMigrateCommand {
 
     @Override

@@ -36,34 +36,12 @@ import com.unboundid.ldap.sdk.LDAPConnectionPool;
 import com.unboundid.ldap.sdk.LDAPException;
 import com.unboundid.ldap.sdk.SearchResultEntry;
 
-/**
- * <p>
- * Encapsulates the information required to restrict users to LDAP groups or
- * roles. Instances of this type are populated from the contents of the
- * <code>&lt;users-store&gt;</code> configuration child-element
- * <code>&lt;restriction&gt;<code>.
- * </p>
- *
- * @see ReadOnlyUsersLDAPRepository
- * @see ReadOnlyLDAPUser
- */
 
 public class ReadOnlyLDAPGroupRestriction {
     private String memberAttribute;
 
     private final List<String> groupDNs;
 
-    /**
-     * Initialises an instance from the contents of a
-     * <code>&lt;restriction&gt;<code> configuration XML
-     * element.
-     *
-     * @param configuration The avalon configuration instance that encapsulates the
-     *                      contents of the <code>&lt;restriction&gt;<code> XML element.
-     * @throws org.apache.commons.configuration2.ex.ConfigurationException
-     *          If an error occurs extracting values from the configuration
-     *          element.
-     */
     public ReadOnlyLDAPGroupRestriction(HierarchicalConfiguration<ImmutableNode> configuration) {
         groupDNs = new ArrayList<>();
 
@@ -76,35 +54,14 @@ public class ReadOnlyLDAPGroupRestriction {
         }
     }
 
-    /**
-     * Indicates if group/role-based restriction is enabled for the the
-     * user-store, based on the information encapsulated in the instance.
-     *
-     * @return <code>True</code> If there list of group/role distinguished names
-     *         is not empty, and <code>false</code> otherwise.
-     */
     protected boolean isActivated() {
         return !groupDNs.isEmpty();
     }
 
-    /**
-     * Converts an instance of this type to a string.
-     *
-     * @return A string representation of the instance.
-     */
     public String toString() {
         return "Activated=" + isActivated() + "; Groups=" + groupDNs;
     }
 
-    /**
-     * Returns the distinguished-names (DNs) of all the members of the groups
-     * specified in the restriction list. The information is organised as a list
-     * of <code>&quot;&lt;groupDN&gt;=&lt;
-     * [userDN1,userDN2,...,userDNn]&gt;&quot;</code>. Put differently, each
-     * <code>groupDN</code> is associated to a list of <code>userDNs</code>.
-     *
-     * @return Returns a map of groupDNs to userDN lists.
-     */
     protected Map<String, Collection<DN>> getGroupMembershipLists(LDAPConnectionPool connection) throws LDAPException {
         Map<String, Collection<DN>> result = new HashMap<>();
 
@@ -115,15 +72,6 @@ public class ReadOnlyLDAPGroupRestriction {
         return result;
     }
 
-    /**
-     * Extracts the DNs for members of the group with the given LDAP context
-     * attributes. This is achieved by extracting all the values of the LDAP
-     * attribute, with name equivalent to the field value
-     * {@link #memberAttribute}, from the attributes collection.
-     *
-     * @return A collection of distinguished-names for the users belonging to
-     *         the group with the specified attributes.
-     */
     private Collection<DN> extractMembers(SearchResultEntry entry) {
         com.unboundid.ldap.sdk.Attribute members = entry.getAttribute(memberAttribute);
         return Arrays.stream(members.getValues())

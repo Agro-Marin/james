@@ -131,9 +131,6 @@ public class ActionApplier {
         }
     }
 
-    /**
-     * @return a boolean value to show if a local copy should be kept or not
-     */
     private void applyForward(Rule.Action action) {
         action.getForward()
             .filter(any -> shouldProcessingContinue())

@@ -33,9 +33,6 @@ import org.apache.james.protocols.api.handler.ProtocolHandler;
 import org.apache.james.protocols.api.handler.ProtocolHandlerResultHandler;
 import org.apache.james.protocols.api.handler.WiringException;
 
-/**
- * Expose JMX statistics for {@link CommandHandler}
- */
 public abstract class AbstractCommandHandlerResultJMXMonitor<S extends ProtocolSession> implements ProtocolHandlerResultHandler<Response, S>, ExtensibleHandler, ProtocolHandler {
 
     private final Map<String, AbstractCommandHandlerStats> cStats = new HashMap<>();
@@ -78,10 +75,6 @@ public abstract class AbstractCommandHandlerResultJMXMonitor<S extends ProtocolS
         }
     }
 
-    /**
-     * Create the {@link AbstractCommandHandlerStats} for the given
-     * {@link CommandHandler}
-     */
     protected abstract AbstractCommandHandlerStats createCommandHandlerStats(CommandHandler<S> handler) throws Exception;
 
 

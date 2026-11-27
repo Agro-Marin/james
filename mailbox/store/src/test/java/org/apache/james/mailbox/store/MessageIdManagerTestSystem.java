@@ -53,14 +53,6 @@ public class MessageIdManagerTestSystem {
     private final MailboxSessionMapperFactory mapperFactory;
     private final StoreMailboxManager mailboxManager;
 
-    /**
-     * Should take care of find returning the MailboxMessage
-     * Should take care of findMailboxes returning the mailbox the message is in
-     * Should persist flags 
-     * Should keep track of flag state for setFlags
-     * 
-     * @return the id of persisted message
-     */
 
     public MessageIdManagerTestSystem(MessageIdManager messageIdManager, MessageId.Factory messageIdFactory, MailboxSessionMapperFactory mapperFactory, StoreMailboxManager mailboxManager) {
         this.messageIdManager = messageIdManager;

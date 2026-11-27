@@ -81,75 +81,32 @@ public class JDBCGreylistHandler extends AbstractGreylistHandler implements Prot
 
     private NetMatcher wNetworks;
 
-    /**
-     * Gets the file system service.
-     * 
-     * @return the fileSystem
-     */
     public final FileSystem getFileSystem() {
         return fileSystem;
     }
 
-    /**
-     * Sets the filesystem service
-     * 
-     * @param system
-     *            The filesystem service
-     */
     @Inject
     public void setFileSystem(FileSystem system) {
         this.fileSystem = system;
     }
 
-    /**
-     * Set the datasources.
-     * 
-     * @param datasource
-     *            The datasource
-     */
     @Inject
     public void setDataSource(DataSource datasource) {
         this.datasource = datasource;
     }
 
-    /**
-     * Set the sqlFileUrl to use for getting the sqlRessource.xml file
-     * 
-     * @param sqlFileUrl
-     *            The fileUrl
-     */
     public void setSqlFileUrl(String sqlFileUrl) {
         this.sqlFileUrl = sqlFileUrl;
     }
 
-    /**
-     * Setup the temporary blocking time
-     * 
-     * @param tempBlockTime
-     *            The temporary blocking time
-     */
     public void setTempBlockTime(String tempBlockTime) {
         setTempBlockTime(DurationParser.parse(tempBlockTime));
     }
 
-    /**
-     * Setup the autowhitelist lifetime for which we should whitelist a triplet.
-     * After this lifetime the record will be deleted
-     * 
-     * @param autoWhiteListLifeTime
-     *            The lifeTime
-     */
     public void setAutoWhiteListLifeTime(String autoWhiteListLifeTime) {
         setAutoWhiteListLifeTime(DurationParser.parse(autoWhiteListLifeTime));
     }
 
-    /**
-     * Set up the liftime of only once seen triplet. After this liftime the
-     * record will be deleted
-     * 
-     * @param unseenLifeTime
-     *            The lifetime
-     */
     public void setUnseenLifeTime(String unseenLifeTime) {
         setUnseenLifeTime(DurationParser.parse(unseenLifeTime));
     }
@@ -268,17 +225,6 @@ public class JDBCGreylistHandler extends AbstractGreylistHandler implements Prot
 
     private final JDBCUtil theJDBCUtil = new JDBCUtil();
 
-    /**
-     * Initializes the sql query environment from the SqlResources file. Will
-     * look for conf/sqlResources.xml.
-     * 
-     * @param conn
-     *            The connection for accessing the database
-     * @param sqlFileUrl
-     *            The url which we use to get the sql file
-     * @throws Exception
-     *             If any error occurs
-     */
     private void initSqlQueries(Connection conn, String sqlFileUrl) throws Exception {
         try {
 
@@ -305,16 +251,6 @@ public class JDBCGreylistHandler extends AbstractGreylistHandler implements Prot
         }
     }
 
-    /**
-     * Create the table if not exists.
-     * 
-     * @param tableNameSqlStringName
-     *            The tableSqlname
-     * @param createSqlStringName
-     *            The createSqlname
-     * @return true or false
-     * @throws SQLException
-     */
     private boolean createTable(String tableNameSqlStringName, String createSqlStringName) throws SQLException {
         Connection conn = datasource.getConnection();
         try {

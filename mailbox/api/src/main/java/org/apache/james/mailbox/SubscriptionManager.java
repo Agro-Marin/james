@@ -26,33 +26,10 @@ import org.apache.james.mailbox.model.MailboxPath;
 import org.reactivestreams.Publisher;
 
 public interface SubscriptionManager extends RequestAware {
-    /**
-     * Subscribes the user in the session to the given mailbox.
-     *
-     * This mailbox may be shared or belong to another user.
-     *
-     * The corresponding path do NOT need to exist.
-     *
-     * @param session
-     *            not null
-     * @param mailbox
-     *            not null
-     * @throws SubscriptionException
-     *             when subscription fails
-     */
     void subscribe(MailboxSession session, MailboxPath mailbox) throws SubscriptionException;
 
     Publisher<Void> subscribeReactive(MailboxPath mailbox, MailboxSession session);
 
-    /**
-     * Finds all subscriptions for the user in the session.
-     * 
-     * @param session
-     *            not null
-     * @return not null
-     * @throws SubscriptionException
-     *             when subscriptions cannot be read
-     */
     Collection<MailboxPath> subscriptions(MailboxSession session) throws SubscriptionException;
 
     Publisher<MailboxPath> subscriptionsReactive(MailboxSession session) throws SubscriptionException;

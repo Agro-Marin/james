@@ -24,15 +24,6 @@ class TokenProbabilityStrength implements Comparable<TokenProbabilityStrength> {
 
     double strength = Math.abs(0.5 - BayesianAnalyzer.DEFAULT_TOKEN_PROBABILITY);
 
-    /**
-     * Force the natural sort order for this object to be high-to-low.
-     * 
-     * @param anotherTokenProbabilityStrength
-     *            A TokenProbabilityStrength instance to compare this
-     *            instance with.
-     * 
-     * @return The result of the comparison (before, equal, after).
-     */
     @Override
     public final int compareTo(TokenProbabilityStrength anotherTokenProbabilityStrength) {
         int result = (int) ((anotherTokenProbabilityStrength.strength - strength) * 1000000);
@@ -43,11 +34,6 @@ class TokenProbabilityStrength implements Comparable<TokenProbabilityStrength> {
         }
     }
 
-    /**
-     * Simple toString () implementation mostly for debugging purposes.
-     * 
-     * @return String representation of this object.
-     */
     public String toString() {
         StringBuilder sb = new StringBuilder(30);
 

@@ -120,14 +120,6 @@ public class DataCmdHandler implements CommandHandler<SMTPSession>, ExtensibleHa
     }
 
 
-    /**
-     * Handler method called upon receipt of a DATA command.
-     * Reads in message data, creates header, and delivers to
-     * mail server service for delivery.
-     *
-     * @param session SMTP session object
-     * @param argument the argument passed in with the command by the SMTP client
-     */
     @SuppressWarnings("unchecked")
     protected Response doDATA(SMTPSession session, String argument) {
         MaybeSender sender = session.getAttachment(SMTPSession.SENDER, ProtocolSession.State.Transaction).orElse(MaybeSender.nullSender());

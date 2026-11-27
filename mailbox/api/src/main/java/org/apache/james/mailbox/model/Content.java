@@ -34,20 +34,12 @@ import reactor.core.scheduler.Schedulers;
 public interface Content {
     int BUFFER_SIZE = 16384;
 
-    /**
-     * Return the content as {@link InputStream}
-     */
     InputStream getInputStream() throws IOException;
 
     default Optional<byte[][]> asBytesSequence() {
         return Optional.empty();
     }
 
-    /**
-     * Size (in octets) of the content.
-     * 
-     * @return number of octets to be written
-     */
     long size() throws MailboxException;
 
     default Publisher<ByteBuffer> reactiveBytes() {

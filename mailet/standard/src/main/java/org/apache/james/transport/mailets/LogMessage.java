@@ -37,13 +37,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.io.ByteStreams;
 
-/**
- * Logs Message Headers and/or Body.
- * If the "passThrough" in confs is true the mail will be left untouched in
- * the pipe. If false will be destroyed.  Default is true.
- *
- * @version This is $Revision: 1.8.4.2 $
- */
 public class LogMessage extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(LogMessage.class);
 

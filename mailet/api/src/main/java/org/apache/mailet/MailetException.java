@@ -24,31 +24,16 @@ import jakarta.mail.MessagingException;
 
 public class MailetException extends MessagingException {
 
-    /**
-     * @since Mailet API 2.5
-     */
     private static final long serialVersionUID = -2753505469139276160L;
 
     public MailetException() {
         super();
     }
 
-    /**
-     * Constructs a new mailet exception with the specified message.
-     *
-     * @param message the exception message
-     */
     public MailetException(String message) {
         super(message);
     }
 
-    /**
-     * Constructs a new mailet exception with the specified message
-     * and an exception which is the "root cause" of the exception.
-     *
-     * @param message the exception message
-     * @param e the root cause exception
-     */
     public MailetException(String message, Exception e) {
         super(message, e);
     }

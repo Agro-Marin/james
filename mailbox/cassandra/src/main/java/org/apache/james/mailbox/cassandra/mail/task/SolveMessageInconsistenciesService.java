@@ -130,14 +130,6 @@ public class SolveMessageInconsistenciesService {
         }
     }
 
-    /**
-     * Same as {@link ImapUidEntryWithoutContent} but the admin explicitly asked for such entries to be removed.
-     *
-     * The entry is removed from both ImapUid and MessageId. Mailbox counters, quotas and search indexes are not
-     * updated and need to be recomputed.
-     *
-     * The content is checked again right before removal, so that removals are only based on up to date reads.
-     */
     private static class RemovableImapUidEntryWithoutContent implements Inconsistency {
         private final CassandraMessageMetadata message;
         private final Mono<Boolean> hasContent;

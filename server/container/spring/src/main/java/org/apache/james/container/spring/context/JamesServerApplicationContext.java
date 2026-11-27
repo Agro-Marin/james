@@ -28,9 +28,6 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
 import org.springframework.core.io.Resource;
 
-/**
- * {@link ApplicationContext} which loads all needed Spring beans for JAMES
- */
 public class JamesServerApplicationContext extends ClassPathXmlApplicationContext implements JamesResourceLoader {
 
     private static final JamesResourceLoader resourceLoader = new DefaultJamesResourceLoader(new JamesServerResourceLoader("../"));

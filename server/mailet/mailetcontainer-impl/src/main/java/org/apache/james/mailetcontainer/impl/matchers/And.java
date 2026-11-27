@@ -34,14 +34,6 @@ import com.google.common.collect.Sets;
 
 public class And extends GenericCompositeMatcher {
 
-    /**
-     * This is the And CompositeMatcher - consider it to be an intersection of
-     * the results. If any match returns an empty recipient result the matching
-     * is short-circuited.
-     * 
-     * @return Collection of Recipient from the And composition results of the
-     *         child Matchers.
-     */
     @Override
     public Collection<MailAddress> match(final Mail mail) throws MessagingException {
         ImmutableList<Set<MailAddress>> individualMatchedResults = performMatchOnMatchers(mail);

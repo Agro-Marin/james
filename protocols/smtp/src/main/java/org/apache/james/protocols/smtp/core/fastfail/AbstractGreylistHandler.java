@@ -127,69 +127,16 @@ public abstract class AbstractGreylistHandler implements RcptHook {
         return HookResult.DECLINED;
     }
 
-    /**
-     * Get all necessary data for greylisting based on provided triplet
-     * 
-     * @param ipAddress
-     *            The ipAddress of the client
-     * @param sender
-     *            The mailFrom
-     * @param recip
-     *            The rcptTo
-     * @return data
-     *            The data
-     */
     protected abstract  Iterator<String> getGreyListData(String ipAddress, String sender, String recip) throws Exception;
 
-    /**
-     * Insert new triplet in the store
-     * 
-     * @param ipAddress
-     *            The ipAddress of the client
-     * @param sender
-     *            The mailFrom
-     * @param recip
-     *            The rcptTo
-     * @param count
-     *            The count
-     * @param createTime
-     *            The createTime
-     */
     protected abstract void insertTriplet(String ipAddress, String sender, String recip, int count, Instant createTime)
         throws Exception;
 
-    /**
-     * Update the triplet
-     * 
-     * 
-     * @param ipAddress
-     *            The ipAddress of the client
-     * @param sender
-     *            The mailFrom
-     * @param recip
-     *            The rcptTo
-     * @param count
-     *            The count
-     * @param time
-     *            the current time in ms
-     */
     protected abstract void updateTriplet(String ipAddress, String sender, String recip, int count, Instant time) throws Exception;
        
 
-    /**
-     * Cleanup the autowhitelist
-     * 
-     * @param time
-     *            The time which must be reached before delete the records
-     */
     protected abstract void cleanupAutoWhiteListGreyList(Instant time)throws Exception;
 
-    /**
-     * Delete old entries from the Greylist datarecord 
-     * 
-     * @param time
-     *            The time which must be reached before delete the records
-     */
     protected abstract void cleanupGreyList(Instant time) throws Exception;
 
   

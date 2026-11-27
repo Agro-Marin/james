@@ -25,11 +25,6 @@ import com.google.common.base.MoreObjects;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
 
-/** 
- * Strong typing for attribute name, which represents the name of an attribute stored in a mail.
- * 
- * @since Mailet API v3.2
- */
 public class AttributeName {
     private final String name;
 

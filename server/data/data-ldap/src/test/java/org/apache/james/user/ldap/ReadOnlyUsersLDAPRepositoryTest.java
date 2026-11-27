@@ -217,13 +217,11 @@ class ReadOnlyUsersLDAPRepositoryTest {
 
         @Test
         void shouldListEntriesInUserListBase() throws Exception {
-            // james-user@james.org is not in userListBase thus is not listed
             assertThat(ImmutableList.copyOf(usersLDAPRepository.list())).containsOnly(Username.of("bob@extra.org"));
         }
 
         @Test
         void searchPaginatedShouldListEntriesInUserListBase() {
-            // james-user@james.org is not in userListBase thus is not listed
             assertThat(searchPaginated(usersLDAPRepository, ImmutableList.of(), Optional.empty(), Optional.empty()))
                 .containsExactly(Username.of("bob@extra.org"));
         }

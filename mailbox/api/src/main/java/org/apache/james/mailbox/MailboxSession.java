@@ -105,9 +105,6 @@ public class MailboxSession {
         this.loggedInUser = loggedInUser;
     }
 
-    /**
-     * Return if the {@link MailboxSession} is of type {@link SessionType#User} or {@link SessionType#System}
-     */
     public SessionType getType() {
         return type;
     }
@@ -116,11 +113,6 @@ public class MailboxSession {
         return sessionId;
     }
 
-    /**
-     * Gets the user executing this session.
-     * 
-     * @return not null
-     */
     public Username getUser() {
         return userName;
     }
@@ -129,20 +121,10 @@ public class MailboxSession {
         return loggedInUser;
     }
 
-    /**
-     * Gets acceptable localisation for this user in preference order.<br>
-     * When localising a phrase, each <code>Locale</code> should be tried in
-     * order until an appropriate translation is obtained.
-     *
-     * @return not null, when empty the default local should be used
-     */
     public List<Locale> getLocalePreferences() {
         return localePreferences;
     }
 
-    /**
-     * Return the stored attributes for this {@link MailboxSession}.
-     */
     public Map<Object, Object> getAttributes() {
         return attributes;
     }
@@ -151,11 +133,6 @@ public class MailboxSession {
         return pathSeparator;
     }
 
-    /**
-     * Renders suitably for logging.
-     *
-     * @return a <code>String</code> representation of this object.
-     */
     public String toString() {
         String tab = " ";
 

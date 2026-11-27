@@ -25,18 +25,12 @@ import org.apache.james.protocols.api.Response;
 import org.apache.james.protocols.api.StartTlsResponse;
 
 
-/**
- * This {@link SMTPResponse} should only be used once you want to start tls after the {@link SMTPResponse} was written to the client
- */
 public class SMTPStartTlsResponse extends SMTPResponse implements StartTlsResponse {
 
     public SMTPStartTlsResponse(String code, CharSequence description) {
         super(code, description);
     }
 
-    /**
-     * Returns an immutable {@link StartTlsResponse}
-     */
     @Override
     public Response immutable() {
         return new StartTlsResponse() {

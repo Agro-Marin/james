@@ -43,23 +43,11 @@ public class MailetConfigImpl implements MailetConfig {
     public MailetConfigImpl() {
     }
 
-    /**
-     * Get the value of an parameter stored in this MailetConfig. Multi-valued
-     * parameters are returned as a comma-delineated string.
-     * 
-     * @param name
-     *            the name of the parameter whose value is to be retrieved.
-     * 
-     * @return the parameter value
-     */
     @Override
     public String getInitParameter(String name) {
         return configuration.getString(name);
     }
 
-    /**
-     * @return an iterator over the set of configuration parameter names.
-     */
     @Override
     public Iterator<String> getInitParameterNames() {
         Iterator<String> it = configuration.getKeys();
@@ -79,22 +67,10 @@ public class MailetConfigImpl implements MailetConfig {
         return mailetContext;
     }
 
-    /**
-     * Set the mailet's Avalon Configuration object.
-     * 
-     * @param newContext
-     *            the MailetContext for the mailet
-     */
     public void setMailetContext(MailetContext newContext) {
         mailetContext = newContext;
     }
 
-    /**
-     * Set the Avalon Configuration object for the mailet.
-     * 
-     * @param newConfiguration
-     *            the new Configuration for the mailet
-     */
     public void setConfiguration(Configuration newConfiguration) {
         BaseHierarchicalConfiguration builder = new BaseHierarchicalConfiguration();
         
@@ -123,12 +99,6 @@ public class MailetConfigImpl implements MailetConfig {
         return name;
     }
 
-    /**
-     * Set the name for the mailet.
-     * 
-     * @param newName
-     *            the new name for the mailet
-     */
     public void setMailetName(String newName) {
         name = newName;
     }

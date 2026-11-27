@@ -49,11 +49,6 @@ import org.apache.james.protocols.smtp.core.esmtp.MailSizeEsmtpExtension;
 import org.apache.james.protocols.smtp.core.esmtp.StartTlsCmdHandler;
 import org.apache.james.protocols.smtp.hook.Hook;
 
-/**
- * This {@link ProtocolHandlerChain} implementation add all needed handlers to
- * the chain to act as full blown SMTPServer. By default messages will just get
- * rejected after the DATA command.
- */
 public class SMTPProtocolHandlerChain extends ProtocolHandlerChainImpl {
 
     private final MetricFactory metricFactory;
@@ -70,9 +65,6 @@ public class SMTPProtocolHandlerChain extends ProtocolHandlerChainImpl {
         }
     }
 
-    /**
-     * Add all default handlers to the chain and the given {@link Hook}'s. After that {@link #wireExtensibleHandlers()} is called
-     */
     public SMTPProtocolHandlerChain(MetricFactory metricFactory, Hook... hooks) throws WiringException {
         this(metricFactory, true);
         for (Hook hook : hooks) {

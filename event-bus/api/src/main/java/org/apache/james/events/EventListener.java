@@ -138,10 +138,5 @@ public interface EventListener {
         return true;
     }
 
-    /**
-     * Informs this listener about the given event.
-     *
-     * @param event not null
-     */
     void event(Event event) throws Exception;
 }

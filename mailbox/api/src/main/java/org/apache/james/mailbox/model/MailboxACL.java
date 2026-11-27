@@ -44,14 +44,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableListMultimap;
 import com.google.common.collect.ImmutableMap;
 
-/**
- * Stores an Access Control List (ACL) applicable to a mailbox. Inspired by
- * RFC4314 IMAP4 Access Control List (ACL) Extension.
- *
- * Implementations must be immutable. Implementations should override
- * {@link #hashCode()} and {@link #equals(Object)}.
- *
- */
 public class MailboxACL {
 
     public static ACLCommand.Builder command() {
@@ -85,18 +77,8 @@ public class MailboxACL {
 
     public static final char ADD_RIGHTS_MARKER = '+';
 
-    /**
-     * Marks groups when (de)serializing {@link MailboxACL.EntryKey}s.
-     *
-     * @see MailboxACL.EntryKey#serialize()
-     */
     public static final char DEFAULT_GROUP_MARKER = '$';
 
-    /**
-     * Marks negative when (de)serializing {@link MailboxACL.EntryKey}s.
-     *
-     * @see MailboxACL.EntryKey#serialize()
-     */
     public static final char DEFAULT_NEGATIVE_MARKER = '-';
 
     public static final char REMOVE_RIGHTS_MARKER = '-';
@@ -120,11 +102,6 @@ public class MailboxACL {
             this.rightCharacter = rightCharacter;
         }
 
-        /**
-         * Returns the char representation of this right.
-         *
-         * @return char representation of this right
-         */
         public char asCharacter() {
             return rightCharacter;
         }
@@ -140,15 +117,6 @@ public class MailboxACL {
         }
     }
 
-    /**
-     * Holds the collection of {@link MailboxACL.Right}s.
-     *
-     * Implementations may decide to support only a specific range of rights,
-     * e.g. the Standard Rights of RFC 4314 section 2.1.
-     *
-     * Implementations must not allow adding or removing of elements once this
-     * MailboxACLRights are initialized.
-     */
     public static class Rfc4314Rights {
         public static Rfc4314Rights allExcept(Right... rights) throws UnsupportedRightException {
             return MailboxACL.FULL_RIGHTS
@@ -202,11 +170,6 @@ public class MailboxACL {
             }
         }
 
-        /**
-         * Tells whether this contains the given right.
-         *
-         * @throws UnsupportedRightException if the given right is not supported.
-         */
         public boolean contains(char flag) throws UnsupportedRightException {
             return contains(Right.forChar(flag));
         }
@@ -233,17 +196,6 @@ public class MailboxACL {
             return false;
         }
 
-        /**
-         * Performs the set theoretic operation of relative complement of
-         * toRemove MailboxACLRights in this MailboxACLRights.
-         *
-         * A schematic example: "lrw".except("w") returns "lr".
-         *
-         * Implementations must return a new unmodifiable instance of
-         * {@link MailboxACL.Rfc4314Rights}. However, implementations may decide to
-         * return this or toRemove parameter value in case the result would be
-         * equal to the respective one of those.
-         */
         public Rfc4314Rights except(Rfc4314Rights toRemove) throws UnsupportedRightException {
             EnumSet<Right> copy = copyOf(value);
             Optional.ofNullable(toRemove)
@@ -251,11 +203,6 @@ public class MailboxACL {
             return new Rfc4314Rights(copy);
         }
 
-        /**
-         * Tells if this set of rights is empty.
-         *
-         * @return true if there are no rights in this set; false otherwise.
-         */
         public boolean isEmpty() {
             return value.isEmpty();
         }
@@ -269,12 +216,6 @@ public class MailboxACL {
             return ImmutableList.copyOf(value);
         }
 
-        /**
-         * Returns a serialized form of this {@link MailboxACL.Right} as
-         * {@link String}.
-         *
-         * @return a {@link String}
-         */
         public String serialize() {
             return value.stream()
                 .map(Right::asCharacter)
@@ -286,18 +227,6 @@ public class MailboxACL {
             return serialize();
         }
 
-        /**
-         * Performs the theoretic operation of union of this
-         * Rfc4314Rights and toAdd Rfc4314Rights.
-         *
-         * A schematic example: "lr".union("rw") returns "lrw".
-         *
-         * Implementations must return a new unmodifiable instance of
-         * {@link MailboxACL.Rfc4314Rights}.
-         *
-         * @return union of this and toAdd
-         *
-         */
         public Rfc4314Rights union(Rfc4314Rights toAdd) throws UnsupportedRightException {
             Preconditions.checkNotNull(toAdd);
             EnumSet<Right> rightUnion = EnumSet.noneOf(Right.class);
@@ -307,10 +236,6 @@ public class MailboxACL {
         }
     }
 
-    /**
-     * A utility implementation of
-     * {@code Map.Entry<EntryKey, Rfc4314Rights>}.
-     */
     public static class Entry extends AbstractMap.SimpleEntry<EntryKey, Rfc4314Rights> {
         public Entry(EntryKey key, Rfc4314Rights value) {
             super(key, value);
@@ -329,13 +254,6 @@ public class MailboxACL {
     public static final boolean NEGATIVE_KEY = true;
     public static final boolean POSITIVE_KEY = !NEGATIVE_KEY;
 
-    /**
-     * The key used in {@link MailboxACL#getEntries()}. Implementations should
-     * override {@link #hashCode()} and {@link #equals(Object)} in such a way
-     * that all of {@link #getName()}, {@link #getNameType()} and
-     * {@link #isNegative()} are significant.
-     *
-     */
     public static class EntryKey {
         public static EntryKey createGroupEntryKey(String name) {
             return new EntryKey(name, NameType.group, POSITIVE_KEY);
@@ -365,12 +283,6 @@ public class MailboxACL {
         private final NameType nameType;
         private final boolean negative;
 
-        /**
-         * Creates a new instance of SimpleMailboxACLEntryKey from the given
-         * serialized {@link String}. It supposes that negative rights are
-         * marked with {@link MailboxACL#DEFAULT_NEGATIVE_MARKER} and that
-         * groups are marked with {@link MailboxACL#DEFAULT_GROUP_MARKER}.
-         */
         public static EntryKey deserialize(String serialized) {
             Preconditions.checkNotNull(serialized, "Cannot parse null");
             Preconditions.checkArgument(!serialized.isEmpty(), "Cannot parse an empty string");
@@ -417,21 +329,10 @@ public class MailboxACL {
             return false;
         }
 
-        /**
-         * Returns the name of a user or of a group to which this
-         * {@link MailboxACL.EntryKey} applies.
-         *
-         * @return User name, group name or special name.
-         */
         public String getName() {
             return name;
         }
 
-        /**
-         * Tells of what type is the name returned by {@link #getName()}.
-         *
-         * @return type of the name returned by {@link #getName()}
-         */
         public NameType getNameType() {
             return nameType;
         }
@@ -440,48 +341,10 @@ public class MailboxACL {
             return Objects.hash(negative, nameType, name);
         }
 
-        /**
-         * If true the {@link MailboxACL.Rfc4314Rights} returned by
-         * {@link Entry#getValue()} should be interpreted as
-         * "negative rights" as described in RFC4314: If the identifier "-fred"
-         * is granted the "w" right, that indicates that the "w" right is to be
-         * removed from users matching the identifier "fred", even though the
-         * user "fred" might have the "w" right as a consequence of some other
-         * identifier in the ACL.
-         *
-         * Note that {@link Entry#getKey()} ()} does not start with "-"
-         * when {@link Entry#getValue()} returns true.
-         */
         public boolean isNegative() {
             return negative;
         }
 
-        /**
-         * Returns a serialized form of this {@link MailboxACL.EntryKey} as a
-         * {@link String}. Implementations should choose a consistent way how
-         * all of {@link #getName()}, {@link #getNameType()} and
-         * {@link #isNegative()} get serialized.
-         *
-         * RFC4314 sction 2. states: All user name strings accepted by the LOGIN
-         * or AUTHENTICATE commands to authenticate to the IMAP server are
-         * reserved as identifiers for the corresponding users. Identifiers
-         * starting with a dash ("-") are reserved for "negative rights",
-         * described below. All other identifier strings are interpreted in an
-         * implementation-defined manner.
-         *
-         * Dovecot and Cyrus mark groups with '$' prefix. See <a
-         * href="http://wiki2.dovecot.org/SharedMailboxes/Shared"
-         * >http://wiki2.dovecot.org/SharedMailboxes/Shared</a>:
-         *
-         * <cite>The $group syntax is not a standard, but it is mentioned in RFC
-         * 4314 examples and is also understood by at least Cyrus IMAP. Having
-         * '-' before the identifier specifies negative rights.</cite>
-         *
-         * @see MailboxACL#DEFAULT_GROUP_MARKER
-         * @see MailboxACL#DEFAULT_NEGATIVE_MARKER
-         *
-         * @return serialized form as a {@link String}
-         */
         public String serialize() {
             String negativePart = negative ? String.valueOf(DEFAULT_NEGATIVE_MARKER) : "";
             String nameTypePart = nameType == NameType.group ? String.valueOf(DEFAULT_GROUP_MARKER) : "";
@@ -669,22 +532,12 @@ public class MailboxACL {
                 .orElseGet(ImmutableMap::of));
     }
 
-    /**
-     * Creates a new instance of SimpleMailboxACL from the given {@link Map} of
-     * entries.
-     */
     public MailboxACL(Map<EntryKey, Rfc4314Rights> entries) {
         Preconditions.checkNotNull(entries);
 
         this.entries = ImmutableMap.copyOf(entries);
     }
 
-    /**
-     * Creates a new instance of SimpleMailboxACL from {@link Properties}. The
-     * keys and values from the <code>props</code> parameter are parsed by the
-     * {@link String} constructors of {@link EntryKey} and
-     * {@link Rfc4314Rights} respectively.
-     */
     public MailboxACL(Properties props) throws UnsupportedRightException {
         this(toMap(props));
     }
@@ -701,12 +554,6 @@ public class MailboxACL {
         return Objects.hash(entries);
     }
 
-    /**
-     * Apply the given ACL update on current ACL and return the result as a new ACL.
-     *
-     * @param aclUpdate Update to perform
-     * @return Copy of current ACL updated
-     */
     public MailboxACL apply(ACLCommand aclUpdate) throws UnsupportedRightException {
         switch (aclUpdate.getEditMode()) {
             case ADD:
@@ -719,22 +566,6 @@ public class MailboxACL {
         throw new RuntimeException("Unknown edit mode");
     }
 
-    /**
-     * Performs the set theoretic operation of relative complement of toRemove
-     * {@link MailboxACL} in this {@link MailboxACL}.
-     *
-     * A schematic example: "user1:lr;user2:lrwt".except("user1:w;user2:t")
-     * returns "user1:lr;user2:lrw".
-     *
-     * Implementations must return a new unmodifiable instance of
-     * {@link MailboxACL}. However, implementations may decide to return this or
-     * toRemove parameter value in case the result would be equal to the
-     * respective one of those.
-     *
-     * Implementations must ensure that the result does not contain entries with
-     * empty rigths. E.g. "user1:lr;user2:lrwt".except("user1:lr") should return
-     * "user2:lrwt" rather than "user1:;user2:lrwt"
-     */
     public MailboxACL except(MailboxACL other) throws UnsupportedRightException {
         return new MailboxACL(entries.entrySet()
             .stream()
@@ -755,29 +586,10 @@ public class MailboxACL {
         return except(new MailboxACL(new Entry(key, mailboxACLRights)));
     }
 
-    /**
-     * {@link Map} of entries.
-     *
-     * @return the entries.
-     */
     public Map<EntryKey, Rfc4314Rights> getEntries() {
         return entries;
     }
 
-    /**
-     * Replaces the entry corresponding to the given {@code key} with
-     * {@code toAdd}link MailboxACLRights}.
-     *
-     * Implementations must return a new unmodifiable instance of
-     * {@link MailboxACL}. However, implementations may decide to return this in
-     * case the result would be equal to it.
-     *
-     * Implementations must ensure that the result does not contain entries with
-     * empty rigths. E.g. "user1:lr;user2:lrwt".replace("user1",
-     * MailboxACLRights.EMPTY) should return "user2:lrwt" rather than
-     * "user1:;user2:lrwt". The same result should be returned by
-     * "user1:lr;user2:lrwt".replace("user1", null).
-     */
     public MailboxACL replace(EntryKey key, Rfc4314Rights replacement) throws UnsupportedRightException {
         if (entries.containsKey(key)) {
             return new MailboxACL(
@@ -805,19 +617,6 @@ public class MailboxACL {
             .toString();
     }
 
-    /**
-     * Performs the set theoretic operation of union of this {@link MailboxACL}
-     * and toAdd {@link MailboxACL}.
-     *
-     * A schematic example:
-     * "user1:lr;user2:lrwt".union("user1:at;-$group1:lrwt") returns
-     * "user1:alrt;user2:lrwt;-$group1:lrwt".
-     *
-     * Implementations must return a new unmodifiable instance of
-     * {@link MailboxACL}. However, implementations may decide to return this or
-     * toAdd parameter value in case the result would be equal to the respective
-     * one of those.
-     */
     public MailboxACL union(MailboxACL other) throws UnsupportedRightException {
         if (entries.isEmpty()) {
             return other;

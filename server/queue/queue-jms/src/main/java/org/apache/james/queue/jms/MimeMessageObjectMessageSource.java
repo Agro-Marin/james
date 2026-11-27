@@ -31,11 +31,6 @@ import org.apache.james.server.core.MimeMessageSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * {@link MimeMessageSource} implementation which reads the data from the
- * payload of an {@link ObjectMessage}. Its important that the payload is a byte
- * array otherwise it will throw an {@link ClassCastException}
- */
 public class MimeMessageObjectMessageSource implements MimeMessageSource, Disposable {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MimeMessageObjectMessageSource.class);

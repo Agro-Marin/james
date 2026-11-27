@@ -75,7 +75,6 @@ class NamespaceConfigurationTest {
 
     @Test
     void defaultBucketShouldBeTheConfiguredOne(GuiceJamesServer server) {
-        // AwsS3BlobStoreExtension relies on a randomly generated bucket for isolation purposes
         assertThat(server.getProbe(DefaultBucketProbe.class)
                 .getDefaultBucket())
             .isNotEqualTo(BucketName.DEFAULT);

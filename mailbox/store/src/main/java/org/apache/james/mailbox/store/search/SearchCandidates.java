@@ -32,8 +32,5 @@ import org.apache.james.mailbox.model.SearchQuery;
 public interface SearchCandidates {
     SearchCandidates ALL = (session, mailbox, query) -> Optional.empty();
 
-    /**
-     * @return the UIDs of the candidates, or empty when this query gives no way to narrow the mailbox
-     */
     Optional<Collection<MessageUid>> of(MailboxSession session, Mailbox mailbox, SearchQuery query) throws MailboxException;
 }

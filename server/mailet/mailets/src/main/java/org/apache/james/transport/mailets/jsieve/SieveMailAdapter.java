@@ -74,12 +74,6 @@ public class SieveMailAdapter implements MailAdapter, EnvelopeAccessors, ActionC
     private final ZonedDateTime scriptInterpretationDate;
     private final MailAddress recipient;
 
-    /**
-     * Constructor for SieveMailAdapter.
-     * 
-     * @param aMail
-     * @param aMailetContext
-     */
     public SieveMailAdapter(final Mail aMail, final MailetContext aMailetContext, final ActionDispatcher dispatcher, final Poster poster,
                             ZonedDateTime scriptActivationDate, ZonedDateTime scriptInterpretationDate, MailAddress recipient) {
         this.poster = poster;
@@ -106,11 +100,6 @@ public class SieveMailAdapter implements MailAdapter, EnvelopeAccessors, ActionC
         return recipient;
     }
 
-    /**
-     * Returns the message.
-     * 
-     * @return MimeMessage
-     */
     protected MimeMessage getMessage() throws MessagingException {
         return getMail().getMessage();
     }
@@ -197,11 +186,6 @@ public class SieveMailAdapter implements MailAdapter, EnvelopeAccessors, ActionC
         }
     }
     
-    /**
-     * Method getEnvelopes.
-     * 
-     * @return Map
-     */
     protected Map<String, String> getEnvelopes() {
         Map<String, String> envelopes = new HashMap<>(2);
         if (null != getEnvelopeFrom()) {
@@ -239,20 +223,10 @@ public class SieveMailAdapter implements MailAdapter, EnvelopeAccessors, ActionC
         return matchedEnvelopeValues;
     }
     
-    /**
-     * Returns the from.
-     * 
-     * @return String
-     */
     public String getEnvelopeFrom() {
         return getMail().getMaybeSender().asString("");
     }
     
-    /**
-     * Returns the sole recipient or null if there isn't one.
-     * 
-     * @return String
-     */
     public String getEnvelopeTo() {
         return getMail().getRecipients()
             .stream()
@@ -263,38 +237,18 @@ public class SieveMailAdapter implements MailAdapter, EnvelopeAccessors, ActionC
             .orElse(null);
     }
     
-    /**
-     * Returns the mail.
-     * 
-     * @return Mail
-     */
     public Mail getMail() {
         return fieldMail;
     }
     
-    /**
-     * Sets the mail.
-     * 
-     * @param mail The mail to set
-     */
     protected void setMail(Mail mail) {
         fieldMail = mail;
     }
     
-    /**
-     * Returns the mailetContext.
-     * 
-     * @return MailetContext
-     */
     public MailetContext getMailetContext() {
         return fieldMailetContext;
     }
     
-    /**
-     * Sets the mailetContext.
-     * 
-     * @param mailetContext The mailetContext to set
-     */
     protected void setMailetContext(MailetContext mailetContext) {
         fieldMailetContext = mailetContext;
     }

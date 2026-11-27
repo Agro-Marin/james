@@ -39,29 +39,14 @@ public class DayMonthYear {
         this.year = year;
     }
 
-    /**
-     * Gets the day component of this date.
-     * 
-     * @return the day of the month, one based
-     */
     public final int getDay() {
         return day;
     }
 
-    /**
-     * Gets the month component of this date.
-     * 
-     * @return the month of the year, one based
-     */
     public final int getMonth() {
         return month;
     }
 
-    /**
-     * Return the {@link Date} representation
-     * 
-     * @return date
-     */
     public final Date toDate() {
         Calendar cal = getGMT();
         cal.set(getYear(), getMonth() - 1,  getDay());
@@ -72,11 +57,6 @@ public class DayMonthYear {
         return Calendar.getInstance(TimeZone.getTimeZone("GMT"), Locale.UK);
     }
     
-    /**
-     * Gets the year component of this date.
-     * 
-     * @return the year
-     */
     public final int getYear() {
         return year;
     }

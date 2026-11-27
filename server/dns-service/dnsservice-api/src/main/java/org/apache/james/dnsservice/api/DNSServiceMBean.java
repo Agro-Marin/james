@@ -21,25 +21,10 @@ package org.apache.james.dnsservice.api;
 
 public interface DNSServiceMBean {
 
-    /**
-     * Return the configured DNSServers
-     * 
-     * @return servers
-     */
     String[] getDNSServers();
 
-    /**
-     * Return the maximum cache size
-     * 
-     * @return maxCacheSize
-     */
     int getMaximumCacheSize();
 
-    /**
-     * Return the current size of the cache
-     * 
-     * @return currentCacheSize
-     */
     int getCurrentCacheSize();
 
     void clearCache();

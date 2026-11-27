@@ -105,12 +105,6 @@ public class StripAttachment extends GenericMailet {
 
     private List<ReplacingPattern> filenameReplacingPatterns;
 
-    /**
-     * Checks if the mandatory parameters are present, creates the directory to
-     * save the files in (if not present).
-     * 
-     * @throws MailetException
-     */
     @Override
     public void init() throws MailetException {
         regExPattern = regExFromParameter(PATTERN_PARAMETER_NAME);
@@ -186,20 +180,6 @@ public class StripAttachment extends GenericMailet {
         }
     }
     
-    /**
-     * Service the mail: scan it for attachments matching the pattern.
-     * If a filename matches the pattern: 
-     * - the file is stored (using its name) in the given directory (if directoryName is given in the mailet configuration)
-     *    and the filename is stored in 'saved' mail list attribute
-     * - the part is removed (when removeAttachments mailet configuration property is 'all' or 'matched') 
-     *    and the filename is stored in 'removed' mail list attribute
-     * - the part filename and its content is stored in mail map attribute (if attributeName is given in the mailet configuration)
-     * 
-     * @param mail
-     *            The mail to service
-     * @throws MailetException
-     *             Thrown when an error situation is encountered.
-     */
     @Override
     public void service(Mail mail) throws MailetException {
         MimeMessage message = getMessageFromMail(mail);
@@ -229,24 +209,6 @@ public class StripAttachment extends GenericMailet {
         return "StripAttachment";
     }
 
-    /**
-     * Checks every part in this part (if it is a Multipart) for having a
-     * filename that matches the pattern. 
-     * If the name matches: 
-     * - the file is stored (using its name) in the given directory (if directoryName is given in the mailet configuration)
-     *    and the filename is stored in 'saved' mail list attribute
-     * - the part is removed (when removeAttachments mailet configuration property is 'all' or 'matched') 
-     *    and the filename is stored in 'removed' mail list attribute
-     * - the part filename and its content is stored in mail map attribute (if attributeName is given in the mailet configuration)
-     * 
-     * Note: this method is recursive.
-     * 
-     * @param part
-     *            The part to analyse.
-     * @param mail
-     * @return True if one of the subpart was removed
-     * @throws Exception
-     */
     @VisibleForTesting boolean processMultipartPartMessage(Part part, Mail mail) throws MailetException {
         if (!isMultipart(part)) {
             return false;
@@ -403,13 +365,6 @@ public class StripAttachment extends GenericMailet {
         return fileName;
     }
 
-    /**
-     * Checks if the given name matches the pattern.
-     * 
-     * @param name
-     *            The name to check for a match.
-     * @return True if a match is found, false otherwise.
-     */
     @VisibleForTesting boolean fileNameMatches(String name) {
         if (patternsAreEquals()) {
             return false;
@@ -429,15 +384,6 @@ public class StripAttachment extends GenericMailet {
         return pattern.map(p -> p.matcher(name).matches());
     }
 
-    /**
-     * Saves the content of the part to a file in the given directory, using the
-     * name of the part. Created files have unique names.
-     * 
-     * @param part
-     *            The MIME part to save.
-     * @return
-     * @throws Exception
-     */
     @VisibleForTesting Optional<String> saveAttachmentToFile(Part part, Optional<String> fileName) throws Exception {
         try {
             File outputFile = outputFile(part, fileName);

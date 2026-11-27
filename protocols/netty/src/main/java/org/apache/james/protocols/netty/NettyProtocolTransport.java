@@ -94,9 +94,6 @@ public class NettyProtocolTransport extends AbstractProtocolTransport {
         channelHandler.popLineHandler();
     }
 
-    /**
-     * Add the {@link SslHandler} to the pipeline and start encrypting after the next written message
-     */
     private void prepareStartTLS() {
         channel.pipeline().addFirst(HandlerConstants.SSL_HANDLER, encryption.sslHandler());
     }
@@ -163,11 +160,6 @@ public class NettyProtocolTransport extends AbstractProtocolTransport {
     }
     
    
-    /**
-     * {@link InputStream} which just re-throw the {@link IOException} on the next {@link #read()} operation.
-     * 
-     *
-     */
     private static final class ExceptionInputStream extends InputStream {
         private final IOException e;
 

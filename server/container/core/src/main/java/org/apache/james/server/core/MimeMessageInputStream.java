@@ -27,23 +27,9 @@ import jakarta.mail.internet.MimeMessage;
 
 import org.apache.commons.io.output.UnsynchronizedByteArrayOutputStream;
 
-/**
- * Provide an {@link InputStream} over an {@link MimeMessage}
- */
 public class MimeMessageInputStream extends InputStream {
     private final InputStream in;
 
-    /**
-     * Provide an {@link InputStream} over a {@link MimeMessage}.
-     * 
-     * @param message
-     *            the message to wrap
-     * @param tryCast
-     *            try to cast the {@link MimeMessage} to
-     *            {@link MimeMessageWrapper} to do some optimized processing if
-     *            possible
-     * @throws MessagingException
-     */
     public MimeMessageInputStream(MimeMessage message, boolean tryCast) throws MessagingException {
         if (tryCast && message instanceof MimeMessageWrapper) {
             in = ((MimeMessageWrapper) message).getMessageInputStream();
@@ -58,11 +44,6 @@ public class MimeMessageInputStream extends InputStream {
         }
     }
 
-    /**
-     * Use true as tryCast parameter
-     * 
-     * {@link #MimeMessageInputStream(MimeMessage, boolean)}
-     */
     public MimeMessageInputStream(MimeMessage message) throws MessagingException {
         this(message, true);
     }

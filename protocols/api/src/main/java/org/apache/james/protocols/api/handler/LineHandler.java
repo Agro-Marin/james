@@ -22,20 +22,8 @@ package org.apache.james.protocols.api.handler;
 import org.apache.james.protocols.api.ProtocolSession;
 import org.apache.james.protocols.api.Response;
 
-/**
- * Implementations of this Interface will get called after a full line (terminated with {@link ProtocolSession#getLineDelimiter()}) was received.
- * 
- * Only one {@link LineHandler} will get called per line
- */
 public interface LineHandler<SessionT extends ProtocolSession> extends ProtocolHandler {
      
-    /**
-     * Processing the give line. The line includes the {@link ProtocolSession#getLineDelimiter()} delimiter.
-     * 
-     * @param session not null
-     * @param buffer not null
-     * @return response or null
-     */
     Response onLine(SessionT session, byte[] buffer);
     
 }

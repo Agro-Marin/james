@@ -33,9 +33,6 @@ import org.apache.james.smtpserver.SMTPConstants;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.group.ChannelGroup;
 
-/**
- * {@link BasicChannelInboundHandler} which is used by the SMTPServer
- */
 public class SMTPChannelInboundHandler extends BasicChannelInboundHandler {
 
     private final SmtpMetrics smtpMetrics;

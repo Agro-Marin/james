@@ -35,11 +35,6 @@ import org.apache.james.protocols.api.handler.LineHandler;
 
 import com.google.common.base.Preconditions;
 
-/**
- * Basic implementation of {@link ProtocolSession}
- * 
- * 
- */
 public class ProtocolSessionImpl implements ProtocolSession {
     private final ProtocolTransport transport;
     private final Map<AttachmentKey<?>, Object> connectionState;
@@ -106,9 +101,6 @@ public class ProtocolSessionImpl implements ProtocolSession {
         this.username = username;
     }
 
-    /**
-     * Return the wrapped {@link ProtocolTransport} which is used for this {@link ProtocolSession}
-     */
     public ProtocolTransport getProtocolTransport() {
         return transport;
     }

@@ -44,15 +44,6 @@ import org.apache.james.mailbox.model.UidValidity;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * <p>
- * Represents an <code>RFC2060</code> status response. The five specified status
- * server responses (<code>OK<code>.
- * <code>NO</code>, <code>BAD</code>, <code>PREAUTH</code> and <code>BYE</code>)
- * are modeled by this single interface. They are differentiated by
- * {@link #getServerResponseType()}
- * </p>
- */
 public interface StatusResponse extends ImapResponseMessage {
 
     Set<String> AVAILABLE_CHARSET_NAMES =
@@ -64,40 +55,14 @@ public interface StatusResponse extends ImapResponseMessage {
                 charset.aliases().stream()))
             .collect(ImmutableSet.toImmutableSet());
 
-    /**
-     * Gets the server response type of this status message.
-     * 
-     * @return The type, either {@link Type#BAD}, {@link Type#BYE}, {@link Type#NO},
-     *         {@link Type#OK} or {@link Type#PREAUTH}
-     */
     Type getServerResponseType();
 
-    /**
-     * Gets the tag.
-     * 
-     * @return if tagged response, the tag. Otherwise null.
-     */
     Tag getTag();
 
-    /**
-     * Gets the command.
-     * 
-     * @return if tagged response, the command. Otherwise null
-     */
     ImapCommand getCommand();
 
-    /**
-     * Gets the key to the human readable text to be displayed. Required.
-     * 
-     * @return key for the text message to be displayed, not null
-     */
     HumanReadableText getTextKey();
 
-    /**
-     * Gets the response code. Optional.
-     * 
-     * @return <code>ResponseCode</code>, or null if there is no response code
-     */
     ResponseCode getResponseCode();
 
     enum Type {
@@ -201,76 +166,34 @@ public interface StatusResponse extends ImapResponseMessage {
         }
 
         
-        /**
-         * Create a RFC5162 (QRESYNC) <code>CLOSED</code> response code
-         * 
-         * @return code
-         */
         public static ResponseCode closed() {
             return CLOSED;
         }
         
-        /**
-         * Creates a RFC2060 <code>ALERT</code> response code.
-         * 
-         * @return <code>ResponseCode</code>, not null
-         */
         public static ResponseCode alert() {
             return ALERT;
         }
 
-        /**
-         * Creates a RFC2060 <code>BADCHARSET</code> response code.
-         * 
-         * @return <code>ResponseCode</code>, not null
-         */
         public static ResponseCode badCharset() {
             return new ResponseCode("BADCHARSET", AVAILABLE_CHARSET_NAMES);
         }
 
-        /**
-         * Creates a RFC2060 <code>PARSE</code> response code.
-         * 
-         * @return <code>ResponseCode</code>, not null
-         */
         public static ResponseCode parse() {
             return PARSE;
         }
 
-        /**
-         * Creates a RFC2060 <code>PERMENANTFLAGS</code> response code.
-         * 
-         * @param flags
-         *            <code>Collection<String></code> containing flag names
-         * @return <code>ResponseCode</code>, not null
-         */
         public static ResponseCode permanentFlags(Flags flags) {
             return new ResponseCode("PERMANENTFLAGS", MessageFlags.names(flags));
         }
 
-        /**
-         * Creates a RFC2060 <code>READ-ONLY</code> response code.
-         * 
-         * @return <code>ResponseCode</code>, not null
-         */
         public static ResponseCode readOnly() {
             return READ_ONLY;
         }
 
-        /**
-         * Creates a RFC2060 <code>READ-WRITE</code> response code.
-         * 
-         * @return <code>ResponseCode</code>, not null
-         */
         public static ResponseCode readWrite() {
             return READ_WRITE;
         }
 
-        /**
-         * Creates a RFC2060 <code>TRYCREATE</code> response code.
-         * 
-         * @return <code>ResponseCode</code>, not null
-         */
         public static ResponseCode tryCreate() {
             return TRYCREATE;
         }
@@ -279,78 +202,33 @@ public interface StatusResponse extends ImapResponseMessage {
             return OVERQUOTA;
         }
 
-        /**
-         * Creates a RFC2060 <code>UIDVALIDITY</code> response code.
-         * 
-         * @param uid
-         *            positive non-zero integer
-         * @return <code>ResponseCode</code>, not null
-         */
         public static ResponseCode uidValidity(UidValidity uid) {
             return new ResponseCode("UIDVALIDITY", uid.asLong());
         }
 
-        /**
-         * Creates a RFC2060 <code>UNSEEN</code> response code.
-         * 
-         * @param numberUnseen
-         *            positive non-zero integer
-         * @return <code>ResponseCode</code>, not null
-         */
         public static ResponseCode unseen(MessageSequenceNumber numberUnseen) {
             return new ResponseCode("UNSEEN", numberUnseen.asInt());
         }
 
-        /**
-         * Creates a RFC2060 <code>UIDNEXT</code> response code.
-         * 
-         * @param uid
-         *            positive non-zero integer
-         * @return <code>ResponseCode</code>, not null
-         */
         public static ResponseCode uidNext(MessageUid uid) {
             return new ResponseCode("UIDNEXT", uid.asLong());
         }
 
         
-        /**
-         * Create a RFC4551 <code>HIGESTMODSEQ</code> response code
-         * 
-         * @param modSeq positive non-zero long
-         * @return <code>ResponseCode</code>
-         */
         public static ResponseCode highestModSeq(ModSeq modSeq) {
             return new ResponseCode("HIGHESTMODSEQ", modSeq.asLong());
         }
         
-        /**
-         * Create a RFC5464 getMetadata which support MAXSIZE
-         * @param entryLong positive non-zero long
-         * @return <code>ResponseCode</code>
-         */
         public static ResponseCode longestMetadataEntry(long entryLong) {
             return new ResponseCode("METADATA LONGENTRIES", entryLong);
         }
         
-        /**
-         * Create a RFC4551 <code>NOMODSEQ</code> response code
-         * 
-         * @return <code>ResponseCode</code>
-         */
         public static ResponseCode noModSeq() {
             return new ResponseCode("NOMODSEQ");
         }
 
 
         
-        /**
-         * Creates an extension response code. Names that do not begin with 'X'
-         * will have 'X' prepended
-         * 
-         * @param name
-         *            extension code, not null
-         * @return <code>ResponseCode</code>, not null
-         */
         public static ResponseCode createExtension(String name) {
             StringBuilder builder = new StringBuilder(name.length() + 2);
             if (!name.startsWith("X")) {
@@ -395,11 +273,6 @@ public interface StatusResponse extends ImapResponseMessage {
         }
 
        
-        /**
-         * Gets number for this response.
-         * 
-         * @return the number, or zero if no number has been set
-         */
         public long getNumber() {
             return number;
         }
@@ -408,12 +281,6 @@ public interface StatusResponse extends ImapResponseMessage {
             return useParens;
         }
 
-        /**
-         * Gets parameters for this code.
-         * 
-         * @return the parameters <code>Collection</code> of <code>String</code>
-         *         parameters, not null
-         */
         public Collection<String> getParameters() {
             return parameters;
         }

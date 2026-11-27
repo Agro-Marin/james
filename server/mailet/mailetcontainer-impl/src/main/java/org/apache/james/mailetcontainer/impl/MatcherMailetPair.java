@@ -26,9 +26,6 @@ import org.apache.mailet.Matcher;
 
 import com.google.common.annotations.VisibleForTesting;
 
-/**
- * A pair of {@link Matcher} and {@link Mailet}
- */
 public record MatcherMailetPair(
         Matcher matcher,
         Mailet mailet,
@@ -39,20 +36,10 @@ public record MatcherMailetPair(
         this(matcher, mailet, MailProcessingErrorHandlingConfiguration.empty());
     }
 
-    /**
-     * Return the {@link Matcher} of this pair
-     *
-     * @return matcher
-     */
     public Matcher getMatcher() {
         return matcher;
     }
 
-    /**
-     * Return the {@link Mailet} of this pair
-     *
-     * @return mailet
-     */
     public Mailet getMailet() {
         return mailet;
     }

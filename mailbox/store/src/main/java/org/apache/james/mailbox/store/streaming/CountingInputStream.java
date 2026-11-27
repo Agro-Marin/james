@@ -16,9 +16,6 @@
  * specific language governing permissions and limitations      *
  * under the License.                                           *
  ****************************************************************/
-/**
- * 
- */
 package org.apache.james.mailbox.store.streaming;
 
 import java.io.IOException;
@@ -26,10 +23,6 @@ import java.io.InputStream;
 
 import org.apache.james.util.io.InputStreamConsummer;
 
-/**
- * {@link InputStream} implementation which just consume the the wrapped {@link InputStream} and count
- * the lines which are contained within the wrapped stream
- */
 public final class CountingInputStream extends InputStream {
 
     private final InputStream in;
@@ -68,20 +61,10 @@ public final class CountingInputStream extends InputStream {
         return read;
     }
 
-    /**
-     * Return the line count 
-     * 
-     * @return lineCount
-     */
     public int getLineCount() {
         return lineCount;
     }
 
-    /**
-     * Return the octet count
-     * 
-     * @return octetCount
-     */
     public int getOctetCount() {
         return octetCount;
     }

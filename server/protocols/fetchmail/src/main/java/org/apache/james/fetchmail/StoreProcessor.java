@@ -29,11 +29,6 @@ import org.slf4j.LoggerFactory;
 public class StoreProcessor extends ProcessorAbstract {
     private static final Logger LOGGER = LoggerFactory.getLogger(StoreProcessor.class);
 
-    /**
-     * Constructor for StoreProcessor.
-     * 
-     * @param account
-     */
     protected StoreProcessor(Account account) {
         super(account);
     }

@@ -86,13 +86,6 @@ public class MailCmdHandler extends AbstractHookableCmdHandler<MailHook> {
         return response;
     }
 
-    /**
-     * Handler method called upon receipt of a MAIL command. Sets up handler to
-     * deliver mail as the stated sender.
-     * 
-     * @param session
-     *            SMTP session object
-     */
     private Response doMAIL(SMTPSession session) {
         StringBuilder responseBuffer = new StringBuilder();
         MaybeSender sender = session.getAttachment(SMTPSession.SENDER, State.Transaction).orElse(MaybeSender.nullSender());
@@ -125,12 +118,6 @@ public class MailCmdHandler extends AbstractHookableCmdHandler<MailHook> {
         return doMAILFilter(session, parameters);
     }
 
-    /**
-     * @param session
-     *            SMTP session object
-     * @param argument
-     *            the argument passed in with the command by the SMTP client
-     */
     private Response doMAILFilter(SMTPSession session, String argument) {
         String sender = null;
 
@@ -258,11 +245,6 @@ public class MailCmdHandler extends AbstractHookableCmdHandler<MailHook> {
         }
     }
 
-    /**
-     * Return the default domain to append if the sender contains none
-     * 
-     * @return defaultDomain
-     */
     protected String getDefaultDomain() {
         return "localhost";
     }

@@ -35,21 +35,11 @@ public class IsFromMailingList extends GenericMatcher {
 
     private final AutomaticallySentMailDetector automaticallySentMailDetector;
 
-    /**
-     * Constructor for IsFromMailingList.
-     * @param automaticallySentMailDetector Mail detector.
-     */
     @Inject
     public IsFromMailingList(AutomaticallySentMailDetector automaticallySentMailDetector) {
         this.automaticallySentMailDetector = automaticallySentMailDetector;
     }
 
-    /**
-     * Checks if the incoming mail is from a mailing list and returns all the recipients of the mail.
-     * @param mail Mail to be matched.
-     * @throws MessagingException if there is a problem while matching the mail.
-     * @return Collection of MailAddress if matches, else an empty Collection.
-     */
     @Override
     public Collection<MailAddress> match(Mail mail) throws MessagingException {
         if (automaticallySentMailDetector.isMailingList(mail)) {

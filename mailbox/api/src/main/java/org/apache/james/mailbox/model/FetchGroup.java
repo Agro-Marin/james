@@ -64,25 +64,10 @@ public class FetchGroup extends Profiles<FetchGroup> {
         return new FetchGroup(profiles, partContentDescriptors);
     }
 
-    /**
-     * Gets contents to be fetched for contained parts. For each part to be
-     * contained, only one descriptor should be contained.
-     *
-     * @return <code>Set</code> of {@link PartContentDescriptor}, or null if
-     *         there is no part content to be fetched
-     */
     public Set<PartContentDescriptor> getPartContentDescriptors() {
         return partContentDescriptors;
     }
 
-    /**
-     * Adds profiles for the particular part.
-     * 
-     * @param path
-     *            <code>MimePath</code>, not null
-     * @param profiles
-     *            bitwise profiles constant
-     */
     public FetchGroup addPartContent(MimePath path, EnumSet<Profile> profiles) {
         PartContentDescriptor newContent = retrieveUpdatedPartContentDescriptor(path, profiles);
 

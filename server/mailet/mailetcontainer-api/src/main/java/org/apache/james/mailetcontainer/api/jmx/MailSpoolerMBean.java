@@ -22,9 +22,6 @@ public interface MailSpoolerMBean {
 
     int getThreadCount();
 
-    /**
-     * @return current spool count
-     */
     int getCurrentSpoolCount();
 
 }

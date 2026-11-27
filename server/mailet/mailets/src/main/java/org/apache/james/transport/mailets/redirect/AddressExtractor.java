@@ -113,17 +113,6 @@ public class AddressExtractor {
         }
     }
 
-    /**
-     * Returns an {@link Optional} the {@link SpecialAddress} that corresponds to an init parameter
-     * value. The init parameter value is checked against a List<String> of allowed
-     * values. The checks are case insensitive.
-     *
-     * @param addressString   the string to check if is a special address
-     * @param allowedSpecials a List<String> with the allowed special addresses
-     * @return a SpecialAddress if found, absent if not found or addressString is
-     *         null
-     * @throws MessagingException if is a special address not in the allowedSpecials list
-     */
     private Optional<MailAddress> getSpecialAddress(String addressString) throws MessagingException {
         if (Strings.isNullOrEmpty(addressString)) {
             return Optional.empty();

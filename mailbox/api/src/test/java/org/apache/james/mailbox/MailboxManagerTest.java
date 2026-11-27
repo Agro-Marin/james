@@ -110,14 +110,6 @@ import com.google.common.collect.ImmutableSet;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Test the {@link MailboxManager} methods that
- * are not covered by the protocol-tester suite.
- * 
- * This class needs to be extended by the different mailbox 
- * implementations which are responsible to setup and 
- * implement the test methods.
- */
 public abstract class MailboxManagerTest<T extends MailboxManager> {
     public static final Username USER_1 = Username.of("USER_1");
     public static final Username USER_2 = Username.of("USER_2");

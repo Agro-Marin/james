@@ -41,9 +41,6 @@ public class SearchQuery {
     public static final ImmutableList<Sort> DEFAULT_SORTS = ImmutableList.of(new Sort(Sort.SortClause.Uid, Sort.Order.NATURAL));
 
 
-    /**
-     * The Resolution which should get used for {@link Date} searches
-     */
     public enum DateResolution {
         Second, Minute, Hour, Day, Month, Year
     }
@@ -52,9 +49,6 @@ public class SearchQuery {
         From, To, Cc, Bcc
     }
 
-    /**
-     * Allow to sort a {@link SearchQuery} response in different ways.
-     */
     public static class Sort {
 
         public enum Order {
@@ -91,9 +85,6 @@ public class SearchQuery {
             this.sortClause = sortClause;
         }
 
-        /**
-         * Create a new {@link Sort} which is NOT {@link #order}
-         */
         public Sort(SortClause sortClause) {
             this(sortClause, Order.NATURAL);
         }
@@ -102,9 +93,6 @@ public class SearchQuery {
             return order == Order.REVERSE;
         }
 
-        /**
-         * Return the {@link SortClause}
-         */
         public SortClause getSortClause() {
             return sortClause;
         }
@@ -125,74 +113,26 @@ public class SearchQuery {
         }
     }
 
-    /**
-     * Creates a filter for message size less than the given value
-     * 
-     * @param value
-     *            messages with size less than this value will be selected by
-     *            the returned criterion
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion sizeLessThan(long value) {
         return new SizeCriterion(new NumericOperator(value, NumericComparator.LESS_THAN));
     }
 
-    /**
-     * Creates a filter for message size greater than the given value
-     * 
-     * @param value
-     *            messages with size greater than this value will be selected by
-     *            the returned criterion
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion sizeGreaterThan(long value) {
         return new SizeCriterion(new NumericOperator(value, NumericComparator.GREATER_THAN));
     }
 
-    /**
-     * Creates a filter for message size equal to the given value
-     * 
-     * @param value
-     *            messages with size equal to this value will be selected by the
-     *            returned criterion
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion sizeEquals(long value) {
         return new SizeCriterion(new NumericOperator(value, NumericComparator.EQUALS));
     }
 
-    /**
-     * Creates a filter for message mod-sequence less than the given value
-     * 
-     * @param value
-     *            messages with mod-sequence less than this value will be
-     *            selected by the returned criterion
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion modSeqLessThan(long value) {
         return new ModSeqCriterion(new NumericOperator(value, NumericComparator.LESS_THAN));
     }
 
-    /**
-     * Creates a filter for message mod-sequence greater than the given value
-     * 
-     * @param value
-     *            messages with mod-sequence greater than this value will be
-     *            selected by the returned criterion
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion modSeqGreaterThan(long value) {
         return new ModSeqCriterion(new NumericOperator(value, NumericComparator.GREATER_THAN));
     }
 
-    /**
-     * Creates a filter for message mod-sequence equal to the given value
-     * 
-     * @param value
-     *            messages with mod-sequence equal to this value will be
-     *            selected by the returned criterion
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion modSeqEquals(long value) {
         return new ModSeqCriterion(new NumericOperator(value, NumericComparator.EQUALS));
     }
@@ -201,52 +141,14 @@ public class SearchQuery {
         return new MessageIdCriterion(messageId);
     }
 
-    /**
-     * Creates a filter matching messages with internal date after the given
-     * date.
-     * 
-     * @param date
-     *            given date
-     * @param dateResolution
-     *            the date resolution, either {@link DateResolution#Year},
-     *            {@link DateResolution#Month}, {@link DateResolution#Day},
-     *            {@link DateResolution#Hour}, {@link DateResolution#Minute} or
-     *            {@link DateResolution#Second}
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion internalDateAfter(Date date, DateResolution dateResolution) {
         return new InternalDateCriterion(new DateOperator(DateComparator.AFTER, date, dateResolution));
     }
 
-    /**
-     * Creates a filter matching messages with internal date on the given date.
-     * 
-     * @param date
-     *            given date
-     * @param dateResolution
-     *            the date resolution, either {@link DateResolution#Year},
-     *            {@link DateResolution#Month}, {@link DateResolution#Day},
-     *            {@link DateResolution#Hour}, {@link DateResolution#Minute} or
-     *            {@link DateResolution#Second}
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion internalDateOn(Date date, DateResolution dateResolution) {
         return new InternalDateCriterion(new DateOperator(DateComparator.ON, date, dateResolution));
     }
 
-    /**
-     * Creates a filter matching messages with internal date before the given
-     * date.
-     * 
-     * @param date
-     *            given date
-     * @param dateResolution
-     *            the date resolution, either {@link DateResolution#Year},
-     *            {@link DateResolution#Month}, {@link DateResolution#Day},
-     *            {@link DateResolution#Hour}, {@link DateResolution#Minute} or
-     *            {@link DateResolution#Second}
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion internalDateBefore(Date date, DateResolution dateResolution) {
         return new InternalDateCriterion(new DateOperator(DateComparator.BEFORE, date, dateResolution));
     }
@@ -267,141 +169,34 @@ public class SearchQuery {
         return AllCriterion.all();
     }
 
-    /**
-     * Creates a filter matching messages with sent date after the given
-     * date.
-     * 
-     * @param date
-     *            given date
-     * @param dateResolution
-     *            the date resolution, either {@link DateResolution#Year},
-     *            {@link DateResolution#Month}, {@link DateResolution#Day},
-     *            {@link DateResolution#Hour}, {@link DateResolution#Minute} or
-     *            {@link DateResolution#Second}
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion sentDateAfter(Date date, DateResolution dateResolution) {
         return headerDateAfter(DATE_HEADER_NAME, date, dateResolution);
     }
 
-    /**
-     * Creates a filter matching messages with sent date on the given date.
-     * 
-     * @param date
-     *            given date
-     * @param dateResolution
-     *            the date resolution, either {@link DateResolution#Year},
-     *            {@link DateResolution#Month}, {@link DateResolution#Day},
-     *            {@link DateResolution#Hour}, {@link DateResolution#Minute} or
-     *            {@link DateResolution#Second}
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion sentDateOn(Date date, DateResolution dateResolution) {
         return headerDateOn(DATE_HEADER_NAME, date, dateResolution);
     }
 
-    /**
-     * Creates a filter matching messages with sent date before the given
-     * date.
-     * 
-     * @param date
-     *            given date
-     * @param dateResolution
-     *            the date resolution, either {@link DateResolution#Year},
-     *            {@link DateResolution#Month}, {@link DateResolution#Day},
-     *            {@link DateResolution#Hour}, {@link DateResolution#Minute} or
-     *            {@link DateResolution#Second}
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion sentDateBefore(Date date, DateResolution dateResolution) {
         return headerDateBefore(DATE_HEADER_NAME, date, dateResolution);
     }
 
-    /**
-     * Creates a filter matching messages with the date of the given header
-     * after the given date. If the header's value is not a date then it will
-     * not be included.
-     * 
-     * @param headerName
-     *            name of the header whose value will be compared, not null
-     * @param date
-     *            given date
-     * @param dateResolution
-     *            the date resolution, either {@link DateResolution#Year},
-     *            {@link DateResolution#Month}, {@link DateResolution#Day},
-     *            {@link DateResolution#Hour}, {@link DateResolution#Minute} or
-     *            {@link DateResolution#Second}
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion headerDateAfter(String headerName, Date date, DateResolution dateResolution) {
         return new HeaderCriterion(headerName, new DateOperator(DateComparator.AFTER, date, dateResolution));
     }
 
-    /**
-     * Creates a filter matching messages with the date of the given header on
-     * the given date. If the header's value is not a date then it will not be
-     * included.
-     * 
-     * @param headerName
-     *            name of the header whose value will be compared, not null
-     * @param date
-     *            given date
-     * @param dateResolution
-     *            the date resolution, either {@link DateResolution#Year},
-     *            {@link DateResolution#Month}, {@link DateResolution#Day},
-     *            {@link DateResolution#Hour}, {@link DateResolution#Minute} or
-     *            {@link DateResolution#Second}
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion headerDateOn(String headerName, Date date, DateResolution dateResolution) {
         return new HeaderCriterion(headerName, new DateOperator(DateComparator.ON, date, dateResolution));
     }
 
-    /**
-     * Creates a filter matching messages with the date of the given header
-     * before the given date. If the header's value is not a date then it will
-     * not be included.
-     * 
-     * @param headerName
-     *            name of the header whose value will be compared, not null
-     * @param date
-     *            given date
-     * @param dateResolution
-     *            the date resolution, either {@link DateResolution#Year},
-     *            {@link DateResolution#Month}, {@link DateResolution#Day},
-     *            {@link DateResolution#Hour}, {@link DateResolution#Minute} or
-     *            {@link DateResolution#Second}
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion headerDateBefore(String headerName, Date date, DateResolution dateResolution) {
         return new HeaderCriterion(headerName, new DateOperator(DateComparator.BEFORE, date, dateResolution));
     }
 
-    /**
-     * Creates a filter matching messages whose Address header contains the
-     * given address. The address header of the message MUST get canonicalized
-     * before try to match it.
-     *
-     * @return <code>Criterion</code>
-     */
     public static Criterion address(AddressType type, String address) {
         return new HeaderCriterion(type.name(), new AddressOperator(address));
     }
 
-    /**
-     * Creates a filter matching messages whose header value contains the given
-     * value.
-     * 
-     * All to-compared Strings MUST BE converted to uppercase before doing so
-     * (this also include the search value)
-     * 
-     * @param headerName
-     *            name of the header whose value will be compared, not null
-     * @param value
-     *            when null or empty the existance of the header will be
-     *            checked, otherwise contained value
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion headerContains(String headerName, String value) {
         if (value == null || value.length() == 0) {
             return headerExists(headerName);
@@ -410,83 +205,26 @@ public class SearchQuery {
         }
     }
 
-    /**
-     * Creates a filter matching messages with a header matching the given name.
-     * 
-     * All to-compared Strings MUST BE converted to uppercase before doing so
-     * (this also include the search value)
-     * 
-     * @param headerName
-     *            name of the header whose value will be compared, not null
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion headerExists(String headerName) {
         return new HeaderCriterion(headerName, ExistsOperator.exists());
     }
 
-    /**
-     * Creates a filter matching messages which contains the given text either
-     * within the body or in the headers. Implementations may choose to ignore
-     * mime parts which cannot be decoded to text.
-     * 
-     * All to-compared Strings MUST BE converted to uppercase before doing so
-     * (this also include the search value)
-     * 
-     * @param value
-     *            search value
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion mailContains(String value) {
         return new TextCriterion(value, Scope.FULL);
     }
 
-    /**
-     * Creates a filter matching messages which contains the given text within
-     * the body. Implementations may choose to ignore mime parts which cannot be
-     * decoded to text.
-     * 
-     * All to-compared Strings MUST BE converted to uppercase before doing so
-     * (this also include the search value)
-     * 
-     * @param value
-     *            search value
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion bodyContains(String value) {
         return new TextCriterion(value, Scope.BODY);
     }
 
-    /**
-     * Creates a filter matching messages which has an attachment containing the given text.
-     * 
-     * @param value
-     *            search value
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion attachmentContains(String value) {
         return new TextCriterion(value, Scope.ATTACHMENTS);
     }
 
-    /**
-     * Creates a filter matching messages within any of the given ranges.
-     * 
-     * @param range
-     *            <code>NumericRange</code>'s, not null
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion uid(UidRange... range) {
         return new UidCriterion(range);
     }
 
-    /**
-     * Creates a filter composing the two different criteria.
-     * 
-     * @param one
-     *            <code>Criterion</code>, not null
-     * @param two
-     *            <code>Criterion</code>, not null
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion or(Criterion one, Criterion two) {
         final List<Criterion> criteria = new ArrayList<>();
         criteria.add(one);
@@ -494,26 +232,10 @@ public class SearchQuery {
         return new ConjunctionCriterion(Conjunction.OR, criteria);
     }
 
-    /**
-     * Creates a filter composing the listed criteria.
-     * 
-     * @param criteria
-     *            <code>List</code> of {@link Criterion}
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion or(List<Criterion> criteria) {
         return new ConjunctionCriterion(Conjunction.OR, criteria);
     }
 
-    /**
-     * Creates a filter composing the two different criteria.
-     * 
-     * @param one
-     *            <code>Criterion</code>, not null
-     * @param two
-     *            <code>Criterion</code>, not null
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion and(Criterion one, Criterion two) {
         final List<Criterion> criteria = new ArrayList<>();
         criteria.add(one);
@@ -521,51 +243,20 @@ public class SearchQuery {
         return new ConjunctionCriterion(Conjunction.AND, criteria);
     }
 
-    /**
-     * Creates a filter composing the listed criteria.
-     * 
-     * @param criteria
-     *            <code>List</code> of {@link Criterion}
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion and(List<Criterion> criteria) {
         return new ConjunctionCriterion(Conjunction.AND, criteria);
     }
 
-    /**
-     * Creates a filter inverting the given criteria.
-     * 
-     * @param criterion
-     *            <code>Criterion</code>, not null
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion not(Criterion criterion) {
         final List<Criterion> criteria = new ArrayList<>();
         criteria.add(criterion);
         return new ConjunctionCriterion(Conjunction.NOR, criteria);
     }
 
-    /**
-     * Creates a filter composing the listed criteria.
-     * 
-     * @param criteria
-     *            <code>List</code> of {@link Criterion}
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion not(List<Criterion> criteria) {
         return new ConjunctionCriterion(Conjunction.NOR, criteria);
     }
 
-    /**
-     * Creates a filter on the given flag.
-     * 
-     * @param flag
-     *            <code>Flag</code>, not null
-     * @param isSet
-     *            true if the messages with the flag set should be matched,
-     *            false otherwise
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion flagSet(Flag flag, boolean isSet) {
         final Criterion result;
         if (isSet) {
@@ -596,26 +287,10 @@ public class SearchQuery {
         return hasAttachment(false);
     }
 
-    /**
-     * Creates a filter on the given flag selecting messages where the given
-     * flag is selected.
-     * 
-     * @param flag
-     *            <code>Flag</code>, not null
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion flagIsSet(Flag flag) {
         return new FlagCriterion(flag, BooleanOperator.set());
     }
 
-    /**
-     * Creates a filter on the given flag selecting messages where the given
-     * flag is not selected.
-     * 
-     * @param flag
-     *            <code>Flag</code>, not null
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion flagIsUnSet(Flag flag) {
         return new FlagCriterion(flag, BooleanOperator.unset());
     }
@@ -624,16 +299,6 @@ public class SearchQuery {
         return new FlagCriterion(flag, new BooleanOperator(isSet));
     }
 
-    /**
-     * Creates a filter on the given flag.
-     * 
-     * @param flag
-     *            <code>Flag</code>, not null
-     * @param isSet
-     *            true if the messages with the flag set should be matched,
-     *            false otherwise
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion flagSet(String flag, boolean isSet) {
         final Criterion result;
         if (isSet) {
@@ -644,35 +309,14 @@ public class SearchQuery {
         return result;
     }
 
-    /**
-     * Creates a filter on the given flag selecting messages where the given
-     * flag is selected.
-     * 
-     * @param flag
-     *            <code>Flag</code>, not null
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion flagIsSet(String flag) {
         return new CustomFlagCriterion(flag, BooleanOperator.set());
     }
 
-    /**
-     * Creates a filter on the given flag selecting messages where the given
-     * flag is not selected.
-     * 
-     * @param flag
-     *            <code>Flag</code>, not null
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion flagIsUnSet(String flag) {
         return new CustomFlagCriterion(flag, BooleanOperator.unset());
     }
 
-    /**
-     * Creates a filter matching all messages.
-     * 
-     * @return <code>Criterion</code>, not null
-     */
     public static Criterion all() {
         return AllCriterion.all();
     }
@@ -786,26 +430,10 @@ public class SearchQuery {
         return criteria;
     }
 
-    /**
-     * Return the {@link Sort}'s which should get used for sorting the result.
-     * They get "executed" in a chain, if the first does not give an result the
-     * second will get executed etc.
-     * 
-     * Default to sort via {@link Sort.SortClause#Uid}
-     * 
-     * @return sorts
-     */
     public List<Sort> getSorts() {
         return sorts;
     }
 
-    /**
-     * Gets the UIDS of messages which are recent for this client session. The
-     * list of recent mail is maintained in the protocol layer since the
-     * mechanics are protocol specific.
-     * 
-     * @return mutable <code>Set</code> of <code>MessageUid</code> UIDS
-     */
     public Set<MessageUid> getRecentMessageUids() {
         return recentMessageUids;
     }
@@ -837,11 +465,6 @@ public class SearchQuery {
         return false;
     }
 
-    /**
-     * Numbers within a particular range. Range includes both high and low
-     * boundaries. May be a single value. {@link Long#MAX_VALUE} represents
-     * unlimited in either direction.
-     */
     public static class UidRange {
 
         private final MessageUid lowValue;
@@ -867,13 +490,6 @@ public class SearchQuery {
             return lowValue;
         }
 
-        /**
-         * Is the given value in this range?
-         * 
-         * @param value
-         *            value to be tested
-         * @return true if the value is in range, false otherwise
-         */
         public boolean isIn(MessageUid value) {
             return lowValue.compareTo(value) <= 0 && highValue.compareTo(value) >= 0;
         }
@@ -911,10 +527,6 @@ public class SearchQuery {
         AND, OR, NOR
     }
 
-    /**
-     * Conjunction applying to the contained criteria. {@link #getType}
-     * indicates how the conjoined criteria should be related.
-     */
     public static class ConjunctionCriterion extends Criterion {
         private final Conjunction type;
 
@@ -926,20 +538,10 @@ public class SearchQuery {
             this.criteria = criteria;
         }
 
-        /**
-         * Gets the criteria related through this conjunction.
-         * 
-         * @return <code>List</code> of {@link Criterion}
-         */
         public List<Criterion> getCriteria() {
             return criteria;
         }
 
-        /**
-         * Gets the type of conjunction.
-         * 
-         * @return not null
-         */
         public Conjunction getType() {
             return type;
         }
@@ -1014,20 +616,10 @@ public class SearchQuery {
             this.type = type;
         }
 
-        /**
-         * Gets the type of text to be searched.
-         * 
-         * @return not null
-         */
         public Scope getType() {
             return type;
         }
 
-        /**
-         * Gets the search operation and value to be evaluated.
-         * 
-         * @return the <code>Operator</code>, not null
-         */
         public ContainsOperator getOperator() {
             return operator;
         }
@@ -1177,20 +769,10 @@ public class SearchQuery {
             this.headerName = headerName;
         }
 
-        /**
-         * Gets the name of the header whose value is to be searched.
-         * 
-         * @return the headerName
-         */
         public String getHeaderName() {
             return headerName;
         }
 
-        /**
-         * Gets the search operation and value to be evaluated.
-         * 
-         * @return the <code>Operator</code>, not null
-         */
         public HeaderOperator getOperator() {
             return operator;
         }
@@ -1230,11 +812,6 @@ public class SearchQuery {
             this.operator = operator;
         }
 
-        /**
-         * Gets the search operation and value to be evaluated.
-         * 
-         * @return the <code>Operator</code>, not null
-         */
         public DateOperator getOperator() {
             return operator;
         }
@@ -1270,11 +847,6 @@ public class SearchQuery {
             this.operator = operator;
         }
 
-        /**
-         * Gets the search operation and value to be evaluated.
-         *
-         * @return the <code>Operator</code>, not null
-         */
         public DateOperator getOperator() {
             return operator;
         }
@@ -1311,11 +883,6 @@ public class SearchQuery {
             this.operator = operator;
         }
 
-        /**
-         * Gets the search operation and value to be evaluated.
-         * 
-         * @return the <code>NumericOperator</code>, not null
-         */
         public NumericOperator getOperator() {
             return operator;
         }
@@ -1353,11 +920,6 @@ public class SearchQuery {
             this.operator = operator;
         }
 
-        /**
-         * Gets the search operation and value to be evaluated.
-         * 
-         * @return the <code>NumericOperator</code>, not null
-         */
         public NumericOperator getOperator() {
             return operator;
         }
@@ -1398,20 +960,10 @@ public class SearchQuery {
             this.operator = operator;
         }
 
-        /**
-         * Gets the custom flag to be search.
-         * 
-         * @return the flag name, not null
-         */
         public String getFlag() {
             return flag;
         }
 
-        /**
-         * Gets the value to be tested.
-         * 
-         * @return the <code>BooleanOperator</code>, not null
-         */
         public BooleanOperator getOperator() {
             return operator;
         }
@@ -1449,11 +1001,6 @@ public class SearchQuery {
             this.operator = operator;
         }
 
-        /**
-         * Gets the test to be preformed.
-         *
-         * @return the <code>BooleanOperator</code>, not null
-         */
         public BooleanOperator getOperator() {
             return operator;
         }
@@ -1493,20 +1040,10 @@ public class SearchQuery {
             this.operator = operator;
         }
 
-        /**
-         * Gets the flag filtered on.
-         * 
-         * @return the flag, not null
-         */
         public Flag getFlag() {
            return flag;
         }
 
-        /**
-         * Gets the test to be preformed.
-         * 
-         * @return the <code>BooleanOperator</code>, not null
-         */
         public BooleanOperator getOperator() {
             return operator;
         }
@@ -1624,11 +1161,6 @@ public class SearchQuery {
             this.address = address;
         }
 
-        /**
-         * Gets the value to be searched for.
-         * 
-         * @return the value
-         */
         public String getAddress() {
             return address;
         }
@@ -1666,11 +1198,6 @@ public class SearchQuery {
             this.value = value;
         }
 
-        /**
-         * Gets the value to be searched for.
-         * 
-         * @return the value
-         */
         public String getValue() {
             return value;
         }
@@ -1745,12 +1272,6 @@ public class SearchQuery {
             this.set = set;
         }
 
-        /**
-         * Is the search for set?
-         * 
-         * @return true indicates that set values should be selected, false
-         *         indicates that unset values should be selected
-         */
         public boolean isSet() {
             return set;
         }
@@ -1796,20 +1317,10 @@ public class SearchQuery {
             this.type = type;
         }
 
-        /**
-         * Gets the operation type
-         * 
-         * @return not null
-         */
         public NumericComparator getType() {
             return type;
         }
 
-        /**
-         * Gets the value to be compared.
-         * 
-         * @return the value
-         */
         public long getValue() {
             return value;
         }
@@ -1874,12 +1385,6 @@ public class SearchQuery {
             return dateResolution;
         }
 
-        /**
-         * Gets the operator type.
-         *
-         * @return the type, either {@link DateComparator#BEFORE},
-         * {@link DateComparator#AFTER} or {@link DateComparator#ON}
-         */
         public DateComparator getType() {
             return type;
         }
@@ -1921,12 +1426,6 @@ public class SearchQuery {
             this.ranges = ranges;
         }
 
-        /**
-         * Gets the filtering ranges. Values falling within these ranges will be
-         * selected.
-         * 
-         * @return the <code>UidRange</code>'s search on, not null
-         */
         public UidRange[] getRange() {
             return ranges;
         }

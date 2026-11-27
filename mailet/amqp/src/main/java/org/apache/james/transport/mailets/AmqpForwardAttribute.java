@@ -67,24 +67,6 @@ import reactor.rabbitmq.ExchangeSpecification;
 import reactor.rabbitmq.OutboundMessage;
 import reactor.rabbitmq.Sender;
 
-/**
- * This mailet forwards the attributes values to a AMPQ.
- * <br />
- * It takes 4 parameters:
- * <ul>
- * <li>attribute (mandatory): content to be forwarded, expected to be a Map&lt;String, byte[]&gt;
- * where the byte[] content is issued from a MimeBodyPart.
- * It is typically generated from the StripAttachment mailet.</li>
- * <li>uri (mandatory): AMQP URI defining the server where to send the attachment. High availability is supported with a
- * coma separated list of uris, whost and credentials are taken from the first URI specified.</li>
- * <li>exchange (mandatory): name of the AMQP exchange.</li>
- * <li>exchange_type (optional, default to "direct"): type of the exchange. Valid values are: direct, fanout, topic, headers.</li>
- * <li>routing_key (optional, default to empty string): name of the routing key on this exchange.</li>
- * </ul>
- *
- * This mailet will extract the attachment content from the MimeBodyPart byte[] before
- * sending it.
- */
 public class AmqpForwardAttribute extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(AmqpForwardAttribute.class);
     private static final int MAX_THREE_RETRIES = 3;

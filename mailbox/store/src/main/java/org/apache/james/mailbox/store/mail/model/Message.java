@@ -41,13 +41,6 @@ public interface Message {
 
     Date getInternalDate();
 
-    /**
-     * Gets the body content of the document. Headers are excluded.
-     *
-     * Be aware that this method need to return a new fresh {@link InputStream}
-     * on every call, which basicly means it need to start at position 0
-     * @return body, not null
-     */
     InputStream getBodyContent() throws IOException;
 
     default Optional<byte[][]> getBodyBytes() {
@@ -69,12 +62,6 @@ public interface Message {
 
     long getHeaderOctets();
 
-    /**
-     * Gets the header as {@link InputStream}. This MUST INCLUDE the CRLF terminator
-     *
-     * Be aware that this method need to return a new fresh {@link InputStream}
-     * on every call
-     */
     InputStream getHeaderContent() throws IOException;
 
     default Optional<byte[][]> getHeadersBytes() {
@@ -91,12 +78,6 @@ public interface Message {
         }
     }
 
-    /**
-     * Returns the full raw content of the MailboxMessage via an {@link InputStream}.
-     *
-     * Be aware that this method need to return a new fresh {@link InputStream}
-     * on every call
-     */
     InputStream getFullContent() throws IOException;
 
     default Optional<byte[][]> getFullBytes() {
@@ -112,11 +93,6 @@ public interface Message {
         }
     }
 
-    /**
-     * Return the list of attachments
-     * 
-     * @return a read only list of attachments
-     */
     List<MessageAttachmentMetadata> getAttachments();
 
 }

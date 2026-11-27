@@ -23,12 +23,6 @@ package org.apache.james.transport;
 
 import org.apache.mailet.AttributeName;
 
-/**
- * Contains some SMIME related mail attribute names of general use.
- *
- * @version CVS $Revision$ $Date$
- * @since 2.2.1
- */
 public interface SMIMEAttributeNames {
     
     AttributeName SMIME_SIGNING_MAILET = AttributeName.of("org.apache.james.smime.signing.mailetname");

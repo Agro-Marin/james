@@ -46,18 +46,9 @@ import org.apache.james.protocols.pop3.core.UnknownCmdHandler;
 import org.apache.james.protocols.pop3.core.UserCmdHandler;
 import org.apache.james.protocols.pop3.core.WelcomeMessageHandler;
 
-/**
- * {@link ProtocolHandlerChainImpl} which allows to add the default handlers which are needed to server POP3.
- * 
- *
- */
 public class POP3ProtocolHandlerChain extends ProtocolHandlerChainImpl {
     private final MetricFactory metricFactory = new RecordingMetricFactory();
 
-    /**
-     * The {@link AbstractPassCmdHandler}'s to use. If at least one {@link AbstractPassCmdHandler} is given, the {@link POP3ProtocolHandlerChain}
-     * will add all default handlers
-     */
     public POP3ProtocolHandlerChain(AbstractPassCmdHandler... authHandlers) throws WiringException {
         if (authHandlers != null && authHandlers.length > 0) {
             addAll(initDefaultHandlers(authHandlers));      

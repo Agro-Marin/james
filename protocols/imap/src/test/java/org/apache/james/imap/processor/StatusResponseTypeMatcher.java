@@ -24,11 +24,6 @@ import org.apache.james.imap.api.message.response.StatusResponse;
 import org.hamcrest.BaseMatcher;
 import org.hamcrest.Description;
 
-/**
- * A matcher for {@link StatusResponse} objects, whereby only their
- * serverResponseType field is significant. is significant.
- * 
- */
 public class StatusResponseTypeMatcher extends BaseMatcher<StatusResponse> {
 
     public static final StatusResponseTypeMatcher OK_RESPONSE_MATCHER = new StatusResponseTypeMatcher(StatusResponse.Type.OK);

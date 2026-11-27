@@ -36,10 +36,6 @@ import org.reactivestreams.Publisher;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Abstract base class for {@link Content} implementations which hold the headers and 
- * the body a email
- */
 public class FullByteContent implements Content {
     private static final String NAME_DELIMITER = ": ";
     private static final byte[] NAME_DELIMITER_BYTES = NAME_DELIMITER.getBytes(US_ASCII);

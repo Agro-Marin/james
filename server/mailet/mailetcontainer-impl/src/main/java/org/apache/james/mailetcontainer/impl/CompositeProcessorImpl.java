@@ -32,13 +32,6 @@ import org.apache.james.metrics.api.MetricFactory;
 import org.apache.mailet.Mail;
 import org.apache.mailet.MailetContext;
 
-/**
- * Build up the Camel Routes by parsing the mailetcontainer.xml configuration
- * file.
- * 
- * It also offer the {@link AbstractStateCompositeProcessor} implementation
- * which allow to inject {@link Mail} into the routes.
- */
 public class CompositeProcessorImpl extends AbstractStateCompositeProcessor {
 
     private final MetricFactory metricFactory;

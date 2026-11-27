@@ -32,9 +32,6 @@ import org.apache.james.mailbox.exception.OverQuotaException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * {@link MailboxCopier} support via JMX
- */
 public class MailboxCopierManagement implements MailboxCopierManagementMBean {
 
     private static final Logger log = LoggerFactory.getLogger(MailboxCopierManagement.class.getName());

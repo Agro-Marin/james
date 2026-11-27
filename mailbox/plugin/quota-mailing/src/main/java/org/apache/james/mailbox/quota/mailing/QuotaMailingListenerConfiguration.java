@@ -344,9 +344,6 @@ public class QuotaMailingListenerConfiguration {
             .orElse(DEFAULT_SUBJECT_TEMPLATE);
     }
 
-    /**
-     * @return the template to be rendered as a text/html alternative part, or empty when HTML rendering is not opted in.
-     */
     public Optional<String> getHtmlBodyTemplate(QuotaThreshold quotaThreshold) {
         return Optional
             .ofNullable(

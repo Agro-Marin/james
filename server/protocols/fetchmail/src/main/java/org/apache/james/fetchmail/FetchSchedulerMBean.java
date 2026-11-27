@@ -20,10 +20,6 @@
 package org.apache.james.fetchmail;
 
 public interface FetchSchedulerMBean {
-    /**
-     * 
-     * @return boolean The enabled flag
-     */
     boolean isEnabled();
 
 }

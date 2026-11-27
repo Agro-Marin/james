@@ -40,14 +40,6 @@ public class ResolvableEhloHeloHandler implements HeloHook, MailHook, RcptHook {
 
     public static final ProtocolSession.AttachmentKey<Boolean> BAD_EHLO_HELO = ProtocolSession.AttachmentKey.of("BAD_EHLO_HELO", Boolean.class);
 
-    /**
-     * Check if EHLO/HELO is resolvable
-     * 
-     * @param session
-     *            The SMTPSession
-     * @param argument
-     *            The argument
-     */
     protected void checkEhloHelo(SMTPSession session, String argument) {
         if (isBadHelo(argument)) {
             session.setAttachment(BAD_EHLO_HELO, true, State.Connection);

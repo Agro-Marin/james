@@ -53,64 +53,6 @@ import org.slf4j.LoggerFactory;
 
 import com.google.common.base.Objects;
 
-/**
- * <P>Abstract mailet providing common SMIME signature services.
- * It can be subclassed to make authoring signing mailets simple.
- * By extending it and overriding one or more of the following methods a new behaviour can
- * be quickly created without the author having to address any issue other than
- * the relevant one:</P>
- * <ul>
- * <li>{@link #initDebug}, {@link #setDebug} and {@link #isDebug} manage the debugging mode.</li>
- * <li>{@link #initExplanationText}, {@link #setExplanationText} and {@link #getExplanationText} manage the text of
- * an attachment that will be added to explain the meaning of this server-side signature.</li>
- * <li>{@link #initKeyHolder}, {@link #setKeyHolder} and {@link #getKeyHolder} manage the {@link KeyHolder} object that will
- * contain the keys and certificates and will do the crypto work.</li>
- * <li>{@link #initPostmasterSigns}, {@link #setPostmasterSigns} and {@link #isPostmasterSigns}
- * determines whether messages originated by the Postmaster will be signed or not.</li>
- * <li>{@link #initRebuildFrom}, {@link #setRebuildFrom} and {@link #isRebuildFrom}
- * determines whether the "From:" header will be rebuilt to neutralize the wrong behaviour of
- * some MUAs like Microsoft Outlook Express.</li>
- * <li>{@link #initSignerName}, {@link #setSignerName} and {@link #getSignerName} manage the name
- * of the signer to be shown in the explanation text.</li>
- * <li>{@link #isOkToSign} controls whether the mail can be signed or not.</li>
- * <li>The abstract method {@link #getWrapperBodyPart} returns the massaged {@link jakarta.mail.internet.MimeBodyPart}
- * that will be signed, or null if the message has to be signed "as is".</li>
- * </ul>
- *
- * <P>Handles the following init parameters:</P>
- * <ul>
- * <li>&lt;keyHolderClass&gt;: Sets the class of the KeyHolder object that will handle the cryptography functions,
- * for example org.apache.james.security.SMIMEKeyHolder for SMIME.</li>
- * <li>&lt;debug&gt;: if <CODE>true</CODE> some useful information is logged.
- * The default is <CODE>false</CODE>.</li>
- * <li>&lt;keyStoreFileName&gt;: the {@link java.security.KeyStore} full file name.</li>
- * <li>&lt;keyStorePassword&gt;: the <CODE>KeyStore</CODE> password.
- *      If given, it is used to check the integrity of the keystore data,
- *      otherwise, if null, the integrity of the keystore is not checked.</li>
- * <li>&lt;keyAlias&gt;: the alias name to use to search the Key using {@link java.security.KeyStore#getKey}.
- * The default is to look for the first and only alias in the keystore;
- * if zero or more than one is found a {@link java.security.KeyStoreException} is thrown.</li>
- * <li>&lt;keyAliasPassword&gt;: the alias password. The default is to use the <CODE>KeyStore</CODE> password.
- *      At least one of the passwords must be provided.</li>
- * <li>&lt;keyStoreType&gt;: the type of the keystore. The default will use {@link java.security.KeyStore#getDefaultType}.</li>
- * <li>&lt;postmasterSigns&gt;: if <CODE>true</CODE> the message will be signed even if the sender is the Postmaster.
- * The default is <CODE>false</CODE>.</li></li>
- * <li>&lt;rebuildFrom&gt;: If <CODE>true</CODE> will modify the "From:" header.
- * For more info see {@link #isRebuildFrom}.
- * The default is <CODE>false</CODE>.</li>
- * <li>&lt;signerName&gt;: the name of the signer to be shown in the explanation text.
- * The default is to use the "CN=" property of the signing certificate.</li>
- * <li>&lt;explanationText&gt;: the text of an explanation of the meaning of this server-side signature.
- * May contain the following substitution patterns (see also {@link #getReplacedExplanationText}):
- * <CODE>[signerName]</CODE>, <CODE>[signerAddress]</CODE>, <CODE>[reversePath]</CODE>, <CODE>[headers]</CODE>.
- * It should be included in the signature.
- * The actual presentation of the text depends on the specific concrete mailet subclass:
- * see for example {@link SMIMESign}.
- * The default is to not have any explanation text.</li>
- * </ul>
- * @version CVS $Revision$ $Date$
- * @since 2.2.1
- */
 public abstract class AbstractSign extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractSign.class);
     
@@ -139,10 +81,6 @@ public abstract class AbstractSign extends GenericMailet {
     @Inject
     private UsersRepository usersRepository;
     
-    /**
-     * Gets the expected init parameters.
-     * @return A set containing the parameter names allowed for this mailet.
-     */
     protected abstract Set<String> getAllowedInitParameters();
     
     
@@ -150,18 +88,10 @@ public abstract class AbstractSign extends GenericMailet {
         setDebug((getInitParameter("debug") == null) ? false : Boolean.parseBoolean(getInitParameter("debug")));
     }
     
-    /**
-     * Getter for property debug.
-     * @return Value of property debug.
-     */
     public boolean isDebug() {
         return this.debug;
     }
     
-    /**
-     * Setter for property debug.
-     * @param debug New value of property debug.
-     */
     public void setDebug(boolean debug) {
         this.debug = debug;
     }
@@ -181,18 +111,10 @@ public abstract class AbstractSign extends GenericMailet {
         }
     }
     
-    /**
-     * Getter for property keyHolderClass.
-     * @return Value of property keyHolderClass.
-     */
     public Class<?> getKeyHolderClass() {
         return this.keyHolderClass;
     }
     
-    /**
-     * Setter for property keyHolderClass.
-     * @param keyHolderClass New value of property keyHolderClass.
-     */
     public void setKeyHolderClass(Class<?> keyHolderClass) {
         this.keyHolderClass = keyHolderClass;
     }
@@ -204,19 +126,10 @@ public abstract class AbstractSign extends GenericMailet {
         }
     }
     
-    /**
-     * Getter for property explanationText.
-     * Text to be used in the SignatureExplanation.txt file.
-     * @return Value of property explanationText.
-     */
     public String getExplanationText() {
         return this.explanationText;
     }
     
-    /**
-     * Setter for property explanationText.
-     * @param explanationText New value of property explanationText.
-     */
     public void setExplanationText(String explanationText) {
         this.explanationText = explanationText;
     }
@@ -278,20 +191,10 @@ public abstract class AbstractSign extends GenericMailet {
         }
     }
     
-    /**
-     * Getter for property keyHolder.
-     * It is <CODE>protected</CODE> instead of <CODE>public</CODE> for security reasons.
-     * @return Value of property keyHolder.
-     */
     protected KeyHolder getKeyHolder() {
         return this.keyHolder;
     }
     
-    /**
-     * Setter for property keyHolder.
-     * It is <CODE>protected</CODE> instead of <CODE>public</CODE> for security reasons.
-     * @param keyHolder New value of property keyHolder.
-     */
     protected void setKeyHolder(KeyHolder keyHolder) {
         this.keyHolder = keyHolder;
     }
@@ -300,19 +203,10 @@ public abstract class AbstractSign extends GenericMailet {
         setPostmasterSigns((getInitParameter("postmasterSigns") == null) ? false : Boolean.parseBoolean(getInitParameter("postmasterSigns")));
     }
     
-    /**
-     * Getter for property postmasterSigns.
-     * If true will sign messages signed by the postmaster.
-     * @return Value of property postmasterSigns.
-     */
     public boolean isPostmasterSigns() {
         return this.postmasterSigns;
     }
     
-    /**
-     * Setter for property postmasterSigns.
-     * @param postmasterSigns New value of property postmasterSigns.
-     */
     public void setPostmasterSigns(boolean postmasterSigns) {
         this.postmasterSigns = postmasterSigns;
     }
@@ -328,26 +222,10 @@ public abstract class AbstractSign extends GenericMailet {
         }
     }
     
-    /**
-     * Getter for property rebuildFrom.
-     * If true will modify the "From:" header.
-     * <P>The modification is as follows:
-     * assuming that the signer mail address in the signer certificate is <I>trusted-server@xxx.com&gt;</I>
-     * and that <I>From: "John Smith" <john.smith@xxx.com></I>
-     * we will get <I>From: "John Smith" <john.smith@xxx.com>" &lt;trusted-server@xxx.com&gt;</I>.</P>
-     * <P>If the "ReplyTo:" header is missing or empty it will be set to the original "From:" header.</P>
-     * <P>Such modification is necessary to achieve a correct behaviour
-     * with some mail clients (e.g. Microsoft Outlook Express).</P>
-     * @return Value of property rebuildFrom.
-     */
     public boolean isRebuildFrom() {
         return this.rebuildFrom;
     }
     
-    /**
-     * Setter for property rebuildFrom.
-     * @param rebuildFrom New value of property rebuildFrom.
-     */
     public void setRebuildFrom(boolean rebuildFrom) {
         this.rebuildFrom = rebuildFrom;
     }
@@ -365,18 +243,10 @@ public abstract class AbstractSign extends GenericMailet {
         }
     }
     
-    /**
-     * Getter for property signerName.
-     * @return Value of property signerName.
-     */
     public String getSignerName() {
         return this.signerName;
     }
     
-    /**
-     * Setter for property signerName.
-     * @param signerName New value of property signerName.
-     */
     public void setSignerName(String signerName) {
         this.signerName = signerName;
     }
@@ -414,12 +284,6 @@ public abstract class AbstractSign extends GenericMailet {
         
     }
     
-    /**
-     * Service does the hard work, and signs
-     *
-     * @param mail the mail to sign
-     * @throws MessagingException if a problem arises signing the mail
-     */
     @Override
     public void service(Mail mail) throws MessagingException {
         
@@ -484,24 +348,6 @@ public abstract class AbstractSign extends GenericMailet {
     }
     
     
-    /**
-     * <P>Checks if the mail can be signed.</P>
-     * <P>Rules:</P>
-     * <OL>
-     * <LI>The reverse-path != null (it is not a bounce).</LI>
-     * <LI>The sender user must have been SMTP authenticated.</LI>
-     * <LI>Either:</LI>
-     * <UL>
-     * <LI>The reverse-path is the postmaster address and {@link #isPostmasterSigns} returns <I>true</I></LI>
-     * <LI>or the reverse-path == the authenticated user
-     * and there is at least one "From:" address == reverse-path.</LI>.
-     * </UL>
-     * <LI>The message has not already been signed (mimeType != <I>multipart/signed</I>
-     * and != <I>application/pkcs7-mime</I>).</LI>
-     * </OL>
-     * @param mail The mail object to check.
-     * @return True if can be signed.
-     */
     protected boolean isOkToSign(Mail mail) throws MessagingException {
         if (!mail.hasSender()) {
             LOGGER.info("Can not sign: no sender");
@@ -553,21 +399,8 @@ public abstract class AbstractSign extends GenericMailet {
         }
     }
 
-    /**
-     * Creates the {@link jakarta.mail.internet.MimeBodyPart} that will be signed.
-     * For example, may attach a text file explaining the meaning of the signature,
-     * or an XML file containing information that can be checked by other MTAs.
-     * @param mail The mail to massage.
-     * @return The massaged MimeBodyPart to sign, or null to have the whole message signed "as is".
-     */    
     protected abstract MimeBodyPart getWrapperBodyPart(Mail mail) throws MessagingException, IOException;
     
-    /**
-     * Utility method that checks if there is at least one address in the "From:" header
-     * same as the <i>reverse-path</i>.
-     * @param mail The mail to check.
-     * @return True if an address is found, false otherwise.
-     */    
     protected final boolean fromAddressSameAsReverse(Mail mail) {
         
         if (!mail.hasSender()) {
@@ -599,11 +432,6 @@ public abstract class AbstractSign extends GenericMailet {
         
     }
     
-    /**
-     * Utility method for obtaining a string representation of the Message's headers
-     * @param message The message to extract the headers from.
-     * @return The string containing the headers.
-     */
     protected final String getMessageHeaders(MimeMessage message) throws MessagingException {
         Enumeration<String> heads = message.getAllHeaderLines();
         StringBuilder headBuffer = new StringBuilder(1024);
@@ -613,17 +441,6 @@ public abstract class AbstractSign extends GenericMailet {
         return headBuffer.toString();
     }
     
-    /**
-     * Prepares the explanation text making substitutions in the <I>explanationText</I> template string.
-     * Utility method that searches for all occurrences of some pattern strings
-     * and substitute them with the appropriate params.
-     * @param explanationText The template string for the explanation text.
-     * @param signerName The string that will replace the <CODE>[signerName]</CODE> pattern.
-     * @param signerAddress The string that will replace the <CODE>[signerAddress]</CODE> pattern.
-     * @param reversePath The string that will replace the <CODE>[reversePath]</CODE> pattern.
-     * @param headers The string that will replace the <CODE>[headers]</CODE> pattern.
-     * @return The actual explanation text string with all replacements done.
-     */    
     protected final String getReplacedExplanationText(String explanationText, String signerName,
     String signerAddress, String reversePath, String headers) {
         
@@ -637,13 +454,6 @@ public abstract class AbstractSign extends GenericMailet {
         return replacedExplanationText;
     }
     
-    /**
-     * Searches the <I>template</I> String for all occurrences of the <I>pattern</I> string
-     * and creates a new String substituting them with the <I>actual</I> String.
-     * @param template The template String to work on.
-     * @param pattern The string to search for the replacement.
-     * @param actual The actual string to use for the replacement.
-     */    
     private String getReplacedString(String template, String pattern, String actual) {
          if (actual != null) {
              StringBuilder sb = new StringBuilder(template.length());

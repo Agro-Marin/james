@@ -24,45 +24,16 @@ import jakarta.mail.internet.MimeBodyPart;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
 
-/**
- * <p>Interface to an object that will do cryptographic activity on a MimeMessage,
- * and contains the needed cryptographic key.</p>
- * <p>The implementing objects have the role of being a simpler intermediate to the crypto libraries.</p>
- * @version CVS $Revision$ $Date$
- * @since 3.0
- */
 public interface KeyHolder {
     
-    /**
-     * Generates a signed MimeMultipart from a MimeMessage.
-     * @param message The message to sign.
-     * @return The signed <CODE>MimeMultipart</CODE>.
-     */
     MimeMultipart generate(MimeMessage message) throws Exception;
 
-    /**
-     * Generates a signed MimeMultipart from a MimeBodyPart.
-     * @param content The content to sign.
-     * @return The signed <CODE>MimeMultipart</CODE>.
-     */
     MimeMultipart generate(MimeBodyPart content) throws Exception;
 
-    /**
-     * Getter for property signerDistinguishedName.
-     * @return Value of property signerDistinguishedName.
-     */
     String getSignerDistinguishedName();
     
-    /**
-     * Getter for property signerCN.
-     * @return Value of property signerCN.
-     */
     String getSignerCN();
     
-     /**
-     * Getter for property signerAddress.
-     * @return Value of property signerMailAddress.
-     */
      String getSignerAddress();
     
 }

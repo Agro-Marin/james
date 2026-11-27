@@ -30,14 +30,6 @@ import com.google.common.base.Strings;
 
 public class MailetUtil {
     
-    /**
-     * <p>Gets a boolean valued init parameter.</p>
-     * @param config not null
-     * @param name name of the init parameter to be queried
-     * @return true when the init parameter is <code>true</code> (ignoring case);
-     * false when the init parameter is <code>false</code> (ignoring case);
-     * otherwise the default value
-     */
     public static Optional<Boolean> getInitParameter(MailetConfig config, String name) {
         String value = config.getInitParameter(name);
         if ("true".equalsIgnoreCase(value)) {

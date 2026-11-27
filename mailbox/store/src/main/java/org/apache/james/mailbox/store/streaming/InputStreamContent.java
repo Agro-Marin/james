@@ -27,9 +27,6 @@ import org.apache.james.mailbox.model.Content;
 import org.apache.james.mailbox.store.mail.model.Message;
 import org.reactivestreams.Publisher;
 
-/**
- * {@link Content} which is stored in a {@link InputStream}
- */
 public final class InputStreamContent implements Content {
 
     private final Message m;

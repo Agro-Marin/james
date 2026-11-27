@@ -131,24 +131,6 @@ public class URIScanner {
 
     private static final Pattern tld3CapPattern = Pattern.compile(tld3Cap);
 
-    /**
-     * <p>
-     * Scans a character sequence for URIs. Then add all unique domain strings
-     * derived from those found URIs to the supplied HashSet.
-     * </p>
-     * <p>
-     * This function calls scanContentForHosts() to grab all the host strings.
-     * Then it calls domainFromHost() on each host string found to distill them
-     * to their basic "registrar" domains.
-     * </p>
-     * 
-     * @param domains
-     *            a HashSet to be populated with all domain strings found in the
-     *            content
-     * @param content
-     *            a character sequence to be scanned for URIs
-     * @return newDomains the domains which were extracted
-     */
     public static HashSet<String> scanContentForDomains(HashSet<String> domains, CharSequence content) {
         HashSet<String> hosts = scanContentForHosts(content);
         return hosts.stream()
@@ -158,14 +140,6 @@ public class URIScanner {
             .collect(Collectors.toCollection(HashSet::new));
     }
 
-    /**
-     * Scans a character sequence for URIs. Then returns all unique host strings
-     * derived from those found URIs in a HashSet
-     * 
-     * @param content
-     *            a character sequence to be scanned for URIs
-     * @return a HashSet containing host strings
-     */
     protected static HashSet<String> scanContentForHosts(CharSequence content) {
         HashSet<String> set = new HashSet<>();
 
@@ -220,16 +194,6 @@ public class URIScanner {
         return set;
     }
 
-    /**
-     * Extracts and returns the host portion of URI string.
-     * 
-     * This function uses java.net.URI.
-     * 
-     * @param uriStr
-     *            a string containing a URI
-     * @return the host portion of the supplied URI, null if no host string
-     *         could be found
-     */
     protected static String hostFromUriStr(String uriStr) {
         LOGGER.debug("hostFromUriStr(\"{}\")", uriStr);
         String host = null;
@@ -243,19 +207,6 @@ public class URIScanner {
         return host;
     }
 
-    /**
-     * Extracts and returns the registrar domain portion of a host string. This
-     * funtion checks all known multi-part TLDs to make sure that registrar
-     * domain is complete. For example, if the supplied host string is
-     * "subdomain.example.co.uk", the TLD is "co.uk" and not "uk". Therefore,
-     * the correct registrar domain is not "co.uk", but "example.co.uk". If the
-     * domain string is an IP address, then the octets are returned in reverse
-     * order.
-     * 
-     * @param host
-     *            a string containing a host name
-     * @return the registrar domain portion of the supplied host string
-     */
     protected static String domainFromHost(String host) {
         LOGGER.debug("domainFromHost(\"{}\")", host);
         String domain = null;
@@ -298,13 +249,6 @@ public class URIScanner {
         return domain;
     }
 
-    /**
-     * A utility function that "escapes" special characters in a string.
-     * 
-     * @param str
-     *            a string to be processed
-     * @return modified "escaped" string
-     */
     private static String escape(String str) {
         StringBuilder buffer = new StringBuilder();
         for (int i = 0; i < str.length(); i++) {

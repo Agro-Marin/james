@@ -24,11 +24,6 @@ package org.apache.james.protocols.api.handler;
 import org.apache.james.protocols.api.ProtocolSession;
 
 
-/**
- * A {@link DisconnectHandler} will get called once a client gets disconnected from the server
- *
- * @param <S>
- */
 public interface DisconnectHandler<S extends ProtocolSession> extends ProtocolHandler {
     
     void onDisconnect(S session);

@@ -30,31 +30,15 @@ public class SearchResponse implements ImapResponseMessage {
     private final LongList ids;
     private final ModSeq highestModSeq;
 
-    /**
-     * Constructs a <code>SEARCH</code> response.
-     * 
-     * @param ids ids, not null
-     */
     public SearchResponse(LongList ids, ModSeq highestModSeq) {
         this.ids = ids;
         this.highestModSeq = highestModSeq;
     }
 
-    /**
-     * Gets the ids returned by this search.
-     * 
-     * @return the ids, not null
-     */
     public final LongList getIds() {
         return ids;
     }
     
-    /**
-     * Return the highest mod-sequence for which matched the search. This is only set if the search included the MODSEQ 
-     * parameter
-     *  
-     * @return highestMod
-     */
     public final ModSeq getHighestModSeq() {
         return highestModSeq;
     }
@@ -75,12 +59,6 @@ public class SearchResponse implements ImapResponseMessage {
         return Objects.hash(ids, highestModSeq);
     }
 
-    /**
-     * Constructs a <code>String</code> with all attributes in name = value
-     * format.
-     * 
-     * @return a <code>String</code> representation of this object.
-     */
     public String toString() {
         final String TAB = " ";
 

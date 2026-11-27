@@ -23,9 +23,5 @@ import org.apache.james.core.Username;
 
 public interface UserAdder {
     
-    /**
-     * @param user not null
-     * @param password not null
-     */
     void addUser(Username user, String password) throws Exception;
 }

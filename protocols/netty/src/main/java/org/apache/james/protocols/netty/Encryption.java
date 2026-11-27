@@ -40,15 +40,6 @@ public interface Encryption {
         return createTls(context, null, null, ClientAuth.NONE);
     }
 
-    /**
-     * Create a new {@link Encryption} which is TLS based and only allows the
-     * given Ciphersuites
-     *
-     * @param enabledCipherSuites
-     *            or <code>null</code> if all Ciphersuites should be allowed
-     * @param clientAuth
-     *            specifies certificate based client authentication mode
-     */
     static Encryption createTls(SSLContext context, String[] enabledCipherSuites, String[] enabledProtocols, ClientAuth clientAuth) {
         return new Encryption.LegacyJavaEncryption(context, false, enabledCipherSuites, enabledProtocols, clientAuth);
     }
@@ -58,42 +49,16 @@ public interface Encryption {
         return createStartTls(context, null, null, ClientAuth.NONE);
     }
 
-    /**
-     * Create a new {@link Encryption} which uses STARTTLS and only allows the
-     * given Ciphersuites
-     *
-     * @param enabledCipherSuites
-     *            or <code>null</code> if all Ciphersuites should be allowed
-     * @param clientAuth
-     *            specifies certificate based client authentication mode
-     */
     static Encryption createStartTls(SSLContext context, String[] enabledCipherSuites, String[] enabledProtocols, ClientAuth clientAuth) {
         return new Encryption.LegacyJavaEncryption(context, true, enabledCipherSuites, enabledProtocols, clientAuth);
     }
 
-    /**
-     * Return <code>true</code> if this {@link Encryption} should be used for
-     * STARTTLS
-     *
-     * @return starttls
-     */
     boolean isStartTLS();
 
     boolean supportsEncryption();
 
-    /**
-     * Return the Ciphersuites that are allowed for the {@link Encryption} or
-     * <code>null</code> if all should be allowed
-     *
-     * @return ciphersuites
-     */
     String[] getEnabledCipherSuites();
 
-    /**
-     * Return the client authentication mode for the {@link Encryption}
-     *
-     * @return authentication mode
-     */
     ClientAuth getClientAuth();
 
     SslHandler sslHandler();
@@ -113,21 +78,10 @@ public interface Encryption {
             this.clientAuth = clientAuth;
         }
 
-        /**
-         * Return the {@link SSLContext} to use
-         *
-         * @return context
-         */
         public SSLContext getContext() {
             return context;
         }
 
-        /**
-         * Return <code>true</code> if this {@link Encryption} should be used for
-         * STARTTLS
-         *
-         * @return starttls
-         */
         public boolean isStartTLS() {
             return starttls;
         }
@@ -136,30 +90,14 @@ public interface Encryption {
             return context != null;
         }
 
-        /**
-         * Return the Ciphersuites that are allowed for the {@link Encryption} or
-         * <code>null</code> if all should be allowed
-         *
-         * @return ciphersuites
-         */
         public String[] getEnabledCipherSuites() {
             return enabledCipherSuites;
         }
 
-        /**
-         * Return the client authentication mode for the {@link Encryption}
-         *
-         * @return authentication mode
-         */
         public ClientAuth getClientAuth() {
             return clientAuth;
         }
 
-        /**
-         * Create a new {@link SSLEngine} configured according to this class.
-         *
-         * @return sslengine
-         */
         private SSLEngine createSSLEngine() {
             SSLEngine engine = context.createSSLEngine();
 

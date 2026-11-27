@@ -27,11 +27,6 @@ import org.apache.james.imap.encode.ImapResponseComposer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * {@link ImapEncoder} which should get added to the end of the encoder chain.
- * It will handle the response to the client about the unknown
- * {@link ImapMessage}
- */
 public class EndImapEncoder implements ImapEncoder {
     private static final Logger LOGGER = LoggerFactory.getLogger(EndImapEncoder.class);
 

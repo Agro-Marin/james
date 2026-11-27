@@ -31,19 +31,6 @@ import org.apache.mailet.base.GenericMailet;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Streams;
 
-/**
- * <p>This mailet sets attributes on the Mail.</p>
- * 
- * <p>Sample configuration:</p>
- * <pre><code>
- * &lt;mailet match="All" class="SetMailAttribute"&gt;
- *   &lt;name1&gt;value1&lt;/name1&gt;
- *   &lt;name2&gt;value2&lt;/name2&gt;
- * &lt;/mailet&gt;
- * </code></pre>
- *
- * @since 2.2.0
- */
 public class SetMailAttribute extends GenericMailet {
 
     private ImmutableList<Attribute> entries;

@@ -27,20 +27,6 @@ import org.apache.james.core.MailAddress;
 import org.apache.mailet.Experimental;
 import org.apache.mailet.base.GenericRecipientMatcher;
 
-/**
- * CommandListservMatcher is the matcher that pairs with the CommandListservManager
- * It checks to see if the request is intended for the ListservManager, but doesn't guarantee that it is a valid command.
- * <br />
- * To configure, insert this into the config.xml inside of the root processor block.
- * <pre>
- * &lt;mailet match="CommandListservMatcher=announce@localhost" class="CommandListservManager"&gt;
- * ...
- * &lt;/mailet&gt;
- * </pre>
- *
- * @version CVS $Revision$ $Date$
- * @since 2.2.0
- */
 @Experimental
 public class CommandListservMatcher extends GenericRecipientMatcher {
 
@@ -51,12 +37,6 @@ public class CommandListservMatcher extends GenericRecipientMatcher {
         listservAddress = new MailAddress(getCondition());
     }
 
-    /**
-     * This doesn't perform an exact match, but checks to see if the request is at least
-     * intended to go to the list serv manager.
-     * @param recipient
-     * @return true if matches, false otherwise
-     */
     @Override
     public boolean matchRecipient(MailAddress recipient) {
         if (recipient.getDomain().equals(listservAddress.getDomain())) {

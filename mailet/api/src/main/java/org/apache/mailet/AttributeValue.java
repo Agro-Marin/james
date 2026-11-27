@@ -38,11 +38,6 @@ import com.google.common.base.MoreObjects;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableMap;
 
-/** 
- * Strong typing for attribute value, which represents the value of an attribute stored in a mail.
- * 
- * @since Mailet API v3.2
- */
 public class AttributeValue<T> {
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 

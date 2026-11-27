@@ -26,9 +26,6 @@ import org.apache.james.protocols.api.ProtocolTransport;
 import org.apache.james.protocols.api.ProxyInformation;
 import org.apache.james.protocols.api.Response;
 
-/**
- * {@link SMTPSession} implementation
- */
 public class SMTPSessionImpl extends ProtocolSessionImpl implements SMTPSession {
 
     private static final Response LINE_LENGTH_EXCEEDED = new SMTPResponse(SMTPRetCode.SYNTAX_ERROR_COMMAND_UNRECOGNIZED, "Line length exceeded. See RFC 2821 #4.5.3.1.").immutable();

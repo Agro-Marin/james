@@ -22,32 +22,9 @@ package org.apache.mailet;
 
 public interface MatcherConfig {
 
-    /**
-     * The condition defined for this matcher.
-     * <p>
-     * For example, the SenderIs matcher might be configured as
-     * "SenderIs=admin@localhost", in which case the condition would be
-     * "admin@localhost".
-     *
-     * @return a String containing the value of the initialization parameter
-     */
     String getCondition();
 
-    /**
-     * Returns a reference to the MailetContext in which the matcher is executing
-     *
-     * @return a MailetContext object which can be used by the matcher
-     *      to interact with the mailet container
-     */
     MailetContext getMailetContext();
 
-    /**
-     * Returns the name of this matcher instance. The name may be provided via server
-     * administration, assigned in the application deployment descriptor, or, for
-     * an unregistered (and thus unnamed) matcher instance, it will be the matcher's
-     * class name.
-     *
-     * @return the name of the matcher instance
-     */
     String getMatcherName();
 }

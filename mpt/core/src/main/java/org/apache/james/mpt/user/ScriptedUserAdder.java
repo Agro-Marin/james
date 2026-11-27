@@ -42,12 +42,6 @@ public class ScriptedUserAdder implements UserAdder {
     private final String script;
     private final Monitor monitor;
     
-    /**
-     * Constructs an adder without a script.
-     * Note that {@link #addUser(Username, String)} will not be available
-     * @param host connect to this host
-     * @param port connect to this port
-     */
     public ScriptedUserAdder(String host, Port port) {
         this(host, port, (String) null);
     }
@@ -56,12 +50,6 @@ public class ScriptedUserAdder implements UserAdder {
         this(host, port, script, new NullMonitor());
     }
     
-    /**
-     * Note that {@link #addUser(Username, String)} will not be available
-     * @param host connect to this host
-     * @param port connect to this port
-     * @param monitor not null
-     */
     public ScriptedUserAdder(String host, Port port, Monitor monitor) {
         this(host, port, null, monitor);
     }
@@ -73,26 +61,12 @@ public class ScriptedUserAdder implements UserAdder {
         this.monitor = monitor;
     }
     
-    /**
-     * Adds a user using the script read from the given input.
-     * @param user user name, not null
-     * @param password password to set, not null
-     * @throws Exception upon failure
-     * @throws NullPointerException when script has not been set
-     */
     @Override
     public void addUser(Username user, String password) throws Exception {
         final StringReader reader = new StringReader(script);
         addUser(user, password, reader);
     }
 
-    /**
-     * Adds a user using the script read from the given input.
-     * @param user user name, not null
-     * @param password password to set, not null
-     * @param reader reader for script, not null
-     * @throws Exception upon failure
-     */
     public void addUser(Username user, String password, Reader reader) throws Exception {
         final ProtocolSessionBuilder builder = new ProtocolSessionBuilder();
         builder.setVariable(USER_VARIABLE_NAME, user.asString());
@@ -104,13 +78,6 @@ public class ScriptedUserAdder implements UserAdder {
         runner.runSessions(factory);
     }
 
-    /**
-     * Constructs a <code>String</code> with all attributes
-     * in name = value format.
-     *
-     * @return a <code>String</code> representation 
-     * of this object.
-     */
     public String toString() {
         final String TAB = " ";
 

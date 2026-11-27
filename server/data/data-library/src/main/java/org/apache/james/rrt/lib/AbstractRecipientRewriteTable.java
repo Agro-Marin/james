@@ -391,11 +391,6 @@ public abstract class AbstractRecipientRewriteTable implements RecipientRewriteT
         removeMapping(source, mapping);
     }
 
-    /**
-     * Return a Map which holds all Mappings
-     * 
-     * @return Map
-     */
     public abstract Map<MappingSource, Mappings> getAllMappings() throws RecipientRewriteTableException;
 
     protected Mappings mapAddress(String user, Domain domain) throws RecipientRewriteTableException {

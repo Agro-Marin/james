@@ -34,20 +34,6 @@ import org.apache.mailet.Mail;
 import org.apache.mailet.MatcherConfig;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * <P>This Matcher determines if the mail contains the attribute specified in the
- * condition and that attribute matches the supplied regular expression,
- * it returns all recipients if that is the case.</P>
- * <P>Sample configuration:</P>
- * <PRE><CODE>
- * &lt;mailet match="HasMailAttributeWithValueRegex=whatever,<regex>" class=&quot;&lt;any-class&gt;&quot;&gt;
- * </CODE></PRE>
- * Note: as it is not possible to put arbitrary objects in the configuration,
- * toString() is called on the attribute value, and that is the value matched against.
- *
- * @version CVS $Revision$ $Date$
- * @since 2.2.0
- **/
 public class HasMailAttributeWithValueRegex extends GenericMatcher {
     
     private AttributeName attributeName;
@@ -76,13 +62,6 @@ public class HasMailAttributeWithValueRegex extends GenericMatcher {
         super.init(conf);
     }
 
-    /**
-     * @param mail the mail to check.
-     * @return all recipients if the part of the condition prior to the first equalsign
-     * is the name of an attribute set on the mail and the part of the condition after
-     * interpreted as a regular expression matches the toString value of the
-     * corresponding attributes value.
-     **/
     @Override
     public Collection<MailAddress> match(Mail mail) throws MessagingException {
         return AttributeUtils

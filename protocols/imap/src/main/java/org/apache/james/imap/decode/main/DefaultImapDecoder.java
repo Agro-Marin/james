@@ -37,11 +37,6 @@ import org.slf4j.LoggerFactory;
 
 import reactor.core.scheduler.Schedulers;
 
-/**
- * {@link ImapDecoder} implementation which parse the data via lookup the right
- * {@link ImapCommandParser} via an {@link ImapCommandParserFactory}. The
- * response will get generated via the {@link StatusResponseFactory}.
- */
 public class DefaultImapDecoder implements ImapDecoder {
     private static final Logger LOGGER = LoggerFactory.getLogger(DefaultImapDecoder.class);
 

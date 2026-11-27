@@ -48,24 +48,6 @@ import com.github.fge.lambdas.Throwing;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 
-/**
- * <p>Collects the sender and the recipients of a message and store them as JSON in a specified message attribute.</p>
- * <p>Here is the JSON format:</p>
- * <pre><code>
- * {
- *   "userEmail" : "sender@james.org", 
- *   "emails" : [ "to@james.org", "cc@james.org" ]
- * }
- * </code></pre>
- * 
- * <p>Sample configuration:</p>
- *
- * <pre><code>
- * &lt;mailet match="All" class="ContactExtractor"&gt;
- *   &lt;attribute&gt;ExtractedContacts&lt;/attribute&gt;
- * &lt;/mailet&gt;
- * </code></pre>
- */
 public class ContactExtractor extends GenericMailet implements Mailet {
 
     public interface Configuration {

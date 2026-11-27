@@ -44,27 +44,11 @@ public class NetMatcher {
 
     private SortedSet<InetNetwork> networks;
 
-    /**
-     * Create a new instance of Netmatcher.
-     * 
-     * @param nets
-     *            a String[] which holds all networks
-     * @param dnsServer
-     *            the DNSService which will be used in this class
-     */
     public NetMatcher(String[] nets, DNSService dnsServer) {
         this.dnsServer = dnsServer;
         initInetNetworks(nets);
     }
 
-    /**
-     * Create a new instance of Netmatcher.
-     * 
-     * @param nets
-     *            a Collection which holds all networks
-     * @param dnsServer
-     *            the DNSService which will be used in this class
-     */
     public NetMatcher(Collection<String> nets, DNSService dnsServer) {
         this.dnsServer = dnsServer;
         initInetNetworks(nets);
@@ -76,13 +60,6 @@ public class NetMatcher {
         initInetNetworks(nets);
     }
 
-    /**
-     * The given String may represent an IP address or a host name.
-     * 
-     * @param hostIP
-     *            the ipAddress or host name to check
-     * @see #matchInetNetwork(InetAddress)
-     */
     public boolean matchInetNetwork(String hostIP) {
 
         InetAddress ip;
@@ -98,14 +75,6 @@ public class NetMatcher {
 
     }
 
-    /**
-     * Return true if passed InetAddress match a network which was used to
-     * construct the Netmatcher.
-     * 
-     * @param ip
-     *            InetAddress
-     * @return true if match the network
-     */
     public boolean matchInetNetwork(InetAddress ip) {
 
         boolean sameNet = false;
@@ -124,22 +93,10 @@ public class NetMatcher {
         return networks.toString();
     }
 
-    /**
-     * Init the class with the given networks.
-     * 
-     * @param nets
-     *            a Collection which holds all networks
-     */
     private void initInetNetworks(Collection<String> nets) {
         initInetNetworks(nets.toArray(String[]::new));
     }
 
-    /**
-     * Init the class with the given networks.
-     * 
-     * @param nets
-     *            a String[] which holds all networks
-     */
     private void initInetNetworks(String[] nets) {
 
         networks = new TreeSet<>(Comparator.comparing(Object::toString));

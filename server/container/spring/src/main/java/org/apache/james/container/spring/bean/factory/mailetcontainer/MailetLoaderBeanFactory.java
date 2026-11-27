@@ -25,12 +25,6 @@ import org.apache.mailet.Mailet;
 import org.apache.mailet.MailetConfig;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 
-/**
- * Loads Mailets for use inside James by using the
- * {@link ConfigurableListableBeanFactory} of spring.
- * 
- * The Mailets are not registered in the factory after loading them!
- */
 public class MailetLoaderBeanFactory extends AbstractLoaderBeanFactory<Mailet> implements MailetLoader {
 
     @Override

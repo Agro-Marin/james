@@ -38,21 +38,6 @@ public class KeepAction extends FileIntoAction implements MailAction {
         }
     }
 
-    /**
-     * <p>
-     * Executes the passed ActionKeep.
-     * </p>
-     * 
-     * <p>
-     * In this implementation, "keep" is equivalent to "fileinto" with a
-     * destination of "INBOX".
-     * </p>
-     * 
-     * @param anAction not null
-     * @param aMail not null
-     * @param context not null
-     * @throws MessagingException
-     */
     public void execute(ActionKeep anAction, Mail aMail, ActionContext context) throws MessagingException {
         final ActionFileInto action = new ActionFileInto(INBOX);
         execute(action, aMail, context);

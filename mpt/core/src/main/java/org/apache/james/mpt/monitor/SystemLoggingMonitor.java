@@ -21,9 +21,6 @@ package org.apache.james.mpt.monitor;
 
 import org.apache.james.mpt.api.Monitor;
 
-/**
- * Feeds monitored information to {@link System#out}.
- */
 public final class SystemLoggingMonitor implements Monitor {
 
     private boolean verbose = false;

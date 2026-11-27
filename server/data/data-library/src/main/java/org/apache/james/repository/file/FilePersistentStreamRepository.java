@@ -62,12 +62,6 @@ public class FilePersistentStreamRepository extends AbstractFileRepository imple
         }
     }
 
-    /**
-     * Return the size of the file which belongs to the given key
-     *
-     * @param key the key to get the size for
-     * @return size the Size which belongs to the givens keys file
-     */
     public long getSize(String key) {
         try {
             return getFile(key).length();

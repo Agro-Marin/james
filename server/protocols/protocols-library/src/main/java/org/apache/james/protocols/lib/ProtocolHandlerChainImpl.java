@@ -118,13 +118,6 @@ public class ProtocolHandlerChainImpl implements ProtocolHandlerChain {
         }
     }
 
-    /**
-     * Return a DefaultConfiguration build on the given command name and
-     * classname.
-     *
-     * @param className The class name
-     * @return DefaultConfiguration
-     */
     private HierarchicalConfiguration<ImmutableNode> addHandler(String className) {
         HierarchicalConfiguration<ImmutableNode> hConf = new BaseHierarchicalConfiguration();
         hConf.addProperty("[@class]", className);
@@ -150,9 +143,6 @@ public class ProtocolHandlerChainImpl implements ProtocolHandlerChain {
         return Optional.empty();
     }
 
-    /**
-     * Destroy all loaded {@link ProtocolHandler}
-     */
     @Override
     public void destroy() {
         LinkedList<ProtocolHandler> lHandlers = getHandlers(ProtocolHandler.class);

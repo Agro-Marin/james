@@ -44,13 +44,6 @@ import com.datastax.oss.driver.api.core.type.codec.registry.CodecRegistry;
 public class FlagsExtractor {
     public static final TypeCodec<Set<String>> SET_OF_STRINGS_CODEC = CodecRegistry.DEFAULT.codecFor(setOf(TEXT));
 
-    /**
-     * Immutable row reader whose column indices are pre-computed once from the
-     * {@link ColumnDefinitions} of the first row in a ResultSet.  All subsequent
-     * rows of the same ResultSet reuse those indices, eliminating the per-row
-     * {@code ColumnDefinitions.firstIndexOf} scan which takes 50% of the Cassandra
-     * CPU post treatment time where in use.
-     */
     public static class Optimized {
         private final int[] flagIndices;
         private final int userFlagsIndex;

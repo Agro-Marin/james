@@ -21,11 +21,5 @@ package org.apache.james.protocols.api.sasl;
 
 import org.apache.james.core.Username;
 
-/**
- * SASL authentication and authorization identities.
- *
- * @param authenticationId identity proven by the SASL mechanism
- * @param authorizationId identity requested for protocol access
- */
 public record SaslIdentity(Username authenticationId, Username authorizationId) {
 }

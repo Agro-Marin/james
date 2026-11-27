@@ -28,10 +28,6 @@ import org.apache.james.metrics.api.MetricFactory;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Abstract base class which should be used by implementations which need to
- * access the {@link SubscriptionManager}
- */
 public abstract class AbstractSubscriptionProcessor<R extends ImapRequest> extends AbstractMailboxProcessor<R> {
 
     private final SubscriptionManager subscriptionManager;
@@ -42,11 +38,6 @@ public abstract class AbstractSubscriptionProcessor<R extends ImapRequest> exten
         this.subscriptionManager = subscriptionManager;
     }
 
-    /**
-     * Return the {@link SubscriptionManager}
-     * 
-     * @return subscriptionManager
-     */
     protected SubscriptionManager getSubscriptionManager() {
         return subscriptionManager;
     }

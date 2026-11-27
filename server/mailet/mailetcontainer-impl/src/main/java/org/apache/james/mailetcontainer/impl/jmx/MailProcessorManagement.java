@@ -28,10 +28,6 @@ import org.apache.james.mailetcontainer.api.MailProcessor;
 import org.apache.james.mailetcontainer.api.jmx.MailProcessorManagementMBean;
 import org.apache.james.mailetcontainer.impl.ProcessorImpl;
 
-/**
- * Wrapper which helps to expose JMX statistics for {@link MailProcessor} and
- * {@link ProcessorImpl} implementations
- */
 public class MailProcessorManagement extends StandardMBean implements MailProcessorManagementMBean {
     private final String processorName;
     private final AtomicLong errorCount = new AtomicLong(0);

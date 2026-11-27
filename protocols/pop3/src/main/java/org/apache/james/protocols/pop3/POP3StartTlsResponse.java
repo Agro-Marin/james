@@ -24,9 +24,6 @@ import java.util.List;
 import org.apache.james.protocols.api.Response;
 import org.apache.james.protocols.api.StartTlsResponse;
 
-/**
- * Special sub-type of {@link POP3Response} which will trigger the start of TLS after the response was written to the client
- */
 public class POP3StartTlsResponse extends POP3Response implements StartTlsResponse {
 
     public POP3StartTlsResponse(String code, CharSequence description) {
@@ -37,9 +34,6 @@ public class POP3StartTlsResponse extends POP3Response implements StartTlsRespon
         super(code);
     }
 
-    /**
-     * Return an immutable {@link StartTlsResponse}.
-     */
     @Override
     public Response immutable() {
         return new StartTlsResponse() {

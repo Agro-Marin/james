@@ -25,18 +25,8 @@ import org.apache.mailet.Matcher;
 
 public interface CompositeMatcher extends Matcher {
 
-    /**
-     * @return Immutable list for the child matchers
-     */
     List<Matcher> getMatchers();
 
-    /**
-     * Add a child matcher to this composite matcher. This is called by
-     * SpoolManager.setupMatcher()
-     * 
-     * @param matcher
-     *            Matcher is the child that this composite treats.
-     */
     void add(Matcher matcher);
 
 }

@@ -24,42 +24,18 @@ public interface MailboxNameExpression {
 
     char LOCALWILDCARD = '%';
 
-    /**
-     * Is the given name a match for this expression?
-     *
-     * @param name
-     *            name to be matched
-     * @return true if the given name matches this expression, false otherwise
-     */
     boolean isExpressionMatch(String name);
 
     String getCombinedName();
 
-    /**
-     * Is this expression wild?
-     *
-     * @return true if wildcard contained, false otherwise
-     */
     boolean isWild();
 
     MailboxNameExpression includeChildren();
 
-    /**
-     * Gets wildcard character that matches any series of characters.
-     *
-     * @return the freeWildcard
-     */
     default char getFreeWildcard() {
         return FREEWILDCARD;
     }
 
-    /**
-     * Gets wildcard character that matches any series of characters excluding
-     * hierarchy delimiters. Effectively, this means that it matches any
-     * sequence within a name part.
-     *
-     * @return the localWildcard
-     */
     default char getLocalWildcard() {
         return LOCALWILDCARD;
     }

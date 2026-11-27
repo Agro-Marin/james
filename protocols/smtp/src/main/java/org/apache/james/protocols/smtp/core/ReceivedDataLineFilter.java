@@ -31,9 +31,6 @@ import org.apache.james.protocols.api.Response;
 import org.apache.james.protocols.api.handler.LineHandler;
 import org.apache.james.protocols.smtp.SMTPSession;
 
-/**
- * {@link SeparatingDataLineFilter} which adds the Received header for the message.
- */
 public class ReceivedDataLineFilter extends SeparatingDataLineFilter {
     private static final AtomicInteger COUNTER = new AtomicInteger(0);
     private final ProtocolSession.AttachmentKey<Boolean> headersPrefixAdded = ProtocolSession.AttachmentKey.of("HEADERS_PREFIX_ADDED" + COUNTER.incrementAndGet(), Boolean.class);
@@ -48,9 +45,6 @@ public class ReceivedDataLineFilter extends SeparatingDataLineFilter {
         this(new ReceivedHeaderGenerator());
     }
 
-    /**
-     * The Received header is added in front of the received headers. So returns {@link Location#PREFIX}
-     */
     protected Location getLocation() {
         return Location.PREFIX;
     }
@@ -77,11 +71,6 @@ public class ReceivedDataLineFilter extends SeparatingDataLineFilter {
         return super.onHeadersLine(session, line, next);
     }
 
-    /**
-     * Add headers to the message
-     *
-     * @return response
-     */
     private Response addHeaders(SMTPSession session, byte[] line, LineHandler<SMTPSession> next) {
         Response response;
         for (Header header : headers(session)) {
@@ -115,14 +104,6 @@ public class ReceivedDataLineFilter extends SeparatingDataLineFilter {
         }
 
 
-        /**
-         * Transfer the content of the {@link Header} to the given {@link LineHandler}.
-         *
-         * This is done for each line of the {@link Header} until the end is reached or the {@link LineHandler#onLine(org.apache.james.protocols.api.ProtocolSession, byte[])}
-         * return <code>non-null</code>
-         *
-         * @return response
-         */
         public Response transferTo(SMTPSession session, LineHandler<SMTPSession> handler) {
             Charset charset = session.getCharset();
 

@@ -24,10 +24,6 @@ import java.security.SecureRandom;
 import org.apache.james.mailbox.MailboxSessionIdGenerator;
 
 
-/**
- * {@link MailboxSessionIdGenerator} which use a {@link SecureRandom} to
- * generate the next Id to use
- */
 public class RandomMailboxSessionIdGenerator extends AbstractMailboxSessionIdGenerator {
     private static final SecureRandom RANDOM = new SecureRandom();
 

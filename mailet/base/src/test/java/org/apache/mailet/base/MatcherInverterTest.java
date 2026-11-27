@@ -76,7 +76,6 @@ class MatcherInverterTest {
         MailAddress errorRecipient = new MailAddress("error@domain.tld");
         MailAddress validRecipient = new MailAddress("valid@domain.tld");
 
-        // e.g. <mailet notMatch="RecipientIs=error@domain.tld" class="org.apache.james.Whatever"/>
         MatcherInverter notErrorRecipientMatcher = new MatcherInverter(new GenericMatcher() {
             @Override
             public Collection<MailAddress> match(Mail mail) {

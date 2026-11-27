@@ -38,14 +38,6 @@ import org.junit.jupiter.api.Test;
 
 class OnlyTextTest {
 
-    /**
-     * Test method for
-     * 'it.voidlabs.elysium.mailgateway.transport.mailets.OnlyText.service(Mail)
-     * '
-     * 
-     * @throws MessagingException
-     * @throws IOException
-     */
     @Test
     void testService() throws MessagingException, IOException {
         Mailet mailet;

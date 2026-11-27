@@ -22,42 +22,12 @@ package org.apache.james.server.core;
 import java.io.IOException;
 import java.io.InputStream;
 
-/**
- * This defines a reusable datasource that can supply an input stream with
- * MimeMessage data. This allows a MimeMessageWrapper or other classes to grab
- * the underlying data.
- *
- * @see MimeMessageWrapper
- */
 public interface MimeMessageSource  {
 
-    /**
-     * Returns a unique String ID that represents the location from where this
-     * file is loaded. This will be used to identify where the data is,
-     * primarily to avoid situations where this data would get overwritten.
-     *
-     * @return the String ID
-     */
     String getSourceId();
 
-    /**
-     * Get an input stream to retrieve the data stored in the datasource
-     *
-     * @return a <code>InputStream</code> containing the data
-     *
-     * @throws IOException
-     *             if an error occurs while generating the InputStream
-     */
     InputStream getInputStream() throws IOException;
 
-    /**
-     * Return the size of all the data. Default implementation... others can
-     * override to do this much faster
-     *
-     * @return the size of the data represented by this source
-     * @throws IOException
-     *             if an error is encountered while computing the message size
-     */
     default long getMessageSize() throws IOException {
         int size = 0;
         try (InputStream in = getInputStream()) {

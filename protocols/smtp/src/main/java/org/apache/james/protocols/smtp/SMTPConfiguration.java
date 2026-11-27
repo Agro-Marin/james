@@ -49,56 +49,20 @@ public interface SMTPConfiguration extends ProtocolConfiguration {
         }
     }
 
-    /**
-     * Returns the service wide maximum message size in bytes.
-     *
-     * @return the maximum message size
-     */
     long getMaxMessageSize();
 
-    /**
-     * Returns the human readable texts returned to the client upon rejection of a command.
-     *
-     * This allows administrators to customize (translate...) the messages their users are exposed to.
-     *
-     * @return the customizable parts of the SMTP error responses
-     */
     default SMTPErrorMessages errorMessages() {
         return SMTPErrorMessages.DEFAULT;
     }
 
-    /**
-     * Returns whether relaying is allowed for the IP address passed.
-     *
-     * @param remoteIP the remote IP address in String form
-     * @return whether relaying is allowed
-     */
     boolean isRelayingAllowed(String remoteIP);
 
-    /**
-     * Returns whether SMTP AUTH is active for this server, and
-     * necessary for the IP address passed.
-     *
-     * @param remoteIP the remote IP address in String form
-     * @return whether SMTP authentication is on
-     */
     boolean isAuthAnnounced(String remoteIP, boolean tlsStarted);
 
     SenderVerificationConfiguration senderVerificationConfiguration();
     
-    /**
-     * Returns whether the remote server needs to send a HELO/EHLO
-     * of its senders.
-     *
-     * @return whether SMTP authentication is on
-     */
     boolean useHeloEhloEnforcement();
     
-    /**
-     * Return wheter the mailserver will accept addresses without brackets enclosed.
-     * 
-     * @return true or false
-     */
     boolean useAddressBracketsEnforcement();
 
     default Set<String> disabledFeatures() {

@@ -39,19 +39,6 @@ import org.slf4j.LoggerFactory;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Backfills the fields `messageIdTable` and `imapUidTable` denormalize from `messagev3`.
- *
- * <p>Those columns were introduced by JAMES-3576 in 3.7.0 and never backfilled: JAMES-3815 chose instead
- * to tolerate their absence, which is what {@link CassandraMessageMetadata#isComplete()} tests, falling
- * back to `messagev3` when they are missing. Messages written by James 3.6 and earlier therefore still
- * carry null there.</p>
- *
- * <p>Once every row is complete, that fallback becomes dead: metadata and header fetches are answered
- * from a single read, and `messagev3` no longer needs to carry the denormalized copies at all.</p>
- *
- * See JAMES-4225
- */
 public class MessageDenormalizationMigration implements Migration {
     private static final Logger LOGGER = LoggerFactory.getLogger(MessageDenormalizationMigration.class);
     private static final int CONCURRENCY = 8;

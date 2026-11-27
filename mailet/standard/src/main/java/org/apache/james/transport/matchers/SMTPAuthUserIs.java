@@ -31,17 +31,6 @@ import org.apache.mailet.AttributeUtils;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * <P>Matches mails that are sent by an SMTP authenticated user present in a supplied list.</P>
- * <P>If the sender was not authenticated it will not match.</P>
- * <P>Configuration string: a comma, tab or space separated list of James users.</P>
- * <PRE><CODE>
- * &lt;mailet match=&quot;SMTPAuthUserIs=&lt;list-of-user-names&gt;&quot; class=&quot;&lt;any-class&gt;&quot;&gt;
- * </CODE></PRE>
- *
- * @version CVS $Revision$ $Date$
- * @since 2.2.0
- */
 public class SMTPAuthUserIs extends GenericMatcher {
     
     private Collection<String> users;

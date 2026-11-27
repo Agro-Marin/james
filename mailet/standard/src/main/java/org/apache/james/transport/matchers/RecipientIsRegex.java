@@ -29,21 +29,6 @@ import org.apache.mailet.base.GenericRecipientMatcher;
 
 import com.google.common.base.Strings;
 
-/**
- * <P>Matches recipients whose address matches a regular expression.</P>
- * <P>Is equivalent to the {@link SenderIsRegex} matcher but matching on the recipient.</P>
- * <P>Configuration string: a regular expression.</P>
- * <PRE><CODE>
- * &lt;mailet match=&quot;RecipientIsRegex=&lt;regular-expression&gt;&quot; class=&quot;&lt;any-class&gt;&quot;&gt;
- * </CODE></PRE>
- * <P>The example below will match any recipient in the format user@log.anything</P>
- * <PRE><CODE>
- * &lt;mailet match=&quot;RecipientIsRegex=(.*)@log\.(.*)&quot; class=&quot;&lt;any-class&gt;&quot;&gt;
- * &lt;/mailet&gt;
- * </CODE></PRE>
- *
- * @version CVS $Revision$ $Date$
- */
 
 public class RecipientIsRegex extends GenericRecipientMatcher {
     Pattern pattern   = null;

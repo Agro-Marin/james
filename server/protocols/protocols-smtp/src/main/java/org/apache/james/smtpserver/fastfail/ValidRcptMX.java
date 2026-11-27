@@ -56,12 +56,6 @@ public class ValidRcptMX implements RcptHook, ProtocolHandler {
         this.dnsService = dnsService;
     }
 
-    /**
-     * Set the banned networks
-     *
-     * @param networks  Collection of networks
-     * @param dnsServer The DNSServer
-     */
     public void setBannedNetworks(Collection<String> networks, DNSService dnsServer) {
         bNetwork = new NetMatcher(networks, dnsServer);
     }

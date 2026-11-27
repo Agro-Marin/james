@@ -51,11 +51,6 @@ public class DNSRBLHandler implements MailHook, RcptHook {
     
     public static final ProtocolSession.AttachmentKey<String> RBL_DETAIL = ProtocolSession.AttachmentKey.of("org.apache.james.smtpserver.rbl.detail", String.class);
 
-    /**
-     * Set the whitelist array
-     * 
-     * @param whitelist The array which contains the whitelist
-     */
     public void setWhitelist(String[] whitelist) {
         if (whitelist != null) {
             this.whitelist = new String[whitelist.length];
@@ -66,11 +61,6 @@ public class DNSRBLHandler implements MailHook, RcptHook {
         this.whitelist = whitelist;
     }
     
-    /**
-     * Set the blacklist array
-     * 
-     * @param blacklist The array which contains the blacklist
-     */
     public void setBlacklist(String[] blacklist) {
         if (blacklist != null) {
             this.blacklist = new String[blacklist.length];
@@ -80,11 +70,6 @@ public class DNSRBLHandler implements MailHook, RcptHook {
         }
     }
 
-    /**
-     * Set for try to get a TXT record for the blocked record. 
-     * 
-     * @param getDetail Set to ture for enable
-     */
     public void setGetDetail(boolean getDetail) {
         this.getDetail = getDetail;
     }
@@ -185,13 +170,6 @@ public class DNSRBLHandler implements MailHook, RcptHook {
         return doCheck(session);
     }
 
-    /**
-     * Check if the given ipaddress is resolvable. 
-     * 
-     * This implementation use {@link InetAddress#getByName(String)}. Sub-classes may override this with a more performant solution
-     *
-     * @return canResolve
-     */
     protected boolean resolve(String ip) {
         try {
             InetAddress.getByName(ip);
@@ -201,13 +179,6 @@ public class DNSRBLHandler implements MailHook, RcptHook {
         }
     }
     
-    /**
-     * Return a {@link Collection} which holds all TXT records for the ip. This is most times used to add details for a RBL entry.
-     * 
-     * This implementation always returns an empty {@link Collection}. Sub-classes may override this.
-     *
-     * @return txtRecords
-     */
     protected Collection<String> resolveTXTRecords(String ip) {
         return Collections.<String>emptyList();
     }

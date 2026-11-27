@@ -42,11 +42,6 @@ object VapidConfiguration {
   private val UNCOMPRESSED_POINT_TAG: Byte = 0x04
   private val COORDINATE_LENGTH: Int = 32
 
-  /**
-   * @param publicKey  P-256 public key, uncompressed (65 bytes), base64url encoded: the `applicationServerKey` of browsers
-   * @param privateKey P-256 private key (32 bytes), base64url encoded
-   * @param subject    contact of the operator, a `mailto:` or `https:` URI
-   */
   def from(publicKey: Option[String], privateKey: Option[String], subject: Option[String]): Option[VapidConfiguration] =
     (publicKey.map(_.trim).filter(_.nonEmpty), privateKey.map(_.trim).filter(_.nonEmpty)) match {
       case (None, None) => None
@@ -96,9 +91,6 @@ object VapidConfiguration {
   }
 }
 
-/**
- * @param applicationServerKey the public key as push services and browsers expect it: uncompressed, base64url without padding
- */
 case class VapidConfiguration(applicationServerKey: String,
                               privateKey: ECPrivateKey,
                               subject: Option[String]) {

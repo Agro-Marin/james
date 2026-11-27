@@ -86,12 +86,6 @@ public class SpamTrapHandler implements RcptHook {
     }
     
     
-    /**
-     * Check if ipAddress is in the blockList.
-     * 
-     * @param ip ipAddress to check
-     * @return true or false
-     */
     private boolean isBlocked(String ip) {
         Long rawTime = blockedIps.get(ip);
     
@@ -110,11 +104,6 @@ public class SpamTrapHandler implements RcptHook {
         return false;
     }
     
-    /**
-     * Add ipaddress to blockList
-     * 
-     * @param ip IpAddress to add
-     */
     private void addIp(String ip) {
         long bTime = clock.millis() + blockTime;
         

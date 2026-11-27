@@ -34,13 +34,6 @@ import org.slf4j.LoggerFactory;
 public class DumpSystemErr extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(DumpSystemErr.class);
 
-    /**
-     * Writes the message to System.err .
-     *
-     * @param mail the mail to process
-     *
-     * @throws MessagingException if an error occurs while writing the message
-     */
     @Override
     public void service(Mail mail) throws MessagingException {
         try {

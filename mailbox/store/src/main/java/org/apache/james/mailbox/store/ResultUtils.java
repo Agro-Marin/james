@@ -162,9 +162,6 @@ public class ResultUtils {
         return results;
     }
     
-    /**
-     * Return the {@link MessageResult} for the given {@link MailboxMessage} and {@link FetchGroup}
-     */
     public static MessageResult loadMessageResult(MailboxMessage message, FetchGroup fetchGroup) throws MailboxException {
         try {
             MessageResultImpl messageResult = new MessageResultImpl(message);

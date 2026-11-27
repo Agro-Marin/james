@@ -25,29 +25,6 @@ import org.apache.james.mailbox.tools.jpa.migrator.exception.JpaMigrateException
 import org.apache.openjpa.kernel.DelegatingResultList;
 import org.apache.openjpa.lib.rop.ResultList;
 
-/**
- * JIRA IMAP-180 is "Add @ElementJoinColumn for Property and Header tables".
- * 
- * 1. Add the needed columns on HEADER and PROPERTY
- * ALTER TABLE HEADER ADD COLUMN MESSAGE_ID BIGINT
- * ALTER TABLE PROPERTY ADD COLUMN MESSAGE_ID BIGINT
- * 
- * 2. Link the HEADER/PROPERTY tables with the MESSAGE table
- * SELECT * FROM MESSAGE_HEADER / MESSAGE_HEADER
- * 
- * 3. Add the needed FK and indexes on HEADER and PROPERTY
- * CREATE INDEX SQL100727182411700 ON HEADER(MESSAGE_ID)
- * ALTER TABLE HEADER ADD CONSTRAINT SQL100727182411700 FOREIGN KEY (MESSAGE_ID) REFERENCES MESSAGE(ID)
- * CREATE INDEX SQL100727182411780 ON PROPERTY(MESSAGE_ID)
- * ALTER TABLE PROPERTY ADD CONSTRAINT SQL100727182411780 FOREIGN KEY (MESSAGE_ID) REFERENCES MESSAGE(ID)
- * 
- * 4. Drop the MESSAGE_HEADER and MESSAGE_PROPERY tables
- * DROP TABLE MESSAGE_HEADER
- * DROP TABLE MESSAGE_PROPERTY
- * 
- * @link https://issues.apache.org/jira/browse/IMAP-180
- * 
- */
 public class IMAP180JpaMigrateCommand implements JpaMigrateCommand {
 
     @Override

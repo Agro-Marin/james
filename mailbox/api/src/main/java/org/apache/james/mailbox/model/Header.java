@@ -40,20 +40,10 @@ public final class Header implements Content {
         this.size = name.length() + value.length() + 2;
     }
 
-    /**
-     * Gets the name of this header.
-     *
-     * @return name of this header
-     */
     public String getName() {
         return name;
     }
 
-    /**
-     * Gets the (unparsed) value of this header.
-     *
-     * @return value of this header
-     */
     public String getValue() {
         return value;
     }

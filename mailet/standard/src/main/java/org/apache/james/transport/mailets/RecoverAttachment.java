@@ -66,15 +66,6 @@ public class RecoverAttachment extends GenericMailet {
         attributeName = AttributeName.of(attributeNameRaw);
     }
 
-    /**
-     * Service the mail: check for the attribute and attach the attachment to
-     * the mail.
-     * 
-     * @param mail
-     *            The mail to service
-     * @throws MailetException
-     *             Thrown when an error situation is encountered.
-     */
     @Override
     public void service(Mail mail) throws MailetException {
         AttributeUtils

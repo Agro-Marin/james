@@ -40,9 +40,6 @@ import org.apache.james.mailbox.store.mail.ThreadIdGuessingAlgorithm;
 import org.apache.james.mailbox.store.mail.model.impl.MessageParser;
 import org.apache.james.mailbox.store.search.MessageSearchIndex;
 
-/**
- * Cassandra implementation of {@link StoreMessageManager}
- */
 public class CassandraMessageManager extends StoreMessageManager {
 
     CassandraMessageManager(CassandraMailboxSessionMapperFactory mapperFactory, MessageSearchIndex index,

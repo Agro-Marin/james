@@ -91,11 +91,6 @@ public class ServerCmd {
             .addOption(JMX_PASSWORD_OPT, JMX_PASSWORD_OPT, true, "remote jmx password");
     }
 
-    /**
-     * Main method to initialize the class.
-     *
-     * @param args Command-line arguments.
-     */
     public static void main(String[] args) {
         try {
             doMain(args);

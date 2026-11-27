@@ -23,10 +23,6 @@ import jakarta.persistence.EntityManager;
 
 public class EntityManagerUtils {
 
-    /**
-     * Safely close an EntityManager by rolling back any active transaction and then closing it. That is needed to prevent memory leaks.
-     * @param entityManager the entity manager to close
-     */
     public static void safelyClose(EntityManager entityManager) {
 
         if (entityManager == null) {

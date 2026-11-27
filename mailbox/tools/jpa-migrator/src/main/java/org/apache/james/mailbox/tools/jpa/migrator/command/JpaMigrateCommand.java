@@ -24,15 +24,6 @@ import org.apache.james.mailbox.tools.jpa.migrator.exception.JpaMigrateException
 
 public interface JpaMigrateCommand {
     
-    /**
-     * Executes the needed SQL commands on the database via the provided JPA entity manager.
-     * A transaction on the provided entity manager must be begun by the caller.
-     * It is also the reponsibility of the caller to commit the opened transaction after
-     * calling the migrate method.
-     * 
-     * @param em the provided Entity Manager
-     * @throws JpaMigrateException
-     */
     void migrate(EntityManager em) throws JpaMigrateException;
 
 }

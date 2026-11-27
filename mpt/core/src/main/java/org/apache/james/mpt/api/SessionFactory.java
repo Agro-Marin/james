@@ -22,12 +22,6 @@ package org.apache.james.mpt.api;
 
 public interface SessionFactory {
 
-    /**
-     * Creates a new session for functional testing.
-     * 
-     * @return <code>Session</code>, not null
-     * @throws Exception
-     */
     Session newSession(Continuation continuation)
             throws Exception;
 

@@ -360,14 +360,6 @@ public class ListProcessor<T extends ListRequest> extends AbstractMailboxProcess
         return metaData.getResolvedAcls().getEntries().get(entryKey);
     }
 
-    /**
-     * retrieve mailboxType for specified mailboxPath using provided
-     * MailboxTyper
-     *
-     * @param session current imap session
-     * @param path    mailbox's path
-     * @return MailboxType value
-     */
     protected MailboxType getMailboxType(ListRequest listRequest, ImapSession session, MailboxPath path) {
         if (listRequest.getReturnOptions().contains(ListRequest.ListReturnOption.SPECIAL_USE)) {
             return mailboxTyper.getMailboxType(session, path);

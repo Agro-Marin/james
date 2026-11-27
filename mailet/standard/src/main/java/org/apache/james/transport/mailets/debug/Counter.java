@@ -31,11 +31,6 @@ public class Counter extends GenericMailet {
 
     int counter = 0;
 
-    /**
-     * Count processed mails, marking each mail as completed after counting.
-     *
-     * @param mail the mail to process
-     */
     @Override
     public void service(Mail mail) {
         counter++;
@@ -43,11 +38,6 @@ public class Counter extends GenericMailet {
         mail.setState(Mail.GHOST);
     }
 
-    /**
-     * Return a string describing this mailet.
-     *
-     * @return a string describing this mailet
-     */
     @Override
     public String getMailetInfo() {
         return "Counter Mailet";

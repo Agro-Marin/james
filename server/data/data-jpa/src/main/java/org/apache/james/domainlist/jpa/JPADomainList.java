@@ -155,11 +155,6 @@ public class JPADomainList extends AbstractDomainList {
         }
     }
 
-    /**
-     * Return a new {@link EntityManager} instance
-     *
-     * @return manager
-     */
     private EntityManager createEntityManager() {
         return entityManagerFactory.createEntityManager();
     }

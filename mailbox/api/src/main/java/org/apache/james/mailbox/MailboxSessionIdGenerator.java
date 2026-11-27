@@ -20,16 +20,7 @@
 package org.apache.james.mailbox;
 
 
-/**
- * Generator for id's which should used for new {@link MailboxSession} instances
- */
 public interface MailboxSessionIdGenerator {
 
-    /**
-     * Return the next id to use for a {@link MailboxSession}. The id must be unique
-     * while the server is running and can be any long except {@link MailboxSession#SYSTEM_SESSION_ID}.
-     * 
-     * The returned ids can be in any specific order.
-     */
     long nextId();
 }

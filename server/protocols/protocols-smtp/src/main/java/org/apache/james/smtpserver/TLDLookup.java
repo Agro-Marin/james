@@ -40,35 +40,14 @@ public class TLDLookup {
 
     private static final HashSet<String> threePartTLDs = initThreePartTLDs();
 
-    /**
-     * Determines if a two-part domain string (xxx.xxx) is contained in the
-     * cache of known two-part TLDs.
-     * 
-     * @param domain
-     *            a String representing a two-part domain
-     * @return true if the domain string is found in the cache, false otherwise
-     */
     public static boolean isTwoPartTLD(String domain) {
         return twoPartTLDs.contains(domain);
     }
 
-    /**
-     * Determines if a three-part domain string (xxx.xxx.xxx) is contained in
-     * the cache of known three-part TLDs.
-     * 
-     * @param domain
-     *            a String representing a three-part domain
-     * @return true if the domain string is found in the cache, false otherwise
-     */
     public static boolean isThreePartTLD(String domain) {
         return threePartTLDs.contains(domain);
     }
 
-    /**
-     * Initialize two-part top-level domain cache.
-     * 
-     * @return a HashSet containing all known two-part TLDs
-     */
     private static HashSet<String> initTwoPartTLDs() {
         HashSet<String> set = new HashSet<>(900);
         for (String multiPartTLD : multiPartTLDs) {
@@ -84,11 +63,6 @@ public class TLDLookup {
         return set;
     }
 
-    /**
-     * Initialize three-part top-level domain cache.
-     * 
-     * @return a HashSet containing all known three-part TLDs
-     */
     private static HashSet<String> initThreePartTLDs() {
         HashSet<String> set = new HashSet<>();
         for (String multiPartTLD : multiPartTLDs) {
@@ -105,11 +79,6 @@ public class TLDLookup {
         return set;
     }
 
-    /**
-     * Initialize an array of Strings containing all known multi-part TLDs
-     * 
-     * @return an array of all known multi-part TLDs
-     */
     private static String[] initMultiPartTLDs() {
         String[] tmp = new String[] { "com.ac", "edu.ac", "gov.ac", "edu.ai", "gov.ai", "com.ar", "net.ar", "org.ar", "gov.ar", "mil.ar", "edu.ar", "int.ar", "co.at", "ac.at", "or.at", "gv.at", "priv.at", "com.au", "gov.au", "org.au", "edu.au", "id.au", "oz.au", "info.au", "net.au", "asn.au",
                 "csiro.au", "telememo.au", "conf.au", "otc.au", "com.az", "net.az", "org.az", "com.bb", "net.bb", "org.bb", "ac.be", "belgie.be", "dns.be", "fgov.be", "com.bh", "gov.bh", "net.bh", "edu.bh", "org.bh", "com.bm", "edu.bm", "gov.bm", "org.bm", "net.bm", "adm.br", "adv.br", "agr.br",

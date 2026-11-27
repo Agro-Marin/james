@@ -154,29 +154,6 @@ public class ProcessRedirectNotify {
         }
     }
 
-    /**
-     * <p>
-     * Checks if a sender domain of <i>mail</i> is valid.
-     * </p>
-     * <p>
-     * If we do not do this check, and someone uses a redirection mailet in a
-     * processor initiated by SenderInFakeDomain, then a fake sender domain will
-     * cause an infinite loop (the forwarded e-mail still appears to come from a
-     * fake domain).<br>
-     * Although this can be viewed as a configuration error, the consequences of
-     * such a mis-configuration are severe enough to warrant protecting against
-     * the infinite loop.
-     * </p>
-     * <p>
-     * This check can be skipped if {@link #getFakeDomainCheck(Mail)} returns
-     * true.
-     * </p>
-     *
-     * @param mail the mail object to check
-     * @return true if the if the sender is null or
-     *         {@link org.apache.mailet.MailetContext#getMailServers} returns
-     *         true for the sender host part
-     */
     @SuppressWarnings("deprecation")
     private boolean senderDomainIsValid(Mail mail) {
         return !mailet.getInitParameters().getFakeDomainCheck()

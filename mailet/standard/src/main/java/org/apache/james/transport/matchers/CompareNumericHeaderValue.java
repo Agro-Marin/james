@@ -32,24 +32,6 @@ import org.apache.mailet.Experimental;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * <P>Matches mails containing a header with a numeric value whose comparison with the specified value is true.
- * If the header is missing in the message, there will be <I>no match</I></P>
- * <P>Configuration string: The headerName, a comparison operator and the numeric headerValue
- * to compare with, <I>space or tab delimited</I>.</P>
- * <P>The comparison operators are: <CODE>&lt, &lt=, ==, &gt=, &gt</CODE>;
- * another set of operators is: <CODE>LT, LE, EQ, GE, GT</CODE>.
- * Also the following operators are accepted: <CODE>=&lt, =, =&gt</CODE>.</P>
- * <P>Example:</P>
- * <PRE><CODE>
- *    &lt;mailet match="CompareNumericHeaderValue=X-MessageIsSpamProbability > 0.9" class="ToProcessor"&gt;
- *       &lt;processor&gt; spam &lt;/processor&gt;
- *    &lt;/mailet&gt;
- * </CODE></PRE>
- *
- * @version CVS $Revision$ $Date$
- * @since 2.2.0
- */
 @Experimental
 public class CompareNumericHeaderValue extends GenericMatcher {
 

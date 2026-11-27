@@ -27,22 +27,11 @@ import java.util.ListIterator;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * {@link AbstractProtocolHandlerChain} which is mutable till the
- * {@link #wireExtensibleHandlers()} is called. After that all operations which
- * try to modify the instance will throw and
- * {@link UnsupportedOperationException}
- */
 public class ProtocolHandlerChainImpl extends AbstractProtocolHandlerChain implements List<ProtocolHandler> {
 
     private final List<ProtocolHandler> handlers = new ArrayList<>();
     private volatile boolean readyOnly = false;
 
-    /**
-     * Once this is called all tries to modify this
-     * {@link ProtocolHandlerChainImpl} will throw an
-     * {@link UnsupportedOperationException}
-     */
     @Override
     public void wireExtensibleHandlers() throws WiringException {
         super.wireExtensibleHandlers();

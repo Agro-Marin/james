@@ -31,15 +31,6 @@ public class Inet4Network implements InetNetwork {
 
     private final InetAddress netmask;
 
-    /**
-     * You need a IP address and an subnetmask to construct an Inet4Network.<br>
-     * Both constructor parameters are passed via a InetAddress.
-     * 
-     * @param ip
-     *            the InetAddress to init the class
-     * @param netmask
-     *            the InetAddress represent the netmask to init the class
-     */
     public Inet4Network(InetAddress ip, InetAddress netmask) {
         network = maskIP(ip, netmask);
         this.netmask = netmask;
@@ -76,16 +67,6 @@ public class Inet4Network implements InetNetwork {
         return maskIP(ip.getAddress(), mask.getAddress());
     }
 
-    /**
-     * Return InetAddress generated of the passed arguments. Return Null if any
-     * error occurs
-     * 
-     * @param ip
-     *            the byte[] represent the ip
-     * @param mask
-     *            the byte[] represent the netmask
-     * @return inetAddress the InetAddress generated of the passed arguments.
-     */
     private static InetAddress maskIP(byte[] ip, byte[] mask) {
         if (ip.length != mask.length) {
             throw new IllegalArgumentException("IP address and mask must be of the same length.");
@@ -104,14 +85,6 @@ public class Inet4Network implements InetNetwork {
         }
     }
 
-    /**
-     * Return InetAddress which represent the given byte[]
-     * 
-     * @param ip
-     *            the byte[] represent the ip
-     * @return ip the InetAddress generated of the given byte[]
-     * @throws java.net.UnknownHostException
-     */
     private static InetAddress getByAddress(byte[] ip) throws UnknownHostException {
 
         InetAddress addr;

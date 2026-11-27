@@ -32,9 +32,6 @@ import org.apache.james.imap.message.Literal;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * {@link ImapRequest} which request the append of a message to a mailbox
- */
 public class AppendRequest extends AbstractImapRequest implements Closeable {
     private final String mailboxName;
     private final Flags flags;
@@ -49,38 +46,18 @@ public class AppendRequest extends AbstractImapRequest implements Closeable {
         this.message = message;
     }
 
-    /**
-     * Return the Date used for the append
-     * 
-     * @return date
-     */
     public Date getDatetime() {
         return datetime;
     }
 
-    /**
-     * Return Flags for the Message
-     * 
-     * @return flags
-     */
     public Flags getFlags() {
         return flags;
     }
 
-    /**
-     * Return the name of the mailbox we want to append to
-     * 
-     * @return mailboxName
-     */
     public String getMailboxName() {
         return mailboxName;
     }
 
-    /**
-     * Return the message to append as {@link InputStream}
-     * 
-     * @return message
-     */
     public Literal getMessage() {
         return message;
     }

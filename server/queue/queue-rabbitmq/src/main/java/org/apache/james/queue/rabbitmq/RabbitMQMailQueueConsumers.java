@@ -33,9 +33,6 @@ import com.rabbitmq.client.Connection;
 
 import reactor.core.publisher.Flux;
 
-/**
- * The consumers of the mail queues. Restarting them runs every {@link SimpleConnectionPool.ReconnectionHandler}.
- */
 public class RabbitMQMailQueueConsumers implements MonitoredRabbitMQConsumers {
     private final RabbitMQMailQueueFactory queueFactory;
     private final Set<SimpleConnectionPool.ReconnectionHandler> reconnectionHandlers;

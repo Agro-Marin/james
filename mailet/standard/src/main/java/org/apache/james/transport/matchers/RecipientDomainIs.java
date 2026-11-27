@@ -30,20 +30,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 
-/**
- * This will return recipients matching a configured domain.
- * <p>
- * Sample configuration:
- * </p>
- * 
- * <PRE>
- * <CODE>
- * &lt;mailet match=&quot;RecipientDomainIs=&lt;domain.com&gt;&quot; class=&quot;&lt;any-class&gt;&quot;/&gt;
- * </CODE>
- * </PRE>
- * @version CVS $Revision$ $Date$
- * @since 3.2.0
- */
 public class RecipientDomainIs extends GenericRecipientMatcher {
 
     private Collection<Domain> recipientDomains;

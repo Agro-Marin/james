@@ -72,65 +72,30 @@ public class MailboxStatusResponse implements ImapResponseMessage {
         return deletedStorage;
     }
 
-    /**
-     * Gets the <code>MESSAGES</code> count for the mailbox.
-     * 
-     * @return the message count for the mailbox (if requested) or null (if not)
-     */
     public final Long getMessages() {
         return messages;
     }
 
-    /**
-     * Gets the <code>RECENT</code> count for the mailbox.
-     * 
-     * @return the recent count (if requested) or null (if not)
-     */
     public final Long getRecent() {
         return recent;
     }
 
-    /**
-     * Gets the mailbox <code>UIDNEXT</code>.
-     * 
-     * @return the mailbox uidNext (if requested) or null (if not)
-     */
     public final MessageUid getUidNext() {
         return uidNext;
     }
 
-    /**
-     * Gets the mailbox <code>UIDVALIDITY</code>.
-     * 
-     * @return the mailbox uidValidity (if requested) or null (if not)
-     */
     public final UidValidity getUidValidity() {
         return uidValidity;
     }
 
-    /**
-     * Gets the <code>UNSEEN</code> count for the mailbox.
-     * 
-     * @return the unseen count (if requested) or null (if not)
-     */
     public final Long getUnseen() {
         return unseen;
     }
 
-    /**
-     * Gets the mailbox name.
-     * 
-     * @return the mailbox name, not null
-     */
     public final String getMailbox() {
         return mailbox;
     }
     
-    /**
-     * Gets the mailbox <code>HIGHESTMODSEQ</code>.
-     * 
-     * @return the mailbox highestModSeq (if requested) or null (if not)
-     */
     public final ModSeq getHighestModSeq() {
         return highestModSeq;
     }

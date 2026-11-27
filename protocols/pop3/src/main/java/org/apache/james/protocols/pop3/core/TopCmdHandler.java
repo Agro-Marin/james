@@ -104,10 +104,6 @@ public class TopCmdHandler extends AbstractPOP3CommandHandler implements CapaCap
         return COMMANDS;
     }
 
-    /**
-     * This {@link InputStream} implementation can be used to return all message headers 
-     * and limit the body lines which will be read from the wrapped {@link InputStream}.
-     */   
     private static final class CountingBodyInputStream extends InputStream {
 
         private int count = 0;
@@ -117,13 +113,6 @@ public class TopCmdHandler extends AbstractPOP3CommandHandler implements CapaCap
         private boolean isBody = false;
         private boolean isEmptyLine = false;
 
-        /**
-         * 
-         * @param in
-         *            InputStream to read from
-         * @param limit
-         *            the lines to read. -1 is used for no limits
-         */
         public CountingBodyInputStream(InputStream in, int limit) {
             this.in = in;
             this.limit = limit;

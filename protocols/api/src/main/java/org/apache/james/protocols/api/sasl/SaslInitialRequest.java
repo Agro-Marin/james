@@ -21,12 +21,6 @@ package org.apache.james.protocols.api.sasl;
 
 import java.util.Optional;
 
-/**
- * Protocol-neutral initial SASL request.
- *
- * @param mechanismName requested SASL mechanism name
- * @param initialResponse decoded initial client response, when supplied by the client
- */
 public record SaslInitialRequest(String mechanismName, Optional<byte[]> initialResponse) {
     public SaslInitialRequest(String mechanismName, Optional<byte[]> initialResponse) {
         this.mechanismName = mechanismName;

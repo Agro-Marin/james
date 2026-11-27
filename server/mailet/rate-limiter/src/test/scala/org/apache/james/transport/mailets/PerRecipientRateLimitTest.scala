@@ -221,7 +221,6 @@ class PerRecipientRateLimitTest {
       .state("transport")
       .build()
 
-    // "rcpt1@linagora.com" : exceeded, "rcpt2@linagora.com" : acceptable
     val mail2: Mail = FakeMail.builder()
       .name("mail")
       .sender("sender1@domain.tld")

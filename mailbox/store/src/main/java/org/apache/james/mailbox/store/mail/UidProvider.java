@@ -32,22 +32,10 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * Take care of provide uids for a given {@link Mailbox}. Be aware that implementations
- * need to be thread-safe!
- */
 public interface UidProvider {
 
-    /**
-     * Return the next uid which can be used while append a MailboxMessage to the {@link Mailbox}.
-     * Its important that the returned uid is higher then the last used and that the next call of this method does return a higher
-     * one
-     */
     MessageUid nextUid(Mailbox mailbox) throws MailboxException;
 
-    /**
-     * Return the last uid which were used for storing a MailboxMessage in the {@link Mailbox}
-     */
     Optional<MessageUid> lastUid(Mailbox mailbox) throws MailboxException;
 
     default Mono<Optional<MessageUid>> lastUidReactive(Mailbox mailbox) {

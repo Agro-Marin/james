@@ -23,13 +23,6 @@ import java.io.InputStream;
 import java.io.PushbackInputStream;
 import java.util.Objects;
 
-/**
- * {@link InputStream} which helps to keep track of the BodyOffset of the wrapped
- * {@link InputStream}
- *
- *  IMPORTANT: This class is not thread-safe!
- *
- */
 public class BodyOffsetInputStream extends InputStream {
     private long count = 0;
     private long bodyStartOctet = -1;
@@ -151,23 +144,10 @@ public class BodyOffsetInputStream extends InputStream {
         return i;
     }
 
-    /**
-     * Return the bodyStartOffset or -1 if it could not be found. 
-     * Be aware you can only expect some valid result from the method
-     * if you have consumed the whole InputStream or if you are
-     * sure that you reached the body
-     *
-     * @return offset
-     */
     public long getBodyStartOffset() {
         return bodyStartOctet;
     }
 
-    /**
-     * Return the read bytes so far
-     *
-     * @return readBytes
-     */
     public long getReadBytes() {
         return readBytes;
     }

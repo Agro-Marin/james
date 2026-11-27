@@ -152,18 +152,6 @@ class InetNetworkTest {
         assertThat(network6.toString()).isEqualTo("0:0:0:0:0:0:0:0/0");
     }
 
-    /**
-     * Returns the bytes representation of an IP address.<br>
-     * <br>
-     * The address must respect "xyz.xyz.xyz.xyz" format for IP V4 ("127.0.0.1",
-     * "172.16.1.38",..)
-     * 
-     * or wxyz:wxyz:wxyz:wxyz:wxyz:wxyz:wxyz:wxyz for IP V6 <br>
-     * ("0000:0000:0000:0000:0000:0000:0000:0001"<br>
-     * or "2001:0db8:85a3:0000:0000:8a2e:0370:7334").
-     * 
-     * @return the byte array representation of the ip address.
-     */
     private byte[] getBytesFromAddress(String address) {
 
         if (address.contains(".")) {

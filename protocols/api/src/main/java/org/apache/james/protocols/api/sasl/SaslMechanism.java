@@ -24,11 +24,6 @@ public interface SaslMechanism {
 
     SaslExchange start(SaslInitialRequest request, SaslAuthenticator authenticator);
 
-    /**
-     * Whether this mechanism may be used over the current transport.
-     *
-     * @param channelEncrypted whether the underlying transport is encrypted, for example with TLS.
-     */
     default boolean isAvailableOnTransport(boolean channelEncrypted) {
         return true;
     }

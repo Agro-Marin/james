@@ -77,11 +77,6 @@ public interface UriMatcher {
             }
         }
 
-        /**
-         * Creates a new {@code UriPathTemplate} from the given {@code uriPattern}.
-         *
-         * @param uriPattern The pattern to be used by the template
-         */
         Impl(String uriPattern) {
             String s = "^" + filterQueryParams(uriPattern);
 
@@ -114,13 +109,6 @@ public interface UriMatcher {
             this.uriPattern = Pattern.compile(s + "$");
         }
 
-        /**
-         * Tests the given {@code uri} against this template, returning {@code true} if
-         * the uri matches the template, {@code false} otherwise.
-         *
-         * @param uri The uri to match
-         * @return {@code true} if there's a match, {@code false} otherwise
-         */
         public boolean matches(String uri) {
             return matcher(uri).matches();
         }
@@ -130,14 +118,6 @@ public interface UriMatcher {
             return uriPattern.matcher(uri);
         }
 
-        /**
-         * Matches the template against the given {@code uri} returning a map of path
-         * parameters extracted from the uri, keyed by the names in the template. If the
-         * uri does not match, or there are no path parameters, an empty map is returned.
-         *
-         * @param uri The uri to match
-         * @return the path parameters from the uri. Never {@code null}.
-         */
         public Map<String, String> match(String uri) {
             Map<String, String> pathParameters = new HashMap<>();
             Matcher m = matcher(uri);
@@ -180,13 +160,5 @@ public interface UriMatcher {
 
     boolean matches(String uri);
 
-    /**
-     * Matches the template against the given {@code uri} returning a map of path
-     * parameters extracted from the uri, keyed by the names in the template. If the
-     * uri does not match, or there are no path parameters, an empty map is returned.
-     *
-     * @param uri The uri to match
-     * @return the path parameters from the uri. Never {@code null}.
-     */
     Map<String, String> match(String uri);
 }

@@ -20,45 +20,15 @@ package org.apache.james.util.concurrent;
 
 public interface JMXEnabledThreadPoolExecutorMBean {
 
-    /**
-     * Return the active threads
-     * 
-     * @return aThreads
-     */
     int getActiveThreads();
 
-    /**
-     * Return the active Tasks
-     * 
-     * @return aTasks
-     */
     int getActiveTasks();
 
-    /**
-     * Return the total tasks handled by this executor
-     * 
-     * @return tTasks
-     */
     int getTotalTasks();
 
-    /**
-     * Return the queued tasks
-     * 
-     * @return qTasks
-     */
     int getQueuedTasks();
 
-    /**
-     * Return the average time for a task (in ms)
-     * 
-     * @return aTime
-     */
     double getAverageTaskTime();
     
-    /**
-     * Return the maximal allowed count of threads
-     * 
-     * @return maxThreads
-     */
     int getMaximalThreads();
 }

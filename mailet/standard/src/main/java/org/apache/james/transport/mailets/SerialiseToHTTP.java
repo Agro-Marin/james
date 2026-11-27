@@ -90,13 +90,6 @@ public class SerialiseToHTTP extends GenericMailet {
         }
     }
 
-    /**
-     * Takes the message, serialises it and sends it to the URL
-     * 
-     * @param mail
-     *            the mail being processed
-     *
-     */
     @Override
     public void service(Mail mail) {
         MimeMessage message;

@@ -48,14 +48,6 @@ import com.google.common.io.ByteSource;
 import reactor.core.publisher.Mono;
 import reactor.util.function.Tuple2;
 
-/**
- * The header blob id is not a free-form string: the garbage collection reads its generation back out of
- * it, and the recovery runner filters on its {@value ContentRecoveryMessageContentSaver#HEADER_BLOB_ID_SUFFIX}
- * suffix and on the family and generation prefix pushed down to the object store as a listing prefix.
- *
- * <p>Those three properties have to hold for every {@link BlobId.Factory} a deployment may be configured
- * with, which is what this pins down.</p>
- */
 class ContentRecoveryMessageContentSaverTest {
     private static final byte[] HEADER_BYTES = "Subject: test\r\n\r\n".getBytes(StandardCharsets.UTF_8);
     private static final ByteSource BODY = ByteSource.wrap("body".getBytes(StandardCharsets.UTF_8));

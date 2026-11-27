@@ -26,9 +26,6 @@ public interface Capability {
 
     String capability(Session session);
 
-    /**
-     *  @see <a href=http://tools.ietf.org/html/rfc5804#section-2.4>RFC 5804 CAPABILITY Command</a>
-     */
     enum Capabilities {
         IMPLEMENTATION,
         SASL,

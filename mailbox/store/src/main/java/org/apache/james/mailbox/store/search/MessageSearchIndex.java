@@ -35,22 +35,10 @@ import org.apache.james.mailbox.model.SearchQuery;
 
 import reactor.core.publisher.Flux;
 
-/**
- * An index which can be used to search for MailboxMessage UID's that match a {@link SearchQuery}.
- * 
- * A developer should think of building an inverse-index for that.
- * 
- */
 public interface MessageSearchIndex {
 
-    /**
-     * Return all uids of the previous indexed {@link Mailbox}'s which match the {@link SearchQuery}
-     */
     Flux<MessageUid> search(MailboxSession session, Mailbox mailbox, SearchQuery searchQuery) throws MailboxException;
 
-    /**
-     * Return all uids of all {@link Mailbox}'s the current user has access to which match the {@link SearchQuery}
-     */
     Flux<MessageId> search(MailboxSession session, Collection<MailboxId> mailboxIds, SearchQuery searchQuery, SearchOptions searchOptions) throws MailboxException;
 
     EnumSet<MailboxManager.SearchCapabilities> getSupportedCapabilities(EnumSet<MailboxManager.MessageCapabilities> messageCapabilities);

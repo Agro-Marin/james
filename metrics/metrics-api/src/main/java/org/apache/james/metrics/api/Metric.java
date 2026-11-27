@@ -29,11 +29,6 @@ public interface Metric {
 
     void remove(int value);
 
-    /**
-     * @return A long guaranteed to be positive.
-     *
-     * Implementation might be doing strict validation (throwing on negative value) or lenient (log and sanitize to 0)
-     */
     long getCount();
 
     default double movingAverage() {

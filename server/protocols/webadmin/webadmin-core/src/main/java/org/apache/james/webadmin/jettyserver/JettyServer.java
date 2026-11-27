@@ -30,14 +30,6 @@ import spark.embeddedserver.jetty.JettyServerFactory;
 
 class JettyServer extends VirtualThreadAware.Base implements JettyServerFactory {
 
-    /**
-     * Creates a Jetty server.
-     *
-     * @param maxThreads          maxThreads
-     * @param minThreads          minThreads
-     * @param threadTimeoutMillis threadTimeoutMillis
-     * @return a new jetty server instance
-     */
     public Server create(int maxThreads, int minThreads, int threadTimeoutMillis) {
         final QueuedThreadPool queuedThreadPool;
         if (maxThreads > 0) {
@@ -51,11 +43,6 @@ class JettyServer extends VirtualThreadAware.Base implements JettyServerFactory 
         return create(queuedThreadPool);
     }
 
-    /**
-     * Creates a Jetty server with supplied thread pool
-     * @param threadPool thread pool
-     * @return a new jetty server instance
-     */
     @Override
     public Server create(ThreadPool threadPool) {
         if (threadPool == null) {

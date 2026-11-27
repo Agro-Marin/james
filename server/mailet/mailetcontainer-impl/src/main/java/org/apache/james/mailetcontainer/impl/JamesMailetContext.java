@@ -160,14 +160,6 @@ public class JamesMailetContext implements MailetContext, Configurable, Disposab
         throw new UnsupportedOperationException("Not implemented yet!");
     }
 
-    /**
-     * Generates a bounce mail that is a bounce of the original message.
-     *
-     * @param bounceText the text to be prepended to the message to describe the bounce
-     *                   condition
-     * @return the bounce mail
-     * @throws MessagingException if the bounce mail could not be created
-     */
     private MailImpl rawBounce(Mail mail, String bounceText) throws MessagingException {
         Preconditions.checkArgument(mail.hasSender(), "Mail should have a sender");
         MimeMessage original = mail.getMessage();
@@ -219,20 +211,6 @@ public class JamesMailetContext implements MailetContext, Configurable, Disposab
         return 4;
     }
 
-    /**
-     * Performs DNS lookups as needed to find servers which should or might
-     * support SMTP. Returns an Iterator over HostAddress, a specialized
-     * subclass of jakarta.mail.URLName, which provides location information for
-     * servers that are specified as mail handlers for the given hostname. This
-     * is done using MX records, and the HostAddress instances are returned
-     * sorted by MX priority. If no host is found for domainName, the Iterator
-     * returned will be empty and the first call to hasNext() will return false.
-     *
-     * @param domainName - the domain for which to find mail servers
-     * @return an Iterator over HostAddress instances, sorted by priority
-     * @see org.apache.james.dnsservice.api.DNSService#getHostName(java.net.InetAddress)
-     * @since Mailet API v2.2.0a16-unstable
-     */
     @Override
     @Deprecated
     public Iterator<org.apache.mailet.HostAddress> getSMTPHostAddresses(Domain domainName) {
@@ -301,12 +279,6 @@ public class JamesMailetContext implements MailetContext, Configurable, Disposab
         }
     }
 
-    /**
-     * Place a mail on the spool for processing
-     *
-     * @param message the message to send
-     * @throws MessagingException if an exception is caught while placing the mail on the spool
-     */
     @Override
     public void sendMail(MimeMessage message) throws MessagingException {
         MailAddress sender = new MailAddress((InternetAddress) message.getFrom()[0]);
@@ -373,7 +345,6 @@ public class JamesMailetContext implements MailetContext, Configurable, Disposab
         try {
 
             String postMasterAddress = config.getString("postmaster", "postmaster").toLowerCase(Locale.US);
-            // if there is no @domain part, then add the first one from the
             if (postMasterAddress.indexOf('@') < 0) {
                 Domain domainName = domains.getDomains().stream()
                     .filter(Predicate.not(Predicate.isEqual(Domain.LOCALHOST)))

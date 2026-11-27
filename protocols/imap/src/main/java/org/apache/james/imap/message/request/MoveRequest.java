@@ -26,9 +26,6 @@ import org.apache.james.imap.api.message.request.ImapRequest;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * {@link ImapRequest} which request the move of messages
- */
 public class MoveRequest extends AbstractMessageRangeRequest {
 
     public MoveRequest(IdRange[] idSet, String mailboxName, boolean useUids, Tag tag) {

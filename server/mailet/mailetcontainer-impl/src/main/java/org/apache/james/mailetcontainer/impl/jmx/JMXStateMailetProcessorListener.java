@@ -42,10 +42,6 @@ import org.apache.mailet.MailetConfig;
 import org.apache.mailet.Matcher;
 import org.apache.mailet.base.GenericMailet;
 
-/**
- * {@link MailetProcessorListener} implementation which register MBean's for all
- * the contained {@link Mailet} and {@link Matcher} and keep track of the stats
- */
 public class JMXStateMailetProcessorListener implements MailetProcessorListener, Disposable {
 
     private final AbstractStateMailetProcessor processor;
@@ -113,9 +109,6 @@ public class JMXStateMailetProcessorListener implements MailetProcessorListener,
         }
     }
 
-    /**
-     * Register the {@link Matcher}'s as JMX MBeans
-     */
     private void registerMatchers(String parentMBeanName, Iterator<Matcher> matchers, int nestingLevel) throws JMException {
         int i = 0;
 

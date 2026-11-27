@@ -29,9 +29,6 @@ import org.reactivestreams.Publisher;
 
 import reactor.core.publisher.Flux;
 
-/**
- * Helpers shared by the {@link org.apache.james.user.api.UsersRepository#searchPaginated} implementations.
- */
 public final class UsersPaginationHelpers {
     public static final Comparator<Username> USERNAME_ALPHABETICAL_ORDER = Comparator.comparing(Username::asString);
 

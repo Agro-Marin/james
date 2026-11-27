@@ -26,19 +26,9 @@ import org.apache.james.protocols.smtp.SMTPSession;
 import com.google.common.collect.ImmutableSet;
 
 public interface HeloHook extends Hook {
-    /**
-     * @return ESMTP extensions to be advertised as part of EHLO answers
-     */
     default Set<String> implementedEsmtpFeatures(SMTPSession session) {
         return ImmutableSet.of();
     }
 
-    /**
-     * Return the HookResult after run the hook
-     * 
-     * @param session the SMTPSession
-     * @param helo the helo name
-     * @return HockResult
-     */
     HookResult doHelo(SMTPSession session, String helo);
 }

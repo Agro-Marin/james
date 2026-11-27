@@ -81,10 +81,6 @@ public abstract class AbstractSenderAuthIdentifyVerificationHook implements Mail
         return doCheck(session, sender);
     }
 
-    /**
-     * If {@link #doMail(SMTPSession, MaybeSender)} was skipped because of successful AUTH
-     * we need to check it here.
-     */
     @Override
     public HookResult doRcpt(SMTPSession session, MaybeSender sender, MailAddress rcpt) {
         if (session.allowUseOtherIdentity()) {
@@ -113,18 +109,8 @@ public abstract class AbstractSenderAuthIdentifyVerificationHook implements Mail
             .isPresent();
     }
 
-    /**
-     * Return true if the given domain is a local domain for this server
-     *
-     * @return isLocal
-     */
     protected abstract boolean isLocalDomain(Domain domain);
     
-    /**
-     * Return the username corresponding to the given mail address.
-     * 
-     * @return username corresponding to the mail address
-     */
     protected abstract Username getUser(MailAddress mailAddress);
 
     protected abstract boolean isSenderAllowed(Username user, Username sender);

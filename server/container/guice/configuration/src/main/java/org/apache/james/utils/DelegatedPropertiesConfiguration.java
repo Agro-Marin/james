@@ -316,13 +316,6 @@ public class DelegatedPropertiesConfiguration implements Configuration {
         return configuration.getArray(cls, key);
     }
 
-    /**
-     * Inherits deprecation from parent
-     * @param cls
-     * @param key
-     * @param defaultValue
-     * @return
-     */
     @Deprecated()
     @Override
     public Object getArray(Class<?> cls, String key, Object defaultValue) {

@@ -33,10 +33,6 @@ import org.apache.james.protocols.smtp.hook.Hook;
 import org.apache.james.protocols.smtp.hook.HookResult;
 import org.apache.james.protocols.smtp.hook.HookResultHook;
 
-/**
- * {@link HookResultHook} implementation which will register a
- * {@link HookStatsMBean} under JMX for every Hook it processed
- */
 public class HookResultJMXMonitor implements HookResultHook, ExtensibleHandler, ProtocolHandler {
 
     private final Map<String, HookStats> hookStats = new HashMap<>();

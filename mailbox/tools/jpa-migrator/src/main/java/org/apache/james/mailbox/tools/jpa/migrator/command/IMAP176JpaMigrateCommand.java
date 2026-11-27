@@ -22,14 +22,6 @@ import jakarta.persistence.EntityManager;
 
 import org.apache.james.mailbox.tools.jpa.migrator.exception.JpaMigrateException;
 
-/**
- * JIRA 176 is "Change users' namespace to #private".
- * 
- * Simply update the MAILBOX.NAMESPACE column with "#private" value.
- * 
- * @link https://issues.apache.org/jira/browse/IMAP-176
- * 
- */
 public class IMAP176JpaMigrateCommand implements JpaMigrateCommand {
 
     @Override

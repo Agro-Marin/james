@@ -53,7 +53,6 @@ class CanonicalKerberosPrincipalTest {
         "",
         "@EXAMPLE.COM",
         "alicé@EXAMPLE.COM",
-        // U+212A KELVIN SIGN lower cases to an ASCII 'k', colliding with the alice@EXAMPLE.K principal.
         "alice@EXAMPLE.K"})
     void shouldRejectNonCanonicalIdentities(String authenticationId) {
         assertThatThrownBy(() -> CanonicalKerberosPrincipal.parse(authenticationId))

@@ -39,9 +39,6 @@ import org.apache.james.mailbox.store.user.model.Subscription;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * JPA implementation of a {@link SubscriptionMapper}. This class is not thread-safe!
- */
 public class JPASubscriptionMapper extends JPATransactionalMapper implements SubscriptionMapper {
 
     public JPASubscriptionMapper(EntityManagerFactory entityManagerFactory) {

@@ -33,14 +33,6 @@ import com.datastax.oss.driver.api.core.context.DriverContext;
 import com.datastax.oss.driver.api.core.session.throttling.RequestThrottler;
 import com.datastax.oss.driver.api.core.session.throttling.Throttled;
 
-/**
- * {@link com.datastax.oss.driver.internal.core.session.throttling.ConcurrencyLimitingRequestThrottler} variation
- * implemented in a lock free maner in order to prevent lock contention in reactive pipelines.
- *
- * See https://datastax-oss.atlassian.net/browse/JAVA-3024
- *
- * James can be configured to rely on this throttler if need be.
- */
 public class LockLessConcurrencyLimitingRequestThrottler implements RequestThrottler {
     private static final Logger LOG = LoggerFactory.getLogger(LockLessConcurrencyLimitingRequestThrottler.class);
 

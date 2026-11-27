@@ -61,15 +61,6 @@ public class MatcherSplitter {
             .orElse(Mail.ERROR);
     }
 
-    /**
-     * Generate a List of MailMessage instances for the give @Body. This is done
-     * by using the given Matcher to see if we need more then one instance of
-     * the MailMessage
-     *
-     * @param mail
-     *            Mail which is stored in the @Body of the MailMessage
-     * @return mailMessageList
-     */
     public List<Mail> split(Mail mail) throws MessagingException {
         Collection<MailAddress> matchedRcpts = null;
         Collection<MailAddress> origRcpts = new ArrayList<>(mail.getRecipients());
@@ -125,7 +116,6 @@ public class MatcherSplitter {
 
                     newMail.setAttribute(new Attribute(MATCHER_MATCHED_ATTRIBUTE, AttributeValue.of(true)));
 
-                    // add the new generated mail to the mails list
                     mails.add(newMail);
                 }
             }

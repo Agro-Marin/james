@@ -133,11 +133,6 @@ public class MimeWalk {
         }
     }
 
-    /**
-     * Checks if <I>part</I> matches with at least one of the <CODE>masks</CODE>.
-     *
-     * @param part
-     */
     protected boolean matchFound(Part part) throws Exception {
 
 

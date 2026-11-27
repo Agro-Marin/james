@@ -69,9 +69,6 @@ public abstract class AbstractPassCmdHandler extends RsetCmdHandler {
         }
     }
 
-    /**
-     * Authenticate a user and return the {@link Response}
-     */
     protected final Response doAuth(POP3Session session, Username user, String pass) {
         try {
             Mailbox mailbox = auth(session, user, pass);
@@ -103,11 +100,5 @@ public abstract class AbstractPassCmdHandler extends RsetCmdHandler {
         return COMMANDS;
     }
 
-    /**
-     * Authenticate a {@link POP3Session} and returns the {@link Mailbox} for it. If it can not get authenticated it
-     * will return <code>null</code>.
-     *
-     * @return mailbox
-     */
     protected abstract Mailbox auth(POP3Session session, Username username, String password) throws Exception;
 }

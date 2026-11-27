@@ -27,43 +27,14 @@ public interface DomainList {
 
     List<Domain> getDomains() throws DomainListException;
 
-    /**
-     * Return true if the domain exists in the service
-     * 
-     * @param domain
-     *            the domain
-     * @return true if the given domain exists in the service
-     */
     boolean containsDomain(Domain domain) throws DomainListException;
 
     Publisher<Boolean> containsDomainReactive(Domain domain);
 
-    /**
-     * Add domain to the service
-     * 
-     * @param domain
-     *            domain to add
-     * @throws DomainListException
-     *            If the domain could not be added
-     */
     void addDomain(Domain domain) throws DomainListException;
 
-    /**
-     * Remove domain from the service
-     * 
-     * @param domain
-     *            domain to remove
-     * @throws DomainListException
-     *            If the domain could not be removed
-     */
     void removeDomain(Domain domain) throws DomainListException;
 
-    /**
-     * Return the default domain which will get used to deliver mail to if only
-     * the localpart was given on rcpt to.
-     * 
-     * @return the defaultdomain
-     */
     Domain getDefaultDomain() throws DomainListException;
 
 }

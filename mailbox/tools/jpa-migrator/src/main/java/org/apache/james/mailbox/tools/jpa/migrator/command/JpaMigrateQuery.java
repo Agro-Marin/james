@@ -23,10 +23,6 @@ import jakarta.persistence.Query;
 
 public class JpaMigrateQuery {
     
-    /**
-     * @param em
-     * @param update
-     */
     public static void executeUpdate(EntityManager em, String update) {
         Query query = em.createNativeQuery(update);
         int result = query.executeUpdate();

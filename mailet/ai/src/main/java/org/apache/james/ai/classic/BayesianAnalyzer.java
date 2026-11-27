@@ -31,58 +31,6 @@ import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
-/**
- * <p>
- * Determines probability that text contains Spam.
- * </p>
- * 
- * <p>
- * Based upon Paul Grahams' <a href="http://www.paulgraham.com/spam.html">A Plan
- * for Spam</a>. Extended to Paul Grahams' <a
- * href="http://paulgraham.com/better.html">Better Bayesian Filtering</a>.
- * </p>
- * 
- * <p>
- * Sample method usage:
- * </p>
- * 
- * <p>
- * Use: void addHam(Reader) and void addSpam(Reader)
- * 
- * methods to build up the Maps of ham & spam tokens/occurrences. Both addHam
- * and addSpam assume they're reading one message at a time, if you feed more
- * than one message per call, be sure to adjust the appropriate message counter:
- * hamMessageCount or spamMessageCount.
- * 
- * Then...
- * </p>
- * 
- * <p>
- * Use: void buildCorpus()
- * 
- * to build the final token/probabilities Map.
- * 
- * Use your own methods for persistent storage of either the individual ham/spam
- * corpus & message counts, and/or the final corpus.
- * 
- * Then you can...
- * </p>
- * 
- * <p>
- * Use: double computeSpamProbability(Reader)
- * 
- * to determine the probability that a particular text contains spam. A returned
- * result of 0.9 or above is an indicator that the text was spam.
- * </p>
- * 
- * <p>
- * If you use persistent storage, use: void setCorpus(Map)
- * 
- * before calling computeSpamProbability.
- * </p>
- * 
- * @since 2.3.0
- */
 
 public class BayesianAnalyzer {
 
@@ -105,12 +53,6 @@ public class BayesianAnalyzer {
     public BayesianAnalyzer() {
     }
 
-    /**
-     * Public setter for the hamTokenCounts Map.
-     * 
-     * @param hamTokenCounts
-     *            The new ham Token counts Map.
-     */
     public void setHamTokenCounts(Map<String, Integer> hamTokenCounts) {
         this.hamTokenCounts = hamTokenCounts;
     }
@@ -119,12 +61,6 @@ public class BayesianAnalyzer {
         return this.hamTokenCounts;
     }
 
-    /**
-     * Public setter for the spamTokenCounts Map.
-     * 
-     * @param spamTokenCounts
-     *            The new spam Token counts Map.
-     */
     public void setSpamTokenCounts(Map<String, Integer> spamTokenCounts) {
         this.spamTokenCounts = spamTokenCounts;
     }
@@ -133,12 +69,6 @@ public class BayesianAnalyzer {
         return this.spamTokenCounts;
     }
 
-    /**
-     * Public setter for spamMessageCount.
-     * 
-     * @param spamMessageCount
-     *            The new spam message count.
-     */
     public void setSpamMessageCount(int spamMessageCount) {
         this.spamMessageCount = spamMessageCount;
     }
@@ -147,12 +77,6 @@ public class BayesianAnalyzer {
         return this.spamMessageCount;
     }
 
-    /**
-     * Public setter for hamMessageCount.
-     * 
-     * @param hamMessageCount
-     *            The new ham message count.
-     */
     public void setHamMessageCount(int hamMessageCount) {
         this.hamMessageCount = hamMessageCount;
     }
@@ -175,12 +99,6 @@ public class BayesianAnalyzer {
         spamTokenCounts.clear();
     }
 
-    /**
-     * Public setter for corpus.
-     * 
-     * @param corpus
-     *            The new corpus.
-     */
     public void setCorpus(Map<String, Double> corpus) {
         this.corpus = corpus;
     }
@@ -201,41 +119,16 @@ public class BayesianAnalyzer {
         setCorpus(tempCorpus);
     }
 
-    /**
-     * Adds a message to the ham list.
-     * 
-     * @param stream
-     *            A reader stream on the ham message to analyze
-     * @throws IOException
-     *             If any error occurs
-     */
     public void addHam(Reader stream) throws java.io.IOException {
         addTokenOccurrences(stream, hamTokenCounts);
         hamMessageCount++;
     }
 
-    /**
-     * Adds a message to the spam list.
-     * 
-     * @param stream
-     *            A reader stream on the spam message to analyze
-     * @throws IOException
-     *             If any error occurs
-     */
     public void addSpam(Reader stream) throws java.io.IOException {
         addTokenOccurrences(stream, spamTokenCounts);
         spamMessageCount++;
     }
 
-    /**
-     * Computes the probability that the stream contains SPAM.
-     * 
-     * @param stream
-     *            The text to be analyzed for Spamminess.
-     * @return A 0.0 - 1.0 probability
-     * @throws IOException
-     *             If any error occurs
-     */
     public double computeSpamProbability(Reader stream) throws java.io.IOException {
         Set<String> tokens = parse(stream);
 
@@ -246,36 +139,16 @@ public class BayesianAnalyzer {
         return computeOverallProbability(tokenProbabilityStrengths, workCorpus);
     }
 
-    /**
-     * Parses a stream into tokens, and updates the target Map with the
-     * token/counts.
-     * 
-     * @param stream
-     * @param target
-     */
     private void addTokenOccurrences(Reader stream, Map<String, Integer> target) throws java.io.IOException {
         new TokenCounter(target).count(stream);
     }
 
-    /**
-     * Parses a stream into tokens, and returns a Set of the unique tokens
-     * encountered.
-     * 
-     * @param stream
-     * @return Set
-     */
     private Set<String> parse(Reader stream) throws java.io.IOException {
         Set<String> tokens = new HashSet<>();
         new TokenCollector(tokens).collect(stream);
         return tokens;
     }
 
-    /**
-     * Compute the probability that "token" is SPAM.
-     * 
-     * @param token
-     * @return The probability that the token occurs within spam.
-     */
     private double computeProbability(String token) {
         double hamFactor = 0;
         double spamFactor = 0;
@@ -318,15 +191,6 @@ public class BayesianAnalyzer {
         return Math.max(minThreshold, Math.min(maxThreshold, (spamFreq / (hamFreq + spamFreq))));
     }
 
-    /**
-     * Returns a SortedSet of TokenProbabilityStrength built from the Corpus and
-     * the tokens passed in the "tokens" Set. The ordering is from the highest
-     * strength to the lowest strength.
-     * 
-     * @param tokens
-     * @param workCorpus
-     * @return SortedSet of TokenProbabilityStrength objects.
-     */
     private SortedSet<TokenProbabilityStrength> getTokenProbabilityStrengths(Set<String> tokens, Map<String, Double> workCorpus) {
         SortedSet<TokenProbabilityStrength> tokenProbabilityStrengths = new TreeSet<>();
 
@@ -418,14 +282,6 @@ public class BayesianAnalyzer {
         return tokens;
     }
 
-    /**
-     * Compute the spamminess probability of the interesting tokens in the
-     * tokenProbabilities SortedSet.
-     * 
-     * @param tokenProbabilityStrengths
-     * @param workCorpus
-     * @return Computed spamminess.
-     */
     private double computeOverallProbability(SortedSet<TokenProbabilityStrength> tokenProbabilityStrengths, Map<String, Double> workCorpus) {
         double p = 1.0;
         double np = 1.0;

@@ -43,11 +43,6 @@ import com.google.common.collect.ImmutableList;
 
 import reactor.core.publisher.Flux;
 
-/**
- * Abstract base class for {@link MessageMapper} implementation
- * which already takes care of most uid / mod-seq handling.
- *
- */
 public abstract class AbstractMessageMapper extends TransactionalMapper implements MessageMapper {
 
     public static final int UNLIMITED = -1;
@@ -140,9 +135,6 @@ public abstract class AbstractMessageMapper extends TransactionalMapper implemen
         return metaData;
     }
 
-    /**
-     * Save the {@link MailboxMessage} for the given {@link Mailbox} and return the {@link MessageMetaData}
-     */
     protected abstract MessageMetaData save(Mailbox mailbox, MailboxMessage message) throws MailboxException;
 
     protected abstract long countUnseenMessagesInMailbox(Mailbox mailbox) throws MailboxException;

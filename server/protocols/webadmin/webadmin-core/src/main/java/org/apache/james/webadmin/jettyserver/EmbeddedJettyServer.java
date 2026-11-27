@@ -82,9 +82,6 @@ public class EmbeddedJettyServer extends VirtualThreadAware.Proxy implements Emb
         this.trustForwardHeaders = trust;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public int ignite(String host,
                       int port,
@@ -153,17 +150,11 @@ public class EmbeddedJettyServer extends VirtualThreadAware.Proxy implements Emb
         return port;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void join() throws InterruptedException {
         server.join();
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void extinguish() {
         logger.info(">>> {} shutting down ...", NAME);
@@ -186,12 +177,6 @@ public class EmbeddedJettyServer extends VirtualThreadAware.Proxy implements Emb
         return server.getThreadPool().getThreads() - server.getThreadPool().getIdleThreads();
     }
 
-    /**
-     * Sets optional thread pool for jetty server.  This is useful for overriding the default thread pool
-     * behaviour for example io.dropwizard.metrics.jetty9.InstrumentedQueuedThreadPool.
-     * @param threadPool thread pool
-     * @return Builder pattern - returns this instance
-     */
     public EmbeddedJettyServer withThreadPool(ThreadPool threadPool) {
         this.threadPool = threadPool;
         return this;

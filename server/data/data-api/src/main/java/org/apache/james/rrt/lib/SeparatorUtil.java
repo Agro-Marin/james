@@ -22,13 +22,6 @@ package org.apache.james.rrt.lib;
 import java.util.Optional;
 
 public class SeparatorUtil {
-    /**
-     * Returns the character used to delineate multiple addresses.
-     *
-     * @param targetString
-     *            the string to parse
-     * @return the character to tokenize on
-     */
     public static String getSeparator(String targetString) {
         return mayContainComma(targetString)
             .or(() -> mayContainSemicolon(targetString))

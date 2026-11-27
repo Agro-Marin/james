@@ -28,14 +28,6 @@ import org.springframework.beans.factory.config.BeanDefinitionVisitor;
 import org.springframework.beans.factory.config.BeanFactoryPostProcessor;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 
-/**
- * {@link BeanFactoryPostProcessor} implementation which parse the spring
- * configuration and search for property values which are prefixed with
- * {@link #FS_PREFIX}.
- * 
- * If such a property is found it will try to resolve the given path via the
- * {@link FileSystem} service and replace it.
- */
 public class FileSystemBeanFactoryPostProcessor implements BeanFactoryPostProcessor {
 
     private static final String FS_PREFIX = "filesystem=";

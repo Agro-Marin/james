@@ -69,10 +69,6 @@ import com.github.fge.lambdas.Throwing;
 import com.google.common.base.Objects;
 import com.google.common.collect.ImmutableList;
 
-/**
- * Abstract base class for JPA based implementations of
- * {@link DelegatingMailboxMessage}
- */
 @IdClass(AbstractJPAMailboxMessage.MailboxIdUidKey.class)
 @NamedQuery(name = "findRecentMessageUidsInMailbox", query = "SELECT message.uid FROM MailboxMessage message WHERE message.mailbox.mailboxId = :idParam AND message.recent = TRUE ORDER BY message.uid ASC")
 @NamedQuery(name = "listUidsInMailbox", query = "SELECT message.uid FROM MailboxMessage message WHERE message.mailbox.mailboxId = :idParam ORDER BY message.uid ASC")
@@ -214,15 +210,6 @@ public abstract class AbstractJPAMailboxMessage implements MailboxMessage {
         this.bodyStartOctet = bodyStartOctet;
     }
 
-    /**
-     * Constructs a copy of the given message. All properties are cloned except
-     * mailbox and UID.
-     *
-     * @param mailbox  new mailbox
-     * @param uid      new UID
-     * @param modSeq   new modSeq
-     * @param original message to be copied, not null
-     */
     protected AbstractJPAMailboxMessage(JPAMailbox mailbox, MessageUid uid, ModSeq modSeq, MailboxMessage original)
         throws MailboxException {
         super();

@@ -49,9 +49,6 @@ import org.apache.james.mailbox.store.search.MessageSearchIndex;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Cassandra implementation of {@link StoreMailboxManager}
- */
 public class CassandraMailboxManager extends StoreMailboxManager {
     public static final EnumSet<MailboxCapabilities> MAILBOX_CAPABILITIES = EnumSet.of(
         MailboxCapabilities.Move,

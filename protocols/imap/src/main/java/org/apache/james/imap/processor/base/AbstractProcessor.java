@@ -76,16 +76,6 @@ public abstract class AbstractProcessor<M extends ImapMessage> implements ImapPr
         return ImmutableList.of(acceptableClass);
     }
 
-    /**
-     * Processes an acceptable message. Errors are managed.
-     * 
-     * @param acceptableMessage
-     *            <code>M</code>, not null
-     * @param responder
-     *            <code>Responder</code>, not null
-     * @param session
-     *            <code>ImapSession</code>, not null
-     */
     protected abstract Mono<Void> doProcess(M acceptableMessage, Responder responder, ImapSession session);
 
     protected abstract MDCBuilder mdc(M message);

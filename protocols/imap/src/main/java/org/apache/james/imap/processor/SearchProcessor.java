@@ -271,9 +271,6 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
             .collect(ImmutableList.toImmutableList());
     }
 
-    /**
-     * Find the highest mod-sequence number in the given {@link MessageRange}'s.
-     */
     private Mono<Optional<ModSeq>> findHighestModSeq(MailboxSession session, MessageManager mailbox, List<MessageRange> ranges, ModSeq currentHighest) {
         ArrayList<MessageRange> rangesCopy = new ArrayList<>(ranges);
         Collections.reverse(rangesCopy);
@@ -421,11 +418,6 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
         return new Date(res);
     }
 
-    /**
-     * Create a {@link Criterion} for the given sequence-sets. 
-     * This include special handling which is needed for SEARCH to not return a BAD response on a invalid message-set. 
-     * See IMAP-292 for more details.
-     */
     private Criterion sequence(IdRange[] sequenceNumbers, ImapSession session) throws MessageRangeException {
         
         final SelectedMailbox selected = session.getSelected();
@@ -466,11 +458,6 @@ public class SearchProcessor extends AbstractMailboxProcessor<SearchRequest> imp
         return SearchQuery.uid(ranges.toArray(SearchQuery.UidRange[]::new));
     }
     
-    /**
-     * Create a {@link Criterion} for the given uid-sets. 
-     * This include special handling which is needed for SEARCH to not return a BAD response on a invalid message-set. 
-     * See IMAP-292 for more details.
-     */
     private Criterion uids(UidRange[] uids, ImapSession session) throws MessageRangeException {
         
         final SelectedMailbox selected = session.getSelected();

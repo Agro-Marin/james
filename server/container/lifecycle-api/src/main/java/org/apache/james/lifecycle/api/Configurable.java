@@ -25,14 +25,6 @@ import org.apache.commons.configuration2.tree.ImmutableNode;
 
 public interface Configurable extends Startable {
 
-    /**
-     * Configure the object. Be aware that no services are injected when this is
-     * called. If you need to access injected stuff do it in a method annotated
-     * with @PostConstruct
-     * 
-     * @param config
-     * @throws ConfigurationException
-     */
     void configure(HierarchicalConfiguration<ImmutableNode> config) throws ConfigurationException;
 
 }

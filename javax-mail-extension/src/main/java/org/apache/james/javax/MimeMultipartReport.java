@@ -30,38 +30,20 @@ public class MimeMultipartReport extends MimeMultipart {
         this("report");
     }
 
-    /**
-     * Constructs a MimeMultipartReport of the given subtype.
-     * @param subtype
-     */
     public MimeMultipartReport(String subtype) {
         super(subtype);
     }
 
-    /**
-     * Constructs a MimeMultipartReport from the passed DataSource.
-     * @param aDataSource
-     * @throws MessagingException
-     */
     public MimeMultipartReport(DataSource aDataSource) throws MessagingException {
         super(aDataSource);
     }
     
-    /**
-     * Sets the type of report.
-     * @param reportType
-     * @throws MessagingException
-     */
     public void setReportType(String reportType) throws MessagingException {
         ContentType contentType = new ContentType(getContentType());
         contentType.setParameter("report-type", reportType);
         setContentType(contentType);
     }
     
-    /**
-     * Sets the content type
-     * @param aContentType
-     */
     protected void setContentType(ContentType aContentType) {
         contentType = aContentType.toString();
     }

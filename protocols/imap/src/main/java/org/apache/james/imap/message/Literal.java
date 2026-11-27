@@ -27,20 +27,9 @@ import org.apache.james.mailbox.exception.MailboxException;
 import org.apache.james.mailbox.model.Content;
 
 public interface Literal {
-    /**
-     * Size of the literal content data.
-     * 
-     * @return number of octets which will be
-     *         put onto the channel
-     */
     long size() throws IOException;
 
 
-    /**
-     * Return the Literal as {@link InputStream}
-     * 
-     * @return elementIn
-     */
     InputStream getInputStream() throws IOException;
 
     default Optional<byte[][]> asBytesSequence() {

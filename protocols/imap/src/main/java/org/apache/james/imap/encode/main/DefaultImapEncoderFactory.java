@@ -84,16 +84,6 @@ public class DefaultImapEncoderFactory implements ImapEncoderFactory {
         }
     }
 
-    /**
-     * Builds the default encoder
-     * 
-     * @param localizer
-     *            not null
-     * @param neverAddBodyStructureExtensions
-     *            true to activate a workaround for broken clients who cannot
-     *            parse BODYSTRUCTURE extensions, false to fully support RFC3501
-     * @return not null
-     */
     public static ImapEncoder createDefaultEncoder(Localizer localizer, boolean neverAddBodyStructureExtensions) {
         return new DefaultImapEncoder(Stream.of(
             new MetadataResponseEncoder(),
@@ -131,15 +121,6 @@ public class DefaultImapEncoderFactory implements ImapEncoderFactory {
         this(new DefaultLocalizer(), false);
     }
 
-    /**
-     * Constructs the default factory for encoders
-     * 
-     * @param localizer
-     *            not null
-     * @param neverAddBodyStructureExtensions
-     *            true to activate a workaround for broken clients who cannot
-     *            parse BODYSTRUCTURE extensions, false to fully support RFC3501
-     */
     public DefaultImapEncoderFactory(Localizer localizer, boolean neverAddBodyStructureExtensions) {
         this.localizer = localizer;
         this.neverAddBodyStructureExtensions = neverAddBodyStructureExtensions;

@@ -70,11 +70,6 @@ import com.google.common.collect.ImmutableList;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Interface which represent a Mailbox
- * 
- * A {@link MessageManager} should be valid for the whole {@link MailboxSession}
- */
 public interface MessageManager {
 
     enum FlagsUpdateMode {
@@ -97,33 +92,8 @@ public interface MessageManager {
     @Deprecated
     boolean isWriteable(MailboxSession session) throws MailboxException;
 
-    /**
-     * Searches for messages matching the given query. The result must be
-     * ordered
-     * 
-     * @param mailboxSession
-     *            not null
-     * @return uid iterator
-     * @throws UnsupportedCriteriaException
-     *             when any of the search parameters are not supported by this
-     *             mailbox
-     * @throws MailboxException
-     *             when search fails for other reasons
-     */
     Publisher<MessageUid> search(SearchQuery searchQuery, MailboxSession mailboxSession) throws MailboxException;
 
-    /**
-     * Expunges messages in the given range from this mailbox by first retrieving the messages to be deleted
-     * and then deleting them.
-     * 
-     * @param set
-     *            not null
-     * @param mailboxSession
-     *            not null
-     * @return uid iterator
-     * @throws MailboxException
-     *             if anything went wrong
-     */
     Iterator<MessageUid> expunge(MessageRange set, MailboxSession mailboxSession) throws MailboxException;
 
     default Flux<MessageUid> expungeReactive(MessageRange set, MailboxSession mailboxSession) {
@@ -138,16 +108,6 @@ public interface MessageManager {
         return Mono.fromRunnable(Throwing.runnable(() -> delete(uids, mailboxSession)));
     }
 
-    /**
-     * Sets flags on messages within the given range. The new flags are returned
-     * for each message altered.
-     * 
-     * @param flags Flags to be taken into account for transformation of stored flags
-     * @param flagsUpdateMode Mode of the transformation of stored flags
-     * @param set the range of messages
-     * @param mailboxSession not null
-     * @return new flags indexed by UID
-     */
     Map<MessageUid, Flags> setFlags(Flags flags, FlagsUpdateMode flagsUpdateMode, MessageRange set, MailboxSession mailboxSession) throws MailboxException;
 
     default Publisher<Map<MessageUid, Flags>> setFlagsReactive(Flags flags, FlagsUpdateMode flagsUpdateMode, MessageRange set, MailboxSession mailboxSession) {
@@ -210,25 +170,6 @@ public interface MessageManager {
         }
     }
 
-    /**
-     * Appends a message to this mailbox. This method must return a higher UID
-     * as the last call in every case which also needs to be unique for the
-     * lifetime of the mailbox.
-     * 
-     * 
-     * @param internalDate
-     *            the time of addition to be set, not null
-     * @param mailboxSession
-     *            not null
-     * @param isRecent
-     *            true when the message should be marked recent, false otherwise
-     * @param flags
-     *            optionally set these flags on created message, or null when no
-     *            additional flags should be set
-     * @return uid for the newly added message
-     * @throws MailboxException
-     *             when message cannot be appended
-     */
     AppendResult appendMessage(InputStream msgIn, Date internalDate, MailboxSession mailboxSession, boolean isRecent, Flags flags) throws MailboxException;
 
     class AppendCommand {
@@ -405,18 +346,6 @@ public interface MessageManager {
 
     Publisher<AppendResult> appendMessageReactive(AppendCommand appendCommand, MailboxSession session);
 
-    /**
-     * Gets messages in the given range. The messages may get fetched under
-     * the-hood in batches so the caller should check if
-     * {@link MessageResultIterator#getException()} returns <code>null</code>
-     * after {@link MessageResultIterator#hasNext()} returns <code>false</code>.
-     *
-     * @param fetchGroup
-     *            data to fetch
-     * @param mailboxSession
-     *            not null
-     * @return MessageResult with the fields defined by FetchGroup
-     */
     MessageResultIterator getMessages(MessageRange set, FetchGroup fetchGroup, MailboxSession mailboxSession) throws MailboxException;
 
     default Publisher<MessageResult> getMessagesReactive(MessageRange set, FetchGroup fetchGroup, MailboxSession mailboxSession) {
@@ -433,9 +362,6 @@ public interface MessageManager {
 
     Publisher<ComposedMessageIdWithMetaData> listMessagesMetadata(MessageRange set, MailboxSession session);
 
-    /**
-     * Return the underlying {@link Mailbox}
-     */
     Mailbox getMailboxEntity() throws MailboxException;
 
 
@@ -449,20 +375,6 @@ public interface MessageManager {
         return Mono.fromCallable(() -> getApplicableFlags(session));
     }
 
-    /**
-     * Gets current meta data for the mailbox.<br>
-     * Consolidates common calls together to allow improved performance.<br>
-     * The meta-data returned should be immutable and represent the current
-     * state of the mailbox.
-     * 
-     * @param recentMode
-     *            How to manage recent emails: ignore them, return their UIDs, reset then to non-recent.
-     * @param mailboxSession
-     *            context, not null
-     * @param fetchGroup
-     *            describes which optional data should be returned
-     * @return metadata view filtered for the session's user, not null
-     */
     default MailboxMetaData getMetaData(RecentMode recentMode, MailboxSession mailboxSession, MailboxMetaData.FetchGroup fetchGroup) throws MailboxException {
         return getMetaData(recentMode, mailboxSession, fetchGroup.getItems());
     }
@@ -488,13 +400,6 @@ public interface MessageManager {
             NextUid
         }
 
-        /**
-         * Describes the optional data types which will get set in the
-         * {@link MailboxMetaData}.
-         * 
-         * These are always set: - HIGHESTMODSEQ - PERMANENTFLAGS - UIDNEXT -
-         * UIDVALIDITY - MODSEQPERMANET - WRITABLE
-         */
         public enum FetchGroup {
 
             NO_UNSEEN(EnumSet.of(Item.MailboxCounters, Item.NextUid, Item.HighestModSeq)),
@@ -516,11 +421,6 @@ public interface MessageManager {
             }
         }
 
-        /**
-         * Neutral MailboxMetaData to be safely displayed for mailboxes a user can Lookup without Read write.
-         *
-         * @return MailboxMetaData with default values for all fields
-         */
         public static MailboxMetaData sensibleInformationFree(MailboxACL resolvedAcl, UidValidity uidValidity, boolean writeable) {
             ImmutableList<MessageUid> recents = ImmutableList.of();
             MessageUid uidNext = MessageUid.MIN_VALUE;
@@ -568,126 +468,54 @@ public interface MessageManager {
             this.acl = acl;
         }
 
-        /**
-         * Gets the number of recent messages.
-         *
-         * @return the number of messages flagged RECENT in this mailbox
-         */
         public long countRecent() {
             return recentCount;
         }
 
-        /**
-         * Gets the flags which can be stored by this mailbox.
-         *
-         * @return Flags that can be stored
-         */
         public Flags getPermanentFlags() {
             return permanentFlags;
         }
 
 
-        /**
-         * Gets the UIDs of recent messages if requested or an empty
-         * {@link List} otherwise.
-         *
-         * @return the uids flagged RECENT in this mailbox,
-         */
         public List<MessageUid> getRecent() {
             return recent;
         }
 
-        /**
-         * Gets the UIDVALIDITY.
-         *
-         * @return UIDVALIDITY
-         */
         public UidValidity getUidValidity() {
             return uidValidity;
         }
 
-        /**
-         * Gets the next UID predicted. The returned UID is not guaranteed to be
-         * the one that is assigned to the next message. Its only guaranteed
-         * that it will be at least equals or bigger then the value
-         *
-         * @return the uid that will be assigned to the next appended message
-         */
         public MessageUid getUidNext() {
             return nextUid;
         }
 
-        /**
-         * Gets the number of messages that this mailbox contains. This is an
-         * optional property.<br>
-         *
-         * @return number of messages contained or -1 when this optional data
-         *         has not be requested
-         *
-         */
         public long getMessageCount() {
             return messageCount;
         }
 
-        /**
-         * Gets the number of unseen messages contained in this mailbox. This is
-         * an optional property.<br>
-         *
-         * @return number of unseen messages contained or zero when this
-         *         optional data has not been requested
-         * @see FetchGroup#UNSEEN_COUNT
-         */
         public long getUnseenCount() {
             return unseenCount;
         }
 
-        /**
-         * Gets the UID of the first unseen message. This is an optional
-         * property.<br>
-         *
-         * @return uid of the first unseen message, or null when there are no
-         *         unseen messages
-         * @see FetchGroup#FIRST_UNSEEN
-         */
         public MessageUid getFirstUnseen() {
             return firstUnseen;
         }
 
-        /**
-         * Is this mailbox writable?
-         *
-         * @return true if read-write, false if read only
-         */
         public boolean isWriteable() {
             return writeable;
         }
 
-        /**
-         * Return the highest mod-sequence for the mailbox. If this value has
-         * changed till the last check you can be sure that some changes where
-         * happen on the mailbox
-         *
-         * @return higestModSeq
-         */
         public ModSeq getHighestModSeq() {
             return highestModSeq;
         }
 
 
-        /**
-         * Returns the ACL concerning this mailbox.
-         *
-         * @return acl
-         */
         public MailboxACL getACL() {
             return acl;
         }
 
     }
 
-    /**
-     * Return {@link Flags} which are permanent stored by the mailbox.
-     */
     Flags getPermanentFlags(MailboxSession session);
 
     MailboxACL getResolvedAcl(MailboxSession mailboxSession) throws UnsupportedRightException;

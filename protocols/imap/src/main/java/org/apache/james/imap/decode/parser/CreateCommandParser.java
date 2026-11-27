@@ -51,7 +51,6 @@ public class CreateCommandParser extends AbstractImapCommandParser {
         MailboxSession mailboxSession = session.getMailboxSession();
 
         if (mailboxSession != null) {
-            // RFC3501@6.3.3p2
             if (mailboxName.endsWith(Character.toString(mailboxSession.getPathDelimiter()))) { 
                 mailboxName = mailboxName.substring(0, mailboxName.length() - 1);
             }

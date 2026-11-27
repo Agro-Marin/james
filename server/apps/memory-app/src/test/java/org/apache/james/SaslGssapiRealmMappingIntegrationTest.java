@@ -78,7 +78,6 @@ class SaslGssapiRealmMappingIntegrationTest {
         AuthenticatingIMAPClient imapClient = imapClient(port);
 
         try (GssapiTestClient gssapiClient = kerberos.client("imap")) {
-            // Authenticate as alice@JAMES.TEST, whose realm the configuration maps onto example.com.
             int replyCode = completeImapExchange(imapClient, gssapiClient,
                 imapClient.sendCommand("AUTHENTICATE GSSAPI " + encode(gssapiClient.initialResponse())));
 

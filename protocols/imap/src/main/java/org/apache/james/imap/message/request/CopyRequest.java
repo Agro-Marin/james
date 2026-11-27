@@ -25,9 +25,6 @@ import org.apache.james.imap.api.message.request.ImapRequest;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * {@link ImapRequest} which request the copy of messages
- */
 public class CopyRequest extends AbstractMessageRangeRequest {
     public CopyRequest(IdRange[] idSet, String mailboxName, boolean useUids, Tag tag) {
         super(ImapConstants.COPY_COMMAND, idSet, mailboxName, useUids, tag);

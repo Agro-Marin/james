@@ -31,13 +31,6 @@ public class ModifiedUtf7 {
 
     private static final Charset X_MODIFIED_UTF_7_CHARSET = new CharsetProvider().charsetForName("X-MODIFIED-UTF-7");
 
-    /**
-     * Decode the given UTF7 encoded <code>String</code>
-     * 
-     * @param input utf7-encoded value
-     * @return decoded value
-     * @throws MalformedUtf7Exception when the input holds an invalid modified UTF-7 sequence
-     */
     public static String decodeModifiedUTF7(String input) {
         if (UNENCODED_CHAR_MATCHER.matchesAllOf(input)) {
             return input;
@@ -62,13 +55,6 @@ public class ModifiedUtf7 {
         }
     }
 
-    /**
-     * Encode the given <code>String</code> to modified UTF7. 
-     * See RFC3501 for more details
-     * 
-     * @param input
-     * @return utf7-encoded value
-     */
     public static String encodeModifiedUTF7(String input) {
         ByteBuffer encode = X_MODIFIED_UTF_7_CHARSET.encode(input);
         return new String(encode.array(), 0, encode.remaining());

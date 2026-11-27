@@ -121,15 +121,6 @@ public abstract class AbstractFileRepository implements Configurable {
 
     }
 
-    /**
-     * Set the destination for the repository
-     * 
-     * @param destination
-     *            the destination under which the repository get stored
-     * @throws ConfigurationException
-     * @throws ConfigurationException
-     *             get thrown on invalid destintion syntax
-     */
     protected void setDestination(String destination) throws ConfigurationException {
 
         if (!destination.startsWith(FileSystem.FILE_PROTOCOL)) {
@@ -144,52 +135,18 @@ public abstract class AbstractFileRepository implements Configurable {
 
     }
 
-    /**
-     * Return the File Object which belongs to the given key
-     * 
-     * @param key
-     *            the key for which the File get returned
-     * @return file the File associted with the given Key
-     * @throws IOException
-     *             get thrown on IO error
-     */
     protected File getFile(String key) throws IOException {
         return new File(encode(key));
     }
 
-    /**
-     * Return the InputStream which belongs to the given key
-     * 
-     * @param key
-     *            the key for which the InputStream get returned
-     * @return in the InputStram associted with the given key
-     * @throws IOException
-     *             get thrown on IO error
-     */
     protected InputStream getInputStream(String key) throws IOException {
         return new FileInputStream(encode(key));
     }
 
-    /**
-     * Return the OutputStream which belongs to the given key
-     * 
-     * @param key
-     *            the key for which the OutputStream get returned
-     * @return out the OutputStream
-     * @throws IOException
-     *             get thrown on IO error
-     */
     protected OutputStream getOutputStream(String key) throws IOException {
         return new FileOutputStream(getFile(key));
     }
 
-    /**
-     * Remove the object associated to the given key.
-     * 
-     * @param key
-     *            the key to remove
-     * @throws IOException 
-     */
     
     public synchronized boolean remove(String key) {
         try {
@@ -202,14 +159,6 @@ public abstract class AbstractFileRepository implements Configurable {
         }
     }
     
-    /**
-     * 
-     * Indicates if the given key is associated to a contained object
-     * 
-     * @param key
-     *            the key which checked for
-     * @return true if the repository contains the key
-     */
     public synchronized boolean containsKey(String key) {
         try {
             final File file = getFile(key);
@@ -229,18 +178,6 @@ public abstract class AbstractFileRepository implements Configurable {
         return Arrays.stream(names).map(this::decode);
     }
 
-    /**
-     * Returns a String that uniquely identifies the object. <b>Note:</b> since
-     * this method uses the Object.toString() method, it's up to the caller to
-     * make sure that this method doesn't change between different JVM
-     * executions (like it may normally happen). For this reason, it's highly
-     * recommended (even if not mandated) that Strings be used as keys.
-     * 
-     * @param key
-     *            the key for which the Object should be searched
-     * @return result a unique String represent the Object which belongs to the
-     *         key
-     */
     protected String encode(String key) {
         final byte[] bytes = key.getBytes();
         final char[] buffer = new char[bytes.length << 1];
@@ -259,15 +196,6 @@ public abstract class AbstractFileRepository implements Configurable {
         return result.toString();
     }
 
-    /**
-     * Inverse of encode exept it do not use path. So decode(encode(s) - m_path)
-     * = s. In other words it returns a String that can be used as key to
-     * retrieve the record contained in the 'filename' file.
-     * 
-     * @param filename
-     *            the filename for which the key should generated
-     * @return key a String which can be used to retrieve the filename
-     */
     protected String decode(String filename) {
         filename = filename.substring(0, filename.length() - extension.length());
         final int size = filename.length();

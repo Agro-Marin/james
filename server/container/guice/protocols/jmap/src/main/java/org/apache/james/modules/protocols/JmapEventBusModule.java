@@ -38,11 +38,6 @@ public class JmapEventBusModule extends AbstractModule {
         bind(EventBus.class).annotatedWith(Names.named(InjectionKeys.JMAP)).to(EventBus.class);
     }
 
-    /**
-     * Registered here rather than within the {@link org.apache.james.events.EventListener.ReactiveGroupEventListener}
-     * multibinder as WebPush can be turned off, in which case no registration - thus no group, and no queue for
-     * distributed event buses - should be created at all.
-     */
     @ProvidesIntoSet
     InitializationOperation registerPushListener(EventBus eventBus, PushListener pushListener,
                                                  JmapRfc8621Configuration jmapConfiguration,

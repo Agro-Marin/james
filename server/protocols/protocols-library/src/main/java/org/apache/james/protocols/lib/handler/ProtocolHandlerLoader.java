@@ -21,24 +21,10 @@ package org.apache.james.protocols.lib.handler;
 import org.apache.commons.configuration2.Configuration;
 import org.apache.james.protocols.api.handler.ProtocolHandler;
 
-/**
- * Implementations of this interface are responsible for loading instances
- * of {@link ProtocolHandler}. This includes to inject all needed resources and 
- * execute any lifecycle methods
- */
 public interface ProtocolHandlerLoader {
 
-    /**
-     * Load the {@link ProtocolHandler} and make sure all lifecycle methods are called and all
-     * needed services injected.
-     */
     ProtocolHandler load(String name, Configuration config) throws LoadingException;
     
-    /**
-     * Exception which will get thrown if the loading of a {@link ProtocolHandler} failed 
-     * 
-     *
-     */
     class LoadingException extends Exception {
         private static final long serialVersionUID = 1710169767810301710L;
 

@@ -26,9 +26,6 @@ import org.apache.james.protocols.smtp.SMTPConfiguration;
 import org.apache.james.protocols.smtp.SMTPSession;
 import org.apache.james.server.core.MimeMessageInputStreamSource;
 
-/**
- * {@link SMTPSession} implementation for use with Netty
- */
 public class ExtendedSMTPSession extends org.apache.james.protocols.smtp.SMTPSessionImpl {
    
     private final SMTPConfiguration smtpConfiguration;

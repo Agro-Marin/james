@@ -23,13 +23,6 @@ import org.apache.james.protocols.api.sasl.SaslFailure;
 import org.apache.james.protocols.api.sasl.SaslIdentity;
 import org.apache.james.protocols.smtp.SMTPSession;
 
-/**
- * Decorates terminal SMTP SASL authentication results without participating in credential validation.
- * <p>
- * Use this hook for legacy {@link AuthHook} use cases that only need authentication result side effects,
- * such as audit events, notifications or metrics. Credential validation should be implemented by a SASL
- * mechanism instead.
- */
 public interface SaslAuthResultHook extends Hook {
     void onSuccess(SMTPSession session, String mechanismName, SaslIdentity identity);
 

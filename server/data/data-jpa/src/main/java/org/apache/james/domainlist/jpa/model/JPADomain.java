@@ -41,12 +41,6 @@ public class JPADomain {
     protected JPADomain() {
     }
 
-    /**
-     * Use this simple constructor to create a new Domain.
-     * 
-     * @param name
-     *            the name of the Domain
-     */
     public JPADomain(Domain name) {
         this.name = name.asString();
     }

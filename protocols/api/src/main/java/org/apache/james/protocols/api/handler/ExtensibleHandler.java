@@ -28,12 +28,6 @@ public interface ExtensibleHandler {
      
     List<Class<?>> getMarkerInterfaces();
     
-    /**
-     * Method called during initialization after all the handlers have been declared
-     * in the ProtocolHandlerChain.
-     *
-     * @param extension a list of objects implementing the marker interface
-     */
     void wireExtensions(Class<?> interfaceName, List<?> extension) throws WiringException;
     
 }

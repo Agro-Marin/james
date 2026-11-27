@@ -36,58 +36,25 @@ public class MailHeaders extends InternetHeaders implements Serializable, Clonea
     private boolean modified = false;
     private long size = -1;
 
-    /**
-     * No argument constructor
-     * 
-     * @throws MessagingException
-     *             if the super class cannot be properly instantiated
-     */
     public MailHeaders() {
         super();
     }
 
-    /**
-     * Constructor that takes an InputStream containing the contents of the set
-     * of mail headers.
-     * 
-     * @param in
-     *            the InputStream containing the header data
-     * 
-     * @throws MessagingException
-     *             if the super class cannot be properly instantiated based on
-     *             the stream
-     */
     public MailHeaders(InputStream in) throws MessagingException {
         super();
         load(in);
     }
 
-    /**
-     * Write the headers to an output stream
-     * 
-     * @param out
-     *            the OutputStream to which to write the headers
-     */
     public void writeTo(OutputStream out) throws MessagingException {
         MimeMessageUtil.writeHeadersTo(getAllHeaderLines(), out);
     }
 
-    /**
-     * Generate a representation of the headers as a series of bytes.
-     * 
-     * @return the byte array containing the headers
-     */
     public byte[] toByteArray() throws MessagingException {
         UnsynchronizedByteArrayOutputStream headersBytes = new UnsynchronizedByteArrayOutputStream();
         writeTo(headersBytes);
         return headersBytes.toByteArray();
     }
 
-    /**
-     * Check if a particular header is present.
-     * 
-     * @return true if the header is present, false otherwise
-     */
     public boolean isSet(String name) {
         String[] value = super.getHeader(name);
         return (value != null && value.length != 0);
@@ -130,20 +97,10 @@ public class MailHeaders extends InternetHeaders implements Serializable, Clonea
         size = -1;
     }
 
-    /**
-     * Check if all REQUIRED headers fields as specified in RFC 822 are present.
-     * 
-     * @return true if the headers are present, false otherwise
-     */
     public boolean isValid() {
         return (isSet(RFC2822Headers.DATE) && isSet(RFC2822Headers.TO) && isSet(RFC2822Headers.FROM));
     }
 
-    /**
-     * Return the size of the headers
-     * 
-     * @return size
-     */
     public synchronized long getSize() {
         if (size == -1 || modified) {
             long c = 0;

@@ -66,16 +66,6 @@ public class ListCommandParser extends AbstractUidCommandParser {
         super(command, statusResponseFactory);
     }
 
-    /**
-     * Reads an argument of type "list_mailbox" from the request, which is the
-     * second argument for a LIST or LSUB command. Valid values are a "string"
-     * argument, an "atom" with wildcard characters.
-     *
-     * The pattern is carried modified UTF-7 encoded, as read: one that does not decode names no mailbox, and the
-     * processors ignore it (RFC 5258 3: a pattern the server does not accept is silently ignored).
-     * 
-     * @return An argument of type "list_mailbox"
-     */
     public String listMailbox(ImapRequestLineReader request) throws DecodingException {
         return listMailbox(request, false);
     }

@@ -63,14 +63,6 @@ import com.google.common.base.Preconditions;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * {@link MessageSearchIndex} which just fetch {@link MailboxMessage}'s from the {@link MessageMapper} and use {@link MessageSearcher}
- * to match them against the {@link SearchQuery}.
- * 
- * This works with every implementation but is SLOW.
- * 
- *
- */
 public class SimpleMessageSearchIndex implements MessageSearchIndex {
 
     private final MessageMapperFactory messageMapperFactory;
@@ -102,13 +94,6 @@ public class SimpleMessageSearchIndex implements MessageSearchIndex {
             SearchCapabilities.AttachmentFileName);
     }
 
-    /**
-     * Walks down the query tree's conjunctions to find a UidCriterion
-     * @param crits - list of Criterion to search from
-     * @return
-     *      first UidCriterion found
-     *      null - if not found
-     */
     private static UidCriterion findConjugatedUidCriterion(List<Criterion> crits) {
         for (Criterion crit : crits) {
             if (crit instanceof UidCriterion) {
@@ -124,11 +109,6 @@ public class SimpleMessageSearchIndex implements MessageSearchIndex {
         return null;
     }
     
-    /**
-     * Walks down the query tree's conjunctions to find the highest necessary mail fetch type.
-     * @param crits - list of Criterion to search from
-     * @return required fetch type - metadata, headers, or full
-     */
     private static FetchType getFetchTypeForCriteria(List<Criterion> crits) {
         return crits.stream()
             .map(SimpleMessageSearchIndex::getFetchTypeForCriterion)
@@ -153,11 +133,6 @@ public class SimpleMessageSearchIndex implements MessageSearchIndex {
         return FetchType.METADATA;
     }
     
-    /**
-     * Searches a list of query sort options for the highest necessary mail fetch type.
-     * @param sorts - list of Sort to search
-     * @return required fetch type - metadata or headers
-     */
     private static FetchType getFetchTypeForSorts(List<SearchQuery.Sort> sorts) {
         return sorts.stream()
             .map(SimpleMessageSearchIndex::getFetchTypeForSort)

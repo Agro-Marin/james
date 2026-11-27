@@ -23,194 +23,38 @@ import org.apache.james.imap.api.ImapCommand;
 import org.apache.james.imap.api.Tag;
 import org.apache.james.imap.api.display.HumanReadableText;
 
-/**
- * Constructs {@link StatusResponse} instances. This interface enforces RFC2060
- * rules.
- */
 public interface StatusResponseFactory {
 
-    /**
-     * Creates a tagged OK status response.
-     * 
-     * @param tag
-     *            operation tag, not null
-     * @param command
-     *            <code>ImapCommand</code>, not null
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @param code
-     *            <code>ResponseCode</code>, not null
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse taggedOk(Tag tag, ImapCommand command, HumanReadableText displayTextKey, StatusResponse.ResponseCode code);
 
-    /**
-     * Creates a tagged NO status response.
-     * 
-     * @param tag
-     *            <code>CharSequence</code>, not null
-     * @param command
-     *            <code>ImapCommand</code>, not null
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @param code
-     *            <code>ResponseCode</code>, not null
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse taggedNo(Tag tag, ImapCommand command, HumanReadableText displayTextKey, StatusResponse.ResponseCode code);
 
-    /**
-     * Creates a tagged BAD status response.
-     * 
-     * @param tag
-     *            <code>CharSequence</code>, not null
-     * @param command
-     *            <code>ImapCommand</code>, not null
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @param code
-     *            <code>ResponseCode</code>, not null
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse taggedBad(Tag tag, ImapCommand command, HumanReadableText displayTextKey, StatusResponse.ResponseCode code);
 
-    /**
-     * Creates a untagged OK status response.
-     * 
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @param code
-     *            <code>ResponseCode</code>, not null
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse untaggedOk(HumanReadableText displayTextKey, StatusResponse.ResponseCode code);
 
-    /**
-     * Creates a untagged NO status response.
-     * 
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @param code
-     *            <code>ResponseCode</code>, not null
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse untaggedNo(HumanReadableText displayTextKey, StatusResponse.ResponseCode code);
 
-    /**
-     * Creates a untagged BAD status response.
-     * 
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @param code
-     *            <code>ResponseCode</code>, not null
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse untaggedBad(HumanReadableText displayTextKey, StatusResponse.ResponseCode code);
 
-    /**
-     * Creates a PREAUTH status response. These are always untagged.
-     * 
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @param code
-     *            <code>ResponseCode</code>, not null
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse preauth(HumanReadableText displayTextKey, StatusResponse.ResponseCode code);
 
-    /**
-     * Creates a BYE status response. These are always untagged.
-     * 
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @param code
-     *            <code>ResponseCode</code>, not null
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse bye(HumanReadableText displayTextKey, StatusResponse.ResponseCode code);
 
-    /**
-     * Creates a tagged OK status response.
-     * 
-     * @param tag
-     *            <code>CharSequence</code>, not null
-     * @param command
-     *            <code>ImapCommand</code>, not null
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse taggedOk(Tag tag, ImapCommand command, HumanReadableText displayTextKey);
 
-    /**
-     * Creates a tagged NO status response.
-     * 
-     * @param tag
-     *            <code>CharSequence</code>, not null
-     * @param command
-     *            <code>ImapCommand</code>, not null
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse taggedNo(Tag tag, ImapCommand command, HumanReadableText displayTextKey);
 
-    /**
-     * Creates a tagged BAD status response.
-     * 
-     * @param tag
-     *            <code>CharSequence</code>, not null
-     * @param command
-     *            <code>ImapCommand</code>, not null
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse taggedBad(Tag tag, ImapCommand command, HumanReadableText displayTextKey);
 
-    /**
-     * Creates a untagged OK status response.
-     * 
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse untaggedOk(HumanReadableText displayTextKey);
 
-    /**
-     * Creates a untagged NO status response.
-     * 
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse untaggedNo(HumanReadableText displayTextKey);
 
-    /**
-     * Creates a untagged BAD status response.
-     * 
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse untaggedBad(HumanReadableText displayTextKey);
 
-    /**
-     * Creates a PREAUTH status response. These are always untagged.
-     * 
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse preauth(HumanReadableText displayTextKey);
 
-    /**
-     * Creates a BYE status response. These are always untagged.
-     * 
-     * @param displayTextKey
-     *            key to the human readable code to be displayed
-     * @return <code>StatusResponse</code>, not null
-     */
     StatusResponse bye(HumanReadableText displayTextKey);
 
 }

@@ -24,20 +24,8 @@ import jakarta.mail.MessagingException;
 import org.apache.mailet.Mailet;
 import org.apache.mailet.MailetConfig;
 
-/**
- * Implementations of this interface are responsible to create {@link Mailet}
- * instances
- */
 public interface MailetLoader {
 
-    /**
-     * Get a new {@link Mailet} instance for the given {@link MailetConfig}. The
-     * returned {@link Mailet} needs to be fully initialized, so the returned
-     * instance is "read-to-use"
-     *
-     * @throws MessagingException
-     *             if an error occurs
-     */
     Mailet getMailet(MailetConfig config) throws MessagingException;
 
 }

@@ -55,16 +55,6 @@ public class ListCmdHandler extends AbstractPOP3CommandHandler {
         };
     }
 
-    /**
-     * Handler method called upon receipt of a LIST command. Returns the number
-     * of messages in the mailbox and its aggregate size, or optionally, the
-     * number and size of a single message.
-     * 
-     * @param session
-     *            the pop3 session
-     * @param request
-     *            the request to process
-     */
 
     @Override
     @SuppressWarnings("unchecked")

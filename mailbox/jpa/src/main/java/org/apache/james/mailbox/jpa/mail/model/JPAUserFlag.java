@@ -48,29 +48,17 @@ public class JPAUserFlag {
 
     }
     
-    /**
-     * Constructs a User Flag.
-     * @param name not null
-     */
     public JPAUserFlag(String name) {
         super();
         this.name = name;
     }
 
-    /**
-     * Constructs a User Flag, cloned from the given.
-     * @param flag not null
-     */
     public JPAUserFlag(JPAUserFlag flag) {
         this(flag.getName());
     }
 
   
     
-    /**
-     * Gets the name.
-     * @return not null
-     */
     public String getName() {
         return name;
     }
@@ -101,13 +89,6 @@ public class JPAUserFlag {
         return true;
     }
 
-    /**
-     * Constructs a <code>String</code> with all attributes
-     * in name = value format.
-     *
-     * @return a <code>String</code> representation 
-     * of this object.
-     */
     public String toString() {
         return "JPAUserFlag ( "
             + "id = " + this.id + " "

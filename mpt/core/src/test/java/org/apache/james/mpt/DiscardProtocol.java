@@ -57,11 +57,6 @@ public class DiscardProtocol {
         runningServers = new LinkedList<>();
     }
     
-    /**
-     * Starts serving.
-     * @throws IOException when connection fails
-     * @throws IllegalStateException when already started
-     */
     public void start() throws IOException {
         synchronized (queue) {
             if (socket == null) {

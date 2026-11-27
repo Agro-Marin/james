@@ -44,12 +44,6 @@ public class POP3BeforeSMTPHandler implements ConnectHandler<SMTPSession>, Confi
         }
     }
 
-    /**
-     * Set the time after which an ipAddresses should be handled as expired
-     * 
-     * @param rawExpireTime
-     *            The time
-     */
     public void setExpireTime(String rawExpireTime) {
         if (rawExpireTime != null) {
             this.expireTime = DurationParser.parse(rawExpireTime);

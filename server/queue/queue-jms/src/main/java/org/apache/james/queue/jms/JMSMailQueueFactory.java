@@ -29,9 +29,6 @@ import org.apache.james.queue.api.MailQueueName;
 import org.apache.james.queue.api.ManageableMailQueue;
 import org.apache.james.queue.library.AbstractMailQueueFactory;
 
-/**
- * {@link MailQueueFactory} implementation which use JMS
- */
 public class JMSMailQueueFactory extends AbstractMailQueueFactory<ManageableMailQueue> {
 
     protected final ConnectionFactory connectionFactory;

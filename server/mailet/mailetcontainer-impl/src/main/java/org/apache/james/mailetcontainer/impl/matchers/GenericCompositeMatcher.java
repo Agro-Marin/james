@@ -29,21 +29,11 @@ import org.apache.mailet.base.GenericMatcher;
 import com.google.common.collect.ImmutableList;
 
 public abstract class GenericCompositeMatcher extends GenericMatcher implements CompositeMatcher {
-    /**
-     * This lets the SpoolManager configuration code build up the composition
-     * (which might be composed of other composites).
-     * 
-     * @param matcher
-     *            Matcher child of the CompositeMatcher.
-     */
     @Override
     public void add(Matcher matcher) {
         matchers.add(matcher);
     }
 
-    /**
-     * @return Immutable collection for the child matchers
-     */
     @Override
     public List<Matcher> getMatchers() {
         return ImmutableList.copyOf(matchers);

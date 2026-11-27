@@ -406,11 +406,6 @@ class AttachmentFileNameIsTest {
 
     @Test
     void shouldSupportMultilineFilename() throws Exception {
-        /*Content-Type: text/plain;
-        name*0=fiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii;
-        name*1=iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiile;
-        name*2=.txt; charset=us-ascii
-        */
         Mail mail = FakeMail.builder()
             .name("mail")
             .recipient(ANY_AT_JAMES)
@@ -432,11 +427,6 @@ class AttachmentFileNameIsTest {
 
     @Test
     void shouldSupportMultilineFilenameWithTrailingStar() throws Exception {
-        /*Content-Type: text/plain;
-        name*0=fiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii;
-        name*1=iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiile;
-        name*2=.txt; charset=us-ascii
-        */
 
         MimeMessage mimeMessage = MimeMessageUtil.mimeMessageFromBytes(("Content-Type: text/plain;\r\n" +
             "        name*0*=fiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii;\r\n" +
@@ -461,11 +451,6 @@ class AttachmentFileNameIsTest {
 
     @Test
     void shouldSupportMultilineFilename2() throws Exception {
-        /*Content-Type: text/plain;
-        name*0=fiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii;
-        name*1=iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiile;
-        name*2=.txt; charset=us-ascii
-        */
 
         Mail mail = FakeMail.builder()
             .name("mail")

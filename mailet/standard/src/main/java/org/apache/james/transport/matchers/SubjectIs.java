@@ -30,10 +30,6 @@ import org.apache.james.core.MailAddress;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * Matches mail where the subject is contained in a configurable list.
- * @version 1.0.0, 1/5/2000
- */
 public class SubjectIs extends GenericMatcher {
     @Override
     public Collection<MailAddress> match(Mail mail) throws MessagingException {

@@ -69,12 +69,6 @@ import com.google.common.primitives.Chars;
 
 public class MailImpl implements Disposable, Mail {
 
-    /**
-     * Create a copy of the input mail and assign it a new name
-     *
-     * @param mail original mail
-     * @throws MessagingException when the message is not clonable
-     */
     public static MailImpl duplicate(Mail mail) throws MessagingException {
         return duplicateWithoutMessage(mail)
             .mimeMessage(mail.getMessage())
@@ -294,13 +288,6 @@ public class MailImpl implements Disposable, Mail {
         return new MailAddress((InternetAddress) address);
     }
 
-    /**
-     * Create a unique new primary key name for the given MailObject.
-     * Detect if this has been called more than 8 times recursively
-     *
-     * @param currentName the mail to use as the basis for the new mail name
-     * @return a new name
-     */
     @VisibleForTesting static String deriveNewName(String currentName) throws MessagingException {
         char separator = '!';
         int loopThreshold = 7;
@@ -410,20 +397,6 @@ public class MailImpl implements Disposable, Mail {
         return lastUpdated;
     }
 
-    /**
-     * <p>
-     * Return the size of the message including its headers.
-     * MimeMessage.getSize() method only returns the size of the message body.
-     * </p>
-     * <p/>
-     * <p>
-     * Note: this size is not guaranteed to be accurate - see Sun's
-     * documentation of MimeMessage.getSize().
-     * </p>
-     *
-     * @return approximate size of full message including headers.
-     * @throws MessagingException if a problem occurs while computing the message size
-     */
     @Override
     public long getMessageSize() throws MessagingException {
         return MimeMessageUtil.getMessageSize(message);
@@ -434,11 +407,6 @@ public class MailImpl implements Disposable, Mail {
         this.errorMessage = msg;
     }
 
-    /**
-     * Set the MimeMessage associated with this MailImpl.
-     *
-     * @param message the new MimeMessage associated with this MailImpl
-     */
     @Override
     public void setMessage(MimeMessage message) throws MessagingException {
         setMessageNoCopy(new MimeMessageWrapper(message));
@@ -488,14 +456,6 @@ public class MailImpl implements Disposable, Mail {
     }
 
 
-    /**
-     * Read the MailImpl from an <code>ObjectInputStream</code>.
-     *
-     * @param in the ObjectInputStream from which the object is read
-     * @throws IOException            if an error occurs while reading from the stream
-     * @throws ClassNotFoundException ?
-     * @throws ClassCastException     if the serialized objects are not of the appropriate type
-     */
     @SuppressWarnings("unchecked")
     private void readObject(java.io.ObjectInputStream in) throws IOException, ClassNotFoundException {
         try {
@@ -525,14 +485,6 @@ public class MailImpl implements Disposable, Mail {
         perRecipientSpecificHeaders = (PerRecipientHeaders) in.readObject();
     }
 
-    /**
-     * Newest mailet API introduced {@link AttributeValue} which can encapsulate any class, possible not serializable.
-     *
-     * As such, algorithm relying on out of the box serialization can not handle non serializable attribute values as well as
-     * nested AttributeValue.
-     *
-     * Thus, rather than Java deserializing attributes we deserialize them as Json using AttributeValue capabilities.
-     */
     private void setAttributesUsingJsonable(ObjectInputStream in) throws IOException, ClassNotFoundException {
         @SuppressWarnings("unchecked")
         Map<String, String> attributesAsJson = (Map<String, String>) in.readObject();
@@ -544,9 +496,6 @@ public class MailImpl implements Disposable, Mail {
                 Function.identity()));
     }
 
-    /**
-     * Fallback to Java deserialization if {@link MailImpl#setAttributesUsingJsonable(ObjectInputStream)} fails.
-     */
     @SuppressWarnings("unchecked")
     private void setAttributesUsingJavaSerializable(ObjectInputStream in) throws IOException, ClassNotFoundException {
         try {
@@ -560,12 +509,6 @@ public class MailImpl implements Disposable, Mail {
         }
     }
 
-    /**
-     * Write the MailImpl to an <code>ObjectOutputStream</code>.
-     *
-     * @param out the ObjectOutputStream to which the object is written
-     * @throws IOException if an error occurs while writing to the stream
-     */
     private void writeObject(java.io.ObjectOutputStream out) throws IOException {
         out.writeObject(sender);
         out.writeObject(recipients);
@@ -585,19 +528,6 @@ public class MailImpl implements Disposable, Mail {
         message = null;
     }
 
-    /**
-     * <p>
-     * This method is necessary, when Mail repositories needs to deal explicitly
-     * with storing Mail attributes as a Serializable
-     * </p>
-     * <p>
-     * <strong>Note</strong>: This method is not exposed in the Mail interface,
-     * it is for internal use by James only.
-     * </p>
-     *
-     * @return Serializable of the entire attributes collection
-     * @since 2.2.0
-     */
     public Map<String, Object> getAttributesRaw() {
         return attributes.values()
             .stream()
@@ -606,11 +536,6 @@ public class MailImpl implements Disposable, Mail {
                 attribute -> attribute.getValue().value()));
     }
 
-    /**
-     * Newly serialized emails are serialized using {@link AttributeValue}.
-     *
-     * Upon deserialization, fallback to Java deserialization is handled to not introduce retro-compatibility issues.
-     */
     private Map<String, String> getAttributesAsJson() {
         return attributes.values()
             .stream()
@@ -618,19 +543,6 @@ public class MailImpl implements Disposable, Mail {
             .collect(ImmutableMap.toImmutableMap(Pair::getKey, Pair::getValue));
     }
 
-    /**
-     * <p>
-     * This method is necessary, when Mail repositories needs to deal explicitly
-     * with retriving Mail attributes as a Serializable
-     * </p>
-     * <p>
-     * <strong>Note</strong>: This method is not exposed in the Mail interface,
-     * it is for internal use by James only.
-     * </p>
-     *
-     * @param attr Serializable of the entire attributes collection
-     * @since 2.2.0
-     */
     public void setAttributesRaw(Map<String, Object> attr) {
         this.attributes = toAttributeMap(attr);
     }
@@ -710,11 +622,6 @@ public class MailImpl implements Disposable, Mail {
         return !attributes.isEmpty();
     }
 
-    /**
-     * Generate a new identifier/name for a mail being processed by this server.
-     *
-     * @return the new identifier
-     */
     public static String getId() {
         return "Mail" + System.currentTimeMillis() + "-" + RandomStringUtils.randomAlphanumeric(20);
     }

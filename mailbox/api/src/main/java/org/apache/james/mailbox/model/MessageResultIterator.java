@@ -23,20 +23,8 @@ import java.util.Iterator;
 
 import org.apache.james.mailbox.exception.MailboxException;
 
-/**
- * A special {@link Iterator} which allows to access the {@link MailboxException} if one was thrown while try to lazy fetch the {@link MessageResult}'s in batches
- */
 public interface MessageResultIterator extends Iterator<MessageResult> {
 
-    /**
-     * This method should get called after the {@link #hasNext()} method returns
-     * <code>false</code>.
-     * 
-     * If it does not return <code>null</code> an error was thrown before while
-     * try to lazy fetch th next batch of {@link MessageResult}'s
-     * 
-     * @return exception
-     */
     MailboxException getException();
 
 }

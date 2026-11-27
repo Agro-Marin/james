@@ -15,16 +15,8 @@
 @REM ----------------------------------------------------------------------------
 @REM
 
-@REM   This file is sourced (using 'CALL') by the various start scripts. 
-@REM   You can use it to add extra environment variables to the startup 
-@REM   procedure.
-@REM   
-@REM   NOTE:  Instead of changing this file it is better to create a new file
-@REM          named setenv.bat in the ../conf directory as the files in the
-@REM          bin directory should generally not be changed.
 
 
-@REM Add every needed extra jar to this 
 set CLASSPATH_PREFIX=..\conf\lib\*
 
 

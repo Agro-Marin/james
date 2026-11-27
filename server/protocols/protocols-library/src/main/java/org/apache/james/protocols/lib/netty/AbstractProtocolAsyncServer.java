@@ -29,9 +29,6 @@ import org.apache.james.protocols.lib.ProtocolHandlerChainImpl;
 import org.apache.james.protocols.lib.handler.HandlersPackage;
 import org.apache.james.protocols.lib.handler.ProtocolHandlerLoader;
 
-/**
- * Abstract base class which use a {@link ProtocolHandlerLoader} for loading the {@link ProtocolHandler}
- */
 public abstract class AbstractProtocolAsyncServer extends AbstractConfigurableAsyncServer {
 
     private ProtocolHandlerChainImpl handlerChain;
@@ -64,27 +61,12 @@ public abstract class AbstractProtocolAsyncServer extends AbstractConfigurableAs
         handlerChain.destroy();
     }
 
-    /**
-     * Return the {@link ProtocolHandlerChain} which contains all loaded handlers
-     * 
-     * @return chain
-     */
     protected ProtocolHandlerChain getProtocolHandlerChain() {
         return handlerChain;
     }
     
-    /**
-     * Return the {@link HandlersPackage} which is responsible to load the core {@link ProtocolHandler}
-     * 
-     * @return core
-     */
     protected abstract Class<? extends HandlersPackage> getCoreHandlersPackage();
     
-    /**
-     * Return the {@link HandlersPackage} which is responsible to load the jmx {@link ProtocolHandler}
-     * 
-     * @return jmx
-     */
     protected abstract Class<? extends HandlersPackage> getJMXHandlersPackage();
 
 }

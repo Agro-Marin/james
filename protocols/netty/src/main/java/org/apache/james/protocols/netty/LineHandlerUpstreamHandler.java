@@ -28,11 +28,6 @@ import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 
-/**
- * {@link ChannelInboundHandlerAdapter} implementation which will call a given {@link LineHandler} implementation
- *
- * @param <S>
- */
 @ChannelHandler.Sharable
 public class LineHandlerUpstreamHandler<S extends ProtocolSession> extends ChannelInboundHandlerAdapter {
     private final LineHandler<S> handler;

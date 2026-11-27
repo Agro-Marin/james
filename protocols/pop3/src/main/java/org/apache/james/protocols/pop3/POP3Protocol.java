@@ -25,9 +25,6 @@ import org.apache.james.protocols.api.ProtocolSession;
 import org.apache.james.protocols.api.ProtocolTransport;
 import org.apache.james.protocols.api.handler.ProtocolHandlerChain;
 
-/**
- * {@link ProtocolImpl} which implements the POP3 Protocol
- */
 public class POP3Protocol extends ProtocolImpl {
     
     public POP3Protocol(ProtocolHandlerChain chain, ProtocolConfiguration config) {

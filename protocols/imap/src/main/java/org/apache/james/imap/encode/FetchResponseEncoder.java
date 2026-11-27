@@ -62,13 +62,6 @@ public class FetchResponseEncoder implements ImapResponseEncoder<FetchResponse> 
         this(false);
     }
 
-    /**
-     * Constructs an encoder for FETCH messages.
-     *
-     * @param neverAddBodyStructureExtensions
-     *            true to activate a workaround for broken clients who cannot
-     *            parse BODYSTRUCTURE extensions, false to fully support RFC3501
-     */
     public FetchResponseEncoder(boolean neverAddBodyStructureExtensions) {
         this.neverAddBodyStructureExtensions = neverAddBodyStructureExtensions;
     }

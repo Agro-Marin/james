@@ -32,39 +32,10 @@ import org.apache.mailet.base.GenericMatcher;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * <p>
- * This Matcher determines if the exception specified in the condition or
- * the subclasses of it has occurred during the processing of the mail.
- * If true, all recipients are returned, else null. This matcher presupposes
- * that the exception has been captured as a Mail attribute
- * {@value org.apache.mailet.Mail#MAILET_ERROR_ATTRIBUTE_NAME} in the process.
- * </p>
- * 
- * <p>
- * Sample configuration:
- * </p>
- * 
- * <pre>
- * <code>
- * &lt;mailet match="HasException=org.apache.james.managesieve.api.ManageSieveException" class=&quot;&lt;any-class&gt;&quot;&gt;
- * </code>
- * </pre>
- *
- * @since 3.0.2
- **/
 public class HasException extends GenericMatcher {
 
     private Class<? extends Throwable> exceptionClass;
 
-    /**
-     * <p>
-     * Returns the recipients of the mail if the specified exception or the
-     * subclasses of it has occurred.
-     * </p>
-     * 
-     * @param mail
-     */
     @Override
     public Collection<MailAddress> match(Mail mail) throws MessagingException {
         Optional<Attribute> exceptionValue = mail.getAttribute(Mail.MAILET_ERROR);

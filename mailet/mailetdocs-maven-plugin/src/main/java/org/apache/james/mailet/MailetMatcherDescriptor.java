@@ -38,11 +38,6 @@ public class MailetMatcherDescriptor {
             this.name = name;
         }
 
-        /**
-         * Human readable name for type.
-         *
-         * @return not null
-         */
         public String getName() {
             return name;
         }

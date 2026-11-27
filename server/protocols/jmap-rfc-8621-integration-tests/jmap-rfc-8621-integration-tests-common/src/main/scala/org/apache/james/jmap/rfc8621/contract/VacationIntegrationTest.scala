@@ -107,12 +107,6 @@ trait VacationIntegrationTest {
   @Category(Array(classOf[BasicFeature]))
   @Test
   def jmapVacationShouldGenerateAReplyWhenActive(server: GuiceJamesServer): Unit = {
-    /* Test scenario :
-      - bob sets a Vacation on its account
-      - andre matthieu@mydomain.tld sends bob a mail
-      - bob should well receive this mail
-      - andre should well receive a notification about bob vacation
-    */
 
     val mailboxProbe = server.getProbe(classOf[MailboxProbeImpl])
     val bobInboxId = mailboxProbe.createMailbox(MailboxConstants.USER_NAMESPACE, bobUsername.asString, DefaultMailboxes.INBOX)

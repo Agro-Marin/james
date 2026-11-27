@@ -39,13 +39,6 @@ public class MessageComposer {
         this.configuration = configuration;
     }
 
-    /**
-     * Try to return a usefull logString created of the Exception which was
-     * given. Return null if nothing usefull could be done
-     *
-     * @param e The MessagingException to use
-     * @return logString
-     */
     private String fromException(Exception e) {
         if (e.getClass().getName().endsWith(".SMTPSendFailedException")) {
             return "RemoteHost said: " + e.getMessage();

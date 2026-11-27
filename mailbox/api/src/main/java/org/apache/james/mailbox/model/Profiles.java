@@ -32,12 +32,6 @@ public abstract class Profiles<T extends Profiles<T>> {
         this.profiles = EnumSet.copyOf(profiles);
     }
 
-    /**
-     * Profiles to be fetched.
-     *
-     * @return Return an enumset of profiles to be fetched
-     * @see Profile
-     */
     public EnumSet<Profile> profiles() {
         return EnumSet.copyOf(profiles);
     }

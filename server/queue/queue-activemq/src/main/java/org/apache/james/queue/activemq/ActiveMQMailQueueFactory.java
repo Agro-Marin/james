@@ -31,9 +31,6 @@ import org.apache.james.queue.api.ManageableMailQueue;
 import org.apache.james.queue.jms.JMSCacheableMailQueue;
 import org.apache.james.queue.jms.JMSMailQueueFactory;
 
-/**
- * {@link MailQueueFactory} implementation backed by Apache ActiveMQ Artemis.
- */
 public class ActiveMQMailQueueFactory extends JMSMailQueueFactory {
 
     private final ActiveMQMetricCollector activeMQMetricCollector;

@@ -31,21 +31,6 @@ import com.github.fge.lambdas.Throwing;
 
 import reactor.core.publisher.Flux;
 
-/**
- * A mailet that helps to email all users in the system.
- *
- * <h3>Configuration</h3>
- * <pre><code>
- * {@code
- * <matcher name="notify-matcher" match="org.apache.james.mailetcontainer.impl.matchers.And">
- *     <matcher match="SenderIs=admin@gov.org"/>
- *     <matcher match="RecipientIs=all@gov.org"/>
- * </matcher>
- * <mailet match="notify-matcher" class="MailToAllUsers"/>
- * }
- * </code></pre>
- *
- */
 public class MailToAllUsers extends GenericMailet {
     private final UsersRepository usersRepository;
 

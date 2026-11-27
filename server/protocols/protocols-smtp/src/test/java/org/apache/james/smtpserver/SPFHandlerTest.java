@@ -54,12 +54,6 @@ class SPFHandlerTest {
         setRelayingAllowed(false);
     }
 
-    /**
-     * Set relayingAllowed
-     * 
-     * @param relaying
-     *            true or false
-     */
     private void setRelayingAllowed(boolean relaying) {
         this.relaying = relaying;
     }

@@ -62,9 +62,6 @@ import reactor.core.publisher.Mono;
 import reactor.core.publisher.Sinks;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * {@link ByteToMessageDecoder} which will decode via and {@link ImapDecoder} instance
- */
 public class ImapRequestFrameDecoder extends ByteToMessageDecoder implements NettyConstants, LineHandlerAware {
     @VisibleForTesting
     static final String NEEDED_DATA = "NEEDED_DATA";
@@ -138,11 +135,6 @@ public class ImapRequestFrameDecoder extends ByteToMessageDecoder implements Net
             .ifPresent(out::add);
     }
 
-    /**
-     * One parse round: {@code reader} reads from {@code buffer}, whose first {@code pendingSize}
-     * bytes come from {@link #pending} and whose tail is a view of Netty's cumulation.
-     * {@code buffer} is null when the reader is backed by a file rather than by memory.
-     */
     private record ParseAttempt(ImapRequestLineReader reader, int size, ByteBuf buffer, int pendingSize) {
     }
 
@@ -226,11 +218,6 @@ public class ImapRequestFrameDecoder extends ByteToMessageDecoder implements Net
         return new ParseAttempt(reader, size, buffer, pendingSize);
     }
 
-    /**
-     * What we kept from earlier rounds, followed by a *view* of what Netty holds now. Reading it
-     * leaves `in` untouched, so a parse that fails costs nothing and a parse that succeeds can
-     * hand back whatever it did not use - see {@link #commitConsumedBytes(ByteBuf, ParseAttempt)}.
-     */
     private ByteBuf pendingFollowedBy(ByteBuf in) {
         ByteBuf[] parts = new ByteBuf[pending.size() + 1];
         for (int i = 0; i < pending.size(); i++) {

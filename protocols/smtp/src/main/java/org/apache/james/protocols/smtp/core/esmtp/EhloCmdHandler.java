@@ -70,16 +70,6 @@ public class EhloCmdHandler extends AbstractHookableCmdHandler<HeloHook> impleme
         super(metricFactory);
     }
 
-    /**
-     * Handler method called upon receipt of a EHLO command. Responds with a
-     * greeting and informs the client whether client authentication is
-     * required.
-     * 
-     * @param session
-     *            SMTP session object
-     * @param argument
-     *            the argument passed in with the command by the SMTP client
-     */
     private Response doEHLO(SMTPSession session, String argument) {
         if (!isValid(argument)) {
             LOGGER.error("Invalid EHLO argument received: {} which must be a domain name or an IP address.", argument);
@@ -185,12 +175,6 @@ public class EhloCmdHandler extends AbstractHookableCmdHandler<HeloHook> impleme
         }
     }
 
-    /**
-     * Process the ehloExtensions
-     * 
-     * @param session SMTPSession 
-     * @param resp SMTPResponse
-     */
     private void processExtensions(SMTPSession session, SMTPResponse resp) {
         if (ehloExtensions != null) {
             for (EhloExtension ehloExtension : ehloExtensions) {

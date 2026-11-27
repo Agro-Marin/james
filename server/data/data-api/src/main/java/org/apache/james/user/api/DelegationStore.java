@@ -27,9 +27,6 @@ public interface DelegationStore {
         Publisher<Void> forUser(Username baseUser);
     }
 
-    /**
-     * @return Lists of the users authorized to impersonnate to baseUser.
-     */
     Publisher<Username> authorizedUsers(Username baseUser);
 
     Publisher<Void> clear(Username baseUser);

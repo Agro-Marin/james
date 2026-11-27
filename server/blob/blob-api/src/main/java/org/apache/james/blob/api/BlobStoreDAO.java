@@ -40,19 +40,6 @@ import com.google.common.io.FileBackedOutputStream;
 
 import reactor.core.publisher.Flux;
 
-/**
- * James virtual blob store abstraction.
- *
- * <p>A {@link BucketName} is a James-specific logical bucket. Each storage connector decides how this logical
- * bucket is represented in its backend. It should not be conflated with an S3 bucket name and does not have to map one-to-one
- * to a physical bucket.</p>
- *
- * <p>{@link BlobMetadata} is part of the contract so wrapper DAOs and storage implementations can keep side information
- * needed to interpret a payload, such as compression markers. Metadata actively used by James should expose typed
- * helpers, while the underlying metadata map remains an extension point for James library users and custom implementations.</p>
- *
- * <p>See {@code docs/modules/servers/partials/architecture/blobstore.adoc} for more details.</p>
- */
 public interface BlobStoreDAO {
     record BlobMetadataName(String name) {
         private static final CharMatcher CHAR_MATCHER = CharMatcher.inRange('a', 'z')
@@ -226,78 +213,24 @@ public interface BlobStoreDAO {
         }
     }
 
-    /**
-     * Reads a InputStreamBlob based on its BucketName and its BlobId.
-     *
-     * @throws ObjectNotFoundException when the blobId or the bucket is not found
-     * @throws ObjectStoreIOException when an unexpected IO error occurs
-     */
     InputStreamBlob read(BucketName bucketName, BlobId blobId) throws ObjectStoreIOException, ObjectNotFoundException;
 
-    /**
-     * Reads reactively a InputStreamBlob based on its BucketName and its BlobId.
-     *
-     * @return a Publisher containing the content and metadata of the blob or
-     *  an ObjectNotFoundException in its error channel when the blobId or the bucket is not found
-     *  or an ObjectStoreIOException when an unexpected IO error occurs
-     */
     Publisher<InputStreamBlob> readReactive(BucketName bucketName, BlobId blobId);
 
-    /**
-     * Reads reactively a BytesBlob based on its BucketName and its BlobId.
-     *
-     * @return a Publisher containing the content and metadata of the blob or
-     *  an ObjectNotFoundException in its error channel when the blobId or the bucket is not found
-     *  or an ObjectStoreIOException when an unexpected IO error occurs
-     */
     Publisher<BytesBlob> readBytes(BucketName bucketName, BlobId blobId);
 
-    /**
-     * Save the blob with the provided blob id, and overwrite the previous blob with the same id if it already exists.
-     * The bucket is created if it does not already exist.
-     * This operation should be atomic and isolated.
-     * Two blobs having the same blobId must have the same content.
-     *
-     * @return an empty Publisher when the save succeeds,
-     *  otherwise an ObjectStoreIOException in its error channel
-     */
     Publisher<Void> save(BucketName bucketName, BlobId blobId, Blob blob);
 
-    /**
-     * Remove a Blob based on its BucketName and its BlobId.
-     * This operation should be atomic
-     *
-     * @return a successful Mono if the Blob is deleted or did not exist
-     * (either the blob doesn't exist in the bucket or the bucket itself doesn't exist)
-     *  otherwise an IOObjectStoreException in its error channel
-     */
     Publisher<Void> delete(BucketName bucketName, BlobId blobId);
 
     Publisher<Void> delete(BucketName bucketName, Collection<BlobId> blobIds);
 
-    /**
-     * Remove a bucket based on its BucketName
-     *
-     * Deleting a bucket is not guaranteed to be atomic nor isolated.
-     * Saving or reading blobs concurrently of bucket deletion can lead
-     * to an inconsistent state.
-     *
-     * @return a successful Publisher if the bucket is deleted or did not exist
-     *  otherwise an IOObjectStoreException in its error channel
-     */
     Publisher<Void> deleteBucket(BucketName bucketName);
 
     Publisher<BucketName> listBuckets();
 
     Publisher<BlobId> listBlobs(BucketName bucketName);
 
-    /**
-     * Lists the blobs of a bucket whose id starts with the given prefix (eg. {@code 1_690_} to restrict the
-     * listing to a single generation of a generation aware blob id).
-     *
-     * <p>The default implementation filters the full listing. Connectors able to push the prefix down to
-     * their backend (eg. S3 {@code ListObjectsV2}) should override this for efficiency.</p>
-     */
     default Publisher<BlobId> listBlobs(BucketName bucketName, String prefix) {
         return Flux.from(listBlobs(bucketName))
             .filter(blobId -> blobId.asString().startsWith(prefix));

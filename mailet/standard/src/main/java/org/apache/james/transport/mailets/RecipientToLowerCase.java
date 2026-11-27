@@ -30,9 +30,6 @@ import org.apache.mailet.base.GenericMailet;
 import com.github.fge.lambdas.Throwing;
 import com.google.common.collect.ImmutableList;
 
-/**
- * {@link GenericMailet} which convert all Recipients to lowercase
- */
 public class RecipientToLowerCase extends GenericMailet {
 
     @Override

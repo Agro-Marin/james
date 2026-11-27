@@ -41,15 +41,6 @@ public class ActionDispatcher {
             ActionVacation.class, new VacationAction(),
             ActionDiscard.class, new DiscardAction());
 
-    /**
-     * Method execute executes the passed Action by invoking the method mapped by the
-     * receiver with a parameter of the EXACT type of Action.
-     *
-     * @param anAction not null
-     * @param aMail    not null
-     * @param context  not null
-     * @throws MessagingException
-     */
     public void execute(final Action anAction, final Mail aMail, final ActionContext context) throws MessagingException {
         MAIL_ACTIONS.get(anAction.getClass())
                 .execute(anAction, aMail, context);

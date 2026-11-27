@@ -57,10 +57,6 @@ public class DefaultDescriptorsExtractor {
         descriptors = new ArrayList<>();
     }
 
-    /**
-     * Descriptors extracted.
-     * @return not null
-     */
     public List<MailetMatcherDescriptor> descriptors() {
         return descriptors;
     }

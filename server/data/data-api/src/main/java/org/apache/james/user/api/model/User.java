@@ -23,29 +23,9 @@ import org.apache.james.core.Username;
 
 public interface User {
 
-    /**
-     * Return the translated username of this user
-     * 
-     * @return the translated username for this user
-     */
     Username getUserName();
 
-    /**
-     * Return true if pass matches password of this user.
-     *
-     * @param pass
-     *            the password to test
-     * @return whether the password being tested is valid
-     */
     boolean verifyPassword(String pass);
 
-    /**
-     * Sets new password from String. No checks made on guessability of
-     * password.
-     * 
-     * @param newPass
-     *            the String that is the new password.
-     * @return true if newPass successfully added
-     */
     boolean setPassword(String newPass);
 }

@@ -28,22 +28,10 @@ import com.google.inject.TypeLiteral;
 import com.google.inject.spi.TypeEncounter;
 import com.google.inject.spi.TypeListener;
 
-/**
- * A Guice {@code TypeListener} to hear annotated methods with lifecycle annotations.
- */
 abstract class AbstractMethodTypeListener implements TypeListener {
 
-    /**
-     * The {@code java} package constants.
-     */
     private static final String JAVA_PACKAGE = "java";
 
-    /**
-     * Lists the input klass and its superclasses, stopping at the first {@code java} package class.
-     *
-     * @param klass the class to start from.
-     * @return the classes to scan for lifecycle methods, from the input klass up.
-     */
     static List<Class<?>> lifecycleHierarchy(Class<?> klass) {
         List<Class<?>> hierarchy = new ArrayList<>();
         for (Class<?> current = klass; current != null && !isJavaClass(current); current = current.getSuperclass()) {
@@ -59,11 +47,6 @@ abstract class AbstractMethodTypeListener implements TypeListener {
 
     protected final List<? extends Class<? extends Annotation>> annotationTypes;
 
-    /**
-     * Creates a new methods listener instance.
-     *
-     * @param annotationTypes the lifecycle annotations to search on methods in the order to be searched.
-     */
     public AbstractMethodTypeListener(List<? extends Class<? extends Annotation>> annotationTypes) {
         this.annotationTypes = annotationTypes;
     }
@@ -86,14 +69,6 @@ abstract class AbstractMethodTypeListener implements TypeListener {
         }
     }
 
-    /**
-     * Allows implementations to define the behavior when lifecycle annotation is found on the method.
-     *
-     * @param method         encountered by this type handler.
-     * @param parentType     the owning type being heard
-     * @param encounter      the injection context.
-     * @param annotationType the annotation type that was specified.
-     */
     protected abstract <I> void hear(Method method, TypeLiteral<I> parentType, TypeEncounter<I> encounter, Class<? extends Annotation> annotationType);
 
 }

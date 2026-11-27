@@ -26,34 +26,6 @@ import java.util.Optional;
 
 import com.google.common.base.Preconditions;
 
-/**
- * Configuration for the S3 blob store recovery run.
- *
- * <p>The optional {@code restoreAfter} instant restricts recovery to messages whose {@code Date}
- * header is strictly after the given point in time. It can be provided (highest precedence first) as a
- * {@code --restore-after=<ISO-8601 instant>} program argument, the {@code RESTORE_MESSAGES_AFTER}
- * environment variable, or the {@code restore.messages.after} system property.</p>
- *
- * <p>The optional {@code family} and {@code generation} narrow the walk to a single generation of the
- * generation aware blob ids, and are pushed down to the object store as a listing prefix rather than
- * filtered client side. Recovering a large deployment is therefore best sharded by generation, one
- * process each. Because the generation is the second component of a blob id, there is no prefix for a
- * generation alone: {@code --generation} requires {@code --family}. They come from
- * {@code --family=<int>} / {@code --generation=<long>}, the {@code RECOVERY_FAMILY} /
- * {@code RECOVERY_GENERATION} environment variables, or the {@code recovery.family} /
- * {@code recovery.generation} system properties, and default to walking the whole bucket.</p>
- *
- * <p>The prefix separator depends on the configured blob id strategy: {@code _} for
- * {@code GenerationAwareBlobId}, {@code /} for {@code MinIOGenerationAwareBlobId}. Deployments using the
- * latter must say so with {@code --minio-separator}, the {@code RECOVERY_MINIO_SEPARATOR} environment
- * variable, or the {@code recovery.minio.separator} system property.</p>
- *
- * <p>The {@code concurrency} controls how many messages are restored in parallel. Since the dominant
- * cost is the per-message work (blob reads plus a full re-store through the mailbox), this is the main
- * lever on recovery wall-clock time. It defaults to {@value #DEFAULT_CONCURRENCY} and can be provided
- * as a {@code --concurrency=<n>} program argument, the {@code RECOVERY_CONCURRENCY} environment
- * variable, or the {@code recovery.concurrency} system property.</p>
- */
 public record RecoveryConfiguration(Optional<Instant> restoreAfter, Optional<Integer> family,
                                     Optional<Long> generation, boolean minioSeparator, int concurrency) {
     public static final int DEFAULT_CONCURRENCY = 8;

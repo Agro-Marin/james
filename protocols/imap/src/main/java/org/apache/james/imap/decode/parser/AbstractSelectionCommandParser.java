@@ -121,24 +121,6 @@ public abstract class AbstractSelectionCommandParser extends AbstractImapCommand
         return createRequest(mailboxName, condstore, lastKnownUidValidity, knownModSeq, uidSet, knownUidSet, knownSequenceSet, tag);
     }
 
-    /**
-     * Check if the {@link IdRange}'s are formatted like stated in the QRESYNC RFC.
-     * 
-     * From RFC5162:
-     * 
-     *  known-uids             =  sequence-set
-     *                          ;; sequence of UIDs, "*" is not allowed
-     *
-     *  known-sequence-set     =  sequence-set
-     *                          ;; set of message numbers corresponding to
-     *                          ;; the UIDs in known-uid-set, in ascending order.
-     *                          ;; * is not allowed.
-     *                          
-     *  known-uid-set       =  sequence-set
-     *                          ;; set of UIDs corresponding to the messages in
-     *                          ;; known-sequence-set, in ascending order.
-     *                          ;; * is not allowed.
-     */
     private void checkIdRanges(IdRange[] ranges, boolean checkOrder) throws DecodingException {
         long last = 0;
         for (IdRange r : ranges) {
@@ -158,24 +140,6 @@ public abstract class AbstractSelectionCommandParser extends AbstractImapCommand
         }
     }
     
-    /**
-     * Check if the {@link IdRange}'s are formatted like stated in the QRESYNC RFC.
-     * 
-     * From RFC5162:
-     * 
-     *  known-uids             =  sequence-set
-     *                          ;; sequence of UIDs, "*" is not allowed
-     *
-     *  known-sequence-set     =  sequence-set
-     *                          ;; set of message numbers corresponding to
-     *                          ;; the UIDs in known-uid-set, in ascending order.
-     *                          ;; * is not allowed.
-     *                          
-     *  known-uid-set       =  sequence-set
-     *                          ;; set of UIDs corresponding to the messages in
-     *                          ;; known-sequence-set, in ascending order.
-     *                          ;; * is not allowed.
-     */
     private void checkUidRanges(UidRange[] ranges, boolean checkOrder) throws DecodingException {
         MessageUid last = MessageUid.MIN_VALUE;
         for (UidRange r : ranges) {
@@ -195,8 +159,5 @@ public abstract class AbstractSelectionCommandParser extends AbstractImapCommand
         }
     }
     
-    /**
-     * Create a new {@link AbstractMailboxSelectionRequest} for the given arguments
-     */
     protected abstract AbstractMailboxSelectionRequest createRequest(String mailboxName, boolean condstore, ClientSpecifiedUidValidity lastKnownUidValidity, Long knownModSeq, UidRange[] uidSet, UidRange[] knownUidSet, IdRange[] knownSequenceSet, Tag tag);
 }

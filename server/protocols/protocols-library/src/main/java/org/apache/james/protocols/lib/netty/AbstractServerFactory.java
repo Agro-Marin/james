@@ -34,19 +34,11 @@ import com.github.fge.lambdas.Throwing;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/**
- * Abstract base class for Factories that need to create {@link AbstractConfigurableAsyncServer}'s via configuration files
- */
 public abstract class AbstractServerFactory implements Configurable, CertificateReloadable.Factory {
 
     private List<AbstractConfigurableAsyncServer> servers;
     private HierarchicalConfiguration<ImmutableNode> config;
 
-    /**
-     * Create {@link AbstractConfigurableAsyncServer} servers, inject dependencies and configure them before return all fo them in a {@link List}
-     *
-     * @return servers
-     */
     protected abstract List<AbstractConfigurableAsyncServer> createServers(HierarchicalConfiguration<ImmutableNode> config) throws Exception;
     
     @Override
@@ -60,9 +52,6 @@ public abstract class AbstractServerFactory implements Configurable, Certificate
         servers.parallelStream().forEach(Throwing.consumer(AbstractConfigurableAsyncServer::init).sneakyThrow());
     }
     
-    /**
-     * @return all {@link AbstractConfigurableAsyncServer} instances that was create via this Factory
-     */
     public List<AbstractConfigurableAsyncServer> getServers() {
         return servers;
     }

@@ -51,7 +51,6 @@ class SearchCommandParserNestingDepthTest {
             new ByteArrayOutputStream());
     }
 
-    /** Builds "(((...(ALL)...)))\r\n" with exactly {@code depth} levels of parentheses. */
     private String nested(int depth) {
         return nestedNoEol(depth) + "\r\n";
     }

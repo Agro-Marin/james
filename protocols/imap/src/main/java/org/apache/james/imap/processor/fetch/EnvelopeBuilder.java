@@ -90,12 +90,6 @@ public final class EnvelopeBuilder {
         return addresses;
     }
 
-    /**
-     * Try to parse the addresses out of the header. If its not possible because
-     * of a {@link ParseException} a null value is returned
-     *
-     * @return addresses
-     */
     private FetchResponse.Envelope.Address[] buildAddresses(Headers message, String headerName) throws MailboxException {
         final Header header = MessageResultUtils.getMatching(headerName, message.headers());
         if (header == null) {
@@ -147,7 +141,6 @@ public final class EnvelopeBuilder {
             .orElse(null);
     }
 
-    // An old-style "user@domain (Real Name)" names its mailbox in the comment, which mime4j skips: as in Dovecot,
     private static Optional<String> addrSpecComment(ByteSequence raw, int start, int end) {
         Optional<String> comment = Optional.empty();
         boolean inAddrSpec = false;

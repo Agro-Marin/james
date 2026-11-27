@@ -81,15 +81,6 @@ public final class DecoderUtils {
         }
     }
 
-    /**
-     * Decodes the given string as a standard IMAP date-time.
-     * 
-     * @param chars
-     *            standard IMAP date-time
-     * @return <code>Date</code> with time component, not null
-     * @throws DecodingException
-     *             when this conversion fails
-     */
     public static LocalDateTime decodeDateTime(CharSequence chars) throws DecodingException {
         if (isDateTime(chars)) {
             char dayHigh = chars.charAt(0);
@@ -196,45 +187,14 @@ public final class DecoderUtils {
         return result;
     }
 
-    /**
-     * Is the given character an ASCII digit.
-     * 
-     * @param character
-     *            character
-     * @return true if ASCII 0-9, false otherwise
-     */
     public static boolean isSimpleDigit(char character) {
         return !(character < '0' || character > '9');
     }
 
-    /**
-     * Decodes a year.
-     * 
-     * @param milleniumChar
-     *            first digit
-     * @param centuryChar
-     *            second digit
-     * @param decadeChar
-     *            third digit
-     * @param yearChar
-     *            forth digit
-     * @return {@link Calendar} year
-     */
     public static int decodeYear(char milleniumChar, char centuryChar, char decadeChar, char yearChar) throws DecodingException {
         return (decodeDigit(milleniumChar) * 1000) + (decodeDigit(centuryChar) * 100) + (decodeDigit(decadeChar) * 10) + decodeDigit(yearChar);
     }
 
-    /**
-     * Decodes an IMAP <code>date-month</code> to a {@link Calendar} month.
-     * 
-     * @param monthFirstChar
-     *            first character in a month triple
-     * @param monthSecondChar
-     *            second character in a month triple
-     * @param monthThirdChar
-     *            third character in a month triple
-     * @return {@link Calendar} month (<code>JAN</code>=0)
-     */
     public static int decodeMonth(char monthFirstChar, char monthSecondChar, char monthThirdChar) throws DecodingException {
         final int result;
         int possibleMonths = ALL_MONTH_BITS;
@@ -409,13 +369,6 @@ public final class DecoderUtils {
         throw new DecodingException(HumanReadableText.ILLEGAL_ARGUMENTS, "Expected SP, 0, 1, 2, or 3 but was " + dayHigh);
     }
 
-    /**
-     * Decodes a number character into a <code>0-9</code> digit.
-     *
-     * @return a digit
-     * @throws DecodingException
-     *             if the char is not a digit
-     */
     public static int decodeDigit(char character) throws DecodingException {
         final int result = character - ASCII_ZERO;
         if (result < 0 || result > 9) {

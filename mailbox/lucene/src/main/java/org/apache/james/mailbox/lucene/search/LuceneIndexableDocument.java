@@ -124,11 +124,6 @@ public class LuceneIndexableDocument {
             .map(parsingResult -> createMessageDocument(message, session, parsingResult));
     }
 
-    /**
-     * Create a new {@link Document} for the given {@link MailboxMessage}. This Document does not contain any flags data. The {@link Flags} are stored in a seperate Document.
-     * <p>
-     * See {@link #createFlagsDocument(MailboxMessage)}
-     */
     public Document createMessageDocument(MailboxMessage message, MailboxSession session, MimePart mimePartExtracted) {
         Document doc = new Document();
         doc.add(new StringField(USERS, session.getUser().asString().toUpperCase(Locale.US), Field.Store.YES));
@@ -209,9 +204,6 @@ public class LuceneIndexableDocument {
         return doc;
     }
 
-    /**
-     * Index the {@link Flags} and add it to the {@link Document}
-     */
     public Document createFlagsDocument(MailboxMessage message) {
         return createFlagsDocument(message.getMailboxId(), message.getUid(), message.createFlags());
     }

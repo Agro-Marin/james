@@ -94,12 +94,6 @@ public interface UserRewritter extends Serializable {
             };
         }
 
-        /**
-         * Processes regex virtual user mapping
-         *
-         * It must be formatted as <regular-expression>:<parameterized-string>, e.g.,
-         * (.*)@(.*):${1}@tld
-         */
         public Optional<String> regexMap(MailAddress address, String mapping) {
             List<String> parts = ImmutableList.copyOf(Splitter.on(':').split(mapping));
             if (parts.size() != 2) {

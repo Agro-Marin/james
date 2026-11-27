@@ -28,7 +28,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Vector;
 
-/** A {@link Literal} concatenating an ordered sequence of {@link Literal}s, so a whole response fragment (text + literal(s) + text) is emitted in one pass and a single flush. */
 public class SequencedLiteral implements Literal {
     private final List<Literal> parts;
 

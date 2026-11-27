@@ -23,9 +23,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.apache.james.mailbox.exception.MailboxException;
 import org.junit.jupiter.api.Test;
 
-/**
- * Ensure that {@link MailboxException} construction is correct.
- */
 class MailboxExceptionTest {
     
     private static final String EXCEPTION_MESSAGE = "this is an exception message";

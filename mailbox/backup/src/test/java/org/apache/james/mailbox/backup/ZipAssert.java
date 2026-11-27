@@ -285,12 +285,6 @@ public class ZipAssert extends AbstractAssert<ZipAssert, ZipFile> implements Aut
         }
     }
 
-    /**
-     * Because there are always some extra fields not belong to James, and their equals() method doesn't work
-     *
-     * @param entry
-     * @return
-     */
     private ImmutableList<ZipExtraField> extractJamesExtraFields(ZipArchiveEntry entry) {
         return Stream.of(entry.getExtraFields())
             .filter(field -> field instanceof WithZipHeader)

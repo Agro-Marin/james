@@ -76,9 +76,6 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * Default implementation of {@link SelectedMailbox}
- */
 public class SelectedMailboxImpl implements SelectedMailbox, EventListener.ReactiveEventListener {
     private static final Void VOID = null;
     private static final Flag UNINTERESTING_FLAGS = Flag.RECENT;
@@ -361,23 +358,10 @@ public class SelectedMailboxImpl implements SelectedMailbox, EventListener.React
         expungedUids.removeAll(sentUids);
     }
 
-    /**
-     * Sets whether changes from current session should be ignored.
-     * 
-     * @param silentFlagChanges
-     *            true if any flag changes from current session should be
-     *            ignored, false otherwise
-     */
     public final void setSilentFlagChanges(boolean silentFlagChanges) {
         this.silentFlagChanges.set(silentFlagChanges);
     }
 
-    /**
-     * Is the mailbox deleted?
-     * 
-     * @return true when the mailbox has been deleted by another session, false
-     *         otherwise
-     */
 
     @Override
     public final boolean isDeletedByOtherSession() {

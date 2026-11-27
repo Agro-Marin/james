@@ -25,15 +25,5 @@ import org.apache.james.imap.api.ImapMessage;
 
 public interface ImapEncoder {
 
-    /**
-     * Writes response. TODO: pass in writer rather than composer
-     * 
-     * @param message
-     *            <code>ImapMessage</code>, not null
-     * @param composer
-     *            <code>ImapResponseComposer</code>, not null
-     * @throws IOException
-     *             when message encoding fails
-     */
     void encode(ImapMessage message, ImapResponseComposer composer) throws IOException;
 }

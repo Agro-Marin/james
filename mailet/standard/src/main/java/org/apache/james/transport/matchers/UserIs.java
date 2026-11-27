@@ -30,10 +30,6 @@ import com.google.common.base.Splitter;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Matches mail where the user is contained in a configurable list.
- * @version 1.0.0, 24/04/1999
- */
 public class UserIs extends GenericRecipientMatcher {
 
     Set<String> users;

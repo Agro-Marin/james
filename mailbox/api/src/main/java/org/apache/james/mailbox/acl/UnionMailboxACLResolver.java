@@ -40,56 +40,19 @@ import org.apache.james.mime4j.dom.address.Mailbox;
 import com.google.common.collect.ImmutableList;
 
 
-/**
- * An implementation which works with the union of the rights granted to the
- * applicable identifiers. Inspired by RFC 4314 Section 2.
- * 
- * In
- * {@link MailboxACLResolver#resolveRights(Username, MailboxACL, Username)}
- * all applicable negative and non-negative rights are union-ed separately and
- * the result is computed afterwards with
- * <code>nonNegativeUnion.except(negativeUnion)</code>.
- * 
- * Allows for setting distinct global ACL for users' mailboxes on one hand and
- * group (a.k.a shared) mailboxes on the other hand. E.g. the zero parameter
- * constructor uses full rights for user mailboxes and
- * full-except-administration rights for group mailboxes.
- * 
- */
 public class UnionMailboxACLResolver implements MailboxACLResolver {
     public static final MailboxACL DEFAULT_GLOBAL_USER_ACL = MailboxACL.OWNER_FULL_ACL;
 
     private static final int POSITIVE_INDEX = 0;
     private static final int NEGATIVE_INDEX = 1;
 
-    /**
-     * Stores global ACL which is merged with ACL of every mailbox when
-     * computing
-     * {@link #rightsOf(String, Mailbox)}
-     * and
-     * {@link #hasRight(String, Mailbox, Right)}
-     * .
-     */
     private final MailboxACL userGlobalACL;
 
-    /**
-     * Creates a new instance of UnionMailboxACLResolver with
-     * {@link #DEFAULT_GLOBAL_USER_ACL} as {@link #userGlobalACL}
-     */
     public UnionMailboxACLResolver() {
         super();
         this.userGlobalACL = DEFAULT_GLOBAL_USER_ACL;
     }
 
-    /**
-     * Creates a new instance of UnionMailboxACLResolver with the given
-     * globalACL.
-     *
-     * @param userGlobalACL
-     *            see {@link #userGlobalACL}, cannot be null.
-     * @throws NullPointerException
-     *             when globalACL is null.
-     */
     public UnionMailboxACLResolver(MailboxACL userGlobalACL, MailboxACL groupGlobalACL) {
         super();
         if (userGlobalACL == null) {
@@ -101,28 +64,6 @@ public class UnionMailboxACLResolver implements MailboxACLResolver {
         this.userGlobalACL = userGlobalACL;
     }
 
-    /**
-     * Tells whether the given {@code aclKey} {@link EntryKey} is
-     * applicable for the given {@code queryKey}.
-     * 
-     * There are two use cases for which this method was designed and tested:
-     * 
-     * (1) Calls from
-     * {@link #hasRight(String, Right, MailboxACL, String)}
-     * and
-     * {@link MailboxACLResolver#resolveRights(Username, MailboxACL, Username)}
-     * in which the {@code queryKey} is a {@link NameType#user}.
-     * 
-     * (2) Calls from
-     * {@link MailboxACLResolver#listRights(EntryKey, Username)}
-     * where {@code queryKey} can be anything including {@link NameType#user},
-     * {@link NameType#group} and all {@link NameType#special} identifiers.
-     * 
-     * Clearly the set of cases which this method has to handle in (1) is a
-     * proper subset of the cases handled in (2). See the javadoc on
-     * {@link MailboxACLResolver#listRights(EntryKey, Username)}
-     * for more details.
-     */
     protected static boolean applies(EntryKey aclKey, EntryKey queryKey, Username resourceOwner) {
         final String aclKeyName = aclKey.getName();
         final NameType aclKeyNameType = aclKey.getNameType();
@@ -190,51 +131,6 @@ public class UnionMailboxACLResolver implements MailboxACLResolver {
         return resourceACL.union(userGlobalACL);
     }
 
-    /**
-     * The key point of this implementation is that it resolves everything what
-     * can be resolved. Let us explain what it means in particular for the
-     * implicit (global) rights included in the result:
-     * 
-     * (1) if {@code queryKey} is a user key, the rights included come from the
-     * following ACL entries:
-     * <ul>
-     * <li>the entry literally matching the given user name</li>
-     * <li>the entries of the groups of which the given user is a member</li>
-     * <li>if the given user is the owner of the given mailbox also the "owner"
-     * entry is included</li>
-     * <li>the "authenticated" entry</li>
-     * <li>the "anyone" entry</li>
-     * </ul>
-     * 
-     * (2) if {@code queryKey} is a group key, the rights included come from the
-     * following ACL entries:
-     * <ul>
-     * <li>the entry literally matching the given group name</li>
-     * <li>if the given group is the owner of the given mailbox also the "owner"
-     * entry is included</li>
-     * <li>the "authenticated" entry (*)</li>
-     * <li>the "anyone" entry</li>
-     * </ul>
-     * 
-     * (3) if {@code queryKey} is a special key, the rights included come from
-     * the following ACL entries:
-     * <ul>
-     * <li>the entry literally matching the given special name</li>
-     * <li>the "authenticated" entry if the {@code queryKey} is the "owner"
-     * query key (*)</li>
-     * <li>the "anyone" entry</li>
-     * </ul>
-     * 
-     * (*) This is the most questionable case: should "authenticated" ACL
-     * entries hold for group name queries? We say yes. Firstly, listing
-     * implicit rights for, say "group1", should inform which rights do not need
-     * to be set explicitly for the members of "group1". And secondly the group
-     * rights are actually queried and applied only for authenticated users. To
-     * put it in other words, the hasRight(user, right, ...) call can be
-     * performed only either with user == null (only "anyone" rights will
-     * apply) or with a user name which is there only after the user was
-     * authenticated.
-     */
     @Override
     public List<Rfc4314Rights> listRights(EntryKey queryKey, Username resourceOwner) throws UnsupportedRightException {
         Rfc4314Rights[] positiveNegativePair = { MailboxACL.NO_RIGHTS, MailboxACL.NO_RIGHTS };
@@ -272,9 +168,6 @@ public class UnionMailboxACLResolver implements MailboxACLResolver {
         return positiveNegativePair[POSITIVE_INDEX].except(positiveNegativePair[NEGATIVE_INDEX]);
     }
 
-    /**
-     * What needs to be done for both global ACL and the given mailboxe's ACL.
-     */
     private void resolveRights(EntryKey queryKey, Map<EntryKey, Rfc4314Rights> entries, Username resourceOwner, Rfc4314Rights[] positiveNegativePair)
             throws UnsupportedRightException {
         if (entries != null) {

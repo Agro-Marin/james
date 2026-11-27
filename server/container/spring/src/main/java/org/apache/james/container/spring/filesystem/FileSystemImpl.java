@@ -29,10 +29,6 @@ import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 
-/**
- * {@link FileSystem} implementation which use the {@link JamesResourceLoader}
- * to load all needed resources
- */
 public class FileSystemImpl implements FileSystem, ApplicationContextAware {
 
     private JamesResourceLoader resourceLoader = null;

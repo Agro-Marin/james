@@ -71,7 +71,6 @@ class AllowedUnauthenticatedSenderTest {
 
         @Test
         void unauthenticatedSenderWithIpRestrictionShouldBeRejectedFromWrongIp() throws Exception {
-            // ip-restricted@example.com is only allowed from 172.34.56.0/24
             try (SmtpClient client = SmtpClient.connectWithProxy(testSystem.getBindedAddress(), "127.0.0.1")) {
                 client.sendCommand("EHLO localhost");
                 assertThat(client.sendCommand("MAIL FROM: <ip-restricted@example.com>")).isEqualTo(550);

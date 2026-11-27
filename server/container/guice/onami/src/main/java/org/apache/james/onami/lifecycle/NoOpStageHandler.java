@@ -19,9 +19,6 @@
 
 package org.apache.james.onami.lifecycle;
 
-/**
- * NOP {@code StageHandler} implementation.
- */
 public final class NoOpStageHandler implements StageHandler {
 
     @Override

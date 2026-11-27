@@ -89,22 +89,10 @@ public interface Task {
         return Result.PARTIAL;
     }
 
-    /**
-     * Runs the actual task as a blocking operation.
-     * Must implement either this or #runAsync().
-     *
-     * @return complete or partial operation result.
-     */
     default Result run() throws InterruptedException {
         return Mono.from(runAsync()).block();
     }
 
-    /**
-     * Runs the actual task as an asynchronous operation.
-     * Must implement either this or #run().
-     *
-     * @return Publisher supplying complete or partial operation result.
-     */
     default Publisher<Result> runAsync() {
         return Mono.fromCallable(this::run)
             .subscribeOn(ReactorUtils.BLOCKING_CALL_WRAPPER);

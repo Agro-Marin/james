@@ -28,12 +28,6 @@ import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import io.netty.channel.ChannelPipeline;
 
-/**
- * {@link ChannelInboundHandlerAdapter} which limit the concurrent connection.
- * 
- * This handler must be used as singleton when adding it to the {@link ChannelPipeline} to work correctly
- *
- */
 @ChannelHandler.Sharable
 public class ConnectionLimitUpstreamHandler extends ChannelInboundHandlerAdapter {
     public static Optional<ConnectionLimitUpstreamHandler> forCount(int connPerIP) {

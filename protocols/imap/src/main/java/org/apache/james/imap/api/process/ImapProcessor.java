@@ -27,16 +27,6 @@ import reactor.core.publisher.Mono;
 
 public interface ImapProcessor {
 
-    /**
-     * Performs processing of the command. If this processor does not understand
-     * the given message then it must return an appropriate message as per the
-     * specification. RuntimeException should not be thrown in this
-     * circumstance.
-     * 
-     * @param message <code>not null</code>
-     * @param responder <code>not null</code>, the responder use write response for message
-     * @param session the imap session
-     */
     default void process(ImapMessage message, Responder responder, ImapSession session) {
         processReactive(message, responder, session).block();
     }
@@ -48,11 +38,6 @@ public interface ImapProcessor {
     void configure(ImapConfiguration imapConfiguration);
 
     interface Responder {
-        /**
-         * Writes the given response.
-         * 
-         * @param message <code>not null</code>
-         */
         void respond(ImapResponseMessage message);
 
         void flush();

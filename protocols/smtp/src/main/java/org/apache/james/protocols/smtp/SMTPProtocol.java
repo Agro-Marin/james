@@ -24,9 +24,6 @@ import org.apache.james.protocols.api.ProtocolSession;
 import org.apache.james.protocols.api.ProtocolTransport;
 import org.apache.james.protocols.api.handler.ProtocolHandlerChain;
 
-/**
- * {@link ProtocolImpl} which creates {@link SMTPSessionImpl} instances
- */
 public class SMTPProtocol extends ProtocolImpl {
 
     public SMTPProtocol(ProtocolHandlerChain chain, SMTPConfiguration config) {

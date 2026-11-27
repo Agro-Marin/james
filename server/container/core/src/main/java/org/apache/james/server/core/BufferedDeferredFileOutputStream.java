@@ -33,21 +33,6 @@ import org.apache.commons.io.output.DeferredFileOutputStream;
 import org.apache.commons.io.output.ThresholdingOutputStream;
 import org.apache.james.lifecycle.api.Disposable;
 
-/**
- * An almost copy of {@link DeferredFileOutputStream} with buffered file stream.
-  * <p>
-  * This copy is done because 1. the original class is not written in the way that
-  * we can decorate file output stream. 2. when switched to FileOutputStream the
-  * original class does not buffer file output stream which could cause up to 50%
-  * performance loss compare to buffered stream (see JIRA JAMES-2343 for simple
-  * benchmark).
-  * <p>
-  * The only difference is in the {@link #thresholdReached()} where when updating
-  * {@link #currentOutputStream}, instead of directly assign FileOutputStream to
-  * it, here we wrap the file output stream with BufferedOutputStream.
-  *
-  * @link https://issues.apache.org/jira/browse/JAMES-2343
- */
 public class BufferedDeferredFileOutputStream extends ThresholdingOutputStream implements Disposable {
 
     private ByteArrayOutputStream memoryOutputStream;
@@ -65,26 +50,11 @@ public class BufferedDeferredFileOutputStream extends ThresholdingOutputStream i
 
     private boolean closed = false;
 
-    /**
-     * Constructs an instance of this class which will trigger an event at the
-     * specified threshold, and save data to a file beyond that point.
-     *
-     * @param threshold  The number of bytes at which to trigger an event.
-     * @param outputFile The file to which data is saved beyond the threshold.
-     */
     public BufferedDeferredFileOutputStream(final int threshold, final File outputFile) {
         this(threshold,  outputFile, null, null);
     }
 
 
-    /**
-     * Constructs an instance of this class which will trigger an event at the
-     * specified threshold, and save data to a temporary file beyond that point.
-     *
-     * @param threshold  The number of bytes at which to trigger an event.
-     * @param prefix Prefix to use for the temporary file.
-     * @param suffix Suffix to use for the temporary file.
-     */
     public BufferedDeferredFileOutputStream(final int threshold, final String prefix, final String suffix) {
         this(threshold, null, prefix, suffix);
         if (prefix == null) {
@@ -92,16 +62,6 @@ public class BufferedDeferredFileOutputStream extends ThresholdingOutputStream i
         }
     }
 
-    /**
-     * Constructs an instance of this class which will trigger an event at the
-     * specified threshold, and save data either to a file beyond that point.
-     *
-     * @param threshold  The number of bytes at which to trigger an event.
-     * @param outputFile The file to which data is saved beyond the threshold.
-     * @param prefix Prefix to use for the temporary file.
-     * @param suffix Suffix to use for the temporary file.
-     * @param directory Temporary file directory.
-     */
     private BufferedDeferredFileOutputStream(final int threshold, final File outputFile, final String prefix,
                                              final String suffix) {
         super(threshold);
@@ -113,27 +73,11 @@ public class BufferedDeferredFileOutputStream extends ThresholdingOutputStream i
         this.suffix = suffix;
     }
 
-    /**
-     * Returns the current output stream. This may be memory based or disk
-     * based, depending on the current state with respect to the threshold.
-     *
-     * @return The underlying output stream.
-     *
-     * @exception IOException if an error occurs.
-     */
     @Override
     protected OutputStream getStream() throws IOException {
         return currentOutputStream;
     }
 
-    /**
-     * Switches the underlying output stream from a memory based stream to one
-     * that is backed by disk. This is the point at which we realise that too
-     * much data is being written to keep in memory, so we elect to switch to
-     * disk-based storage.
-     *
-     * @exception IOException if an error occurs.
-     */
     @Override
     protected void thresholdReached() throws IOException {
         if (prefix != null) {
@@ -150,26 +94,11 @@ public class BufferedDeferredFileOutputStream extends ThresholdingOutputStream i
         memoryOutputStream = null;
     }
 
-    /**
-     * Determines whether or not the data for this output stream has been
-     * retained in memory.
-     *
-     * @return {@code true} if the data is available in memory;
-     *         {@code false} otherwise.
-     */
     public boolean isInMemory() {
         return !isThresholdExceeded();
     }
 
 
-    /**
-     * Returns the data for this output stream as an array of bytes, assuming
-     * that the data has been retained in memory. If the data was written to
-     * disk, this method returns {@code null}.
-     *
-     * @return The data for this output stream, or {@code null} if no such
-     *         data is available.
-     */
     public byte[] getData() {
         if (memoryOutputStream != null) {
             return memoryOutputStream.toByteArray();
@@ -178,30 +107,11 @@ public class BufferedDeferredFileOutputStream extends ThresholdingOutputStream i
     }
 
 
-    /**
-     * Returns either the output file specified in the constructor or
-     * the temporary file created or null.
-     * <p>
-     * If the constructor specifying the file is used then it returns that
-     * same output file, even when threshold has not been reached.
-     * <p>
-     * If constructor specifying a temporary file prefix/suffix is used
-     * then the temporary file created once the threshold is reached is returned
-     * If the threshold was not reached then {@code null} is returned.
-     *
-     * @return The file for this output stream, or {@code null} if no such
-     *         file exists.
-     */
     public File getFile() {
         return outputFile;
     }
 
 
-    /**
-     * Closes underlying output stream, and mark this as closed
-     *
-     * @exception IOException if an error occurs.
-     */
     @Override
     public void close() throws IOException {
         super.close();
@@ -209,13 +119,6 @@ public class BufferedDeferredFileOutputStream extends ThresholdingOutputStream i
     }
 
 
-    /**
-     * Writes the data from this output stream to the specified output stream,
-     * after it has been closed.
-     *
-     * @param out output stream to write to.
-     * @exception IOException if this stream is not yet closed or an error occurs.
-     */
     public void writeTo(final OutputStream out) throws IOException {
         if (!closed) {
             throw new IOException("Stream not closed");

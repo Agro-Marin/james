@@ -31,11 +31,6 @@ public class MailboxExistsException extends MailboxException {
         this.mailboxName = mailboxName;
     }
 
-    /**
-     * Gets the name of the mailbox which already exists.
-     * 
-     * @return the mailboxName, not null
-     */
     public final String getMailboxName() {
         return mailboxName;
     }

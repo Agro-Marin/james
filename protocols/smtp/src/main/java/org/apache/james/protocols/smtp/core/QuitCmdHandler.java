@@ -58,15 +58,6 @@ public class QuitCmdHandler extends AbstractHookableCmdHandler<QuitHook> {
         super(metricFactory);
     }
 
-    /**
-     * Handler method called upon receipt of a QUIT command. This method informs
-     * the client that the connection is closing.
-     * 
-     * @param session
-     *            SMTP session object
-     * @param argument
-     *            the argument passed in with the command by the SMTP client
-     */
     private Response doQUIT(SMTPSession session, String argument) {
         if ((argument == null) || (argument.length() == 0)) {
             StringBuilder response = new StringBuilder();

@@ -30,26 +30,16 @@ import java.util.concurrent.TimeUnit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Default {@link Stager} implementation.
- */
 public class DefaultStager<A extends Annotation> implements DisposingStager<A> {
     private final Class<A> stage;
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DefaultStager.class);
     private final Queue<Stageable> stageables;
 
-    /**
-     * @param stage the annotation that specifies this stage
-     */
     public DefaultStager(Class<A> stage) {
         this(stage, Order.FIRST_IN_FIRST_OUT);
     }
 
-    /**
-     * @param stage the annotation that specifies this stage
-     * @param mode  execution order
-     */
     public DefaultStager(Class<A> stage, Order mode) {
         this.stage = stage;
 
@@ -119,9 +109,6 @@ public class DefaultStager<A extends Annotation> implements DisposingStager<A> {
         return stage;
     }
 
-    /**
-     * specifies ordering for a {@link DefaultStager}
-     */
     public static enum Order {
         FIRST_IN_FIRST_OUT,
 

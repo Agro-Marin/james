@@ -143,12 +143,6 @@ public interface MailboxEvents {
             this.eventId = eventId;
         }
 
-        /**
-         * Gets the {@link Username} in which's context the {@link MailboxEvent}
-         * happened
-         *
-         * @return user
-         */
         @Override
         public Username getUsername() {
             return username;
@@ -159,30 +153,14 @@ public interface MailboxEvents {
             return eventId;
         }
 
-        /**
-         * Gets the sessionId in which's context the {@link MailboxEvent}
-         * happened
-         *
-         * @return sessionId
-         */
         public MailboxSession.SessionId getSessionId() {
             return sessionId;
         }
 
-        /**
-         * Return the path of the Mailbox this event belongs to.
-         *
-         * @return path
-         */
         public MailboxPath getMailboxPath() {
             return path;
         }
 
-        /**
-         * Return the id of the Mailbox this event belongs to.
-         *
-         * @return mailboxId
-         */
         public MailboxId getMailboxId() {
             return mailboxId;
         }
@@ -292,11 +270,6 @@ public interface MailboxEvents {
             return newPath.equals(path);
         }
 
-        /**
-         * Gets the new name for this mailbox.
-         *
-         * @return name, not null
-         */
         public MailboxPath getNewPath() {
             return newPath;
         }
@@ -368,11 +341,6 @@ public interface MailboxEvents {
             super(sessionId, username, path, mailboxId, eventId);
         }
 
-        /**
-         * Gets the message UIDs for the subject of this event.
-         *
-         * @return message uids
-         */
         public abstract Collection<MessageUid> getUids();
     }
 
@@ -382,11 +350,6 @@ public interface MailboxEvents {
             super(sessionId, username, path, mailboxId, eventId);
         }
 
-        /**
-         * Return the flags which were set for the affected message
-         *
-         * @return flags
-         */
         public abstract MessageMetaData getMetaData(MessageUid uid);
 
         public ImmutableSet<MessageId> getMessageIds() {
@@ -414,11 +377,6 @@ public interface MailboxEvents {
             return expunged.keySet();
         }
 
-        /**
-         * Return the flags which were set for the added message
-         *
-         * @return flags
-         */
         @Override
         public MessageMetaData getMetaData(MessageUid uid) {
             return expunged.get(uid);
@@ -557,11 +515,6 @@ public interface MailboxEvents {
             this.movedFromMailboxId = movedFromMailboxId;
         }
 
-        /**
-         * Return the flags which were set for the added message
-         *
-         * @return flags
-         */
         public MessageMetaData getMetaData(MessageUid uid) {
             return added.get(uid);
         }

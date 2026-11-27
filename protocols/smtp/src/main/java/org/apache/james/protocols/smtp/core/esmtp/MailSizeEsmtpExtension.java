@@ -94,18 +94,6 @@ public class MailSizeEsmtpExtension implements MailParametersHook, EhloExtension
     }
 
 
-    /**
-     * Handles the SIZE MAIL option.
-     * 
-     * @param session
-     *            SMTP session object
-     * @param mailOptionValue
-     *            the option string passed in with the SIZE option
-     * @param tempSender
-     *            the sender specified in this mail command (for logging
-     *            purpose)
-     * @return true if further options should be processed, false otherwise
-     */
     private HookResult doMailSize(SMTPSession session,
             String mailOptionValue, MaybeSender tempSender) {
         int size = 0;

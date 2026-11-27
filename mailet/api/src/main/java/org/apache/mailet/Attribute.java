@@ -24,13 +24,6 @@ import java.util.Objects;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Preconditions;
 
-/** 
- * Attribute attached to an email.
- *
- * Attributes hold information to be shared during Mail processing, across mailets.
- * 
- * @since Mailet API v3.2
- */
 public class Attribute {
     public static Attribute convertToAttribute(String name, Object value) {
         AttributeName attributeName = AttributeName.of(name);

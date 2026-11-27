@@ -158,11 +158,6 @@ public class MessageResultImpl implements MessageResult {
     }
 
 
-    /**
-     * Renders suitably for logging.
-     * 
-     * @return a <code>String</code> representation of this object.
-     */
     public String toString() {
         return "MessageResultImpl ( " + "uid = " + getUid() + TAB + "flags = " + getFlags() + TAB + "size = " + getSize()
             + TAB + "internalDate = " + getInternalDate() + ")";

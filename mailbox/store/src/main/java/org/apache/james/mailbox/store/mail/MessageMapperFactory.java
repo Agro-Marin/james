@@ -23,9 +23,6 @@ import org.apache.james.mailbox.exception.MailboxException;
 
 public interface MessageMapperFactory {
 
-    /**
-     * Create a {@link MessageMapper} instance of return the one which exists for the {@link MailboxSession} already
-     */
     MessageMapper getMessageMapper(MailboxSession session) throws MailboxException;
         
 }

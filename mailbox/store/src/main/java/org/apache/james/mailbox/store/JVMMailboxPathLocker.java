@@ -38,11 +38,6 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * {@link MailboxPathLocker} implementation which helps to synchronize the access the
- * same MailboxPath. This is done using one {@link ReentrantReadWriteLock}
- * per {@link MailboxPath} so its only usable in a single JVM.
- */
 public final class JVMMailboxPathLocker implements MailboxPathLocker {
     private final ConcurrentHashMap<MailboxPath, StampedLock> paths = new ConcurrentHashMap<>();
 

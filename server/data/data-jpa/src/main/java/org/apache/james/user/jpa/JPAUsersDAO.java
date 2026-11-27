@@ -56,12 +56,6 @@ public class JPAUsersDAO implements UsersDAO, Configurable {
         algo = config.getString("algorithm", "PBKDF2");
     }
 
-    /**
-     * Sets entity manager.
-     * 
-     * @param entityManagerFactory
-     *            the entityManager to set
-     */
     public final void setEntityManagerFactory(EntityManagerFactory entityManagerFactory) {
         this.entityManagerFactory = entityManagerFactory;
     }
@@ -70,16 +64,6 @@ public class JPAUsersDAO implements UsersDAO, Configurable {
         EntityManagerUtils.safelyClose(createEntityManager());
     }
 
-    /**
-     * Get the user object with the specified user name. Return null if no such
-     * user.
-     * 
-     * @param name
-     *            the name of the user to retrieve
-     * @return the user being retrieved, null if the user doesn't exist
-     * 
-     * @since James 1.2.2
-     */
     @Override
     public Optional<User> getUserByName(Username name) throws UsersRepositoryException {
         EntityManager entityManager = entityManagerFactory.createEntityManager();
@@ -127,12 +111,6 @@ public class JPAUsersDAO implements UsersDAO, Configurable {
         }
     }
 
-    /**
-     * Removes a user from the repository
-     * 
-     * @param name
-     *            the user to remove from the repository
-     */
     @Override
     public void removeUser(Username name) throws UsersRepositoryException {
         EntityManager entityManager = entityManagerFactory.createEntityManager();
@@ -157,13 +135,6 @@ public class JPAUsersDAO implements UsersDAO, Configurable {
         }
     }
 
-    /**
-     * Returns whether or not this user is in the repository
-     * 
-     * @param name
-     *            the name to check in the repository
-     * @return whether the user is in the repository
-     */
     @Override
     public boolean contains(Username name) throws UsersRepositoryException {
         EntityManager entityManager = entityManagerFactory.createEntityManager();
@@ -180,11 +151,6 @@ public class JPAUsersDAO implements UsersDAO, Configurable {
         }
     }
 
-    /**
-     * Returns a count of the users in the repository.
-     * 
-     * @return the number of users in the repository
-     */
     @Override
     public int countUsers() throws UsersRepositoryException {
         EntityManager entityManager = entityManagerFactory.createEntityManager();
@@ -199,12 +165,6 @@ public class JPAUsersDAO implements UsersDAO, Configurable {
         }
     }
 
-    /**
-     * List users in repository.
-     * 
-     * @return Iterator over a collection of Strings, each being one user in the
-     *         repository.
-     */
     @Override
     @SuppressWarnings("unchecked")
     public Iterator<Username> list() throws UsersRepositoryException {
@@ -224,11 +184,6 @@ public class JPAUsersDAO implements UsersDAO, Configurable {
         }
     }
 
-    /**
-     * Return a new {@link EntityManager} instance
-     * 
-     * @return manager
-     */
     private EntityManager createEntityManager() {
         return entityManagerFactory.createEntityManager();
     }

@@ -33,27 +33,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.primitives.Booleans;
 
-/**
- * StorageDirective allows mailets to set storage instructions applied by mailet container.
- *
- * Usage:
- *
- * <pre>
- *     <code>
- *         StorageDirective.builder()
- *             .targetFolder("target")
- *             .seen(true)
- *             .important(true)
- *             .keywords(ImmutableList.of("abc", "def")
- *             .build()
- *             .encodeAsAttributes(Username.of("bob@localhost")
- *             .forEach(mail::setAttribute);
- *      </code></code>
- * </pre>
- *
- * This will result in this mail to be placed for bob@localhost into the folder target,
- * with user flags abc, def and marked as Flagged and Seen.
- */
 public class StorageDirective {
     public static class Builder {
         private ImmutableList.Builder<String> targetFolders = ImmutableList.builder();

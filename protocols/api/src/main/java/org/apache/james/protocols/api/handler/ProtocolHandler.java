@@ -24,9 +24,6 @@ import org.apache.commons.configuration2.ex.ConfigurationException;
 
 public interface ProtocolHandler {
 
-    /**
-     * Init with the given {@link Configuration}
-     */
     default void init(Configuration config) throws ConfigurationException {
 
     }

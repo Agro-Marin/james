@@ -22,14 +22,6 @@ import jakarta.persistence.EntityManager;
 
 import org.apache.james.mailbox.tools.jpa.migrator.exception.JpaMigrateException;
 
-/**
- * JIRA IMAP-165 is "Add index annotation on frequently used columns".
- * 
- * Add 3 indexes for the DELETED, SEEN and RECENT columns of MEMBERSHIP table.
- * 
- * @link https://issues.apache.org/jira/browse/IMAP-165
- * 
- */
 public class IMAP165JpaMigrateCommand implements JpaMigrateCommand {
 
     @Override

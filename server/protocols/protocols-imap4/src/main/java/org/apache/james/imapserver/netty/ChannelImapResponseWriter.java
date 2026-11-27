@@ -51,10 +51,6 @@ import io.netty.handler.stream.ChunkedNioFile;
 import io.netty.handler.stream.ChunkedStream;
 import io.netty.util.AttributeKey;
 
-/**
- * {@link ImapResponseWriter} implementation which writes the data to a
- * {@link Channel}
- */
 public class ChannelImapResponseWriter implements ImapResponseWriter {
     @FunctionalInterface
     interface FlushCallback {

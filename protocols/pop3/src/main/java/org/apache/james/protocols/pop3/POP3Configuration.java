@@ -20,9 +20,6 @@ package org.apache.james.protocols.pop3;
 
 import org.apache.james.protocols.api.ProtocolConfigurationImpl;
 
-/**
- * {@link ProtocolConfigurationImpl} which adds some default configuration for POP3
- */
 public class POP3Configuration extends ProtocolConfigurationImpl {
 
     public POP3Configuration() {

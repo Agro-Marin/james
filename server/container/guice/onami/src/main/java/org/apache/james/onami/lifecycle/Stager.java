@@ -21,43 +21,14 @@ package org.apache.james.onami.lifecycle;
 
 import java.lang.annotation.Annotation;
 
-/**
- * A Stager is a mini-container that stages resources
- * invoking {@link Stageable#stage(StageHandler)}.
- * <p/>
- * Order of disposal is specified by the concrete implementation of this
- * interface via {@link org.apache.onami.lifecycle.core.DefaultStager.Order}.
- * <p/>
- * Implementations must be thread-safe because registration can be done from
- * any thread.
- */
 public interface Stager<A extends Annotation> {
 
-    /**
-     * Register a {@link Stageable} to stage resources.
-     *
-     * @param stageable object to be invoked to stage resources.
-     */
     void register(Stageable stageable);
 
-    /**
-     * Stages resources invoking {@link Stageable#stage(StageHandler)}.
-     */
     void stage();
 
-    /**
-     * Stages resources invoking {@link Stageable#stage(StageHandler)}.
-     *
-     * @param stageHandler the {@link StageHandler} instance that tracks progresses.
-     * @since 0.2.0
-     */
     void stage(StageHandler stageHandler);
 
-    /**
-     * Returns the annotation that represents this stage.
-     *
-     * @return stage annotation.
-     */
     Class<A> getStage();
 
 }

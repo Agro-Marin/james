@@ -32,35 +32,14 @@ public class POP3BeforeSMTPHelper {
 
     public static final Duration EXPIRE_TIME = Duration.ofHours(60);
 
-    /**
-     * Return true if the ip is authorized to relay
-     * 
-     * @param ipAddress
-     *            The ipAddress
-     * @return true if authorized. Else false
-     */
     public static boolean isAuthorized(String ipAddress) {
         return IP_MAP.containsKey(ipAddress);
     }
 
-    /**
-     * Add the ipAddress to the authorized ipAddresses
-     * 
-     * @param ipAddress
-     *            The ipAddress
-     */
     public static void addIPAddress(String ipAddress) {
         IP_MAP.put(ipAddress, Instant.now());
     }
 
-    /**
-     * Remove all ipAddress from the authorized map which are older then the
-     * given time
-     * 
-     * @param clearTime
-     *            The time in milliseconds after which an ipAddress should be
-     *            handled as expired
-     */
     public static void removeExpiredIP(Duration clearTime) {
         synchronized (IP_MAP) {
             Iterator<String> storedIP = IP_MAP.keySet().iterator();

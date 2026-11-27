@@ -21,9 +21,6 @@ package org.apache.james.protocols.api;
 import java.net.InetSocketAddress;
 import java.util.List;
 
-/**
- * A {@link ProtocolServer} accept inbound traffic and handle it. Basically the protocols API can be used to handle every "line based" protocol in an easy fashion
- */
 public interface ProtocolServer {
 
     void bind() throws Exception;
@@ -32,23 +29,9 @@ public interface ProtocolServer {
     
     boolean isBound();
 
-    /**
-     * Return the read/write timeout in seconds for the socket.
-     * @return the timeout
-     */
     int  getTimeout();
     
-    /**
-     * Return the backlog for the socket
-     * 
-     * @return backlog
-     */
     int getBacklog();
     
-    /**
-     * Return the ips on which the server listen for connections
-     * 
-     * @return ips
-     */
     List<InetSocketAddress> getListenAddresses();
 }

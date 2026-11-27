@@ -47,15 +47,6 @@ public interface MailEnvelope {
         return getMaybeSender().asOptional().orElse(MailAddress.nullSender());
     }
 
-    /**
-     * Returns the sender of the message, as specified by the SMTP "MAIL FROM" command,
-     * or internally defined.
-     *
-     * 'null' or {@link MailAddress#nullSender()} are handled with {@link MaybeSender}.
-     *
-     * @since Mailet API v3.2.0
-     * @return the sender of this message wrapped in an optional
-     */
     default MaybeSender getMaybeSender() {
         return MaybeSender.of(getSender());
     }

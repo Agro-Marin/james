@@ -58,19 +58,6 @@ public class KeyStoreHolder {
         this.keyStore = keyStore;
     }
     
-    /**
-     * Verifies the signature of a SMIME message.
-     * 
-     * It checks also if the signer's certificate is trusted using the loaded
-     * keystore as trusted certificate store.
-     * 
-     * @param signed
-     *            the signed mail to check.
-     * @return a list of SMIMESignerInfo which keeps the data of each mail
-     *         signer.
-     * @throws Exception
-     * @throws MessagingException
-     */
     public List<SMIMESignerInfo> verifySignatures(SMIMESigned signed) throws Exception {
 
         CertStore certs = new JcaCertStoreBuilder()
@@ -102,21 +89,6 @@ public class KeyStoreHolder {
         return result;
     }
 
-    /**
-     * Verifies the validity of the given certificate, checking its signature
-     * against the issuer's certificate.
-     * 
-     * @param cert
-     *            the certificate to validate
-     * @param store
-     *            other certificates that can be used to create a chain of trust
-     *            to a known trusted certificate.
-     * @param trustedStore
-     *            list of trusted (usually self-signed) certificates.
-     * 
-     * @return true if the certificate's signature is valid and can be validated
-     *         using a trustedCertficated, false otherwise.
-     */
     private static CertPath verifyCertificate(X509Certificate cert, CertStore store, KeyStore trustedStore) 
         throws InvalidAlgorithmParameterException, KeyStoreException, MessagingException, CertPathBuilderException {
 

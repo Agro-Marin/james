@@ -30,10 +30,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 
 
-/**
- * {@link Comparator} which takes a Array of other {@link Comparator}'s and use them to compare two {@link MailboxMessage} instances till one of them
- * return <> 0
- */
 public class CombinedComparator implements Comparator<MailboxMessage> {
 
     public static CombinedComparator create(List<Sort> sorts) {

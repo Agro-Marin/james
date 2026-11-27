@@ -31,42 +31,6 @@ import org.apache.mailet.AttributeUtils;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * <p>This Matcher determines if the mail contains the attribute specified in
- * the condition and if the value answered when the method toString() is 
- * invoked on the attribute is equal to the String value specified in the
- * condition. If both tests are true, all recipients are returned, else null.
- * </p>
- * 
- * <p>Notes:</p>
- * <p>The current matcher implementation expects a single String value to match
- * on. This matcher requires two values, the attribute name and attribute
- * value. This requires some implicit rules to govern how the single value
- * supplied to the matcher is parsed into two values.</p> 
- * <ul>
- * <li>In the match condition, the split between the attribute name and the
- * attribute value is made at the first comma. Attribute names that include
- * a comma will parse incorrectly and therefore are not supported by this
- * matcher.
- * </li>
- * <li>Leading and trailing spaces are removed from both the attribute name and
- * attribute value specified in the condition and the tested attribute value in
- * the mail prior to matching. Therefore, "abc" , " abc", "abc " and " abc " 
- * are considered equivalent.
- * </li>
- * <li>To test for an empty string, do not specify an attribute value after the
- * comma.
- * </li>
- * </ul>
- * 
- * <p>Sample configuration:</p>
- * <pre><code>
- * &lt;mailet match="HasMailAttributeWithValue=name, value" class=&quot;&lt;any-class&gt;&quot;&gt;
- * </code></pre>
- *
- * @version CVS $Revision$ $Date$
- * @since 2.2.0
- **/
 public class HasMailAttributeWithValue extends GenericMatcher {
 
     private AttributeName fieldAttributeName;
@@ -74,12 +38,6 @@ public class HasMailAttributeWithValue extends GenericMatcher {
     private String fieldAttributeValue;
     
 
-    /**
-     * <p>Answers the recipients of the mail if the attribute is present,
-     * and has a toString() value equal to the configured value.</p>
-     * 
-     * @param mail
-     */
     @Override
     public Collection<MailAddress> match(Mail mail) throws MessagingException {
         return AttributeUtils

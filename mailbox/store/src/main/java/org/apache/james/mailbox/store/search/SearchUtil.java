@@ -53,36 +53,6 @@ public class SearchUtil {
     private static final char COLON = ':';
     private static final int MAX_RAW_BYTES = 32766;
 
-    /**
-     * Return the DISPLAY ADDRESS for the given {@link Mailbox}. 
-     * 
-     * See rfc5957 3. DISPLAY Sort Value for an Address for the details
-     *
-     *     For the purposes of the sort criteria defined in this document, the
-     *     sort value for an [IMAP] address structure is defined as follows:
-     * <p>
-     *      o If the address structure's [IMAP] addr-name is non-NIL, apply the
-     *        procedure from [RFC5255], Section 4.6.  (That is, decode any
-     *        RFC2047] encoded-words and convert the resulting character string
-     *        into a charset valid for the currently active [RFC4790] collation,
-     *        with a default of UTF-8.)  If the resulting octet string is not
-     *        the empty string, use it as the sort value for the address.
-     * </p>
-     * <p>
-     *      o  Otherwise, if the address structure's [IMAP] addr-mailbox and
-     *         [IMAP] addr-host are both non-NIL, the sort value for the address
-     *         is addr-mailbox@addr-host.
-     * </p>
-     * <p>
-     *      o  Otherwise, if the address structure's [IMAP] addr-mailbox is non-
-     *         NIL, the sort value for the address is its addr-mailbox.
-     * </p>
-     * <p>
-     *      o  If none of the above conditions are met, the sort value for the
-     *         address is the empty string.
-     * </p>
-     * @return display
-     */
     public static String getDisplayAddress(Mailbox mailbox) {
         String display = mailbox.getName();
         if (display == null || display.length() < 1) {
@@ -98,13 +68,6 @@ public class SearchUtil {
     }
     
     
-    /**
-     * Parse the headerValue and delegate to {@link #getDisplayAddress(Mailbox)}
-     * 
-     * If no display address is found an empty String is returned
-     *
-     * @return display
-     */
     public static String getDisplayAddress(String headerValue) {
         AddressList addressList = LenientAddressParser.DEFAULT.parseAddressList(MimeUtil.unfold(headerValue));
         if (addressList != null && !addressList.isEmpty()) {
@@ -128,13 +91,6 @@ public class SearchUtil {
     }
     
     
-    /**
-     * Parse the headerValue and delegate to {@link #getMailboxAddress(Mailbox)}
-     * 
-     * If no mailbox name is found an empty String is returned
-     *
-     * @return mailbox
-     */
     public static String getMailboxAddress(String headerValue) {
         AddressList aList = LenientAddressParser.DEFAULT.parseAddressList(headerValue);
         for (Address address : aList) {
@@ -177,53 +133,6 @@ public class SearchUtil {
     }
     
     
-    /**
-     * Extract the base subject from the given subject. 
-     * 
-     * See rfc5256 2.1 Base Subject
-     * 
-     * Subject sorting and threading use the "base subject", which has
-     * specific subject artifacts removed.  Due to the complexity of these
-     * artifacts, the formal syntax for the subject extraction rules is
-     * ambiguous.  The following procedure is followed to determine the
-     * "base subject", using the [ABNF] formal syntax rules described in
-     * section 5:
-     * <p>
-     *    (1) Convert any RFC 2047 encoded-words in the subject to [UTF-8]
-     *        as described in "Internationalization Considerations".
-     *        Convert all tabs and continuations to space.  Convert all
-     *        multiple spaces to a single space.
-     * </p>
-     * <p>
-     *    (2) Remove all trailing text of the subject that matches the
-     *        subj-trailer ABNF; repeat until no more matches are possible.
-     * </p>
-     * <p>
-     *    (3) Remove all prefix text of the subject that matches the subj-
-     *        leader ABNF.
-     * </p>
-     * <p>
-     *    (4) If there is prefix text of the subject that matches the subj-
-     *        blob ABNF, and removing that prefix leaves a non-empty subj-
-     *        base, then remove the prefix text.
-     * </p>
-     * <p>
-     *    (5) Repeat (3) and (4) until no matches remain.
-     * </p>
-     * Note: It is possible to defer step (2) until step (6), but this
-     * requires checking for subj-trailer in step (4).
-     * <br>
-     * <p>
-     *    (6) If the resulting text begins with the subj-fwd-hdr ABNF and
-     *        ends with the subj-fwd-trl ABNF, remove the subj-fwd-hdr and
-     *        subj-fwd-trl and repeat from step (2).
-     * </p>
-     * <p>
-     *    (7) The resulting text is the "base subject" used in the SORT.
-     * </p>
-     *
-     * @return baseSubject
-     */
     public static String getBaseSubject(String subject) {
             
             String decodedSubject = StringUtils.normalizeSpace(
@@ -284,17 +193,6 @@ public class SearchUtil {
             return decodedSubject;
     }
  
-    /**
-     * Remove the subj-blob
-     * 
-     *     subj-blob = "[" *BLOBCHAR "]" *WSP
-     *     subj-refwd = ("re" / ("fw" ["d"])) *WSP [subj-blob] ":"
-     * 
-     *     BLOBCHAR = %x01-5a / %x5c / %x5e-7f
-     *     ; any CHAR except '[' and ']' 
-     *
-     * @return sub
-     */
     private static String removeSubjectBlob(String subject) {
         if (subject.isEmpty()) {
             return subject;
@@ -320,18 +218,6 @@ public class SearchUtil {
         return subj;
     }
 
-    /**
-     * Remove the subj-leader
-     * 
-     *     subj-leader = (*subj-blob subj-refwd) / WSP
-     *     subj-blob = "[" *BLOBCHAR "]" *WSP
-     *     subj-refwd = ("re" / ("fw" ["d"])) *WSP [subj-blob] ":"
-     * 
-     *     BLOBCHAR = %x01-5a / %x5c / %x5e-7f
-     *     ; any CHAR except '[' and ']' 
-     *
-     * @return sub
-     */
     private static String removeSubjLeaders(String subject) {
         int subString = 0;
         while (subString < subject.length() && subject.charAt(subString) == WS) {
@@ -372,13 +258,6 @@ public class SearchUtil {
     }
 
     
-    /**
-     * remove the remove_subj_trailers
-     * 
-     *    subj-trailer    = "(fwd)" / WSP
-     *
-     * @return sub
-     */
     private static String removeSubTrailers(String decodedSubject) {
         int subStringStart = 0;
         int subStringEnd = decodedSubject.length();
@@ -400,14 +279,6 @@ public class SearchUtil {
         return decodedSubject;
     }
     
-    /**
-     * Remove all blobchars
-     * 
-     *     BLOBCHAR = %x01-5a / %x5c / %x5e-7f
-     *     ; any CHAR except '[' and ']' 
-     *
-     * @return subj
-     */
     private static String removeBlob(String subject) {
         int i = 0;
         char lastChar = Character.UNASSIGNED;

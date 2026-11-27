@@ -159,15 +159,6 @@ public class SolveMailboxInconsistenciesService {
         }
     }
 
-    /**
-     * The Mailbox is referenced in MailboxDAO but the corresponding
-     * reference is pointing to another mailbox in MailboxPathDao.
-     *
-     * This error can not be recovered as some data-loss might be involved. It is preferable to
-     * ask the admin to review then merge the two mailbowes together using {@link MailboxMergingTask}.
-     *
-     * See https://github.com/apache/james-project/blob/master/src/site/markdown/server/manage-webadmin.md#correcting-ghost-mailbox
-     */
     private static class ConflictingEntryInconsistency implements Inconsistency {
         private final Mailbox mailboxDaoEntry;
         private final Mailbox mailboxPathEntry;

@@ -25,9 +25,6 @@ import org.apache.james.imap.api.message.request.ImapRequest;
 
 import com.google.common.base.MoreObjects;
 
-/**
- * {@link ImapRequest} which requests the login of a user
- */
 public class LoginRequest extends AbstractImapRequest {
     private final Username userid;
 
@@ -39,20 +36,10 @@ public class LoginRequest extends AbstractImapRequest {
         this.password = password;
     }
 
-    /**
-     * Return the password
-     * 
-     * @return pass
-     */
     public final String getPassword() {
         return password;
     }
 
-    /**
-     * Return the username
-     * 
-     * @return user
-     */
     public final Username getUserid() {
         return userid;
     }

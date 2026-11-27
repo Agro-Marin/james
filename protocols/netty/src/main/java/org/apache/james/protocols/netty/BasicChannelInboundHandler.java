@@ -63,9 +63,6 @@ import io.netty.handler.codec.haproxy.HAProxyProxiedProtocol;
 import io.netty.handler.ssl.NotSslRecordException;
 import io.netty.util.AttributeKey;
 
-/**
- * {@link ChannelInboundHandlerAdapter} which is used by the SMTPServer and other line based protocols
- */
 public class BasicChannelInboundHandler extends ChannelInboundHandlerAdapter implements LineHandlerAware {
     private static final Logger LOGGER = LoggerFactory.getLogger(BasicChannelInboundHandler.class);
     public static final AttributeKey<Instant> CONNECTION_DATE = AttributeKey.newInstance("smtpConnectionDate");
@@ -165,9 +162,6 @@ public class BasicChannelInboundHandler extends ChannelInboundHandlerAdapter imp
         return remoteAddress.toString();
     }
 
-    /**
-     * Call the {@link LineHandler} 
-     */
     @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void channelRead(ChannelHandlerContext ctx, Object msg) throws Exception {

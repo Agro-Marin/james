@@ -31,12 +31,6 @@ import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import io.netty.channel.ChannelPipeline;
 
-/**
- * {@link ChannelInboundHandlerAdapter} which limit connections per IP
- * 
- * This handler must be used as singleton when adding it to the {@link ChannelPipeline} to work correctly
- *
- */
 @ChannelHandler.Sharable
 public class ConnectionPerIpLimitUpstreamHandler extends ChannelInboundHandlerAdapter {
     public static Optional<ConnectionPerIpLimitUpstreamHandler> forCount(int connPerIP) {

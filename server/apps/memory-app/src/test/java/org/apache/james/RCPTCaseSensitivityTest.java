@@ -66,7 +66,6 @@ class RCPTCaseSensitivityTest {
 
     @Test
     void sendMailUsingSMTPAsInternalUserThenRcptShouldBeCaseInsensitive(GuiceJamesServer guiceJamesServer) throws Exception {
-        // send mail using SMTP as bob@domain.tld to alice@domain.tld
         SMTPClient smtpProtocol = new SMTPClient();
         smtpProtocol.connect(LOCALHOST_IP, guiceJamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort().getValue());
         authenticateAsBob(smtpProtocol);
@@ -75,7 +74,6 @@ class RCPTCaseSensitivityTest {
         smtpProtocol.sendCommand("RCPT TO:<aLICe@domain.tld>");
         smtpProtocol.sendShortMessageData("Subject: test mail\r\n\r\nTest body.\r\n.\r\n");
 
-        // alice@domain.tld should receive the mail
         calmlyAwait.atMost(Duration.ofMinutes(1))
             .untilAsserted(() -> {
                 TestIMAPClient testIMAPClient = new TestIMAPClient();
@@ -88,7 +86,6 @@ class RCPTCaseSensitivityTest {
 
     @Test
     void sendMailUsingSMTPAsExternalUserThenRcptShouldBeCaseInsensitive(GuiceJamesServer guiceJamesServer) throws Exception {
-        // send mail using SMTP as external.user@example.com to alice@domain.tld
         SMTPClient smtpProtocol = new SMTPClient();
         smtpProtocol.connect(LOCALHOST_IP, guiceJamesServer.getProbe(SmtpGuiceProbe.class).getSmtpPort().getValue());
         smtpProtocol.sendCommand("EHLO localhost");
@@ -96,7 +93,6 @@ class RCPTCaseSensitivityTest {
         smtpProtocol.sendCommand("RCPT TO:<aLICe@domain.tld>");
         smtpProtocol.sendShortMessageData("Subject: test mail\r\n\r\nTest body.\r\n.\r\n");
 
-        // alice@domain.tld should receive the mail
         calmlyAwait.atMost(Duration.ofMinutes(1))
             .untilAsserted(() -> {
                 TestIMAPClient testIMAPClient = new TestIMAPClient();

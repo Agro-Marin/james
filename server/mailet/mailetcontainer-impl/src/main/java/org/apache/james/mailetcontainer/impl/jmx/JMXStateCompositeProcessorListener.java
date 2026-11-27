@@ -35,10 +35,6 @@ import org.apache.james.mailetcontainer.api.MailProcessor;
 import org.apache.james.mailetcontainer.lib.AbstractStateCompositeProcessor;
 import org.apache.james.mailetcontainer.lib.AbstractStateCompositeProcessor.CompositeProcessorListener;
 
-/**
- * {@link CompositeProcessorListener} implementation which register MBeans for
- * its child {@link MailProcessor} and keep track of the stats
- */
 public class JMXStateCompositeProcessorListener implements CompositeProcessorListener, Disposable {
 
     private final AbstractStateCompositeProcessor mList;
@@ -75,9 +71,6 @@ public class JMXStateCompositeProcessorListener implements CompositeProcessorLis
         }
     }
 
-    /**
-     * Register a JMX MBean for a {@link MailProcessor}
-     */
     private void registerProcessorMBean(String baseObjectName, String processorName) throws JMException {
         String processorMBeanName = baseObjectName + "processor=" + processorName;
 

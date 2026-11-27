@@ -33,27 +33,11 @@ public class CRLFOutputStream extends FilterOutputStream {
 
     protected boolean startOfLine = true;
 
-    /**
-     * Constructor that wraps an OutputStream.
-     *
-     * @param out
-     *            the OutputStream to be wrapped
-     */
     public CRLFOutputStream(OutputStream out) {
         super(out);
         statusLast = LAST_WAS_LF;
     }
 
-    /**
-     * Writes a byte to the stream Fixes any naked CR or LF to the RFC 2821
-     * mandated CFLF pairing.
-     *
-     * @param b
-     *            the byte to write
-     *
-     * @throws IOException
-     *             if an error occurs writing the byte
-     */
     @Override
     public void write(int b) throws IOException {
         switch (b) {
@@ -79,20 +63,11 @@ public class CRLFOutputStream extends FilterOutputStream {
         }
     }
 
-    /**
-     * Provides an extension point for ExtraDotOutputStream to be able to add
-     * dots at the beginning of new lines.
-     *
-     * @see java.io.FilterOutputStream#write(byte[], int, int)
-     */
     protected void writeChunk(byte[] buffer, int offset, int length)
             throws IOException {
         out.write(buffer, offset, length);
     }
 
-    /**
-     * @see java.io.FilterOutputStream#write(byte[], int, int)
-     */
     @Override
     public synchronized void write(byte[] buffer, int offset, int length)
             throws IOException {

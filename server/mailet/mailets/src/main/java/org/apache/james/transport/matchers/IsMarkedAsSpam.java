@@ -31,24 +31,6 @@ import org.apache.mailet.base.GenericMatcher;
 
 import com.google.common.collect.ImmutableList;
 
-/**
- * <p>
- * Matches mails having a <pre>org.apache.james.spamassassin.status</pre> per recipient header with a <pre>Yes</pre> value.
- * </p>
- * 
- * As an example, here is a part of a mailet pipeline which can be used in your LocalDelivery processor:
- * <pre>{@code
- * <!-- SpamAssassing mailets pipeline -->
- *     <mailet match="RecipientIsLocal" class="SpamAssassin">
- *         <spamdHost>spamassassin</spamdHost>
- *         <spamdPort>783</spamdPort>
- *     </mailet>
- *     <mailet match="IsMarkedAsSpam" class="WithStorageDirective">
- *         <targetFolderName>Spam</targetFolderName>
- *     </mailet>
- * <!-- End of SpamAssassing mailets pipeline -->
- * }</pre>
- */
 public class IsMarkedAsSpam extends GenericMatcher {
 
     private static final String YES = "yes";

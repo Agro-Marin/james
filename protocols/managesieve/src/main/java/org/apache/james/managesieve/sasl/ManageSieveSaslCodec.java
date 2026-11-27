@@ -31,14 +31,6 @@ import org.apache.james.protocols.api.sasl.SaslInitialRequest;
 import org.apache.james.protocols.api.sasl.SaslMechanismNames;
 import org.apache.james.protocols.api.sasl.SaslStep;
 
-/**
- * Translates between ManageSieve AUTHENTICATE strings and protocol-neutral SASL exchanges.
- *
- * RFC 5804 section 2.1 frames SASL mechanism names, initial responses and continuations as
- * ManageSieve quoted or literal strings. This differs from the line framing used by IMAP,
- * SMTP and POP3, so this codec owns the ManageSieve string grammar and response syntax while
- * delegating protocol-neutral Base64 and cancellation handling to {@link SaslCodec}.
- */
 public class ManageSieveSaslCodec {
     public record InitialRequest(String mechanismName, SaslInitialRequest saslInitialRequest) {
     }

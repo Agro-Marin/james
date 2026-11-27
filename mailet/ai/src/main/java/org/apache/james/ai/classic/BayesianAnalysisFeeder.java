@@ -38,95 +38,6 @@ import org.apache.mailet.base.GenericMailet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * <p>
- * Feeds ham OR spam messages to train the {@link BayesianAnalysis} mailet.
- * </p>
- * 
- * <p>
- * The new token frequencies will be stored in a JDBC database.
- * </p>
- * 
- * <p>
- * Sample configuration:
- * </p>
- * 
- * <pre>
- * <code>
- * &lt;processor name="root"&gt;
- * 
- *   &lt;mailet match="RecipientIs=not.spam@thisdomain.com" class="BayesianAnalysisFeeder"&gt;
- *     &lt;repositoryPath&gt; db://maildb &lt;/repositoryPath&gt;
- *     &lt;feedType&gt;ham&lt;/feedType&gt;
- *     &lt;!--
- *       Set this to the maximum message size (in bytes) that a message may have
- *       to be analyzed (default is 100000).
- *     --&gt;
- *     &lt;maxSize&gt;100000&lt;/maxSize&gt;
- *   &lt;/mailet&gt;
- * 
- *   &lt;mailet match="RecipientIs=spam@thisdomain.com" class="BayesianAnalysisFeeder"&gt;
- *     &lt;repositoryPath&gt; db://maildb &lt;/repositoryPath&gt;
- *     &lt;feedType&gt;spam&lt;/feedType&gt;
- *     &lt;!--
- *       Set this to the maximum message size (in bytes) that a message may have
- *       to be analyzed (default is 100000).
- *     --&gt;
- *     &lt;maxSize&gt;100000&lt;/maxSize&gt;
- *   &lt;/mailet&gt;
- * 
- * &lt;processor&gt;
- * </code>
- * </pre>
- * 
- * <p>
- * The previous example will allow the user to send messages to the server and
- * use the recipient email address as the indicator for whether the message is
- * ham or spam.
- * </p>
- * 
- * <p>
- * Using the example above, send good messages (ham not spam) to the email
- * address "not.spam@thisdomain.com" to pump good messages into the feeder, and
- * send spam messages (spam not ham) to the email address "spam@thisdomain.com"
- * to pump spam messages into the feeder.
- * </p>
- * 
- * <p>
- * The bayesian database tables will be updated during the training reflecting
- * the new data
- * </p>
- * 
- * <p>
- * At the end the mail will be destroyed (ghosted).
- * </p>
- * 
- * <p>
- * <b>The correct approach is to send the original ham/spam message as an
- * attachment to another message sent to the feeder; all the headers of the
- * enveloping message will be removed and only the original message's tokens
- * will be analyzed.</b>
- * </p>
- * 
- * <p>
- * After a training session, the frequency <i>Corpus</i> used by
- * <code>BayesianAnalysis</code> must be rebuilt from the database, in order to
- * take advantage of the new token frequencies. Every 10 minutes a special
- * thread in the <code>BayesianAnalysis</code> mailet will check if any change
- * was made to the database, and rebuild the corpus if necessary.
- * </p>
- * 
- * <p>
- * Only one message at a time is scanned (the database update activity is
- * <i>synchronized</i>) in order to avoid too much database locking, as
- * thousands of rows may be updated just for one message fed.
- * </p>
- * 
- * @see BayesianAnalysis
- * @see BayesianAnalyzer
- * @see JDBCBayesianAnalyzer
- * @since 2.3.0
- */
 @Experimental
 public class BayesianAnalysisFeeder extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(BayesianAnalysisFeeder.class);
@@ -139,11 +50,6 @@ public class BayesianAnalysisFeeder extends GenericMailet {
 
     private String feedType;
 
-    /**
-     * Return a string describing this mailet.
-     * 
-     * @return a string describing this mailet
-     */
     @Override
     public String getMailetInfo() {
         return "BayesianAnalysisFeeder Mailet";
@@ -153,11 +59,6 @@ public class BayesianAnalysisFeeder extends GenericMailet {
 
     private SystemContext fs;
 
-    /**
-     * Getter for property maxSize.
-     * 
-     * @return Value of property maxSize.
-     */
     public int getMaxSize() {
 
         return this.maxSize;
@@ -168,12 +69,6 @@ public class BayesianAnalysisFeeder extends GenericMailet {
         this.datasource = datasource;
     }
 
-    /**
-     * Setter for property maxSize.
-     * 
-     * @param maxSize
-     *            New value of property maxSize.
-     */
     public void setMaxSize(int maxSize) {
 
         this.maxSize = maxSize;
@@ -184,12 +79,6 @@ public class BayesianAnalysisFeeder extends GenericMailet {
         this.fs = fs;
     }
 
-    /**
-     * Mailet initialization routine.
-     * 
-     * @throws MessagingException
-     *             if a problem arises
-     */
     @Override
     public void init() throws MessagingException {
         String repositoryPath = getInitParameter("repositoryPath");
@@ -223,15 +112,6 @@ public class BayesianAnalysisFeeder extends GenericMailet {
 
     }
 
-    /**
-     * Scans the mail and updates the token frequencies in the database.
-     * 
-     * The method is synchronized in order to avoid too much database locking,
-     * as thousands of rows may be updated just for one message fed.
-     * 
-     * @param mail
-     *            The Mail message to be scanned.
-     */
     @Override
     public void service(Mail mail) {
         boolean dbUpdated = false;

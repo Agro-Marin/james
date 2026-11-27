@@ -43,9 +43,6 @@ public abstract class MailboxFolderDelimiterAwareTest {
         return valueWithDots.replace('.', MailboxConstants.FOLDER_DELIMITER);
     }
 
-    /**
-     * See {@link #adjustToActiveFolderDelimiter(String)}.
-     */
     public static Username adjustToActiveFolderDelimiter(Username username) {
         return Username.of(adjustToActiveFolderDelimiter(username.asString()));
     }

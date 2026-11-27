@@ -27,21 +27,11 @@ public class TokenCounter extends Tokenizer {
 
     private final Map<String, Integer> countsByToken;
     
-    /**
-     * Constructs a token counter to update values in given map.
-     * @param countsByToken counts for token indexed by token, not null 
-     */
     public TokenCounter(Map<String, Integer> countsByToken) {
         super();
         this.countsByToken = countsByToken;
     }
 
-    /**
-     * Tokenizes and adds token counts to map.
-     * @param stream not null
-     * @return this, not null
-     * @throws IOException
-     */
     public TokenCounter count(Reader stream) throws IOException {
         doTokenize(stream);
         return this;

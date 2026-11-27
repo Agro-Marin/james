@@ -30,12 +30,6 @@ import org.reactivestreams.Publisher;
 
 public interface QuotaRootResolver extends QuotaRootDeserializer {
 
-    /**
-     * Return the quotaRoot associated with the given mailbox name.
-     *
-     * @param mailboxPath The name of the mailbox
-     * @return QuotaRoot ruling this mailbox ( we uses user owning this mailbox name )
-     */
     QuotaRoot getQuotaRoot(MailboxPath mailboxPath) throws MailboxException;
 
     Publisher<QuotaRoot> getQuotaRootReactive(MailboxPath mailboxPath);

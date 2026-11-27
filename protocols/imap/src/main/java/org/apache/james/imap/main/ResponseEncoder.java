@@ -46,11 +46,6 @@ public class ResponseEncoder implements Responder {
         }
     }
 
-    /**
-     * Gets the recorded failure.
-     * 
-     * @return the failure, or null when no failure has occurred
-     */
     public final IOException getFailure() {
         return failure;
     }

@@ -30,17 +30,6 @@ import org.apache.mailet.AttributeName;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * <P>This Matcher determines if the mail contains the attribute specified in the
- * condition, and returns all recipients if it is the case.</P>
- * <P>Sample configuration:</P>
- * <PRE><CODE>
- * &lt;mailet match="HasMailAttribute=whatever" class=&quot;&lt;any-class&gt;&quot;&gt;
- * </CODE></PRE>
- *
- * @version CVS $Revision$ $Date$
- * @since 2.2.0
- **/
 public class HasMailAttribute extends GenericMatcher {
     
     private AttributeName attributeName;
@@ -55,12 +44,6 @@ public class HasMailAttribute extends GenericMatcher {
         attributeName = AttributeName.of(getCondition());
     }
 
-    /**
-     * @param mail the mail to check.
-     * @return all recipients if the condition is the name of an attribute
-     * set on the mail
-     *
-     **/
     @Override
     public Collection<MailAddress> match(Mail mail) throws MessagingException {
         return mail

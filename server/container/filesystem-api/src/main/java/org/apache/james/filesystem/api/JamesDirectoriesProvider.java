@@ -20,32 +20,12 @@ package org.apache.james.filesystem.api;
 
 public interface JamesDirectoriesProvider {
 
-    /**
-     * Return the absolute directory of the application
-     *
-     * @return absolute
-     */
     String getAbsoluteDirectory();
 
-    /**
-     * Return the configuration directory of the application
-     *
-     * @return confDir
-     */
     String getConfDirectory();
 
-    /**
-     * Return the var directory of the application
-     *
-     * @return var
-     */
     String getVarDirectory();
 
-    /**
-     * Return the root directory of the application
-     * 
-     * @return rootDir
-     */
     String getRootDirectory();
 
 }

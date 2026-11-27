@@ -36,17 +36,6 @@ public class MimeMessageStreamRepositorySource implements MimeMessageSource {
 
     private long size = -1;
 
-    /**
-     * Main constructor
-     * 
-     * @param sr
-     *            The stream repository used by this data source.
-     * @param repositoryName
-     *            The name of the repository
-     * @param key
-     *            The key for the particular stream in the stream repository to
-     *            be used by this data source.
-     */
     public MimeMessageStreamRepositorySource(StreamRepository sr, String repositoryName, String key) {
         super();
 
@@ -55,13 +44,6 @@ public class MimeMessageStreamRepositorySource implements MimeMessageSource {
         this.key = key;
     }
 
-    /**
-     * Returns a unique String ID that represents the location from where this
-     * source is loaded. This will be used to identify where the data is,
-     * primarily to avoid situations where this data would get overwritten.
-     * 
-     * @return the String ID
-     */
     @Override
     public String getSourceId() {
         return repositoryName + "/" + key;

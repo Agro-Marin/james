@@ -60,11 +60,6 @@ public abstract class AbstractAuthRequiredToRelayRcptHook implements RcptHook {
     }
 
     
-    /**
-     * Return true if the given domain is a local domain for this server
-     *
-     * @return isLocal
-     */
     protected abstract boolean isLocalDomain(Domain domain);
     
 }

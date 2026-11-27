@@ -31,28 +31,6 @@ import org.apache.mailet.base.GenericMatcher;
 
 import com.google.common.base.Strings;
 
-/**
- * <P>Matches mails that are sent by a sender whose address matches a regular expression.</P>
- * <P>Is equivalent to the {@link RecipientIsRegex} matcher but matching on the sender.</P>
- * <P>Configuration string: a regular expression.</P>
- * <PRE><CODE>
- * &lt;mailet match=&quot;SenderIsRegex=&lt;regular-expression&gt;&quot; class=&quot;&lt;any-class&gt;&quot;&gt;
- * </CODE></PRE>
- * <P>The example below will match any sender in the format user@log.anything</P>
- * <PRE><CODE>
- * &lt;mailet match=&quot;SenderIsRegex=(.*)@log\.(.*)&quot; class=&quot;&lt;any-class&gt;&quot;&gt;
- * &lt;/mailet&gt;
- * </CODE></PRE>
- * <P>Another example below will match any sender having some variations of the string
- * <I>mp3</I> inside the username part.</P>
- * <PRE><CODE>
- * &lt;mailet match=&quot;SenderIsRegex=(.*)(mp3|emmepitre)(.*)@&quot; class=&quot;&lt;any-class&gt;&quot;&gt;
- * &lt;/mailet&gt;
- * </CODE></PRE>
- *
- * @version CVS $Revision$ $Date$
- * @since 2.2.0
- */
 public class SenderIsRegex extends GenericMatcher {
 
     private Pattern pattern;

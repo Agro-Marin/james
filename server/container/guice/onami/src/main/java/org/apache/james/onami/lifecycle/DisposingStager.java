@@ -23,25 +23,10 @@ import java.io.Closeable;
 import java.lang.annotation.Annotation;
 import java.util.concurrent.ExecutorService;
 
-/**
- * {@link org.apache.onami.lifecycle.core.Stager} that disposes resources.
- */
 public interface DisposingStager<A extends Annotation> extends Stager<A> {
 
-    /**
-     * Register an {@link java.util.concurrent.ExecutorService} to be staged.
-     *
-     * @param executorService object to be staged to dispose resources.
-     * @return Staged object
-     */
     <T extends ExecutorService> T register(T executorService);
 
-    /**
-     * Register a {@link java.io.Closeable} to be staged.
-     *
-     * @param closeable object to be staged to dispose resources.
-     * @return Staged object
-     */
     <T extends Closeable> T register(T closeable);
 
 }

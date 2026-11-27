@@ -95,20 +95,6 @@ public class MailRepositoryStoreBeanFactory extends AbstractBeanFactory implemen
     }
 
 
-    /**
-     * <p>
-     * Registers a new mail repository type in the mail store's registry based
-     * upon a passed in <code>Configuration</code> object.
-     * </p>
-     * <p/>
-     * <p>
-     * This is presumably synchronized to prevent corruption of the internal
-     * registry.
-     * </p>
-     *
-     * @param repConf the Configuration object used to register the repository
-     * @throws ConfigurationException if an error occurs accessing the Configuration object
-     */
     public synchronized void registerRepository(HierarchicalConfiguration<ImmutableNode> repConf) throws ConfigurationException {
 
         String className = repConf.getString("[@class]");
@@ -135,23 +121,6 @@ public class MailRepositoryStoreBeanFactory extends AbstractBeanFactory implemen
 
     }
 
-    /**
-     * This method accept a Configuration object as hint and return the
-     * corresponding MailRepository. The Configuration must be in the form of:
-     * <p/>
-     * <pre>
-     * &lt;repository destinationURL="[URL of this mail repository]"
-     *             type="[repository type ex. OBJECT or STREAM or MAIL etc.]"
-     *             model="[repository model ex. PERSISTENT or CACHE etc.]"&gt;
-     *   [addition configuration]
-     * &lt;/repository&gt;
-     * </pre>
-     *
-     * @param destination the destinationURL used to look up the repository
-     * @return the selected repository
-     * @throws MailRepositoryStoreException if any error occurs while parsing the Configuration or
-     *                                      retrieving the MailRepository
-     */
     @Override
     @SuppressWarnings("deprecation")
     public synchronized MailRepository select(MailRepositoryUrl destination) throws MailRepositoryStoreException {

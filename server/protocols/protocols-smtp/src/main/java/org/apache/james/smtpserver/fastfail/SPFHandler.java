@@ -71,43 +71,19 @@ public class SPFHandler implements JamesMessageHook, MailHook, ProtocolHandler {
 
     private SPF spf = new DefaultSPF();
 
-    /**
-     * block the email on a softfail
-     *
-     * @param blockSoftFail
-     *            true or false
-     */
     public void setBlockSoftFail(boolean blockSoftFail) {
         this.blockSoftFail = blockSoftFail;
     }
 
-    /**
-     * block the email on a permerror
-     *
-     * @param blockPermError
-     *            true or false
-     */
     public void setBlockPermError(boolean blockPermError) {
         this.blockPermError = blockPermError;
     }
 
-    /**
-     * DNSService to use
-     *
-     * @param dnsService
-     *            The DNSService
-     */
     @Inject
     public void setDNSService(DNSService dnsService) {
         spf = new SPF(dnsService);
     }
 
-    /**
-     * Calls a SPF check
-     *
-     * @param session
-     *            SMTP session object
-     */
     private void doSPFCheck(SMTPSession session, MaybeSender sender) {
         Optional<String> heloEhlo = session.getAttachment(SMTPSession.CURRENT_HELO_NAME, State.Connection);
 

@@ -45,34 +45,9 @@ public interface NamespaceSupplier {
         }
     }
 
-    /**
-     * Gets the <a href='http://www.isi.edu/in-notes/rfc2342.txt' rel='tag'>RFC
-     * 2342</a> personal namespace for the current session.<br>
-     * Note that though servers may offer multiple personal namespaces, support
-     * is not offered through this API. This decision may be revised if
-     * reasonable use cases emerge.
-     *
-     * @return Personal Namespace, not null
-     */
     Collection<Namespace> personalNamespaces(MailboxSession session);
 
-    /**
-     * Gets the <a href='http://www.isi.edu/in-notes/rfc2342.txt' rel='tag'>RFC
-     * 2342</a> other users namespace for the current session.<br>
-     * Note that though servers may offer multiple other users namespaces,
-     * support is not offered through this API. This decision may be revised if
-     * reasonable use cases emerge.
-     *
-     * @return Other Users Namespace or null when there is non available
-     */
     Collection<Namespace> otherUsersNamespaces(MailboxSession session);
 
-    /**
-     * Iterates the <a href='http://www.isi.edu/in-notes/rfc2342.txt'
-     * rel='tag'>RFC 2342</a> Shared Namespaces available for the current
-     * session.
-     *
-     * @return not null though possibly empty
-     */
     Collection<Namespace> sharedNamespaces(MailboxSession session);
 }

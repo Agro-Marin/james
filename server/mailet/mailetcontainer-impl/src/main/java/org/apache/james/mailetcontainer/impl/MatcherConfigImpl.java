@@ -30,12 +30,6 @@ public class MatcherConfigImpl implements MatcherConfig {
 
     private MailetContext context;
 
-    /**
-     * The simple condition defined for this matcher, e.g., for
-     * SenderIs=admin@localhost, this would return admin@localhost.
-     * 
-     * @return a String containing the value of the initialization parameter
-     */
     @Override
     public String getCondition() {
         return condition;
@@ -45,48 +39,20 @@ public class MatcherConfigImpl implements MatcherConfig {
         condition = newCondition;
     }
 
-    /**
-     * Returns the name of this matcher instance. The name may be provided via
-     * server administration, assigned in the application deployment descriptor,
-     * or for an unregistered (and thus unnamed) matcher instance it will be the
-     * matcher's class name.
-     * 
-     * @return the name of the matcher instance
-     */
     @Override
     public String getMatcherName() {
         return name;
     }
 
-    /**
-     * Sets the name of this matcher instance.
-     * 
-     * @param newName
-     *            the name of the matcher instance
-     */
     public void setMatcherName(String newName) {
         name = newName;
     }
 
-    /**
-     * Returns a reference to the MailetContext in which the matcher is
-     * executing
-     * 
-     * @return a MailetContext object, used by the matcher to interact with its
-     *         mailet container
-     */
     @Override
     public MailetContext getMailetContext() {
         return context;
     }
 
-    /**
-     * Sets a reference to the MailetContext in which the matcher is executing
-     * 
-     * @param newContext
-     *            a MailetContext object, used by the matcher to interact with
-     *            its mailet container
-     */
     public void setMailetContext(MailetContext newContext) {
         context = newContext;
     }

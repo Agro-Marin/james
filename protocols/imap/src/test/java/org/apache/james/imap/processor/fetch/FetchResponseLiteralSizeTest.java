@@ -37,14 +37,6 @@ import org.apache.james.mailbox.model.ByteContent;
 import org.apache.james.mailbox.model.Header;
 import org.junit.jupiter.api.Test;
 
-/**
- * Byte-exact regression guard: the {@code {N}} literal advertised for every {@code BODY[...]} section MUST equal
- * the exact number of octets streamed between {@code {N}\r\n} and the closing {@code )}. An undercount here
- * mis-frames the response for a byte-exact client (the leftover octets surface as a spurious tagged line).
- *
- * <p>Unlike the MPT {@code .test} scripts (which are line-oriented and never frame the literal by its declared
- * size), this test parses the raw wire bytes and asserts declared-vs-streamed equality.
- */
 class FetchResponseLiteralSizeTest {
     private static final MessageSequenceNumber MSN = MessageSequenceNumber.of(1);
     private static final Pattern LITERAL = Pattern.compile("\\{(\\d+)}\r\n");
@@ -79,7 +71,6 @@ class FetchResponseLiteralSizeTest {
 
     @Test
     void headerFieldsMessageIdShouldAdvertiseExactLiteralSize() throws Exception {
-        // Streamed content is "Message-ID: <initial@source>\r\n" (30) + section-terminating "\r\n" (2) = 32 octets.
         HeaderBodyElement element = new HeaderBodyElement("BODY[HEADER.FIELDS (MESSAGE-ID)]",
             List.of(new Header("Message-ID", "<initial@source>")));
 

@@ -56,20 +56,10 @@ public class DNSRBLHandlerTest {
         setRelayingAllowed(false);
     }
 
-    /**
-     * Set the remoteIp
-     * 
-     * @param remoteIp The remoteIP to set
-     */
     private void setRemoteIp(String remoteIp) {
         this.remoteIp = remoteIp;
     }
 
-    /**
-     * Set relayingAllowed
-     * 
-     * @param relaying true or false
-     */
     private void setRelayingAllowed(boolean relaying) {
         this.relaying = relaying;
     }

@@ -73,20 +73,11 @@ public class MailProtocolTest implements Monitor {
    }
    
 
-   /**
-    * Gets the host (either name or number) against which this
-    * test will run.
-    * @return host, not null
-    */
    public String getHost() {
        return host;
    }
 
 
-   /**
-    * Gets the port against which this test will run.
-    * @return port number
-    */
    public int getPort() {
        return port;
    }
@@ -130,11 +121,6 @@ public class MailProtocolTest implements Monitor {
       
     }
 
-    /**
-     * Validate if the configured parameters are valid
-     *
-     * @throws MojoFailureException
-     */
     private void validate() throws MojoFailureException {
         if (port <= 0) {
            throw new MojoFailureException("'port' configuration must be set.");

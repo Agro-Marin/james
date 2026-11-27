@@ -25,9 +25,6 @@ import java.util.Set;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 
-/**
- * Factory for {@link MailQueue}
- */
 public interface MailQueueFactory<T extends MailQueue> {
 
     static PrefetchCount defaultPrefetchCount() {
@@ -38,11 +35,6 @@ public interface MailQueueFactory<T extends MailQueue> {
         return new PrefetchCount(count);
     }
 
-    /**
-     * {@link PrefetchCount} provides producers insights about what kind of load consumers expect.
-     * If you expect to consume the mailqueue with 10 concurrent workers, it's a good idea to
-     * ensure the producer will fill the stream with at least 10 elements.
-     */
     class PrefetchCount {
         private final int value;
 
@@ -62,17 +54,8 @@ public interface MailQueueFactory<T extends MailQueue> {
         }
     }
 
-    /**
-     * {@link MailQueue} which is used for spooling the messages
-     */
     MailQueueName SPOOL = MailQueueName.of("spool");
 
-    /**
-     * Return the {@link MailQueue} for the name.
-     * 
-     * @param name
-     * @return queue
-     */
     default Optional<T> getQueue(MailQueueName name) {
         return getQueue(name, defaultPrefetchCount());
     }
@@ -87,11 +70,6 @@ public interface MailQueueFactory<T extends MailQueue> {
 
     Set<MailQueueName> listCreatedMailQueues();
 
-    /**
-     * @return false when the {@link MailQueue}s of this factory ignore the delay given upon enqueue.
-     * Protocols allowing users to delay a send (SMTP FUTURERELEASE, JMAP delayed sends) need to
-     * reject such requests rather than sending the mail right away.
-     */
     default boolean supportsDelays() {
         return true;
     }

@@ -27,12 +27,6 @@ import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import reactor.core.publisher.Mono;
 
-/**
- * {@link ChannelInboundHandlerAdapter} implementation which will delegate the
- * data received on
- * {@link #channelRead(ChannelHandlerContext, Object)} to a
- * {@link ImapLineHandler#onLine(ImapSession, byte[])}
- */
 @ChannelHandler.Sharable
 public class ImapLineHandlerAdapter extends ChannelInboundHandlerAdapter {
 

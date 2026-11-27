@@ -28,22 +28,11 @@ public class TokenCollector extends Tokenizer {
     private final Collection<String> tokens;
  
     
-    /**
-     * Constructs a collector which collects tokens
-     * into the given collection.
-     * @param tokens not null
-     */
     public TokenCollector(Collection<String> tokens) {
         super();
         this.tokens = tokens;
     }
     
-    /**
-     * Collects tokens from stream.
-     * @param stream not null
-     * @return this, not null
-     * @throws IOException
-     */
     public TokenCollector collect(Reader stream) throws IOException {
         doTokenize(stream);
         return this;

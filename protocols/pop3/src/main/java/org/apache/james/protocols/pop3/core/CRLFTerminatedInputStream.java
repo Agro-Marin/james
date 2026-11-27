@@ -23,12 +23,6 @@ import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-/**
- * This {@link FilterInputStream} makes sure that the last chars of the stream
- * are \r\n
- * 
- * See JAMES-1174 for an use case
- */
 public class CRLFTerminatedInputStream extends FilterInputStream {
 
     private int previousLast;

@@ -33,13 +33,6 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
 public interface AnnotationMapper extends Mapper {
-    /**
-     * Return all <code>MailboxAnnotation</code> of specific mailbox.
-     * The result is not ordered and should not contain duplicate by key
-     *
-     * @param mailboxId the selected mailbox
-     * @return List<MailboxAnnotation>
-     */
     List<MailboxAnnotation> getAllAnnotations(MailboxId mailboxId);
 
     default Publisher<MailboxAnnotation> getAllAnnotationsReactive(MailboxId mailboxId) {
@@ -47,14 +40,6 @@ public interface AnnotationMapper extends Mapper {
             .subscribeOn(Schedulers.boundedElastic());
     }
 
-    /**
-     * Search all the <code>MailboxAnnotation</code> of selected mailbox by the set of annotation's keys. The result is not ordered and should not
-     * contain duplicate by key
-     *
-     * @param mailboxId the selected mailbox
-     * @param keys the set of the key should be filtered
-     * @return List<MailboxAnnotation>
-     */
     List<MailboxAnnotation> getAnnotationsByKeys(MailboxId mailboxId, Set<MailboxAnnotationKey> keys);
 
     default Publisher<MailboxAnnotation> getAnnotationsByKeysReactive(MailboxId mailboxId, Set<MailboxAnnotationKey> keys) {
@@ -62,14 +47,6 @@ public interface AnnotationMapper extends Mapper {
             .subscribeOn(Schedulers.boundedElastic());
     }
 
-    /**
-     * Search all the <code>MailboxAnnotation</code> of selected mailbox by the set of annotation's keys as well as its children entries
-     * The result is not ordered and should not contain duplicate by key
-     *
-     * @param mailboxId the selected mailbox
-     * @param keys the set of the key should be filtered
-     * @return List<MailboxAnnotation>
-     */
     List<MailboxAnnotation> getAnnotationsByKeysWithOneDepth(MailboxId mailboxId, Set<MailboxAnnotationKey> keys);
 
     default Publisher<MailboxAnnotation> getAnnotationsByKeysWithOneDepthReactive(MailboxId mailboxId, Set<MailboxAnnotationKey> keys) {
@@ -77,14 +54,6 @@ public interface AnnotationMapper extends Mapper {
             .subscribeOn(Schedulers.boundedElastic());
     }
 
-    /**
-     * Search all the <code>MailboxAnnotation</code> of selected mailbox by the set of annotation's keys and entries below the keys
-     * The result is not ordered and should not contain duplicate by key
-     *
-     * @param mailboxId the selected mailbox
-     * @param keys the set of the key should be filtered
-     * @return List<MailboxAnnotation>
-     */
     List<MailboxAnnotation> getAnnotationsByKeysWithAllDepth(MailboxId mailboxId, Set<MailboxAnnotationKey> keys);
 
     default Publisher<MailboxAnnotation> getAnnotationsByKeysWithAllDepthReactive(MailboxId mailboxId, Set<MailboxAnnotationKey> keys) {
@@ -92,12 +61,6 @@ public interface AnnotationMapper extends Mapper {
             .subscribeOn(Schedulers.boundedElastic());
     }
 
-    /**
-     * Delete the annotation of selected mailbox by its key.
-     *
-     * @param mailboxId the selected mailbox
-     * @param key the key of annotation should be deleted
-     */
     void deleteAnnotation(MailboxId mailboxId, MailboxAnnotationKey key);
 
     default Publisher<Void> deleteAnnotationReactive(MailboxId mailboxId, MailboxAnnotationKey key) {
@@ -106,13 +69,6 @@ public interface AnnotationMapper extends Mapper {
             .then();
     }
 
-    /**
-     * - Insert new annotation if it does not exist on store
-     * - Update the new value for existed annotation
-     *
-     * @param mailboxId the selected mailbox
-     * @param mailboxAnnotation the selected annotation
-     */
     void insertAnnotation(MailboxId mailboxId, MailboxAnnotation mailboxAnnotation);
 
     default Publisher<Void> insertAnnotationReactive(MailboxId mailboxId, MailboxAnnotation mailboxAnnotation) {
@@ -121,13 +77,6 @@ public interface AnnotationMapper extends Mapper {
             .then();
     }
 
-    /**
-     * Checking the current annotation of selected mailbox exists on store or not. It's checked by annotation key, not by its value.
-     *
-     * @param mailboxId the selected mailbox
-     * @param mailboxAnnotation current annotation should be checked
-     * @return boolean should be 'true' if it already existed on store
-     */
     boolean exist(MailboxId mailboxId, MailboxAnnotation mailboxAnnotation);
 
     default Publisher<Boolean> existReactive(MailboxId mailboxId, MailboxAnnotation mailboxAnnotation) {

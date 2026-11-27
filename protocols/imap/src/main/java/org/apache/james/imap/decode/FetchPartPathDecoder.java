@@ -426,29 +426,14 @@ public class FetchPartPathDecoder {
         partial = (partial * 10) + digit;
     }
 
-    /**
-     * Gets the decoded path.
-     * 
-     * @return the path
-     */
     public final int[] getPath() {
         return path;
     }
 
-    /**
-     * Gets the{@link SectionType}
-     */
     public final SectionType getSpecifier() {
         return sectionType;
     }
 
-    /**
-     * Gets field names.
-     * 
-     * @return <code>List</code> of <code>String</code> names when
-     *         {@link SectionType#HEADER_FIELDS} or {@link SectionType#HEADER_NOT_FIELDS}, null
-     *         otherwise
-     */
     public final List<String> getNames() {
         return names;
     }

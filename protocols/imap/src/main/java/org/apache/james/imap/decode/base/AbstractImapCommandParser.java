@@ -53,13 +53,6 @@ public abstract class AbstractImapCommandParser implements ImapCommandParser {
         return statusResponseFactory.taggedNo(tag, command, displayTextKey, code);
     }
 
-    /**
-     * Parses a request into a command message for later processing.
-     * 
-     * @param request
-     *            <code>ImapRequestLineReader</code>, not null
-     * @return <code>ImapCommandMessage</code>, not null
-     */
     @Override
     public final ImapMessage parse(ImapRequestLineReader request, Tag tag, ImapSession session) {
         if (command.validForState(session.getState())) {
@@ -76,19 +69,6 @@ public abstract class AbstractImapCommandParser implements ImapCommandParser {
         return statusResponseFactory.taggedNo(tag, command, HumanReadableText.INVALID_COMMAND);
     }
 
-    /**
-     * Parses a request into a command message for later processing.
-     *
-     * @param request
-     *            <code>ImapRequestLineReader</code>, not null
-     * @param tag
-     *            command tag, not null
-     * @param session
-     *            imap session
-     * @return <code>ImapCommandMessage</code>, not null
-     * @throws DecodingException
-     *             if the request cannot be parsed
-     */
     protected abstract ImapMessage decode(ImapRequestLineReader request, Tag tag, ImapSession session) throws DecodingException;
 
 }

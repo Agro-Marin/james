@@ -260,12 +260,6 @@ class LuceneMailboxMessageFlagSearchTest {
 
     }
 
-    /**
-     * Test mimics failing {@code org.apache.james.mpt.imapmailbox.lucenesearch.LuceneSelectedStateTest.testSearch*()} MTP tests (james-project/mpt/impl/imap-mailbox/core/src/main/resources/org/apache/james/imap/scripts/Search.test)
-     *
-     * @throws MailboxException
-     * @throws IOException
-     */
     @Test
     void searchShouldReturnCorrectNumberOfMessagesWhenFlagsGotUpdated() throws MailboxException, IOException {
 

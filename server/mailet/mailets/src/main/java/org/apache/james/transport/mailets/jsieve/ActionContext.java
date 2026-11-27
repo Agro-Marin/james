@@ -27,42 +27,15 @@ import org.apache.mailet.Mail;
 
 public interface ActionContext {
 
-    /**
-     * @return Date the script was activated
-     */
     ZonedDateTime getScriptActivationDate();
 
-    /**
-     * @return Date the script is currently interpreted
-     */
     ZonedDateTime getScriptInterpretationDate();
 
-    /**
-     * @return Recipient receiving the given eMail
-     */
     MailAddress getRecipient();
     
-    /**
-     * Experimental mail delivery. 
-     * POST verb indicate that mail should be attached to the collection
-     * indicated by the given URI.
-     * 
-     * @param uri indicates the destination to which the mail to added. ATM 
-     * the value should be mailbox://<user>@localhost/<mailbox-path>
-     * @param mail not null
-     */
     public void post(String uri, Mail mail) throws MessagingException;
 
-    /**
-     * Posts the given mail.
-     * @param mail not null
-     * @throws MessagingException when mail cannot be posted
-     */
     public void post(Mail mail) throws MessagingException;
 
-    /**
-     * Gets name (including version) of this server.
-     * @return not nul
-     */
     public String getServerInfo();
 }

@@ -68,26 +68,10 @@ public class FileMailRepository implements MailRepository, Configurable, Initial
 
     private final Lock accessControlLock = new Lock();
 
-    /**
-     * Releases a lock on a message identified the key
-     *
-     * @param key
-     *            the key of the message to be unlocked
-     *
-     * @return true if successfully released the lock, false otherwise
-     */
     private boolean unlock(MailKey key) {
         return accessControlLock.unlock(key);
     }
 
-    /**
-     * Obtains a lock on a message identified by key
-     *
-     * @param key
-     *            the key of the message to be locked
-     *
-     * @return true if successfully obtained the lock, false otherwise
-     */
     private boolean lock(MailKey key) {
         return accessControlLock.lock(key);
     }

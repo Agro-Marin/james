@@ -79,14 +79,6 @@ public class SieveFileRepository implements SieveRepository {
     private final File root;
     private final Object lock = new Object();
 
-    /**
-     * Read a file with the specified encoding into a String
-     *
-     * @param file
-     * @param encoding
-     * @return
-     * @throws FileNotFoundException
-     */
     protected static String toString(File file, String encoding) throws FileNotFoundException {
         String script = null;
         try (Scanner scanner = new Scanner(file, encoding)) {

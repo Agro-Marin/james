@@ -44,11 +44,6 @@ public class ConfigurationProviderImpl implements ConfigurationProvider, Resourc
 
     private ResourceLoader loader;
 
-    /**
-     * Inject the needed configuration mappings.
-     * 
-     * @param configurationMappings
-     */
     public void setConfigurationMappings(Map<String, String> configurationMappings) {
         this.configurationMappings = configurationMappings;
     }
@@ -114,14 +109,6 @@ public class ConfigurationProviderImpl implements ConfigurationProvider, Resourc
         this.loader = loader;
     }
 
-    /**
-     * Load the xmlConfiguration from the given resource.
-     * 
-     * @param r
-     * @return
-     * @throws ConfigurationException
-     * @throws IOException
-     */
     private XMLConfiguration getConfig(Resource r) throws ConfigurationException, IOException {
         FileBasedConfigurationBuilder<XMLConfiguration> builder = new FileBasedConfigurationBuilder<>(XMLConfiguration.class)
             .configure(new Parameters()
@@ -134,12 +121,6 @@ public class ConfigurationProviderImpl implements ConfigurationProvider, Resourc
         return xmlConfiguration;
     }
 
-    /**
-     * Return the configuration prefix to load the configuration. In this case
-     * it is classpath:, but could be also file://conf/
-     * 
-     * @return prefix
-     */
     private String getConfigPrefix() {
         return "classpath:";
     }

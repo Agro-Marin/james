@@ -22,37 +22,10 @@ import org.apache.commons.configuration2.HierarchicalConfiguration;
 import org.apache.commons.configuration2.ex.ConfigurationException;
 import org.apache.commons.configuration2.tree.ImmutableNode;
 
-/**
- * Load {@link HierarchicalConfiguration} for beans
- */
 public interface ConfigurationProvider {
 
-    /**
-     * Register a {@link HierarchicalConfiguration} for a bean name.<br>
-     * It is not mandatory to use the registerConfiguration to have the
-     * configuration available as the {@link #getConfiguration(String)} method may load
-     * it based on conventions (naming,...).
-     * 
-     * @param beanName
-     *            The bean name for which the configuration has to be
-     *            registered.
-     * @param conf
-     *            The hierarchical configuration to register for the bean name.
-     */
     void registerConfiguration(String beanName, HierarchicalConfiguration<ImmutableNode> conf);
 
-    /**
-     * Load and return the configuration for the bean with the given name. The
-     * configuration may already be loaded from a previous method invocation or
-     * from a previous configuration registration via the
-     * {@link #registerConfiguration(String, HierarchicalConfiguration)}.<br>
-     * This method may implement convention based configuration loading based on
-     * naming,...
-     * 
-     * @param beanName
-     * @return config
-     * @throws ConfigurationException
-     */
     HierarchicalConfiguration<ImmutableNode> getConfiguration(String beanName) throws ConfigurationException;
 
 }

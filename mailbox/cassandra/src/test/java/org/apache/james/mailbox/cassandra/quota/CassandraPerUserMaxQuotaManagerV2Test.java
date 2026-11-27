@@ -54,6 +54,5 @@ public class CassandraPerUserMaxQuotaManagerV2Test extends GenericMaxQuotaManage
         maxQuotaManager.quotaDetails(QUOTA_ROOT);
 
         assertThat(statementRecorder.listExecutedStatements()).hasSize(3);
-        // 1 statement for user limits, 1 for domain limits, 1 for global limits
     }
 }

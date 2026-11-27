@@ -73,21 +73,10 @@ public class MessageProcessor extends ProcessorAbstract {
 
     private boolean fieldDefaultRemoteAddress = false;
 
-    /**
-     * Constructor for MessageProcessor.
-     *
-     * @param account
-     */
     private MessageProcessor(Account account) {
         super(account);
     }
 
-    /**
-     * Constructor for MessageProcessor.
-     *
-     * @param messageIn
-     * @param account
-     */
 
     MessageProcessor(MimeMessage messageIn, Account account) {
         this(account);
@@ -181,12 +170,6 @@ public class MessageProcessor extends ProcessorAbstract {
         sendMail(mail);
     }
 
-    /**
-     * Method rejectRemoteRecipient.
-     *
-     * @param recipient
-     * @throws MessagingException
-     */
     protected void rejectRemoteRecipient(MailAddress recipient) throws MessagingException {
         if (!isLeaveRemoteRecipient()) {
             setMessageDeleted();
@@ -202,12 +185,6 @@ public class MessageProcessor extends ProcessorAbstract {
         logStatusInfo(messageBuffer.toString());
     }
 
-    /**
-     * Method rejectBlacklistedRecipient.
-     *
-     * @param recipient
-     * @throws MessagingException
-     */
     protected void rejectBlacklistedRecipient(MailAddress recipient) throws MessagingException {
         if (!isLeaveBlacklisted()) {
             setMessageDeleted();
@@ -222,11 +199,6 @@ public class MessageProcessor extends ProcessorAbstract {
         logStatusInfo(messageBuffer.toString());
     }
 
-    /**
-     * Method rejectRecipientNotFound.
-     *
-     * @throws MessagingException
-     */
     protected void rejectRecipientNotFound() throws MessagingException {
         if (!isLeaveRecipientNotFound()) {
             setMessageDeleted();
@@ -247,12 +219,6 @@ public class MessageProcessor extends ProcessorAbstract {
         logStatusInfo(messageBuffer.toString());
     }
 
-    /**
-     * Method rejectUserUndefined.
-     *
-     * @param recipient
-     * @throws MessagingException
-     */
     protected void rejectUserUndefined(MailAddress recipient) throws MessagingException {
         if (!isLeaveUserUndefined()) {
             setMessageDeleted();
@@ -268,12 +234,6 @@ public class MessageProcessor extends ProcessorAbstract {
         logStatusInfo(messageBuffer.toString());
     }
 
-    /**
-     * Method rejectMaxMessageSizeExceeded.
-     *
-     * @param messageSize size
-     * @throws MessagingException
-     */
     protected void rejectMaxMessageSizeExceeded(int messageSize) throws MessagingException {
         if (!isLeaveMaxMessageSizeExceeded()) {
             setMessageDeleted();
@@ -289,11 +249,6 @@ public class MessageProcessor extends ProcessorAbstract {
         logStatusInfo(messageBuffer.toString());
     }
 
-    /**
-     * Method rejectRemoteReceivedHeaderInvalid.
-     *
-     * @throws MessagingException
-     */
     protected void rejectRemoteReceivedHeaderInvalid() throws MessagingException {
         if (!isLeaveRemoteReceivedHeaderInvalid()) {
             setMessageDeleted();
@@ -309,20 +264,6 @@ public class MessageProcessor extends ProcessorAbstract {
         logStatusInfo(messageBuffer.toString());
     }
 
-    /**
-     * <p>
-     * Method createMessage answers a new <code>MimeMessage</code> from the
-     * fetched message.
-     * </p>
-     * <p/>
-     * <p>
-     * If the maximum message size is exceeded, an empty message is created,
-     * else the new message is a copy of the received message.
-     * </p>
-     *
-     * @return MimeMessage
-     * @throws MessagingException
-     */
     protected MimeMessage createMessage() throws MessagingException {
         MimeMessage messageOut;
         if (isMaxMessageSizeExceeded()) {
@@ -336,13 +277,6 @@ public class MessageProcessor extends ProcessorAbstract {
         return messageOut;
     }
 
-    /**
-     * Method createEmptyMessage answers a new <code>MimeMessage</code> from the
-     * fetched message with the message contents removed.
-     *
-     * @return MimeMessage
-     * @throws MessagingException
-     */
     protected MimeMessage createEmptyMessage() throws MessagingException {
         MimeMessage messageOut = new MimeMessage(getSession());
 
@@ -359,14 +293,6 @@ public class MessageProcessor extends ProcessorAbstract {
         return messageOut;
     }
 
-    /**
-     * Method createMail creates a new <code>Mail</code>.
-     *
-     * @param message
-     * @param recipient
-     * @return Mail
-     * @throws MessagingException
-     */
     protected Mail createMail(MimeMessage message, MailAddress recipient) throws MessagingException, UnknownHostException {
         MailImpl.Builder builder = MailImpl.builder()
             .name(MailImpl.getId())
@@ -414,17 +340,6 @@ public class MessageProcessor extends ProcessorAbstract {
         }
     }
 
-    /**
-     * <p>
-     * Method getSender answers a <code>MailAddress</code> for the sender. When
-     * the sender local part and/or domain part can not be obtained from the
-     * mail, default values are used. The flags 'defaultSenderLocalPart' and
-     * 'defaultSenderDomainPart' are set accordingly.
-     * </p>
-     *
-     * @return MailAddress
-     * @throws MessagingException
-     */
     protected MailAddress getSender() throws MessagingException {
         String from;
         InternetAddress internetAddress;
@@ -462,37 +377,6 @@ public class MessageProcessor extends ProcessorAbstract {
         return new MailAddress(internetAddress);
     }
 
-    /**
-     * <p>
-     * Method computeRemoteDomain answers a <code>String</code> that is the
-     * RFC2822 compliant "Received : from" domain extracted from the message
-     * being processed for the remote domain that sent the message.
-     * </p>
-     * <p/>
-     * <p>
-     * Often the remote domain is the domain that sent the message to the host
-     * of the message store, the second "received" header, which has an index of
-     * 1. Other times, messages may be received by a edge mail server and
-     * relayed internally through one or more internal mail servers prior to
-     * arriving at the message store host. In these cases the index is 1 + the
-     * number of internal servers through which a mail passes.
-     * </p>
-     * <p>
-     * The index of the header to use is specified by the configuration
-     * parameter <code>RemoteReceivedHeaderIndex</code>. This is set to point to
-     * the received header prior to the remote mail server, the one prior to the
-     * edge mail server.
-     * </p>
-     * <p>
-     * "received" headers are searched starting at the specified index. If a
-     * domain in the "received" header is not found, successively closer
-     * "received" headers are tried. If a domain is not found in this way, the
-     * local machine is used as the domain. Finally, if the local domain cannot
-     * be determined, the local address 127.0.0.1 is used.
-     * </p>
-     *
-     * @return String An RFC2822 compliant "Received : from" domain name
-     */
     protected String computeRemoteDomain() throws MessagingException {
         StringBuilder domainBuffer = new StringBuilder();
         String[] headers = null;
@@ -532,12 +416,6 @@ public class MessageProcessor extends ProcessorAbstract {
         return domainBuffer.toString().trim();
     }
 
-    /**
-     * Method handleBouncing sets the Mail state to ERROR and delete from the
-     * message store.
-     *
-     * @param mail
-     */
     protected void handleBouncing(Mail mail) throws MessagingException {
         mail.setState(Mail.ERROR);
         setMessageDeleted();
@@ -546,12 +424,6 @@ public class MessageProcessor extends ProcessorAbstract {
         logStatusError("Message is bouncing! Deleted from message store and moved to the Error repository.");
     }
 
-    /**
-     * Method handleParseException.
-     *
-     * @param ex
-     * @throws MessagingException
-     */
     protected void handleParseException(ParseException ex) throws MessagingException {
         if (!isLeaveUndeliverable()) {
             setMessageDeleted();
@@ -563,12 +435,6 @@ public class MessageProcessor extends ProcessorAbstract {
         LOGGER.debug("UNDELIVERABLE Message ID: {}", getMessageIn().getMessageID(), ex);
     }
 
-    /**
-     * Method handleUnknownHostException.
-     *
-     * @param ex
-     * @throws MessagingException
-     */
     protected void handleUnknownHostException(UnknownHostException ex) throws MessagingException {
         if (!isLeaveUndeliverable()) {
             setMessageDeleted();
@@ -582,24 +448,11 @@ public class MessageProcessor extends ProcessorAbstract {
         LOGGER.debug("UNDELIVERABLE Message ID: {}", getMessageIn().getMessageID(), ex);
     }
 
-    /**
-     * Method isLocalRecipient.
-     *
-     * @param recipient
-     * @return boolean
-     * @throws UsersRepositoryException
-     */
     protected boolean isLocalRecipient(MailAddress recipient) throws UsersRepositoryException {
         return isLocalServer(recipient)
             && getLocalUsers().contains(getLocalUsers().getUsername(recipient));
     }
 
-    /**
-     * Method isLocalServer.
-     *
-     * @param recipient
-     * @return boolean
-     */
     protected boolean isLocalServer(MailAddress recipient) {
         try {
             return getConfiguration().getDomainList().containsDomain(recipient.getDomain());
@@ -609,22 +462,10 @@ public class MessageProcessor extends ProcessorAbstract {
         }
     }
 
-    /**
-     * Method isBlacklistedRecipient.
-     *
-     * @param recipient
-     * @return boolean
-     */
     protected boolean isBlacklistedRecipient(MailAddress recipient) {
         return getBlacklist().contains(recipient);
     }
 
-    /**
-     * Check if this mail has been bouncing by counting the X-fetched-from
-     * headers for this task
-     *
-     * @return boolean
-     */
     protected boolean isBouncing() throws MessagingException {
         Enumeration<String> enumeration = getMessageIn().getMatchingHeaderLines(new String[]{"X-fetched-from"});
         int count = 0;
@@ -637,12 +478,6 @@ public class MessageProcessor extends ProcessorAbstract {
         return count >= 3;
     }
 
-    /**
-     * Method sendMail.
-     *
-     * @param mail
-     * @throws MessagingException
-     */
     protected void sendMail(Mail mail) throws MessagingException {
         getMailQueue().enQueue(mail);
 
@@ -663,16 +498,6 @@ public class MessageProcessor extends ProcessorAbstract {
         logStatusInfo(messageBuffer.toString());
     }
 
-    /**
-     * Method getEnvelopeRecipient answers the recipient if found else null.
-     * <p/>
-     * Try and parse the "for" parameter from a Received header.<br>
-     * Maybe not the most accurate parsing in the world but it should do.<br>
-     * I opted not to use ORO (maybe I should have).
-     *
-     * @param msg
-     * @return String
-     */
 
     protected String getEnvelopeRecipient(MimeMessage msg) throws MessagingException {
         String res = getCustomRecipientHeader();
@@ -740,13 +565,6 @@ public class MessageProcessor extends ProcessorAbstract {
         return null;
     }
 
-    /**
-     * Method getIntendedRecipient answers the sole intended recipient else
-     * null.
-     *
-     * @return MailAddress
-     * @throws MessagingException
-     */
     protected MailAddress getIntendedRecipient() throws MessagingException {
         if (isIgnoreRecipientHeader()) {
             StringBuilder messageBuffer = new StringBuilder("Ignoring recipient header. Using configured recipient as new envelope recipient: ");
@@ -779,77 +597,34 @@ public class MessageProcessor extends ProcessorAbstract {
         return null;
     }
 
-    /**
-     * Returns the messageIn.
-     *
-     * @return MimeMessage
-     */
     protected MimeMessage getMessageIn() {
         return fieldMessageIn;
     }
 
-    /**
-     * Sets the messageIn.
-     *
-     * @param messageIn The messageIn to set
-     */
     protected void setMessageIn(MimeMessage messageIn) {
         fieldMessageIn = messageIn;
     }
 
-    /**
-     * Returns the localRecipient.
-     *
-     * @return boolean
-     */
     protected boolean isRemoteRecipient() {
         return fieldRemoteRecipient;
     }
 
-    /**
-     * Returns <code>boolean</code> indicating if the message to be delivered
-     * was unprocessed in a previous delivery attempt.
-     *
-     * @return boolean
-     */
     protected boolean isPreviouslyUnprocessed() {
         return true;
     }
 
-    /**
-     * Log the status of the current message as INFO.
-     *
-     * @param detailMsg
-     */
     protected void logStatusInfo(String detailMsg) throws MessagingException {
         LOGGER.info("{}", getStatusReport(detailMsg));
     }
 
-    /**
-     * Log the status the current message as WARN.
-     *
-     * @param detailMsg
-     */
     protected void logStatusWarn(String detailMsg) throws MessagingException {
         LOGGER.warn("{}", getStatusReport(detailMsg));
     }
 
-    /**
-     * Log the status the current message as ERROR.
-     *
-     * @param detailMsg
-     */
     protected void logStatusError(String detailMsg) throws MessagingException {
         LOGGER.error("{}", getStatusReport(detailMsg));
     }
 
-    /**
-     * Answer a <code>StringBuilder</code> containing a message reflecting the
-     * current status of the message being processed.
-     *
-     * @param detailMsg
-     * @return StringBuilder
-     */
     protected StringBuilder getStatusReport(String detailMsg) throws MessagingException {
         StringBuilder messageBuffer = new StringBuilder(detailMsg);
         if (detailMsg.length() > 0) {
@@ -865,47 +640,22 @@ public class MessageProcessor extends ProcessorAbstract {
         return messageBuffer;
     }
 
-    /**
-     * Returns the userUndefined.
-     *
-     * @return boolean
-     */
     protected boolean isUserUndefined() {
         return fieldUserUndefined;
     }
 
-    /**
-     * Is the DELETED flag set?
-     *
-     * @throws MessagingException
-     */
     protected boolean isMessageDeleted() throws MessagingException {
         return getMessageIn().isSet(Flags.Flag.DELETED);
     }
 
-    /**
-     * Is the SEEN flag set?
-     *
-     * @throws MessagingException
-     */
     protected boolean isMessageSeen() throws MessagingException {
         return getMessageIn().isSet(Flags.Flag.SEEN);
     }
 
-    /**
-     * Set the DELETED flag.
-     *
-     * @throws MessagingException
-     */
     protected void setMessageDeleted() throws MessagingException {
         getMessageIn().setFlag(Flags.Flag.DELETED, true);
     }
 
-    /**
-     * Set the SEEN flag.
-     *
-     * @throws MessagingException
-     */
     protected void setMessageSeen() throws MessagingException {
         if (!getMessageIn().getFolder().getPermanentFlags().contains(Flags.Flag.SEEN)) {
             handleMarkSeenNotPermanent();
@@ -914,55 +664,23 @@ public class MessageProcessor extends ProcessorAbstract {
         }
     }
 
-    /**
-     * <p>
-     * Handler for when the folder does not support the SEEN flag. The default
-     * behaviour implemented here is to log a warning and set the flag anyway.
-     * </p>
-     * <p/>
-     * <p>
-     * Subclasses may choose to override this and implement their own solutions.
-     * </p>
-     *
-     * @throws MessagingException
-     */
     protected void handleMarkSeenNotPermanent() throws MessagingException {
         getMessageIn().setFlag(Flags.Flag.SEEN, true);
         logStatusWarn("Message marked as SEEN, but the folder does not support a permanent SEEN flag.");
     }
 
-    /**
-     * Returns the Blacklisted.
-     *
-     * @return boolean
-     */
     protected boolean isBlacklistedRecipient() {
         return fieldBlacklistedRecipient;
     }
 
-    /**
-     * Sets the localRecipient.
-     *
-     * @param localRecipient The localRecipient to set
-     */
     protected void setRemoteRecipient(boolean localRecipient) {
         fieldRemoteRecipient = localRecipient;
     }
 
-    /**
-     * Sets the userUndefined.
-     *
-     * @param userUndefined The userUndefined to set
-     */
     protected void setUserUndefined(boolean userUndefined) {
         fieldUserUndefined = userUndefined;
     }
 
-    /**
-     * Adds the mail attributes to a <code>Mail</code>.
-     *
-     * @param aMail a Mail instance
-     */
     protected void addMailAttributes(Mail aMail) throws MessagingException {
         aMail.setAttribute(new Attribute(makeAttributeName("taskName"), AttributeValue.of(getFetchTaskName())));
 
@@ -1005,11 +723,6 @@ public class MessageProcessor extends ProcessorAbstract {
         }
     }
 
-    /**
-     * Adds any required error messages to a <code>Mail</code>.
-     *
-     * @param mail a Mail instance
-     */
     protected void addErrorMessages(Mail mail) throws MessagingException {
         if (isMaxMessageSizeExceeded()) {
             StringBuilder msgBuffer = new StringBuilder("550 - Rejected - This message has been rejected as the message size of ");
@@ -1021,38 +734,18 @@ public class MessageProcessor extends ProcessorAbstract {
         }
     }
 
-    /**
-     * Sets the Blacklisted.
-     *
-     * @param blacklisted The blacklisted to set
-     */
     protected void setBlacklistedRecipient(boolean blacklisted) {
         fieldBlacklistedRecipient = blacklisted;
     }
 
-    /**
-     * Returns the recipientNotFound.
-     *
-     * @return boolean
-     */
     protected boolean isRecipientNotFound() {
         return fieldRecipientNotFound;
     }
 
-    /**
-     * Sets the recipientNotFound.
-     *
-     * @param recipientNotFound The recipientNotFound to set
-     */
     protected void setRecipientNotFound(boolean recipientNotFound) {
         fieldRecipientNotFound = recipientNotFound;
     }
 
-    /**
-     * Returns the remoteDomain, lazily initialised as required.
-     *
-     * @return String
-     */
     protected String getRemoteDomain() throws MessagingException {
         String remoteDomain;
         if (null == (remoteDomain = getRemoteDomainBasic())) {
@@ -1062,20 +755,10 @@ public class MessageProcessor extends ProcessorAbstract {
         return remoteDomain;
     }
 
-    /**
-     * Returns the remoteDomain.
-     *
-     * @return String
-     */
     private String getRemoteDomainBasic() {
         return fieldRemoteDomain;
     }
 
-    /**
-     * Sets the remoteDomain.
-     *
-     * @param remoteDomain The remoteDomain to set
-     */
     protected void setRemoteDomain(String remoteDomain) {
         fieldRemoteDomain = remoteDomain;
     }
@@ -1084,14 +767,6 @@ public class MessageProcessor extends ProcessorAbstract {
         setRemoteDomain(computeRemoteDomain());
     }
 
-    /**
-     * Answer the IP Address of the remote server for the message being
-     * processed.
-     *
-     * @return String
-     * @throws MessagingException
-     * @throws UnknownHostException
-     */
     protected String computeRemoteAddress() throws MessagingException, UnknownHostException {
         String domain = getRemoteDomain();
         String address;
@@ -1121,23 +796,10 @@ public class MessageProcessor extends ProcessorAbstract {
         return validatedAddress;
     }
 
-    /**
-     * Answer the Canonical host name of the remote server for the message being
-     * processed.
-     *
-     * @return String
-     * @throws MessagingException
-     * @throws UnknownHostException
-     */
     protected String computeRemoteHostName() throws MessagingException, UnknownHostException {
         return getDNSServer().getHostName(getDNSServer().getByName(getRemoteAddress()));
     }
 
-    /**
-     * Returns the remoteAddress, lazily initialised as required.
-     *
-     * @return String
-     */
     protected String getRemoteAddress() throws MessagingException, UnknownHostException {
         String remoteAddress;
         if (null == (remoteAddress = getRemoteAddressBasic())) {
@@ -1147,20 +809,10 @@ public class MessageProcessor extends ProcessorAbstract {
         return remoteAddress;
     }
 
-    /**
-     * Returns the remoteAddress.
-     *
-     * @return String
-     */
     private String getRemoteAddressBasic() {
         return fieldRemoteAddress;
     }
 
-    /**
-     * Returns the remoteHostName, lazily initialised as required.
-     *
-     * @return String
-     */
     protected String getRemoteHostName() throws MessagingException, UnknownHostException {
         String remoteHostName;
         if (null == (remoteHostName = getRemoteHostNameBasic())) {
@@ -1170,20 +822,10 @@ public class MessageProcessor extends ProcessorAbstract {
         return remoteHostName;
     }
 
-    /**
-     * Returns the remoteHostName.
-     *
-     * @return String
-     */
     private String getRemoteHostNameBasic() {
         return fieldRemoteHostName;
     }
 
-    /**
-     * Sets the remoteAddress.
-     *
-     * @param remoteAddress The remoteAddress to set
-     */
     protected void setRemoteAddress(String remoteAddress) {
         fieldRemoteAddress = remoteAddress;
     }
@@ -1192,11 +834,6 @@ public class MessageProcessor extends ProcessorAbstract {
         setRemoteAddress(computeRemoteAddress());
     }
 
-    /**
-     * Sets the remoteHostName.
-     *
-     * @param remoteHostName The remoteHostName to set
-     */
     protected void setRemoteHostName(String remoteHostName) {
         fieldRemoteHostName = remoteHostName;
     }
@@ -1205,20 +842,10 @@ public class MessageProcessor extends ProcessorAbstract {
         setRemoteHostName(computeRemoteHostName());
     }
 
-    /**
-     * Returns the rFC2822RECEIVEDHeaderFields.
-     *
-     * @return String
-     */
     public static String getRFC2822RECEIVEDHeaderFields() {
         return fieldRFC2822RECEIVEDHeaderFields;
     }
 
-    /**
-     * Returns the maxMessageSizeExceeded, lazily initialised as required.
-     *
-     * @return Boolean
-     */
     protected Boolean isMaxMessageSizeExceeded() throws MessagingException {
         Boolean isMaxMessageSizeExceeded;
         if (null == (isMaxMessageSizeExceeded = isMaxMessageSizeExceededBasic())) {
@@ -1232,11 +859,6 @@ public class MessageProcessor extends ProcessorAbstract {
         setMaxMessageSizeExceeded(computeMaxMessageSizeExceeded());
     }
 
-    /**
-     * Compute the maxMessageSizeExceeded.
-     *
-     * @return Boolean
-     */
     protected Boolean computeMaxMessageSizeExceeded() throws MessagingException {
         if (0 == getMaxMessageSizeLimit()) {
             return Boolean.FALSE;
@@ -1244,29 +866,14 @@ public class MessageProcessor extends ProcessorAbstract {
         return getMessageIn().getSize() > getMaxMessageSizeLimit();
     }
 
-    /**
-     * Returns the maxMessageSizeExceeded.
-     *
-     * @return Boolean
-     */
     private Boolean isMaxMessageSizeExceededBasic() {
         return fieldMaxMessageSizeExceeded;
     }
 
-    /**
-     * Sets the maxMessageSizeExceeded.
-     *
-     * @param maxMessageSizeExceeded The maxMessageSizeExceeded to set
-     */
     protected void setMaxMessageSizeExceeded(Boolean maxMessageSizeExceeded) {
         fieldMaxMessageSizeExceeded = maxMessageSizeExceeded;
     }
 
-    /**
-     * Returns the remoteReceivedHeaderInvalid, lazily initialised.
-     *
-     * @return Boolean
-     */
     protected Boolean isRemoteReceivedHeaderInvalid() throws MessagingException {
         Boolean isInvalid;
         if (null == (isInvalid = isRemoteReceivedHeaderInvalidBasic())) {
@@ -1276,11 +883,6 @@ public class MessageProcessor extends ProcessorAbstract {
         return isInvalid;
     }
 
-    /**
-     * Computes the remoteReceivedHeaderInvalid.
-     *
-     * @return Boolean
-     */
     protected Boolean computeRemoteReceivedHeaderInvalid() throws MessagingException {
         Boolean isInvalid = Boolean.FALSE;
         try {
@@ -1291,20 +893,10 @@ public class MessageProcessor extends ProcessorAbstract {
         return isInvalid;
     }
 
-    /**
-     * Returns the remoteReceivedHeaderInvalid.
-     *
-     * @return Boolean
-     */
     private Boolean isRemoteReceivedHeaderInvalidBasic() {
         return fieldRemoteReceivedHeaderInvalid;
     }
 
-    /**
-     * Sets the remoteReceivedHeaderInvalid.
-     *
-     * @param remoteReceivedHeaderInvalid The remoteReceivedHeaderInvalid to set
-     */
     protected void setRemoteReceivedHeaderInvalid(Boolean remoteReceivedHeaderInvalid) {
         fieldRemoteReceivedHeaderInvalid = remoteReceivedHeaderInvalid;
     }
@@ -1313,56 +905,26 @@ public class MessageProcessor extends ProcessorAbstract {
         setRemoteReceivedHeaderInvalid(computeRemoteReceivedHeaderInvalid());
     }
 
-    /**
-     * Returns the defaultSenderDomainPart.
-     *
-     * @return boolean
-     */
     protected boolean isDefaultSenderDomainPart() {
         return fieldDefaultSenderDomainPart;
     }
 
-    /**
-     * Returns the defaultSenderLocalPart.
-     *
-     * @return boolean
-     */
     protected boolean isDefaultSenderLocalPart() {
         return fieldDefaultSenderLocalPart;
     }
 
-    /**
-     * Sets the defaultSenderDomainPart.
-     *
-     * @param defaultSenderDomainPart The defaultSenderDomainPart to set
-     */
     protected void setDefaultSenderDomainPart(boolean defaultSenderDomainPart) {
         fieldDefaultSenderDomainPart = defaultSenderDomainPart;
     }
 
-    /**
-     * Sets the defaultSenderLocalPart.
-     *
-     * @param defaultSenderLocalPart The defaultSenderLocalPart to set
-     */
     protected void setDefaultSenderLocalPart(boolean defaultSenderLocalPart) {
         fieldDefaultSenderLocalPart = defaultSenderLocalPart;
     }
 
-    /**
-     * Returns the defaultRemoteAddress.
-     *
-     * @return boolean
-     */
     protected boolean isDefaultRemoteAddress() {
         return fieldDefaultRemoteAddress;
     }
 
-    /**
-     * Sets the defaultRemoteAddress.
-     *
-     * @param defaultRemoteAddress The defaultRemoteAddress to set
-     */
     protected void setDefaultRemoteAddress(boolean defaultRemoteAddress) {
         fieldDefaultRemoteAddress = defaultRemoteAddress;
     }

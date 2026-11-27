@@ -100,13 +100,6 @@ public class AuthCmdHandler
 
 
 
-    /**
-     * Handler method called upon receipt of a AUTH command.
-     * Handles client authentication to the SMTP server.
-     *
-     * @param session SMTP session
-     * @param argument the argument passed in with the command by the SMTP client
-     */
     private Response doAUTH(SMTPSession session, String argument) {
         if (session.getUsername() != null) {
             return ALREADY_AUTH;
@@ -322,11 +315,6 @@ public class AuthCmdHandler
         return withLegacyAuthHooks(saslMechanisms, authHooks, hookResultHooks, session);
     }
 
-    /**
-     * Handles the case of an unrecognized auth type.
-     *
-     * @param authType the unknown auth type
-     */
     private Response doUnknownAuth(String authType) {
         LOGGER.info("AUTH method {} is an unrecognized authentication type", authType);
         return UNKNOWN_AUTH_TYPE;

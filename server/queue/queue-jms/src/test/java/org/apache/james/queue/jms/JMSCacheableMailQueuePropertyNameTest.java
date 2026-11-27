@@ -137,7 +137,6 @@ class JMSCacheableMailQueuePropertyNameTest {
 
         @Test
         void shouldTolerateMalformedHexWithinUnderscores() {
-            // _xxxx_ where xxxx is not valid hexadecimal should fall through and not throw
             String propertyName = PER_RECIPIENT_PREFIX + "user_zzzz_test";
             assertThat(JMSCacheableMailQueue.decodePerRecipientHeaderPropertyName(propertyName))
                 .isEqualTo("user_zzzz_test");

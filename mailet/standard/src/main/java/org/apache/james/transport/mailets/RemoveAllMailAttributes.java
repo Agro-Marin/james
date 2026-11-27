@@ -26,17 +26,6 @@ import jakarta.mail.MessagingException;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMailet;
 
-/**
- * This mailet sets removes all attributes set on the Mail instance
- * 
- * Sample configuration:
- * <pre><code>
- * &lt;mailet match="All" class="RemoveAllMailAttributes"/&gt;
- * </code></pre>
- *
- * @version CVS $Revision$ $Date$
- * @since 2.2.0
- */
 public class RemoveAllMailAttributes extends GenericMailet {
 
     @Override

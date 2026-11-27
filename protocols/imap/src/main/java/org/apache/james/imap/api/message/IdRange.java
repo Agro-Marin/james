@@ -30,9 +30,6 @@ import java.util.stream.Collectors;
 import org.apache.james.mailbox.model.MessageRange;
 
 public final class IdRange implements Iterable<Long>, Comparable<IdRange> {
-    /**
-     * {@link Iterator} of a range of msn/uid
-     */
     private static final class RangeIterator implements Iterator<Long> {
 
         private final long to;
@@ -64,12 +61,6 @@ public final class IdRange implements Iterable<Long>, Comparable<IdRange> {
 
     }
 
-    /**
-     * Utility method which will copy the given {@link List} and try to merge
-     * the {@link IdRange} in the copy before return it.
-     *
-     * @return mergedRanges
-     */
     public static List<IdRange> mergeRanges(List<IdRange> ranges) {
         List<IdRange> copy = new ArrayList<>(ranges);
         Collections.sort(copy);
@@ -150,11 +141,6 @@ public final class IdRange implements Iterable<Long>, Comparable<IdRange> {
         this.highVal = highVal;
     }
 
-    /**
-     * Renders text suitable for logging.
-     * 
-     * @return a <code>String</code> representation of this object.
-     */
     public String toString() {
         return "IdRange ( " + this.lowVal + "->" + this.highVal + " )";
     }
@@ -171,9 +157,6 @@ public final class IdRange implements Iterable<Long>, Comparable<IdRange> {
         }
     }
 
-    /**
-     * Return a read-only {@link Iterator} which contains all msn/uid which fail in the specified range.
-     */
     @Override
     public Iterator<Long> iterator() {
         long from = getLowVal();

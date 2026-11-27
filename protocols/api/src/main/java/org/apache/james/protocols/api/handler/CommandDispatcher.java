@@ -36,10 +36,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 
-/**
- *  A CommandDispatcher is responsible to call the right {@link CommandHandler} for a given Command
- *
- */
 public class CommandDispatcher<SessionT extends ProtocolSession> implements ExtensibleHandler, LineHandler<SessionT> {
     private static final Logger LOGGER = LoggerFactory.getLogger(CommandDispatcher.class);
     private final HashMap<String, List<CommandHandler<SessionT>>> commandHandlerMap = new HashMap<>();
@@ -56,12 +52,6 @@ public class CommandDispatcher<SessionT extends ProtocolSession> implements Exte
         this(Collections.emptyList());
     }
 
-    /**
-     * Add it to map (key as command name, value is an array list of CommandHandlers)
-     *
-     * @param commandName the command name which will be key
-     * @param cmdHandler The CommandHandler object
-     */
     protected void addToMap(String commandName, CommandHandler<SessionT> cmdHandler) {
         List<CommandHandler<SessionT>> handlers = commandHandlerMap.get(commandName);
         if (handlers == null) {
@@ -72,13 +62,6 @@ public class CommandDispatcher<SessionT extends ProtocolSession> implements Exte
     }
 
 
-    /**
-     * Returns all the configured CommandHandlers for the specified command
-     *
-     * @param command the command name which will be key
-     * @param session not null
-     * @return List of CommandHandlers
-     */
     protected List<CommandHandler<SessionT>> getCommandHandlers(String command, ProtocolSession session) {
         if (command == null) {
             return null;
@@ -143,11 +126,6 @@ public class CommandDispatcher<SessionT extends ProtocolSession> implements Exte
         }
     }
     
-    /**
-     * Dispatch the {@link CommandHandler}'s for the given {@link Request} and return a {@link Response} or <code>null</code> if non should get written
-     * back to the client
-     * @return response
-     */
     protected Response dispatchCommandHandlers(SessionT session, Request request) {
         LOGGER.debug("{} received: {}", getClass().getName(), request.getCommand());
         List<CommandHandler<SessionT>> commandHandlers = getCommandHandlers(request.getCommand(), session);
@@ -182,9 +160,6 @@ public class CommandDispatcher<SessionT extends ProtocolSession> implements Exte
         return responseFuture;
     }
     
-    /**
-     * Parse the line into a {@link Request}
-     */
     protected Request parseRequest(SessionT session, byte[] line) throws Exception {
         String curCommandName;
         String curCommandArgument = null;
@@ -211,11 +186,6 @@ public class CommandDispatcher<SessionT extends ProtocolSession> implements Exte
         return res;
     }
 
-    /**
-     * Return the identifier to lookup the UnknownCmdHandler in the handler map
-     * 
-     * @return identifier
-     */
     protected String getUnknownCommandHandlerIdentifier() {
         return UnknownCommandHandler.COMMAND_IDENTIFIER;
     }

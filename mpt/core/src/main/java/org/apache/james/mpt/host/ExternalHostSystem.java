@@ -38,26 +38,6 @@ public class ExternalHostSystem extends ExternalSessionFactory implements ImapHo
     private final UserAdder userAdder;
     private final ImapFeatures features;
 
-    /**
-     * Constructs a host system suitable for connection to an open port.
-     * 
-     * @param features
-     *            set of features supported by the system
-     * @param host
-     *            host name that will be connected to, not null
-     * @param port
-     *            port on host that will be connected to, not null
-     * @param monitor
-     *            monitors the conduct of the connection
-     * @param shabang
-     *            protocol shabang will be sent to the script test in the place
-     *            of the first line received from the server. Many protocols
-     *            pass server specific information in the first line. When not
-     *            null, this line will be replaced. Or null when the first line
-     *            should be passed without replacement
-     * @param userAdder
-     *            null when test system has appropriate users already set
-     */
     public ExternalHostSystem(ImapFeatures features, String host, Port port,
             Monitor monitor, String shabang, UserAdder userAdder) {
         super(host, port, monitor, shabang);

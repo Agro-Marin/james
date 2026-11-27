@@ -339,13 +339,6 @@ public final class SearchKey {
         return new SearchKey(TYPE_OR, null, keys, 0, null, null, null, null, -1, -1, null, null);
     }
 
-    /**
-     * Componses an <code>AND</code> key from given keys.
-     * 
-     * @param keys
-     *            <code>List</code> of {@link SearchKey}'s composing this key
-     * @return <code>SearchKey</code>, not null
-     */
     public static SearchKey buildAnd(List<SearchKey> keys) {
         return new SearchKey(TYPE_AND, null, keys, 0, null, null, null, null, -1, -1, null, null);
     }
@@ -401,31 +394,14 @@ public final class SearchKey {
         return messageId;
     }
 
-    /**
-     * Gets a date value to be search upon.
-     * 
-     * @return the date when: TYPE_BEFORE, TYPE_ON,
-     *         TYPE_SENTBEFORE, TYPE_SENTON, TYPE_SENTSINCE, TYPE_SINCE, TYPE_SAVEBEFORE, TYPE_SAVEON, TYPE_SAVESINCE otherwise null
-     */
     public DayMonthYear getDate() {
         return date;
     }
     
-    /**
-     * Return the search seconds
-     * 
-     * @return seconds
-     */
     public long getSeconds() {
         return seconds;
     }
 
-    /**
-     * Gets sequence numbers.
-     * 
-     * @return msn when TYPE_SEQUENCE_SET, uids when TYPE_UID,
-     *         null otherwise
-     */
     public IdRange[] getSequenceNumbers() {
         return sequence;
     }
@@ -434,60 +410,26 @@ public final class SearchKey {
         return uids;
     }
     
-    /**
-     * Gets the field name.
-     * 
-     * @return the field name when TYPE_HEADER, null otherwise
-     */
     public String getName() {
         return name;
     }
 
-    /**
-     * Gets the size searched for.
-     * 
-     * @return the size when TYPE_LARGER or TYPE_SMALLER,
-     *         otherwise 0
-     */
     public long getSize() {
         return size;
     }
 
-    /**
-     * Gets key two.
-     * 
-     * @return <code>List</code> of <code>SearchKey</code>'s when
-     *         TYPE_OR, TYPE_AND or TYPE_NOT
-     *         otherwise null
-     */
     public List<SearchKey> getKeys() {
         return keys;
     }
 
-    /**
-     * Gets the type of key.
-     * 
-     * @return the type
-     */
     public Type getType() {
         return type;
     }
 
-    /**
-     * Gets the value to be searched for.
-     * 
-     * @return the value, or null when this type is not associated with a value.
-     */
     public String getValue() {
         return value;
     }
 
-    /**
-     * Gets the size searched for.
-     * 
-     * @return the size when TYPE_MODSEQ
-     *         otherwise -1
-     */
     public long getModSeq() {
         return modSeq;
     }

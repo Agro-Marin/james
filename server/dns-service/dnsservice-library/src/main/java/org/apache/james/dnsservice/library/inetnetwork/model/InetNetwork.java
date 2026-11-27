@@ -22,13 +22,6 @@ import java.net.InetAddress;
 
 public interface InetNetwork {
 
-    /**
-     * Return true if the network contains the given name
-     * 
-     * @param ip
-     *            hostname or ipAddress
-     * @return true if the network contains the ip address
-     */
     boolean contains(InetAddress ip);
 
 }

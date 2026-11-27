@@ -44,88 +44,6 @@ import org.apache.mailet.base.RFC2822Headers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * <p>
- * Spam detection mailet using bayesian analysis techniques.
- * </p>
- * 
- * <p>
- * Sets an email message header indicating the probability that an email message
- * is SPAM.
- * </p>
- * 
- * <p>
- * Based upon the principals described in: <a
- * href="http://www.paulgraham.com/spam.html">A Plan For Spam</a> by Paul
- * Graham. Extended to Paul Grahams' <a
- * href="http://paulgraham.com/better.html">Better Bayesian Filtering</a>.
- * </p>
- * 
- * <p>
- * The analysis capabilities are based on token frequencies (the <i>Corpus</i>)
- * learned through a training process (see {@link BayesianAnalysisFeeder}) and
- * stored in a JDBC database. After a training session, the Corpus must be
- * rebuilt from the database in order to acquire the new frequencies. Every 10
- * minutes a special thread in this mailet will check if any change was made to
- * the database by the feeder, and rebuild the corpus if necessary.
- * </p>
- * 
- * <p>
- * A <code>org.apache.james.spam.probability</code> mail attribute will be
- * created containing the computed spam probability as a
- * {@link java.lang.Double}. The <code>headerName</code> message header string
- * will be created containing such probability in floating point representation.
- * </p>
- * 
- * <p>
- * Sample configuration:
- * </p>
- * 
- * <pre>
- * <code>
- * &lt;mailet match="All" class="BayesianAnalysis"&gt;
- *   &lt;repositoryPath&gt;db://maildb&lt;/repositoryPath&gt;
- *   &lt;!--
- *     Set this to the header name to add with the spam probability
- *     (default is "X-MessageIsSpamProbability").
- *   --&gt;
- *   &lt;headerName&gt;X-MessageIsSpamProbability&lt;/headerName&gt;
- *   &lt;!--
- *     Set this to true if you want to ignore messages coming from local senders
- *     (default is false).
- *     By local sender we mean a return-path with a local server part (server listed
- *     in &lt;servernames&gt; in config.xml).
- *   --&gt;
- *   &lt;ignoreLocalSender&gt;true&lt;/ignoreLocalSender&gt;
- *   &lt;!--
- *     Set this to the maximum message size (in bytes) that a message may have
- *     to be considered spam (default is 100000).
- *   --&gt;
- *   &lt;maxSize&gt;100000&lt;/maxSize&gt;
- *   &lt;!--
- *     Set this to false if you not want to tag the message if spam is detected (Default is true).
- *   --&gt;
- *   &lt;tagSubject&gt;true&lt;/tagSubject&gt;
- * &lt;/mailet&gt;
- * </code>
- * </pre>
- * 
- * <p>
- * The probability of being spam is pre-pended to the subject if it is &gt; 0.1
- * (10%).
- * </p>
- * 
- * <p>
- * The required tables are automatically created if not already there (see
- * sqlResources.xml). The token field in both the ham and spam tables is <b>case
- * sensitive</b>.
- * </p>
- * 
- * @see BayesianAnalysisFeeder
- * @see BayesianAnalyzer
- * @see JDBCBayesianAnalyzer
- * @since 2.3.0
- */
 @Experimental
 public class BayesianAnalysis extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(BayesianAnalysis.class);
@@ -142,11 +60,6 @@ public class BayesianAnalysis extends GenericMailet {
     private boolean ignoreLocalSender = false;
     private boolean tagSubject = true;
 
-    /**
-     * Return a string describing this mailet.
-     * 
-     * @return a string describing this mailet
-     */
     @Override
     public String getMailetInfo() {
         return "BayesianAnalysis Mailet";
@@ -158,21 +71,11 @@ public class BayesianAnalysis extends GenericMailet {
 
     private SystemContext fs;
 
-    /**
-     * Getter for property maxSize.
-     * 
-     * @return Value of property maxSize.
-     */
     public int getMaxSize() {
 
         return this.maxSize;
     }
 
-    /**
-     * Getter for property lastCorpusLoadTime.
-     * 
-     * @return Value of property lastCorpusLoadTime.
-     */
     public long getLastCorpusLoadTime() {
 
         return this.lastCorpusLoadTime;
@@ -193,12 +96,6 @@ public class BayesianAnalysis extends GenericMailet {
         this.lastCorpusLoadTime = System.currentTimeMillis();
     }
 
-    /**
-     * Mailet initialization routine.
-     * 
-     * @throws MessagingException
-     *             if a problem arises
-     */
     @Override
     public void init() throws MessagingException {
         String repositoryPath = getInitParameter("repositoryPath");
@@ -251,14 +148,6 @@ public class BayesianAnalysis extends GenericMailet {
         }
     }
 
-    /**
-     * Scans the mail and determines the spam probability.
-     * 
-     * @param mail
-     *            The Mail message to be scanned.
-     * @throws MessagingException
-     *             if a problem arises
-     */
     @Override
     public void service(Mail mail) throws MessagingException {
 

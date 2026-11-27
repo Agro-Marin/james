@@ -31,44 +31,10 @@ import jakarta.mail.internet.MimeUtility;
 
 public class MimeMessageUtil {
 
-    /**
-     * Convenience method to take any MimeMessage and write the headers and body
-     * to two different output streams
-     * 
-     * @param message
-     *            the MimeMessage reading from
-     * @param headerOs
-     *            the OutputStream writting the headers to
-     * @param bodyOs
-     *            the OutputStream writting the body to
-     * @throws IOException
-     *             get thrown if an IO Error detected while writing to the
-     *             streams
-     * @throws MessagingException
-     *             get thrown if an error detected while reading the message
-     */
     public static void writeTo(MimeMessage message, OutputStream headerOs, OutputStream bodyOs) throws IOException, MessagingException {
         writeTo(message, headerOs, bodyOs, null);
     }
 
-    /**
-     * Convenience method to take any MimeMessage and write the headers and body
-     * to two different output streams, with an ignore list
-     * 
-     * @param message
-     *            the MimeMessage reading from
-     * @param headerOs
-     *            the OutputStream writting the headers to
-     * @param bodyOs
-     *            the OutputStream writting the body to
-     * @param ignoreList
-     *            the String[] which contains headers which should be ignored
-     * @throws IOException
-     *             get thrown if an IO Error detected while writing to the
-     *             streams
-     * @throws MessagingException
-     *             get thrown if an error detected while reading the message
-     */
     public static void writeTo(MimeMessage message, OutputStream headerOs, OutputStream bodyOs, String[] ignoreList) throws IOException, MessagingException {
         if (message instanceof MimeMessageWrapper) {
             MimeMessageWrapper wrapper = (MimeMessageWrapper) message;
@@ -80,16 +46,6 @@ public class MimeMessageUtil {
         writeToInternal(message, headerOs, bodyOs, ignoreList);
     }
 
-    /**
-     * 
-     * @param message
-     * @param headerOs
-     * @param bodyOs
-     * @param ignoreList
-     * @throws MessagingException
-     * @throws IOException
-     * @throws UnsupportedDataTypeException
-     */
     public static void writeToInternal(MimeMessage message, OutputStream headerOs, OutputStream bodyOs, String[] ignoreList) throws MessagingException, IOException {
         if (message.getMessageID() == null) {
             message.saveChanges();
@@ -100,17 +56,6 @@ public class MimeMessageUtil {
         writeMessageBodyTo(message, bodyOs);
     }
 
-    /**
-     * Write message body of given mimeessage to the given outputStream
-     * 
-     * @param message
-     *            the MimeMessage used as input
-     * @param bodyOs
-     *            the OutputStream to write the message body to
-     * @throws IOException
-     * @throws UnsupportedDataTypeException
-     * @throws MessagingException
-     */
     public static void writeMessageBodyTo(MimeMessage message, OutputStream bodyOs) throws IOException, MessagingException {
         OutputStream bos;
         InputStream bis;
@@ -133,31 +78,11 @@ public class MimeMessageUtil {
         }
     }
 
-    /**
-     * Write the message headers to the given outputstream
-     * 
-     * @param message
-     *            the MimeMessage to read from
-     * @param headerOs
-     *            the OutputStream to which the headers get written
-     * @param ignoreList
-     *            the String[] which holds headers which should be ignored
-     * @throws MessagingException
-     */
     private static void writeHeadersTo(MimeMessage message, OutputStream headerOs, String[] ignoreList) throws MessagingException {
         Enumeration<String> headers = message.getNonMatchingHeaderLines(ignoreList);
         writeHeadersTo(headers, headerOs);
     }
 
-    /**
-     * Write the message headers to the given outputstream
-     * 
-     * @param headers
-     *            the Enumeration which holds the headers
-     * @param headerOs
-     *            the OutputStream to which the headers get written
-     * @throws MessagingException
-     */
     public static void writeHeadersTo(Enumeration<String> headers, OutputStream headerOs) throws MessagingException {
         try {
             new InternetHeadersInputStream(headers).transferTo(headerOs);
@@ -166,16 +91,6 @@ public class MimeMessageUtil {
         }
     }
 
-    /**
-     * Get an InputStream which holds all headers of the given MimeMessage
-     * 
-     * @param message
-     *            the MimeMessage used as source
-     * @param ignoreList
-     *            the String[] which holds headers which should be ignored
-     * @return stream the InputStream which holds the headers
-     * @throws MessagingException
-     */
     public static InputStream getHeadersInputStream(MimeMessage message, String[] ignoreList) throws MessagingException {
         return new InternetHeadersInputStream(message.getNonMatchingHeaderLines(ignoreList));
     }
@@ -203,13 +118,6 @@ public class MimeMessageUtil {
         }
     }
 
-    /**
-     * Return the full site of an mimeMessage
-     * 
-     * @return size of full message including headers
-     * @throws MessagingException
-     *             if a problem occours while computing the message size
-     */
     public static long getMessageSize(MimeMessage message) throws MessagingException {
         long size = -1;
 
@@ -225,15 +133,6 @@ public class MimeMessageUtil {
         return size;
     }
 
-    /**
-     * Calculate the size of the give mimeMessage
-     * 
-     * @param message
-     *            the MimeMessage
-     * @return size the calculated size
-     * @throws MessagingException
-     *             if a problem occours while calculate the message size
-     */
     public static long calculateMessageSize(MimeMessage message) throws MessagingException {
         long size;
         size = message.getSize();

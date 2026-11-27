@@ -30,11 +30,6 @@ import org.apache.maven.project.MavenProject;
     requiresDependencyResolution = ResolutionScope.COMPILE)
 public class MailetdocsReport extends AbstractMailetdocsReport {
 
-    /**
-     * Builds descriptors for the given project only,
-     * without recursion.
-     * @param project not null
-     */
     @Override
     protected List<MailetMatcherDescriptor> buildDescriptors(MavenProject project) {
         logProject(project);

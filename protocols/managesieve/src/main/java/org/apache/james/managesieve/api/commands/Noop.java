@@ -21,9 +21,6 @@
 package org.apache.james.managesieve.api.commands;
 
 
-/**
- *  @see <a href=http://tools.ietf.org/html/rfc5804#section-2.13>RFC 5804 NOOP Command</a>
- */
 public interface Noop {
     
     String noop(String tag);

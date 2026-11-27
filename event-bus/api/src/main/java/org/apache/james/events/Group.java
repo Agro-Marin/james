@@ -36,17 +36,6 @@ public class Group {
         }
     }
 
-    /**
-     * A {@link Group} identified solely by its serialized form.
-     *
-     * Groups are encoded as a plain String, historically the fully qualified name of the concrete
-     * {@link Group} subclass. Deserialization purposely no longer instantiates that class: requiring the
-     * class to be loadable broke the reprocessing of dead-lettered events whose Group is defined in an
-     * extension that is not part of the default class path (extensions are loaded in a dedicated class
-     * loader). Since {@link Group} identity (see {@link #equals(Object)} / {@link #hashCode()}) relies on
-     * {@link #asString()}, a {@code DeserializedGroup} is interchangeable with the concrete instance
-     * registered by the running extension, both for lookups in registration maps and for redelivery.
-     */
     private static class DeserializedGroup extends Group {
         private final String value;
 

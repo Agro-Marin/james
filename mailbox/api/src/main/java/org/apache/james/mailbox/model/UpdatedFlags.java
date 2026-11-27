@@ -166,9 +166,6 @@ public class UpdatedFlags {
        addModifiedUserFlags(oldFlags, newFlags, modifiedFlags);
     }
     
-    /**
-     * Return the old {@link Flags} for the message
-     */
     public Flags getOldFlags() {
         return oldFlags;
     }
@@ -190,23 +187,14 @@ public class UpdatedFlags {
         return isModifiedToSet(flag) || isModifiedToUnset(flag);
     }
 
-    /**
-     * Return the new {@link Flags} for the message
-     */
     public Flags getNewFlags() {
         return newFlags;
     }
     
-    /**
-     * Return the uid for the message whichs {@link Flags} was updated
-     */
     public MessageUid getUid() {
         return uid;
     }
 
-    /**
-     * Return the uid for the message whichs {@link Flags} was updated
-     */
     public Optional<MessageId> getMessageId() {
         return messageId;
     }
@@ -215,11 +203,6 @@ public class UpdatedFlags {
         return internalDate;
     }
 
-    /**
-     * Gets an iterator for the system flags changed.
-     * 
-     * @return <code>Flags.Flag</code> <code>Iterator</code>, not null
-     */
 
     public List<Flags.Flag> modifiedSystemFlags() {
         return ImmutableList.copyOf(modifiedFlags.getSystemFlags());
@@ -229,11 +212,6 @@ public class UpdatedFlags {
         return ImmutableList.copyOf(modifiedFlags.getUserFlags());
     }
     
-    /**
-     * Gets an iterator for the users flags changed.
-     * 
-     * @return <code>String</code> <code>Iterator</code>, not null
-     */
 
     public Iterator<String> userFlagIterator() {
         return Arrays.asList(modifiedFlags.getUserFlags()).iterator();

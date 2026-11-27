@@ -26,19 +26,10 @@ import java.util.Optional;
 
 public interface ProtocolHandlerChain {
 
-    /**
-     * Returns a list of handler of the requested type.
-     * 
-     * @param type the type of handler we're interested in
-     * @return a List of handlers
-     */
     <T> LinkedList<T> getHandlers(Class<T> type);
 
     <T> Optional<T> getFirstHandler(Class<T> type);
 
-    /**
-     * Destroy the {@link ProtocolHandlerChain}. After this call it will not be usable anymore
-     */
     void destroy();
 
 }

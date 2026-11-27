@@ -27,24 +27,6 @@ import org.apache.mailet.base.GenericMatcher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * <p>
- * AbstractNetworkMatcher makes writing IP Address matchers easier.
- * </p>
- * <p>
- * This class extends the GenericMatcher, and as such, has access to the matcher
- * condition via GenericMatcher.getCondition().<br>
- * On initialization, the init method retrieves the condition from the defined
- * matcher and create a corresponding NetMatcher.<br>
- * The marcher condition has to respect the syntax waited by the NetMacher.
- * </p>
- * <p>
- * This abstract network matcher needs to be implemented by a concrete class.<br>
- * The implementing concrete class will call the matchNetwork method.
- * </p>
- * 
- * @see org.apache.james.dnsservice.library.netmatcher.NetMatcher
- */
 public abstract class AbstractNetworkMatcher extends GenericMatcher {
     private static final Logger LOGGER = LoggerFactory.getLogger(AbstractNetworkMatcher.class);
 

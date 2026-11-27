@@ -31,15 +31,6 @@ import software.amazon.awssdk.core.async.AsyncResponseTransformer;
 import software.amazon.awssdk.core.async.SdkPublisher;
 import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 
-/**
- * Class copied for {@link software.amazon.awssdk.core.internal.async.ByteArrayAsyncResponseTransformer}
- *
- * Modified to take advantage of the content length of the get response in order to use a sized array
- * upon content copy. This avoids the usage of a ByteArrayOutputStream that yields additional copies
- * (resizing upon copy, copy of the resulting byte array).
- *
- * A defensive copy upon returning the result is also removed (responsibility transfered to the caller, no other usages)
- */
 public class MinimalCopyBytesResponseTransformer implements AsyncResponseTransformer<GetObjectResponse, ResponseBytes<GetObjectResponse>> {
     private final S3BlobStoreConfiguration configuration;
     private final BlobId blobId;

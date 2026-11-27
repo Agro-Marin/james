@@ -36,12 +36,6 @@ public class JPAUsersRepository extends UsersRepositoryImpl<JPAUsersDAO> {
         super(domainList, new JPAUsersDAO());
     }
 
-    /**
-     * Sets entity manager.
-     * 
-     * @param entityManagerFactory
-     *            the entityManager to set
-     */
     @Inject
     @PersistenceUnit(unitName = "James")
     public final void setEntityManagerFactory(EntityManagerFactory entityManagerFactory) {

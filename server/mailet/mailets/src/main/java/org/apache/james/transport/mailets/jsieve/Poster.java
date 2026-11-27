@@ -25,14 +25,5 @@ import org.apache.mailet.Mail;
 
 public interface Poster {
     
-    /**
-     * Experimental mail delivery. 
-     * POST verb indicate that mail should be attached to the collection
-     * indicated by the given URI.
-     * 
-     * @param uri indicates the destination to which the mail to added. ATM 
-     * the value should be mailbox://<user>@localhost/<mailbox-path>
-     * @param mail not null
-     */
     void post(String uri, Mail mail) throws MessagingException;
 }

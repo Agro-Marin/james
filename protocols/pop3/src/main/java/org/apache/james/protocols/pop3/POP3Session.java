@@ -38,33 +38,11 @@ public interface POP3Session extends ProtocolSession {
     int AUTHENTICATION_USERSET = 1;
     int TRANSACTION = 2;
 
-    /**
-     * Returns the current handler state
-     * 
-     * @return handler state
-     */
     int getHandlerState();
 
-    /**
-     * Sets the new handler state
-     * 
-     * @param handlerState
-     *            state
-     */
     void setHandlerState(int handlerState);
 
-    /**
-     * Returns the mail list contained in the mailbox
-     * 
-     * @return mailbox content
-     */
     Mailbox getUserMailbox();
 
-    /**
-     * Sets a new mailbox content
-     * 
-     * @param mailbox
-     *            mailbox
-     */
     void setUserMailbox(Mailbox mailbox);
 }

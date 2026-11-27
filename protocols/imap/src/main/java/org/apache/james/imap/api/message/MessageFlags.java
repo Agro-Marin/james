@@ -65,12 +65,6 @@ public class MessageFlags {
     public static final String RECENT_ALL_CAPS = "\\RECENT";
     
 
-    /**
-     * Returns IMAP formatted String naming flags.
-     * 
-     * @return <code>Collection</code> of <code>String</code>'s naming the
-     *         flags.
-     */
     public static Collection<String> names(Flags flags) {
         final Collection<String> results = new ArrayList<>();
         if (flags.contains(Flags.Flag.ANSWERED)) {

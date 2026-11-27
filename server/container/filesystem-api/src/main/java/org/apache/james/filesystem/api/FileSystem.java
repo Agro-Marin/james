@@ -25,12 +25,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Path;
 
-/**
- * This service is used by components that wants to lookup a File resource from
- * the application folder.
- * 
- * @since James 2.4
- */
 public interface FileSystem {
 
     String FILE_PROTOCOL = "file://";
@@ -43,28 +37,8 @@ public interface FileSystem {
 
     String CLASSPATH_PROTOCOL = "classpath:";
 
-    /**
-     * to retrieve a resource. this is typically a file resource, but depending
-     * on the implementation, this could also be from classpath or from another
-     * source.
-     * 
-     * @param url
-     *            the url of the resource
-     * @return the resource as an input stream
-     * @throws IOException
-     *             if the resource could not be accessed
-     */
     InputStream getResource(String url) throws IOException;
 
-    /**
-     * Used to retrieve a specific file in the application context
-     * 
-     * @param fileURL
-     *            file
-     * @return the File found
-     * @throws FileNotFoundException
-     *             if the file cannot be found/read
-     */
     File getFile(String fileURL) throws FileNotFoundException;
 
     default File getFileWithinBaseDir(String fileURL) throws FileNotFoundException, IOException {

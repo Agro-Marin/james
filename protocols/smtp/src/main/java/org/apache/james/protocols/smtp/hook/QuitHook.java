@@ -26,11 +26,5 @@ import org.apache.james.protocols.smtp.SMTPSession;
 
 public interface QuitHook extends Hook {
 
-    /**
-     * Return the HookResult after run the hook
-     * 
-     * @param session the SMTPSession
-     * @return HockResult
-     */
     HookResult doQuit(SMTPSession session);
 }

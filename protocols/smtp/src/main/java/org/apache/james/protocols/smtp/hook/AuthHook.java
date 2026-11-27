@@ -31,14 +31,6 @@ import org.apache.james.protocols.smtp.SMTPSession;
 @Deprecated
 public interface AuthHook extends Hook {
 
-    /**
-     * Return the HookResult after run the hook
-     * 
-     * @param session the SMTPSession
-     * @param username the username
-     * @param password the password
-     * @return HockResult
-     */
     HookResult doAuth(SMTPSession session, Username username, String password);
 
     default HookResult doSasl(SMTPSession session, OidcSASLConfiguration saslConfiguration, String initialResponse) {

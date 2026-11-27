@@ -105,11 +105,6 @@ public class JPASubscription {
         return Objects.hash(id);
     }
 
-    /**
-     * Renders output suitable for debugging.
-     *
-     * @return output suitable for debugging
-     */
     public String toString() {
         return "Subscription ( "
             + "id = " + this.id + TO_STRING_SEPARATOR

@@ -53,22 +53,9 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
-/**
- * Maps {@link MailboxMessage} in a {@link org.apache.james.mailbox.MessageManager}. A {@link MessageMapper} has a lifecycle from the start of a request
- * to the end of the request.
- */
 public interface MessageMapper extends Mapper {
     int UNLIMITED = -1;
 
-    /**
-     * Return a {@link Iterator} which holds the messages for the given criterias
-     * The list must be ordered by the {@link MailboxMessage} uid
-     * 
-     * @param mailbox The mailbox to search
-     * @param set message range for batch processing
-     * @param limit the maximal limit of returned {@link MailboxMessage}'s. Use -1 to set no limit. In any case the caller MUST not expect the limit to get applied in all cases as the implementation
-     *              MAY just ignore it
-     */
     Iterator<MailboxMessage> findInMailbox(Mailbox mailbox, MessageRange set, FetchType type, int limit)
             throws MailboxException;
 
@@ -92,9 +79,6 @@ public interface MessageMapper extends Mapper {
         }
     }
 
-    /**
-     * Returns a list of {@link MessageUid} which are marked as deleted
-     */
     List<MessageUid> retrieveMessagesMarkedForDeletion(Mailbox mailbox, MessageRange messageRange) throws MailboxException;
 
     default Flux<MessageUid> retrieveMessagesMarkedForDeletionReactive(Mailbox mailbox, MessageRange messageRange) {
@@ -112,15 +96,8 @@ public interface MessageMapper extends Mapper {
             .subscribeOn(Schedulers.boundedElastic());
     }
 
-    /**
-     * Delete the given {@link MailboxMessage}
-     */
     void delete(Mailbox mailbox, MailboxMessage message) throws MailboxException;
 
-    /**
-     * Delete the given list of {@link MessageUid}
-     * and return a {@link Map} which holds the uids and metadata for all deleted messages
-     */
     Map<MessageUid, MessageMetaData> deleteMessages(Mailbox mailbox, List<MessageUid> uids) throws MailboxException;
 
     default Mono<Map<MessageUid, MessageMetaData>> deleteMessagesReactive(Mailbox mailbox, List<MessageUid> uids) {
@@ -135,10 +112,6 @@ public interface MessageMapper extends Mapper {
             .subscribeOn(Schedulers.boundedElastic());
     }
 
-    /**
-     * Return a List of {@link MailboxMessage} which are recent.
-     * The list must be ordered by the {@link MailboxMessage} uid.
-     */
     List<MessageUid> findRecentMessageUidsInMailbox(Mailbox mailbox) throws MailboxException;
 
     default Mono<List<MessageUid>> findRecentMessageUidsInMailboxReactive(Mailbox mailbox) {
@@ -147,10 +120,6 @@ public interface MessageMapper extends Mapper {
     }
 
 
-    /**
-     * Add the given {@link MailboxMessage} to the underlying storage. Be aware that implementation may choose to replace the uid of the given message while storing.
-     * So you should only depend on the returned uid.
-     */
     MessageMetaData add(Mailbox mailbox, MailboxMessage message) throws MailboxException;
 
     default Publisher<MessageMetaData> addReactive(Mailbox mailbox, MailboxMessage message) {
@@ -158,11 +127,6 @@ public interface MessageMapper extends Mapper {
             .subscribeOn(ReactorUtils.BLOCKING_CALL_WRAPPER);
     }
 
-    /**
-     * Update flags for the given {@link MessageRange}. Only the flags may be modified after a message was saved to a mailbox.
-     *
-     * @param flagsUpdateCalculator How to update flags
-     */
     Iterator<UpdatedFlags> updateFlags(Mailbox mailbox, FlagsUpdateCalculator flagsUpdateCalculator,
             final MessageRange set) throws MailboxException;
 
@@ -196,13 +160,6 @@ public interface MessageMapper extends Mapper {
     }
 
     
-    /**
-     * Copy the given {@link MailboxMessage} to a new mailbox and return the uid of the copy. Be aware that the given uid is just a suggestion for the uid of the copied
-     * message. Implementation may choose to use a different one, so only depend on the returned uid!
-     * 
-     * @param mailbox the Mailbox to copy to
-     * @param original the original to copy
-     */
     MessageMetaData copy(Mailbox mailbox, MailboxMessage original) throws MailboxException;
 
     default List<MessageMetaData> copy(Mailbox mailbox, List<MailboxMessage> original) throws MailboxException {
@@ -221,13 +178,6 @@ public interface MessageMapper extends Mapper {
             .subscribeOn(Schedulers.boundedElastic());
     }
     
-    /**
-     * Move the given {@link MailboxMessage} to a new mailbox and return the uid of the moved. Be aware that the given uid is just a suggestion for the uid of the moved
-     * message. Implementation may choose to use a different one, so only depend on the returned uid!
-     * 
-     * @param mailbox the Mailbox to move to
-     * @param original the original to move
-     */
     MessageMetaData move(Mailbox mailbox, MailboxMessage original) throws MailboxException;
 
     default List<MessageMetaData> move(Mailbox mailbox, List<MailboxMessage> original) throws MailboxException {
@@ -248,9 +198,6 @@ public interface MessageMapper extends Mapper {
     }
 
     
-    /**
-     * Return the last uid which were used for storing a MailboxMessage in the {@link Mailbox} or null if no
-     */
     Optional<MessageUid> getLastUid(Mailbox mailbox) throws MailboxException;
 
     default Mono<Optional<MessageUid>> getLastUidReactive(Mailbox mailbox) {
@@ -258,9 +205,6 @@ public interface MessageMapper extends Mapper {
             .subscribeOn(Schedulers.boundedElastic());
     }
 
-    /**
-     * Return the higest mod-sequence which were used for storing a MailboxMessage in the {@link Mailbox}
-     */
     ModSeq getHighestModSeq(Mailbox mailbox) throws MailboxException;
 
     default Mono<ModSeq> getHighestModSeqReactive(Mailbox mailbox) {
@@ -275,55 +219,12 @@ public interface MessageMapper extends Mapper {
             .subscribeOn(Schedulers.boundedElastic());
     }
 
-    /**
-     * Return a list containing all MessageUid of Messages that belongs to given {@link Mailbox}
-     */
     Flux<MessageUid> listAllMessageUids(Mailbox mailbox);
 
-    /**
-     * Specify what data needs to get filled in a {@link MailboxMessage} before returning it
-     * 
-     *
-     */
     enum FetchType {
-        /**
-         * Fetch only the meta data of the {@link MailboxMessage} which includes:
-         * <p>
-         *  {@link MailboxMessage#getUid()}
-         *  {@link MailboxMessage#getModSeq()}
-         *  {@link MailboxMessage#getBodyOctets()}
-         *  {@link MailboxMessage#getFullContentOctets()}
-         *  {@link MailboxMessage#getInternalDate()}
-         *  {@link MailboxMessage#getSaveDate()}
-         *  {@link MailboxMessage#getMailboxId()}
-         *  {@link MailboxMessage#getMediaType()}
-         *  {@link MailboxMessage#getModSeq()}
-         *  {@link MailboxMessage#getSubType()}
-         *  {@link MailboxMessage#getTextualLineCount()}
-         * </p>
-         */
         METADATA,
-        /**
-         * Fetch the {@link #METADATA}, {@link Property}'s and the {@link #HEADERS}'s for the {@link MailboxMessage}. This includes:
-         * 
-         * <p>
-         * {@link MailboxMessage#getProperties()}
-         * {@link MailboxMessage#getHeaderContent()}
-         * </p>
-         */
         HEADERS,
-        /**
-         * Fetch the {@link #HEADERS}, {@link Property}'s and the {@link #ATTACHMENTS_METADATA}'s for the {@link MailboxMessage}. This includes:
-         *
-         * <p>
-         * {@link MailboxMessage#getAttachments()}
-         * </p>
-         */
         ATTACHMENTS_METADATA,
-        /**
-         * Fetch the complete {@link MailboxMessage}
-         * 
-         */
         FULL;
     }
 

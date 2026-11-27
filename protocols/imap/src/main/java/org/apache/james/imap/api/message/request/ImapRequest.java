@@ -25,18 +25,8 @@ import org.apache.james.imap.api.Tag;
 
 public interface ImapRequest extends ImapMessage {
 
-    /**
-     * Gets the IMAP command whose execution is requested by the client.
-     * 
-     * @return <code>ImapCommand</code>, not null
-     */
     ImapCommand getCommand();
 
-    /**
-     * Gets the prefix tag identifying this request.
-     * 
-     * @return the tag identifying the client request, not null
-     */
     Tag getTag();
 
 }

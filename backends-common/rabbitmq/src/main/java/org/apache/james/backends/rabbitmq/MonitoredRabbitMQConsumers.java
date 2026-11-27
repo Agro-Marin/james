@@ -27,10 +27,6 @@ import org.reactivestreams.Publisher;
 
 import com.rabbitmq.client.Connection;
 
-/**
- * RabbitMQ consumers watched by {@link RabbitMQConsumersHealthCheck}: they are restarted when one of their queues has
- * no consumer.
- */
 public interface MonitoredRabbitMQConsumers {
     static MonitoredRabbitMQConsumers of(String name, SimpleConnectionPool connectionPool,
                                          Supplier<List<String>> queues, Function<Connection, Publisher<Void>> restart) {

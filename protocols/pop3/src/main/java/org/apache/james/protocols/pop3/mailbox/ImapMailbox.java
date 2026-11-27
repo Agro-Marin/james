@@ -25,23 +25,10 @@ import java.util.Arrays;
 @Deprecated
 public abstract class ImapMailbox implements Mailbox {
 
-    /**
-     * Returns the message body as {@link InputStream} or <code>null</code> if
-     * no message can be found for the given <code>uid</code>
-     */
     public abstract InputStream getMessageBody(long uid) throws IOException;
 
-    /**
-     * Returns the message headers as {@link InputStream} or <code>null</code>
-     * if no message can be found for the given <code>uid</code>
-     */
     public abstract InputStream getMessageHeaders(long uid) throws IOException;
 
-    /**
-     * Return the full message (headers + body) as {@link InputStream} or
-     * <code>null</code> if no message can be found for the given
-     * <code>uid</code>
-     */
     public abstract InputStream getMessage(long uid) throws IOException;
 
     @Override

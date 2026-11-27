@@ -32,11 +32,6 @@ public final class MimePath {
         this.positions = Arrays.copyOf(positions, positions.length);
     }
 
-    /**
-     * Gets the positions of each part in the path.
-     *
-     * @return part positions describing the path
-     */
     public int[] getPositions() {
         return positions;
     }

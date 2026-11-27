@@ -24,9 +24,6 @@ import java.util.List;
 import org.apache.james.imap.message.response.FetchResponse.BodyElement;
 import org.apache.james.mailbox.model.Header;
 
-/**
- * {@link BodyElement} which represent a HEADER element specified by for example (BODY[1.HEADER])
- */
 public class HeaderBodyElement extends MimeBodyElement {
 
     public HeaderBodyElement(String name, List<Header> headers) {

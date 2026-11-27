@@ -23,14 +23,6 @@ import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
 
 
-/**
- * A specialized {@link OutputStream} for class for writing content to an
- * (internal) byte array. As bytes are written to this stream, the byte array
- * may be expanded to hold more bytes. When the writing is considered to be
- * finished, a copy of the byte array can be requested from the class.
- * 
- * @see ByteArrayOutputStream
- */
 public class FastByteArrayOutputStream extends OutputStream {
     protected byte[] buf;
 
@@ -40,17 +32,6 @@ public class FastByteArrayOutputStream extends OutputStream {
         buf = new byte[32];
     }
 
-    /**
-     * Constructs a new {@code ByteArrayOutputStream} with a default size of
-     * {@code size} bytes. If more than {@code size} bytes are written to this
-     * instance, the underlying byte array will expand.
-     * 
-     * @param size
-     *            initial size for the underlying byte array, must be
-     *            non-negative.
-     * @throws IllegalArgumentException
-     *             if {@code size} < 0.
-     */
     public FastByteArrayOutputStream(int size) {
         if (size >= 0) {
             buf = new byte[size];
@@ -60,7 +41,6 @@ public class FastByteArrayOutputStream extends OutputStream {
     }
 
     private void expand(int i) {
-        /* Can the buffer handle @i more bytes, if not expand it */
         if (count + i <= buf.length) {
             return;
         }
@@ -74,35 +54,16 @@ public class FastByteArrayOutputStream extends OutputStream {
         count = 0;
     }
 
-    /**
-     * Returns the total number of bytes written to this stream so far.
-     * 
-     * @return the number of bytes written to this stream.
-     */
     public int size() {
         return count;
     }
 
-    /**
-     * Returns the contents of this ByteArrayOutputStream as a byte array. Any
-     * changes made to the receiver after returning will not be reflected in the
-     * byte array returned to the caller.
-     * 
-     * @return this stream's current contents as a byte array.
-     */
     public byte[] toByteArray() {
         byte[] newArray = new byte[count];
         System.arraycopy(buf, 0, newArray, 0, count);
         return newArray;
     }
 
-    /**
-     * Returns the contents of this ByteArrayOutputStream as a string. Any
-     * changes made to the receiver after returning will not be reflected in the
-     * string returned to the caller.
-     * 
-     * @return this stream's current contents as a string.
-     */
 
     @Override
     public String toString() {
@@ -132,38 +93,10 @@ public class FastByteArrayOutputStream extends OutputStream {
         return new String(newBuf);
     }
 
-    /**
-     * Returns the contents of this ByteArrayOutputStream as a string converted
-     * according to the encoding declared in {@code enc}.
-     * 
-     * @param enc
-     *            a string representing the encoding to use when translating
-     *            this stream to a string.
-     * @return this stream's current contents as an encoded string.
-     * @throws UnsupportedEncodingException
-     *             if the provided encoding is not supported.
-     */
     public String toString(String enc) throws UnsupportedEncodingException {
         return new String(buf, 0, count, enc);
     }
 
-    /**
-     * Writes {@code count} bytes from the byte array {@code buffer} starting at
-     * offset {@code index} to this stream.
-     * 
-     * @param buffer
-     *            the buffer to be written.
-     * @param offset
-     *            the initial position in {@code buffer} to retrieve bytes.
-     * @param len
-     *            the number of bytes of {@code buffer} to write.
-     * @throws NullPointerException
-     *             if {@code buffer} is {@code null}.
-     * @throws IndexOutOfBoundsException
-     *             if {@code offset < 0} or {@code len < 0}, or if
-     *             {@code offset + len} is greater than the length of
-     *             {@code buffer}.
-     */
     @Override
     public void write(byte[] buffer, int offset, int len) {
         if (offset < 0 || offset > buffer.length || len < 0
@@ -179,13 +112,6 @@ public class FastByteArrayOutputStream extends OutputStream {
         this.count += len;
     }
 
-    /**
-     * Writes the specified byte {@code oneByte} to the OutputStream. Only the
-     * low order byte of {@code oneByte} is written.
-     * 
-     * @param oneByte
-     *            the byte to be written.
-     */
     @Override
     public void write(int oneByte) {
         if (count == buf.length) {

@@ -39,12 +39,6 @@ public class MessageRange implements Iterable<MessageUid> {
         RANGE
     }
 
-    /**
-     * Constructs a range consisting of a single message only.
-     * 
-     * @param uid
-     *            UID of the message
-     */
     public static MessageRange one(MessageUid uid) {
         return new MessageRange(Type.ONE, uid, uid);
     }
@@ -53,15 +47,6 @@ public class MessageRange implements Iterable<MessageUid> {
         return new MessageRange(Type.ALL, MessageUid.MIN_VALUE, MessageUid.MAX_VALUE);
     }
 
-    /**
-     * Constructs an inclusive ranges of messages. The parameters will be
-     * checked and {@link #from(MessageUid)} used where appropriate.
-     * 
-     * @param from
-     *            first message UID
-     * @param to
-     *            last message UID
-     */
     public static MessageRange range(MessageUid from, MessageUid to) {
         if (to.equals(MessageUid.MAX_VALUE) || to.compareTo(from) < 0) {
             return from(from);
@@ -73,12 +58,6 @@ public class MessageRange implements Iterable<MessageUid> {
     }
 
 
-    /**
-     * Constructs an inclusive, open ended range of messages.
-     * 
-     * @param from
-     *            first message UID in range
-     */
     public static MessageRange from(MessageUid from) {
         return new MessageRange(Type.FROM, from, MessageUid.MAX_VALUE);
     }
@@ -128,13 +107,6 @@ public class MessageRange implements Iterable<MessageUid> {
         return "TYPE: " + type + " UID: " + uidFrom + ":" + uidTo;
     }
 
-    /**
-     * Converts the given {@link Collection} of uids to a {@link List} of {@link MessageRange} instances
-     * 
-     * @param uidsCol
-     *          collection of uids to convert
-     * @return ranges
-     */
     public static List<MessageRange> toRanges(Collection<MessageUid> uidsCol) {
         List<MessageRange> ranges = new ArrayList<>();
         List<MessageUid> uids = new ArrayList<>(uidsCol);
@@ -171,9 +143,6 @@ public class MessageRange implements Iterable<MessageUid> {
     }
     
     
-    /**
-     * Return a read-only {@link Iterator} which contains all uid which fall in the specified range.
-     */
     @Override
     public Iterator<MessageUid> iterator() {
         return new RangeIterator(getUidFrom(), getUidTo());

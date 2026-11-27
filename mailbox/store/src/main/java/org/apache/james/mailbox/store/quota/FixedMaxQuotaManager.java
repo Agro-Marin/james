@@ -35,11 +35,6 @@ import com.google.common.collect.ImmutableMap;
 
 import reactor.core.publisher.Mono;
 
-/**
- * {@link MaxQuotaManager} which use the same quota for all users.
- *
- * By default this means not quota at all
- */
 public class FixedMaxQuotaManager implements MaxQuotaManager {
 
     private Optional<QuotaSizeLimit> maxStorage = Optional.empty();

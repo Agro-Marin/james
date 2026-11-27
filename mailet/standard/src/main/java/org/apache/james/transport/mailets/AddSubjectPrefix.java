@@ -30,16 +30,6 @@ import org.apache.mailet.base.GenericMailet;
 
 import com.google.common.base.Strings;
 
-/**
- * Add an prefix (tag) to the subject of a message <br>
- * <br>
- * <p/>
- * Sample Configuration: <br>
- * <pre><code>
- * &lt;mailet match="RecipientIs=robot@james.apache.org" class="TagMessage"&gt;
- * &lt;subjectPrefix&gt;[robot]&lt;/subjectPrefix&gt; &lt;/mailet&gt; <br>
- * </code></pre>
- */
 public class AddSubjectPrefix extends GenericMailet {
 
     private String subjectPrefix;

@@ -31,22 +31,11 @@ package org.apache.mailet;
 public class HostAddress extends jakarta.mail.URLName {
     private final String hostname;
 
-    /**
-     * Constructs a new host address with the given details.
-     * 
-     * @param hostname the hostname corresponding to the url
-     * @param url the url name
-     */
     public HostAddress(String hostname, String url) {
         super(url);
         this.hostname = hostname;
     }
 
-    /**
-     * Returns the host name corresponding to the url
-     * 
-     * @return the host name
-     */
     public String getHostName() {
         return hostname;
     }

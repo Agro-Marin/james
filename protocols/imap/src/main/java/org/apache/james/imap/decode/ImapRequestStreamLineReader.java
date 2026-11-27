@@ -31,9 +31,6 @@ import org.apache.james.imap.utils.EolInputStream;
 
 import com.google.common.io.ByteStreams;
 
-/**
- * {@link ImapRequestLineReader} which use normal IO Streaming
- */
 public class ImapRequestStreamLineReader extends ImapRequestLineReader implements Closeable {
     private final InputStream input;
     private final OutputStream output;
@@ -43,17 +40,6 @@ public class ImapRequestStreamLineReader extends ImapRequestLineReader implement
         this.output = output;
     }
 
-    /**
-     * Reads the next character in the current line. This method will continue
-     * to return the same character until the {@link #consume()} method is
-     * called.
-     *
-     * @return The next character TODO: character encoding is variable and
-     *         cannot be determine at the token level; this char is not accurate
-     *         reported; should be an octet
-     * @throws DecodingException
-     *             If the end-of-stream is reached.
-     */
     @Override
     public char nextChar() throws DecodingException {
         if (!nextSeen) {

@@ -29,10 +29,6 @@ import org.apache.james.core.MailAddress;
 import org.apache.mailet.Mail;
 import org.apache.mailet.base.GenericMatcher;
 
-/**
- * Matches mail where the recipient is local.
- * @version 1.0.0, 24/04/1999
- */
 public class RecipientIsLocal extends GenericMatcher {
     @Override
     public Collection<MailAddress> match(Mail mail) throws MessagingException {

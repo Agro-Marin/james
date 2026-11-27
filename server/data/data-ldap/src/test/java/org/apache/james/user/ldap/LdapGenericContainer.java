@@ -149,9 +149,6 @@ public class LdapGenericContainer extends ExternalResource {
             .build()).get().toString();
     }
 
-    /**
-     * @return LDAPS URL on LDAP port (as string)
-     */
     public String getLdapsBadHost() {
         return "ldaps://" +
                 container.getContainerIp() +

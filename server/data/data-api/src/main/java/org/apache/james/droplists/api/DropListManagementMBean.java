@@ -24,36 +24,11 @@ import org.apache.james.core.MailAddress;
 
 public interface DropListManagementMBean {
 
-    /**
-     * Add an entry to the droplist.
-     *
-     * @param entry The entry to add.
-     */
     void add(DropListEntry entry);
 
-    /**
-     * Remove an entry from the droplist.
-     *
-     * @param entry The entry to remove.
-     */
     void remove(DropListEntry entry);
 
-    /**
-     * List all entries in the droplist for a specific owner.
-     *
-     * @param ownerScope The scope of the owner.
-     * @param owner      The owner for which to list the entries.
-     * @return The list of entries in the droplist.
-     */
     List<String> list(OwnerScope ownerScope, String owner);
 
-    /**
-     * Query the status of a sender's email address in the droplist.
-     *
-     * @param ownerScope The scope of the owner.
-     * @param owner      The owner for which to query the status.
-     * @param deniedEntity     The email address of the sender.
-     * @return The status of the sender's email address (ALLOWED or BLOCKED).
-     */
     String query(OwnerScope ownerScope, String owner, MailAddress deniedEntity);
 }

@@ -37,13 +37,6 @@ import org.apache.james.user.api.UsersRepositoryException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Tells whether a recipient can be delivered to: either it has a local mailbox, or it is
- * covered by a {@link RecipientRewriteTable} entry.
- *
- * Shared by the protocols willing to reject unknown recipients rather than generating a bounce
- * (SMTP RCPT TO validation, JMAP EmailSubmission/set validation).
- */
 public class RecipientValidator {
     private static final Logger LOGGER = LoggerFactory.getLogger(RecipientValidator.class);
 

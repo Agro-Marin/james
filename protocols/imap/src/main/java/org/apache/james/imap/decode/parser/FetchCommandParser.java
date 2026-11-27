@@ -64,12 +64,6 @@ public class FetchCommandParser extends AbstractUidCommandParser {
         super(ImapConstants.FETCH_COMMAND, statusResponseFactory);
     }
 
-    /**
-     * Create a {@link FetchData} by reading from the
-     * {@link ImapRequestLineReader}
-     *
-     * @return fetchData
-     */
     private FetchData fetchRequest(ImapRequestLineReader request, boolean useUid) throws DecodingException {
         FetchData.Builder fetch = FetchData.builder();
 

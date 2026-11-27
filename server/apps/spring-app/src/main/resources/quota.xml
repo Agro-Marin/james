@@ -31,16 +31,6 @@
     </currentQuotaManager>
     <maxQuotaManager>
         <provider>fake</provider>
-        <!--
-        <maxMessage>
-            <quotaRoot>#private&amp;btellier@apache.org</quotaRoot>
-            <value>200000</value>
-        </maxMessage>
-        <maxStorage>
-            <quotaRoot>#private&amp;btellier@apache.org</quotaRoot>
-            <value>10737418240</value>
-        </maxStorage>
-        -->
     </maxQuotaManager>
     <quotaManager>
         <provider>fake</provider>

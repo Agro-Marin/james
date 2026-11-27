@@ -25,34 +25,14 @@ public class EncryptDecryptHelper {
     private static final StandardPBEByteEncryptor encryptor = new StandardPBEByteEncryptor();
     
     
-    /**
-     * Set the password for encrypt / de-crypt. This MUST be done before
-     * the usage of {@link #getDecrypted(byte[])} and {@link #getEncrypted(byte[])}.
-     * 
-     * So to be safe its the best to call this in a constructor
-     * 
-     * @param pass
-     */
     public static void init(String pass) {
         encryptor.setPassword(pass);
     }
 
-    /**
-     * Encrypt the given array and return the encrypted one
-     * 
-     * @param array
-     * @return enc-array
-     */
     public static byte[] getEncrypted(byte[] array) {
         return encryptor.encrypt(array);
     }
 
-    /**
-     * Decrypt the given array and return the de-crypted one
-     * 
-     * @param array
-     * @return dec-array
-     */
     public static byte[] getDecrypted(byte[] array) {
         return encryptor.decrypt(array);
     }

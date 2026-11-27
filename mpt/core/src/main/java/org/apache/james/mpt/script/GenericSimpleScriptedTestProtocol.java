@@ -115,10 +115,6 @@ public class GenericSimpleScriptedTestProtocol<T extends HostSystem, SelfT exten
         return postElements;
     }
     
-    /**
-     * Reads test elements from the protocol session file and adds them to the
-     * {@link #testElements} ProtocolSession. Then calls {@link #runSessions}.
-     */
     public void run(String fileName) throws Exception {
         prepare();
         Locale previousLocale = Locale.getDefault();
@@ -137,15 +133,6 @@ public class GenericSimpleScriptedTestProtocol<T extends HostSystem, SelfT exten
         }
     }
 
-    /**
-     * <p>
-     * Runs the pre,test and post protocol sessions against a local copy of the
-     * Server. This is useful for rapid development and debugging.
-     * </p>
-     * Instead of sending requests to a socket connected to a running instance
-     * of James, this method uses the {@link HostSystem} to simplify testing.
-     * One mock instance is required per protocol session/connection.
-     */
     private void runSessions(HostSystem hostSystem) throws Exception {
         class SessionContinuation implements Continuation {
 
@@ -182,16 +169,6 @@ public class GenericSimpleScriptedTestProtocol<T extends HostSystem, SelfT exten
         }
     }
     
-    /**
-     * Finds the protocol session file identified by the test name, and builds
-     * protocol elements from it. All elements from the definition file are
-     * added to the supplied ProtocolSession.
-     * 
-     * @param fileName
-     *            The name of the file to read
-     * @param session
-     *            The ProtocolSession to add elements to.
-     */
     public void addTestFile(String fileName, ProtocolSession session) throws Exception {
 
         fileName = scriptDirectory + fileName;

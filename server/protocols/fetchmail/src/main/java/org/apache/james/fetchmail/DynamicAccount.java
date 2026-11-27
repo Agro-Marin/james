@@ -25,37 +25,10 @@ import org.apache.commons.configuration2.ex.ConfigurationException;
 
 public class DynamicAccount extends Account {
 
-    /**
-     * Constructor for DynamicAccount.
-     * 
-     * @param sequenceNumber
-     * @param parsedConfiguration
-     * @param user
-     * @param password
-     * @param recipient
-     * @param ignoreRecipientHeader
-     * @param session
-     * @throws ConfigurationException
-     */
     private DynamicAccount(int sequenceNumber, ParsedConfiguration parsedConfiguration, String user, String password, String recipient, boolean ignoreRecipientHeader, String customRecipientHeader, Session session) throws ConfigurationException {
         super(sequenceNumber, parsedConfiguration, user, password, recipient, ignoreRecipientHeader, customRecipientHeader, session);
     }
 
-    /**
-     * Constructor for DynamicAccount.
-     * 
-     * @param sequenceNumber
-     * @param parsedConfiguration
-     * @param userName
-     * @param userPrefix
-     * @param userSuffix
-     * @param password
-     * @param recipientPrefix
-     * @param recipientSuffix
-     * @param ignoreRecipientHeader
-     * @param session
-     * @throws ConfigurationException
-     */
     public DynamicAccount(int sequenceNumber, ParsedConfiguration parsedConfiguration, String userName, String userPrefix, String userSuffix, String password, String recipientPrefix, String recipientSuffix, boolean ignoreRecipientHeader, String customRecipientHeader, Session session)
             throws ConfigurationException {
         this(sequenceNumber, parsedConfiguration, null, password, null, ignoreRecipientHeader, customRecipientHeader, session);

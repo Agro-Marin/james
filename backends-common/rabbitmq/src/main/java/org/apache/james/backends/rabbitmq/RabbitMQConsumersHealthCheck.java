@@ -69,11 +69,6 @@ public class RabbitMQConsumersHealthCheck implements HealthCheck {
             .map(results -> MergedResults.merge(COMPONENT_NAME, results));
     }
 
-    /**
-     * Detections run concurrently, each on its own thread, so that an unresponsive RabbitMQ server does not delay the
-     * other consumers. The returned result restarts the consumers once subscribed, and {@link #check()} subscribes to
-     * those one at a time: restarting the same component concurrently is not safe.
-     */
     private Mono<Mono<Result>> detect(MonitoredRabbitMQConsumers consumers) {
         return consumers.connectionPool().getResilientConnection()
             .flatMap(connection -> Mono.fromCallable(() -> queueWithoutConsumers(consumers, connection))

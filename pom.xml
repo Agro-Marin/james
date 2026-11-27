@@ -17,9 +17,6 @@
     specific language governing permissions and limitations
     under the License.
 -->
-<!--
-    Tag order follows model description at http://maven.apache.org/ref/3.0.3/maven-model/maven.html
--->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
@@ -440,10 +437,6 @@
             <properties>
                 <email>christian.buchegger@planet-interkom.de</email>
             </properties>
-            <!--
-                See http://jira.codehaus.org/browse/MDOAP-36
-                <email>christian.buchegger@planet-interkom.de</email>
-            -->
         </contributor>
         <contributor>
             <name>Shilpa Dalmia (SD)</name>
@@ -463,10 +456,6 @@
         </contributor>
         <contributor>
             <name>Kai Londenberg [KL]</name>
-            <!--
-                See http://jira.codehaus.org/browse/MDOAP-36
-                <email>kai.londenberg@my-vwclub.de</email>
-            -->
             <properties>
                 <email>kai.londenberg@my-vwclub.de</email>
             </properties>
@@ -3311,14 +3300,6 @@
                     <artifactId>maven-javadoc-plugin</artifactId>
                     <version>3.12.0</version>
                     <configuration>
-                        <!-- The javadoc plugin only runs in the javadoc modules. But with the default configuration it tries
-                              to run a new maven instance in every dependency, in order to generate the apidocs there as well.
-                              I haven't found a way to control the forked instances to disable the build scans and this comes up in many projects
-                              as slowing the build.
-                              {@link https://maven.apache.org/plugins-archives/maven-javadoc-plugin-3.1.1/javadoc-mojo.html#detectOfflineLinks}
-                              {@link https://github.com/apache/bookkeeper/issues/1514}
-                              {@link https://issues.redhat.com/browse/ISPN-8629}
-                        -->
                         <detectOfflineLinks>false</detectOfflineLinks>
                         <linksource>true</linksource>
                         <maxmemory>1g</maxmemory>

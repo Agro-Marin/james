@@ -32,12 +32,6 @@ import com.google.common.base.Splitter;
 import com.google.common.base.Strings;
 
 public class Delay {
-    /**
-     * <p> The optional attempt is the number of tries this delay should be used (default = 1).
-     * The delayTime is parsed by {@link DurationParser}</p>
-     *
-     * @param initString the string to initialize this Delay object from. It has the form "[attempt\*]delaytime[unit]"
-     */
     public static Delay from(String initString) throws MessagingException {
         if (Strings.isNullOrEmpty(initString)) {
             throw new NumberFormatException("Null or Empty strings are not permitted");

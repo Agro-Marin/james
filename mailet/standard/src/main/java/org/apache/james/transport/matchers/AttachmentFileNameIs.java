@@ -51,20 +51,6 @@ import org.slf4j.LoggerFactory;
 import com.github.fge.lambdas.Throwing;
 import com.google.common.annotations.VisibleForTesting;
 
-/**
- * <P>Checks if at least one attachment has a file name which matches any
- * element of a comma-separated or space-separated list of file name masks.</P>
- * <P>Syntax: <CODE>match="AttachmentFileNameIs=[-d] [-z] <I>masks</I>"</CODE></P>
- * <P>The match is case insensitive.</P>
- * <P>File name masks may start with a wildcard '*'.</P>
- * <P>Multiple file name masks can be specified, e.g.: '*.scr,*.bat'.</P>
- * <P>If '<CODE>-d</CODE>' is coded, some debug info will be logged.</P>
- * <P>If '<CODE>-z</CODE>' is coded, the check will be non-recursively applied
- * to the contents of any attached '*.zip' file.</P>
- *
- * @version CVS $Revision$ $Date$
- * @since 2.2.0
- */
 public class AttachmentFileNameIs extends GenericMatcher {
     private static final Logger LOGGER = LoggerFactory.getLogger(AttachmentFileNameIs.class);
 
@@ -84,10 +70,6 @@ public class AttachmentFileNameIs extends GenericMatcher {
         configuration = MimeWalk.Configuration.parse(getCondition());
     }
 
-    /** 
-     * Either every recipient is matching or neither of them.
-     * @throws MessagingException if no matching attachment is found and at least one exception was thrown
-     */
     @Override
     public Collection<MailAddress> match(Mail mail) throws MessagingException {
         return new MimeWalk(configuration, this::partMatch)
@@ -170,11 +152,6 @@ public class AttachmentFileNameIs extends GenericMatcher {
         return 0;
     }
 
-    /**
-     * Checks if <I>fileName</I> matches with at least one of the <CODE>masks</CODE>.
-     * 
-     * @param fileName
-     */
     protected boolean matchFound(String fileName) {
         for (MimeWalk.Mask mask1 : configuration.masks()) {
             if (mask1.match(fileName)) {
@@ -184,11 +161,6 @@ public class AttachmentFileNameIs extends GenericMatcher {
         return false;
     }
 
-    /**
-     * Checks if <I>part</I> is a zip containing a file that matches with at least one of the <CODE>masks</CODE>.
-     *
-     *@param part
-     */
     protected boolean matchFoundInZip(Part part) throws MessagingException, IOException {
         try (ZipInputStream zis = new ZipInputStream(part.getInputStream())) {
             while (true) {

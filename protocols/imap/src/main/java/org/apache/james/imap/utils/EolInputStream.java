@@ -25,11 +25,6 @@ import java.io.InputStream;
 
 import org.apache.james.imap.decode.ImapRequestLineReader;
 
-/**
- * {@link FileInputStream} which call the eol() method of the
- * {@link ImapRequestLineReader} when the end of the wrapped {@link InputStream}
- * is reached
- */
 public class EolInputStream extends FilterInputStream {
 
     private final ImapRequestLineReader reader;

@@ -25,11 +25,6 @@ import java.util.Enumeration;
 
 import jakarta.mail.internet.InternetHeaders;
 
-/**
- * Provide an {@link InputStream} over an {@link InternetHeaders} instance. When
- * the end of {@link InternetHeaders} are reached a {@link #LINE_SEPERATOR} is
- * append
- */
 public class InternetHeadersInputStream extends InputStream {
 
     private static final String LINE_SEPERATOR = "\r\n";
@@ -56,11 +51,6 @@ public class InternetHeadersInputStream extends InputStream {
         return currLine[pos++];
     }
 
-    /**
-     * Load the next header line if possible
-     * 
-     * @return true if there was an headerline which could be read
-     */
     private boolean readNextLine() {
         if (headerLines.hasMoreElements()) {
             pos = 0;

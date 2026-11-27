@@ -72,7 +72,6 @@ public class MailboxUsernameChangeTaskStep implements UsernameChangeTaskStep {
             .user(fromSession.getUser())
             .build();
 
-        // A single random suffix is generated for the whole rename operation so that temporary
         int renameOperationId = ThreadLocalRandom.current().nextInt(1000);
 
         return mailboxManager.search(queryUser, MailboxManager.MailboxSearchFetchType.Minimal, fromSession)

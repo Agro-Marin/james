@@ -209,30 +209,14 @@ public class HumanReadableText {
         this.parameters = parameters;
     }
 
-    /**
-     * Gets the default value for this text.
-     * 
-     * @return default human readable text, not null
-     */
     public final String getDefaultValue() {
         return defaultValue;
     }
 
-    /**
-     * Gets a unique key that can be used to loopup the text. How this is
-     * performed is implementation independent.
-     * 
-     * @return key value, not null
-     */
     public final String getKey() {
         return key;
     }
 
-    /**
-     * Gets parameters that may be substituted into the text.
-     * 
-     * @return substitution parameters, possibly null
-     */
     public Object[] getParameters() {
         return parameters;
     }

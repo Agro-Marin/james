@@ -41,28 +41,6 @@ import org.slf4j.LoggerFactory;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 
-/**
- * <p>Mailet designed to process the recipients from the mail headers rather
- * than the recipients specified in the SMTP message header.  This can be
- * useful if your mail is redirected on-route by a mail server that
- * substitutes a fixed recipient address for the original.</p>
- * <p/>
- * <p>To use this, match against the redirection address using the
- * <code>RecipientIs</code> matcher and set the mailet 'class' to
- * <code>UseHeaderRecipients</code>.  This will cause the email to be
- * re-injected into the root process with the recipient substituted
- * by all the recipients in the Mail-For, To and Cc headers
- * of the message.</p>
- * <p/>
- * <p>e.g.</p>
- * <pre><code>
- *    &lt;mailet match="RecipientIs=forwarded@myhost"
- *            class="UseHeaderRecipients"&gt;
- *    &lt;/mailet&gt;
- * </code></pre>
- *
- * @version 1.0.0, 24/11/2000
- */
 @Experimental
 public class UseHeaderRecipients extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(UseHeaderRecipients.class);
@@ -74,13 +52,6 @@ public class UseHeaderRecipients extends GenericMailet {
         isDebug = (getInitParameter("debug") == null) ? false : Boolean.parseBoolean(getInitParameter("debug"));
     }
 
-    /**
-     * Process an incoming email, removing the currently identified
-     * recipients and replacing them with the recipients indicated in
-     * the Mail-For, To and Cc headers of the actual email.
-     *
-     * @param mail incoming email
-     */
     @Override
     public void service(Mail mail) throws MessagingException {
         MimeMessage message = mail.getMessage();
@@ -114,14 +85,6 @@ public class UseHeaderRecipients extends GenericMailet {
         return "UseHeaderRecipients Mailet";
     }
 
-    /**
-     * Work through all the headers of the email with a matching name and
-     * extract all the mail addresses as a collection of addresses.
-     *
-     * @param message the mail message to read
-     * @param name    the header name as a String
-     * @return the collection of MailAddress objects.
-     */
     private Collection<MailAddress> getHeaderMailAddresses(MimeMessage message, String name) throws MessagingException {
         if (isDebug) {
             LOGGER.debug("Checking {} headers", name);

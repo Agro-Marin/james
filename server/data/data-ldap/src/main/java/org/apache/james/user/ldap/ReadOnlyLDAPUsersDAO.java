@@ -100,14 +100,6 @@ public class ReadOnlyLDAPUsersDAO implements UsersDAO, Configurable {
 
     }
 
-    /**
-     * Initialises the user-repository instance. It will create a connection to
-     * the LDAP host using the supplied configuration.
-     *
-     * @throws Exception
-     *             If an error occurs authenticating or connecting to the
-     *             specified LDAP host.
-     */
     public void init() throws Exception {
         if (LOGGER.isDebugEnabled()) {
             LOGGER.debug(this.getClass().getName() + ".init()" + '\n' + "LDAP hosts: " + ldapConfiguration.getLdapHosts()
@@ -143,23 +135,6 @@ public class ReadOnlyLDAPUsersDAO implements UsersDAO, Configurable {
             .orElseGet(() -> Filter.createANDFilter(objectClassFilter, specificUserFilter));
     }
 
-    /**
-     * Indicates if the user with the specified DN can be found in the group
-     * membership map&#45;as encapsulated by the specified parameter map.
-     *
-     * @param userDN
-     *            The DN of the user to search for.
-     * @param groupMembershipList
-     *            A map containing the entire group membership lists for the
-     *            configured groups. This is organised as a map of
-     *
-     *            <code>&quot;&lt;groupDN&gt;=&lt;[userDN1,userDN2,...,userDNn]&gt;&quot;</code>
-     *            pairs. In essence, each <code>groupDN</code> string is
-     *            associated to a list of <code>userDNs</code>.
-     * @return <code>True</code> if the specified userDN is associated with at
-     *         least one group in the parameter map, and <code>False</code>
-     *         otherwise.
-     */
     private boolean userInGroupsMembershipList(DN userDN,
             Map<String, Collection<DN>> groupMembershipList) {
         boolean result = false;
@@ -275,20 +250,6 @@ public class ReadOnlyLDAPUsersDAO implements UsersDAO, Configurable {
             .distinct();
     }
 
-    /**
-     * Extract the user attributes for the given collection of userDNs, and
-     * encapsulates the user list as a collection of {@link ReadOnlyLDAPUser}s.
-     * This method delegates the extraction of a single user's details to the
-     * method {@link #buildUser(DN)}.
-     *
-     * @param userDNs
-     *            The distinguished-names (DNs) of the users whose information
-     *            is to be extracted from the LDAP repository.
-     * @return A collection of {@link ReadOnlyLDAPUser}s as taken from the LDAP
-     *         server.
-     * @throws LDAPException
-     *             Propagated from the underlying LDAP communication layer.
-     */
     private Collection<ReadOnlyLDAPUser> buildUserCollection(Collection<DN> userDNs) throws LDAPException {
         List<ReadOnlyLDAPUser> results = new ArrayList<>();
 

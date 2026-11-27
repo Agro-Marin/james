@@ -59,16 +59,6 @@ public class DurationParser {
     private DurationParser() {
     }
 
-    /**
-     * Helper method to get the milliseconds for the given rawstring. Allowed
-     * rawstrings must match pattern: "\\s*([0-9]+)\\s*([a-z,A-Z]+)\\s*"
-     * 
-     * @param rawString
-     *            The rawstring which we use to extract the amount and unit
-     * @return The duration
-     * @throws NumberFormatException
-     *             Get thrown if an illegal rawString was used
-     */
     public static Duration parse(String rawString) throws NumberFormatException {
         return parse(rawString, ChronoUnit.MILLIS);
     }

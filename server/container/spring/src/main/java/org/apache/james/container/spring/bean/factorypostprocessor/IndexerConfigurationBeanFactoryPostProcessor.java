@@ -29,13 +29,6 @@ import org.springframework.beans.factory.config.BeanFactoryPostProcessor;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 
-/**
- * Read indexer.xml file and register the right bean alias in the
- * {@link BeanDefinitionRegistry} depending on the configured provider. As
- * default jpa is used!
- * 
- * It will register it with the alias mailboxmanager
- */
 public class IndexerConfigurationBeanFactoryPostProcessor implements BeanFactoryPostProcessor {
 
     @Override

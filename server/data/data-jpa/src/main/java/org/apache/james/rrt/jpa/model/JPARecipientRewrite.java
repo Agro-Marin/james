@@ -39,7 +39,6 @@ import com.google.common.base.Objects;
 
 @Entity(name = "JamesRecipientRewrite")
 @Table(name = JPARecipientRewrite.JAMES_RECIPIENT_REWRITE, indexes = {
-    // note: the generated primary key index also includes these 3 fields, but in unuseful alphabetic order
     @Index(name = "USER_NAME_DOMAIN_NAME_TARGET_ADDRESS_INDEX", columnList = "USER_NAME,DOMAIN_NAME,TARGET_ADDRESS"),
     @Index(name = "TARGET_ADDRESS_INDEX", columnList = "TARGET_ADDRESS")
 })
@@ -104,12 +103,6 @@ public class JPARecipientRewrite {
     protected JPARecipientRewrite() {
     }
 
-    /**
-     * Use this simple constructor to create a new RecipientRewriteTable.
-     * 
-     * @param user
-     *            , domain and their associated targetAddress
-     */
     public JPARecipientRewrite(String user, Domain domain, String targetAddress) {
         this.user = user;
         this.domain = domain.asString();

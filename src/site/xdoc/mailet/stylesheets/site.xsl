@@ -17,9 +17,6 @@
   specific language governing permissions and limitations
   under the License.    
 -->
-<!-- Content Stylesheet for "jakarta-site2" Documentation -->
-<!-- NOTE:  Changes here should also be reflected in "site.vsl" and vice
-     versa, so either Anakia or XSLT can be used for document generation.   -->
 
 
 

@@ -256,11 +256,6 @@ public class BufferedDeferredFileOutputStreamTest {
         dfos.getFile().delete();
     }
 
-    /**
-     * Test specifying a temporary file and the threshold is reached.
-     *
-     * @throws Exception
-     */
     @Test
     public void testTempFileError() throws Exception {
 
@@ -273,12 +268,6 @@ public class BufferedDeferredFileOutputStreamTest {
         }
     }
 
-    /**
-     * Verifies that the specified file contains the same data as the original
-     * test data.
-     *
-     * @param testFile The file containing the test output.
-     */
     private void verifyResultFile(final File testFile) {
         try {
             final FileInputStream fis = new FileInputStream(testFile);

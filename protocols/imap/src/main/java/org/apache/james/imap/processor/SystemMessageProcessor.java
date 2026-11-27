@@ -52,12 +52,6 @@ public class SystemMessageProcessor extends AbstractProcessor<SystemMessage> {
         return Mono.empty();
     }
 
-    /**
-     * Forces a logout of any mailbox session.
-     * 
-     * @param imapSession
-     *            not null
-     */
     private void forceLogout(ImapSession imapSession) {
         final MailboxSession session = imapSession.getMailboxSession();
         if (session == null) {

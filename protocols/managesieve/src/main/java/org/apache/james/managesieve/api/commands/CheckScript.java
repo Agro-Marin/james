@@ -22,9 +22,6 @@ package org.apache.james.managesieve.api.commands;
 
 import org.apache.james.managesieve.api.Session;
 
-/**
- *  @see <a href=http://tools.ietf.org/html/rfc5804#section-2.12>RFC 5804 CHECKSCRIPT Command</a>
- */
 public interface CheckScript {
     
     String checkScript(Session session, String content);

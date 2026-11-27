@@ -33,18 +33,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 
-/**
- * <p>Checkes the sender's displayed domain name against a supplied list.</p>
- *
- * <p>Sample configuration:</p>
- * <pre><code>
- * &lt;mailet match="SenderHostIs=domain.com" class="ToProcessor"&gt;
- *   &lt;processor> spam &lt;/processor&gt;
- * &lt;/mailet&gt;
- * </code></pre>
- *
- * @version 1.0.0, 2002-09-10
- */
 public class SenderHostIs extends GenericMatcher {
     private static final Logger LOGGER = LoggerFactory.getLogger(SenderHostIs.class);
 
@@ -66,14 +54,6 @@ public class SenderHostIs extends GenericMatcher {
             .collect(ImmutableList.toImmutableList());
     }
 
-    /**
-     * Takes the message and checks the sender (if there is one) against
-     * the vector of host names.
-     *
-     * Returns the collection of recipients if there's a match.
-     *
-     * @param mail the mail being processed
-     */
     @Override
     public Collection<MailAddress> match(Mail mail) {
         try {

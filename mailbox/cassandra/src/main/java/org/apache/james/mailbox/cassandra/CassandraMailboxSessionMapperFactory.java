@@ -66,9 +66,6 @@ import org.apache.james.mailbox.store.user.SubscriptionMapper;
 import com.datastax.oss.driver.api.core.CqlSession;
 import com.google.common.annotations.VisibleForTesting;
 
-/**
- * Cassandra implementation of {@link MailboxSessionMapperFactory}
- */
 public class CassandraMailboxSessionMapperFactory extends MailboxSessionMapperFactory implements AttachmentMapperFactory {
     private final UidProvider uidProvider;
     private final ModSeqProvider modSeqProvider;

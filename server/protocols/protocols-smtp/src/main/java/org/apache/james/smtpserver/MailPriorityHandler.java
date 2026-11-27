@@ -38,12 +38,6 @@ import org.apache.mailet.Attribute;
 import org.apache.mailet.AttributeValue;
 import org.apache.mailet.Mail;
 
-/**
- * Handler which set a configured {@link Mail} priority for the mail.
- * 
- * if the {@link Mail} has more then one recipient, then the highest priority
- * (which was found) is set
- */
 public class MailPriorityHandler implements JamesMessageHook, ProtocolHandler {
 
     private final Map<Domain, Integer> prioMap = new HashMap<>();

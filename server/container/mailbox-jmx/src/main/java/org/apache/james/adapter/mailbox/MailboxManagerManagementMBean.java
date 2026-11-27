@@ -24,50 +24,13 @@ import org.apache.james.mailbox.model.MailboxId;
 
 public interface MailboxManagerManagementMBean {
 
-    /**
-     * Delete all Mailboxes which belong to the user
-     * 
-     * @param username
-     * @return successful
-     */
     boolean deleteMailboxes(String username);
 
-    /**
-     * List all mailboxes for a user
-     * 
-     * @param username
-     * @return mailboxes
-     */
     List<String> listMailboxes(String username);
 
-    /**
-     * Create a mailbox
-     * @param namespace Namespace of the created mailbox
-     * @param user User of the created mailbox
-     * @param name Name of the created mailbox
-     */
     MailboxId createMailbox(String namespace, String user, String name);
 
-    /**
-     * Delete the given mailbox
-     *
-     * @param namespace Namespace of the mailbox to delete
-     * @param user User the mailbox to delete belongs to
-     * @param name Name of the mailbox to delete
-     */
     void deleteMailbox(String namespace, String user, String name);
 
-    /**
-     * Import Eml File to the given mailbox
-     *
-     * @param namespace
-     *            Namespace of the mailbox to import email file
-     * @param user
-     *            User the mailbox to import email file belongs to
-     * @param name
-     *            Name of the mailbox to import email file
-     * @param emlpath
-     *            Name of the email file of this URL
-     */
     void importEmlFileToMailbox(String namespace, String user, String name, String emlpath);
 }

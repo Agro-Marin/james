@@ -23,36 +23,18 @@ import java.io.InputStream;
 import java.util.List;
 
 public interface Mailbox {
-    /**
-     * Return the full message (headers + body) as {@link InputStream}
-     * for the given <code>uid</code>.
-     * @exception IOException If message can not be found or is inaccessible
-     */
     InputStream getMessage(String uid) throws IOException;
 
-    /**
-     * Return only the headers as {@link InputStream} for the given <code>uid</code>.
-     * Implementations may override this for better performance (e.g. using FetchGroup.HEADERS).
-     * @exception IOException If message can not be found or is inaccessible
-     */
     default InputStream getMessageHeaders(String uid) throws IOException {
         return getMessage(uid);
     }
 
-    /**
-     * Return a immutable {@link List} which holds the {@link MessageMetaData}
-     * for all messages in the {@link Mailbox}
-     */
     List<MessageMetaData> getMessages() throws IOException;
 
     void remove(String... uids) throws IOException;
 
     String getIdentifier() throws IOException;
 
-    /**
-     * Close the mailbox, Any futher attempt to access or change the
-     * {@link Mailbox}'s content will fail
-     */
     void close() throws IOException;
 
 }

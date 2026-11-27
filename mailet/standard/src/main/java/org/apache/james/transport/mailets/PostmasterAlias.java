@@ -33,14 +33,6 @@ import com.google.common.collect.ImmutableSet;
 
 public class PostmasterAlias extends GenericMailet {
 
-    /**
-     * Make sure that a message that is addressed to a postmaster alias is always
-     * sent to the postmaster address, regardless of delivery to other recipients.
-     *
-     * @param mail the mail to process
-     *
-     * @throws MessagingException if an error is encountered while modifying the message
-     */
     @Override
     public void service(Mail mail) throws MessagingException {
         Collection<MailAddress> postmasterAliases = mail.getRecipients()

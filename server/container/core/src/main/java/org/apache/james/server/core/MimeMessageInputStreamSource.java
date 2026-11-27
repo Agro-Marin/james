@@ -38,13 +38,6 @@ import org.apache.commons.io.output.DeferredFileOutputStream;
 import org.apache.james.lifecycle.api.Disposable;
 import org.apache.james.util.SizeFormat;
 
-/**
- * Takes an input stream and creates a repeatable input stream source for a
- * MimeMessageWrapper. It does this by completely reading the input stream and
- * saving that to data to an {@link DeferredFileOutputStream} with its threshold set to 100kb
- *
- * This class is not thread safe!
- */
 public class MimeMessageInputStreamSource extends Disposable.LeakAware<MimeMessageInputStreamSource.Resource> implements MimeMessageSource {
     private static final int DEFAULT_THRESHOLD = 1024 * 100;
 
@@ -111,14 +104,6 @@ public class MimeMessageInputStreamSource extends Disposable.LeakAware<MimeMessa
         return new MimeMessageInputStreamSource(resource, key);
     }
 
-    /**
-     * Construct a new MimeMessageInputStreamSource from an
-     * <code>InputStream</code> that contains the bytes of a MimeMessage.
-     *
-     * @param key the prefix for the name of the temp file
-     * @param in  the stream containing the MimeMessage
-     * @throws MessagingException if an error occurs while trying to store the stream
-     */
     private MimeMessageInputStreamSource(Resource resource, String key, InputStream in) throws MessagingException {
         super(resource);
         try {
@@ -153,21 +138,11 @@ public class MimeMessageInputStreamSource extends Disposable.LeakAware<MimeMessa
         sourceId = key;
     }
 
-    /**
-     * Returns the unique identifier of this input stream source
-     *
-     * @return the unique identifier for this MimeMessageInputStreamSource
-     */
     @Override
     public String getSourceId() {
         return sourceId;
     }
 
-    /**
-     * Get an input stream to retrieve the data stored in the temporary file
-     *
-     * @return a <code>BufferedInputStream</code> containing the data
-     */
     @Override
     public InputStream getInputStream() throws IOException {
         if (getResource().getOut().isInMemory()) {
@@ -182,11 +157,6 @@ public class MimeMessageInputStreamSource extends Disposable.LeakAware<MimeMessa
     }
     }
 
-    /**
-     * Get the size of the temp file
-     *
-     * @return the size of the temp file
-     */
     @Override
     public long getMessageSize() {
         return getResource().getOut().getByteCount();

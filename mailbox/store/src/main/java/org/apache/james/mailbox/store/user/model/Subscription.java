@@ -32,24 +32,10 @@ public class Subscription {
         this.mailbox = mailbox;
     }
 
-    /**
-     * Gets the name of the mailbox to which
-     * the user is subscribed.
-     * Note that subscriptions must be maintained
-     * beyond the lifetime of a particular instance
-     * of a mailbox.
-     * 
-     * @return not null
-     */
     public String getMailbox() {
         return mailbox;
     }
 
-    /**
-     * Gets the name of the subscribed user.
-     * 
-     * @return not null
-     */
     public Username getUser() {
         return user;
     }

@@ -27,12 +27,6 @@ import org.apache.james.core.MailAddress;
 import org.apache.mailet.Experimental;
 import org.apache.mailet.base.GenericRecipientMatcher;
 
-/**
- * Returns positive if the recipient is a command for a listserv.  For example,
- * if my listserv is james@list.working-dogs.com, this matcher will return true
- * for james-on@list.working-dogs.com and james-off@list.working-dogs.com.
- *
- */
 @Experimental
 public class CommandForListserv extends GenericRecipientMatcher {
 

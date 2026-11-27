@@ -22,12 +22,6 @@ package org.apache.james.webadmin.authentication;
 import java.security.SecureRandom;
 import java.util.Base64;
 
-/**
- * Generates ephemeral WebAdmin passwords, enabling a secure setup without hardcoded credentials.
- *
- * The base64 URL alphabet is used as it excludes the comma, which {@link PasswordFilter} relies on
- * as a password separator.
- */
 public class PasswordGenerator {
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private static final Base64.Encoder ENCODER = Base64.getUrlEncoder().withoutPadding();

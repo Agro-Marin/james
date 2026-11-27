@@ -61,11 +61,6 @@ public class InitilizationOperationBuilder {
             this.init = init;
             this.type = type;
             this.priority = priority;
-            /*
-            Class requirements are by default infered from the parameters of the first @Inject annotated constructor.
-
-            If it does not exist, use the first constructor (case in a @Provides).
-             */
             this.requires = Arrays.stream(type.getDeclaredConstructors())
                 .filter(c -> c.isAnnotationPresent(Inject.class))
                 .findFirst()

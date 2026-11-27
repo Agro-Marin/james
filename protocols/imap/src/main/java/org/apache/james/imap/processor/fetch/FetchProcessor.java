@@ -335,10 +335,6 @@ public class FetchProcessor extends AbstractMailboxProcessor<FetchRequest> {
         return request.getFetch();
     }
 
-    /**
-     * Process the given message ranges by fetch them and pass them to the
-     * {@link org.apache.james.imap.api.process.ImapProcessor.Responder}
-     */
     private Mono<Void> processMessageRanges(SelectedMailbox selected, MessageManager mailbox, List<MessageRange> ranges, FetchData fetch, MailboxSession mailboxSession, Responder responder, ImapSession imapSession) {
         FetchGroup resultToFetch = FetchDataConverter.getFetchGroup(fetch);
 

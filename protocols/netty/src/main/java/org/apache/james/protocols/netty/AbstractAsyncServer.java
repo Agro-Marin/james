@@ -196,10 +196,6 @@ public abstract class AbstractAsyncServer implements ProtocolServer {
 
     protected abstract ChannelInitializer<SocketChannel> createPipelineFactory();
 
-    /**
-     * Set the read/write timeout for the server. This will throw a {@link IllegalStateException} if the
-     * server is running.
-     */
     public void setTimeout(int timeout) {
         if (started) {
             throw new IllegalStateException("Can only be set when the server is not running");
@@ -208,9 +204,6 @@ public abstract class AbstractAsyncServer implements ProtocolServer {
     }
 
 
-    /**
-     * Set the Backlog for the socket. This will throw a {@link IllegalStateException} if the server is running.
-     */
     public void setBacklog(int backlog) {
         if (started) {
             throw new IllegalStateException("Can only be set when the server is not running");

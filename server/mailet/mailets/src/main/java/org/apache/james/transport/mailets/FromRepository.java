@@ -38,17 +38,6 @@ import org.apache.mailet.base.GenericMailet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Re-spools Mail found in the specified Repository.
- * 
- * <pre>
- * &lt;mailet match="RecipientIs=respool@localhost" class="FromRepository"&gt;
- *    &lt;repositoryPath&gt; <i>repository path</i> &lt;/repositoryPath&gt;
- *    &lt;processor&gt; <i>target processor</i> &lt;/repositoryPath&gt;
- *    &lt;delete&t; [true|<b>false</b>] &lt;/delete&gt;
- * &lt;/mailet&gt;
- * </pre>
- */
 @Experimental
 public class FromRepository extends GenericMailet {
     private static final Logger LOGGER = LoggerFactory.getLogger(FromRepository.class);
@@ -85,13 +74,6 @@ public class FromRepository extends GenericMailet {
         }
     }
 
-    /**
-     * Spool mail from a particular repository.
-     * 
-     * @param trigger
-     *            triggering e-mail (eventually parameterize via the trigger
-     *            message)
-     */
     @Override
     public void service(Mail trigger) throws MessagingException {
         trigger.setState(Mail.GHOST);

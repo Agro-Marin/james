@@ -28,10 +28,6 @@ import org.apache.james.filesystem.api.JamesDirectoriesProvider;
 import org.springframework.core.io.Resource;
 import org.springframework.web.context.support.XmlWebApplicationContext;
 
-/**
- * {@link XmlWebApplicationContext} which is used to startup james in a servlet
- * container
- */
 public class JamesServerWebApplicationContext extends XmlWebApplicationContext implements JamesResourceLoader {
 
     private final JamesResourceLoader resourceLoader = new DefaultJamesResourceLoader(new JamesDirectoriesProvider() {

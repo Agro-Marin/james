@@ -106,11 +106,6 @@ public class AddFooter extends GenericMailet {
         return false;
     }
 
-    /**
-     * Prepends the content of the MimePart as text to the existing footer
-     *
-     * @param part the MimePart to attach
-     */
     private String attachFooterToText(String content) throws MessagingException,
             IOException {
 

@@ -74,14 +74,6 @@ public class MDCBuilder {
         return new MDCBuilder();
     }
 
-    /**
-     * Using Object::toString causes undesired formatting issues and might lead to complex formatting logic.
-     * We migrated to explicit Strings instead.
-     *
-     * See https://issues.apache.org/jira/browse/JAMES-3587
-     *
-     * Use {@link MDCBuilder::ofValue} instead.
-     */
     @Deprecated
     public static MDCBuilder of(String key, Object value) {
         return create()
@@ -99,27 +91,12 @@ public class MDCBuilder {
 
     }
 
-    /**
-     * Renamed to preserve a coherent semantic.
-     *
-     * See https://issues.apache.org/jira/browse/JAMES-3587
-     *
-     * Use {@link MDCBuilder::addToContext} instead.
-     */
     @Deprecated
     public MDCBuilder addContext(MDCBuilder nested) {
         this.contextMap.putAll(nested.contextMap.build());
         return this;
     }
 
-    /**
-     * Using Object::toString causes undesired formatting issues and might lead to complex formatting logic.
-     * We migrated to explicit Strings instead.
-     *
-     * See https://issues.apache.org/jira/browse/JAMES-3587
-     *
-     * Use {@link MDCBuilder::addToContext} instead.
-     */
     @Deprecated
     public MDCBuilder addContext(String key, Object value) {
         Preconditions.checkNotNull(key);

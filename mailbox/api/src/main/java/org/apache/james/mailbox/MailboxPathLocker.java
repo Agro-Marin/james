@@ -25,23 +25,12 @@ import org.apache.james.mailbox.exception.MailboxException;
 import org.apache.james.mailbox.model.MailboxPath;
 import org.reactivestreams.Publisher;
 
-/**
- * The {@link MailboxPathLocker} is responsible to help to synchronize the
- * access to a {@link MailboxPath} and execute an given {@link LockAwareExecution}
- * 
- * Implementations that are not able to handle read / write locks in a different way are needed to handle all locks as write lock.
- */
 public interface MailboxPathLocker {
     enum LockType {
         Read,
         Write
     }
 
-    /**
-     * Execute the {@link LockAwareExecution} while holding a lock on the
-     * {@link MailboxPath}. If writeLock is true the implementation need to make sure that no other threads can read and write while the lock
-     * is hold. The contract is the same as documented in {@link ReadWriteLock}.
-     */
     <T> T executeWithLock(MailboxPath path, LockAwareExecution<T> execution, LockType lockType) throws MailboxException;
 
     <T> Publisher<T> executeReactiveWithLockReactive(MailboxPath path, Publisher<T> execution, LockType lockType);

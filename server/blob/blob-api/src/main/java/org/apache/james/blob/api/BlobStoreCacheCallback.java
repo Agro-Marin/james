@@ -23,18 +23,6 @@ import org.reactivestreams.Publisher;
 
 import reactor.core.publisher.Mono;
 
-/**
- * Populates the blob store cache for a blob that was written through {@link BlobStoreDAO} rather than
- * through {@link BlobStore}.
- *
- * <p>Callers needing the metadata of a blob have to go through {@link BlobStoreDAO}, which sits below the
- * caching decorator and thus knows nothing of {@link BlobStore.StoragePolicy}. This callback gives them
- * back the caching that a {@code SIZE_BASED} save would have performed.</p>
- *
- * <p>The caller vouches for the blob being worth caching: stored in the default bucket, and semantically
- * what a non-{@code LOW_COST} storage policy expresses. Implementations remain free to decline, typically
- * on payload size.</p>
- */
 @FunctionalInterface
 public interface BlobStoreCacheCallback {
     BlobStoreCacheCallback NOOP = (blobId, bytes) -> Mono.empty();

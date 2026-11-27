@@ -394,10 +394,6 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
             .map(SelectedMailbox::getMailboxId);
     }
 
-    /**
-     * Return a {@link MessageRange} for the given values. If the MessageRange
-     * can not be generated a {@link MailboxException} will get thrown
-     */
     protected Optional<MessageRange> messageRange(SelectedMailbox selected, IdRange range, boolean useUids) throws MessageRangeException {
         long lowVal = range.getLowVal();
         long highVal = range.getHighVal();
@@ -464,16 +460,6 @@ public abstract class AbstractMailboxProcessor<R extends ImapRequest> extends Ab
         return uid.get();
     }
     
-    /**
-     * Format MessageRange to RANGE format applying selected folder min & max
-     * UIDs constraints
-     * 
-     * @param selected
-     *            currently selected mailbox
-     * @param range
-     *            input range
-     * @return normalized message range
-     */
     protected MessageRange normalizeMessageRange(SelectedMailbox selected, MessageRange range) {
         Type rangeType = range.getType();
         MessageUid start;

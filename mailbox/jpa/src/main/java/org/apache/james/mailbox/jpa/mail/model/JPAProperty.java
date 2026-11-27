@@ -63,16 +63,6 @@ public class JPAProperty {
     public JPAProperty() {
     }
 
-    /**
-     * Constructs a property.
-     * 
-     * @param localName
-     *            not null
-     * @param namespace
-     *            not null
-     * @param value
-     *            not null
-     */
     public JPAProperty(String namespace, String localName, String value, int order) {
         super();
         this.localName = localName;
@@ -81,12 +71,6 @@ public class JPAProperty {
         this.line = order;
     }
 
-    /**
-     * Constructs a property cloned from the given.
-     * 
-     * @param property
-     *            not null
-     */
     public JPAProperty(Property property, int order) {
         this(property.getNamespace(), property.getLocalName(), property.getValue(), order);
     }
@@ -110,12 +94,6 @@ public class JPAProperty {
         return Objects.hash(id);
     }
 
-    /**
-     * Constructs a <code>String</code> with all attributes in name = value
-     * format.
-     * 
-     * @return a <code>String</code> representation of this object.
-     */
     public String toString() {
         return "JPAProperty ( " + "id = " + this.id + " " + "localName = " + this.localName + " "
                 + "namespace = " + this.namespace + " " + "value = " + this.value + " )";

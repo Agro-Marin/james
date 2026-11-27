@@ -124,11 +124,6 @@ public class JPAMailRepository implements MailRepository, Configurable, Initiali
         LOGGER.debug("Parsed URL: repositoryName = '{}'", repositoryName);
     }
 
-    /**
-     * Initialises the JPA repository.
-     *
-     * @throws Exception if an error occurs
-     */
     @Override
     @PostConstruct
     public void init() throws Exception {

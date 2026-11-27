@@ -195,24 +195,11 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
         LOGGER.debug("DNSService ...init end");
     }
 
-    /**
-     * Return the list of DNS servers in use by this service
-     *
-     * @return an array of DNS server names
-     */
     @Override
     public String[] getDNSServers() {
         return dnsServers.toArray(String[]::new);
     }
 
-    /**
-     * Return a prioritized unmodifiable list of MX records obtained from the
-     * server.
-     *
-     * @param hostname domain name to look up
-     * @return a list of MX records corresponding to this mail domain
-     * @throws TemporaryResolutionException get thrown on temporary problems
-     */
     private List<String> findMXRecordsRaw(String hostname) throws TemporaryResolutionException {
         Record[] answers = lookup(hostname, Type.MX);
         List<String> servers = new ArrayList<>();
@@ -282,14 +269,6 @@ public class DNSJavaService implements DNSService, DNSServiceMBean, Configurable
         }
     }
 
-    /**
-     * Looks up DNS records of the specified type for the specified name.
-     * <p/>
-     * This method is a public wrapper for the private implementation method
-     *
-     * @param namestr  the name of the host to be looked up
-     * @param type     the type of record desired
-     */
     protected Record[] lookup(String namestr, int type) throws TemporaryResolutionException {
         try {
             Lookup l = new Lookup(namestr, type);

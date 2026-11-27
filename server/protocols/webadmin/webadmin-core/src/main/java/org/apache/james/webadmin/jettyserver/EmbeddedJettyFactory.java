@@ -52,13 +52,6 @@ public class EmbeddedJettyFactory implements EmbeddedServerFactory {
         return new EmbeddedJettyServer(serverFactory, httpOnly, matcherFilter).withThreadPool(threadPool);
     }
 
-    /**
-     * Sets optional thread pool for jetty server.  This is useful for overriding the default thread pool
-     * behaviour for example io.dropwizard.metrics.jetty9.InstrumentedQueuedThreadPool.
-     *
-     * @param threadPool thread pool
-     * @return Builder pattern - returns this instance
-     */
     public EmbeddedJettyFactory withThreadPool(ThreadPool threadPool) {
         this.threadPool = threadPool;
         return this;

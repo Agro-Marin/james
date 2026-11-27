@@ -74,14 +74,6 @@ public class MailDelivrer {
         this.mailetContext = mailetContext;
     }
 
-    /**
-     * We can assume that the recipients of this message are all going to the same mail server. We will now rely on the
-     * DNS server to do DNS MX record lookup and try to deliver to the multiple mail servers. If it fails, it should
-     * throw an exception.
-     *
-     * @param mail    org.apache.james.core.MailImpl
-     * @return boolean Whether the delivery was successful and the message can be deleted
-     */
     public ExecutionResult deliver(Mail mail) {
         try {
             return tryDeliver(mail);

@@ -138,13 +138,6 @@ public class SessionProviderImpl implements SessionProvider {
         return idGenerator.nextId();
     }
 
-    /**
-     * Log in the user with the given userid and password
-     *
-     * @param userid the username
-     * @param passwd the password
-     * @return success true if login success false otherwise
-     */
     private Optional<Username> isValidLogin(Username userid, String passwd) throws MailboxException {
         return authenticator.isAuthentic(userid, passwd);
     }

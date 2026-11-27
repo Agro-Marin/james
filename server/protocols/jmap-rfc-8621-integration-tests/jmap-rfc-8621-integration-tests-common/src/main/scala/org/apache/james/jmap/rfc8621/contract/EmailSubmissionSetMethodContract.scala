@@ -884,7 +884,6 @@ trait EmailSubmissionSetMethodContract {
       .asString
 
     assertThatJson(response)
-      // Ids are randomly generated, and not stored, let's ignore it
       .whenIgnoringPaths("methodResponses[0][1].created.k1490")
       .inPath("methodResponses[0][1].created")
       .isEqualTo("""{"k1490": {}}""")
@@ -939,7 +938,6 @@ trait EmailSubmissionSetMethodContract {
       .asString
 
     assertThatJson(response)
-      // Ids are randomly generated, and not stored, let's ignore it
       .whenIgnoringPaths("methodResponses[0][1].created.k1490")
       .inPath("methodResponses[0][1].created")
       .isEqualTo("""{"k1490": {}}""")
@@ -1243,7 +1241,6 @@ trait EmailSubmissionSetMethodContract {
       .asString
 
     assertThatJson(response)
-      // Ids are randomly generated, and not stored, let's ignore it
       .whenIgnoringPaths("methodResponses[0][1].created.k1490",
         "methodResponses[1][1].newState",
         "methodResponses[1][1].oldState",
@@ -1486,7 +1483,6 @@ trait EmailSubmissionSetMethodContract {
       .asString
 
     assertThatJson(response)
-      // Ids are randomly generated, and not stored, let's ignore it
       .whenIgnoringPaths("methodResponses[0][1].created.k1490",
         "methodResponses[1][1].newState",
         "methodResponses[1][1].oldState",

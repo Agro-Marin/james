@@ -31,13 +31,6 @@ import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 
 import com.google.common.collect.ImmutableSet;
 
-/**
- * Read mailbox.xml file and register the right bean alias in the
- * {@link BeanDefinitionRegistry} depending on the configured provider. As
- * default jpa is used!
- * 
- * It will register it with the alias mailboxmanager
- */
 public class MailboxConfigurationBeanFactoryPostProcessor implements BeanFactoryPostProcessor {
 
     private static final String JPA_MAILBOXMANAGER = "jpa-mailboxmanager";

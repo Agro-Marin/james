@@ -24,12 +24,6 @@ import java.util.Iterator;
 import org.apache.james.mailbox.exception.MailboxException;
 
 public interface Headers extends Content {
-    /**
-     * Gets headers for the message.
-     * 
-     * @return <code>Header</code> <code>Iterator</code>, or null if
-     *         {@link FetchGroup#HEADERS} was not fetched
-     */
     Iterator<Header> headers() throws MailboxException;
     
     

@@ -34,29 +34,14 @@ public class NamespaceResponse implements ImapResponseMessage {
         this.shared = shared;
     }
 
-    /**
-     * Gets the personal namespace.
-     * 
-     * @return possibly null
-     */
     public Collection<Namespace> getPersonal() {
         return personal;
     }
 
-    /**
-     * Gets shared namespaces.
-     * 
-     * @return possibly null
-     */
     public Collection<Namespace> getShared() {
         return shared;
     }
 
-    /**
-     * Gets the namespaces for other users.
-     * 
-     * @return possibly null
-     */
     public Collection<Namespace> getUsers() {
         return users;
     }
@@ -70,20 +55,10 @@ public class NamespaceResponse implements ImapResponseMessage {
             this.delimiter = delimiter;
         }
 
-        /**
-         * Gets the delimiter used to separate mailboxes.
-         * 
-         * @return not null
-         */
         public char getDelimiter() {
             return delimiter;
         }
 
-        /**
-         * Gets the leading prefix used by this namespace.
-         * 
-         * @return not null
-         */
         public String getPrefix() {
             return prefix;
         }
@@ -127,11 +102,6 @@ public class NamespaceResponse implements ImapResponseMessage {
         return Objects.hash(personal, users, shared);
     }
 
-    /**
-     * Renders object suitably for logging.
-     * 
-     * @return a <code>String</code> representation of this object.
-     */
     public String toString() {
         return "NamespaceResponse [personal = " + this.personal + " users = " + this.users + " shared = " + this.shared + "  ]";
     }

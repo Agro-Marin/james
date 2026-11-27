@@ -26,16 +26,6 @@ import software.amazon.awssdk.http.SdkHttpRequest;
 import software.amazon.awssdk.services.s3.model.ListObjectsRequest;
 import software.amazon.awssdk.services.s3.model.ListObjectsV2Request;
 
-/**
- * Ceph RADOS Gateway supports an {@code allow-unordered} extension on bucket listings: rather than merging the
- * results of every bucket shard in order, the gateway returns the entries of each shard as they come, which is
- * significantly cheaper on sharded buckets.
- *
- * James never relies on the ordering of {@link org.apache.james.blob.api.BlobStoreDAO#listBlobs} results, thus
- * unordered listing is a safe trade for deployments backed by RADOS.
- *
- * Note that RADOS rejects {@code allow-unordered} combined with a {@code delimiter}: James never sets one.
- */
 public class UnorderedListingInterceptor implements ExecutionInterceptor {
     private static final String ALLOW_UNORDERED = "allow-unordered";
 

@@ -22,9 +22,6 @@ import org.apache.james.imap.api.ImapConstants;
 import org.apache.james.imap.api.Tag;
 import org.apache.james.imap.api.message.request.ImapRequest;
 
-/**
- * {@link ImapRequest} which requests the logout
- */
 public class LogoutRequest extends AbstractImapRequest {
     public LogoutRequest(Tag tag) {
         super(tag, ImapConstants.LOGOUT_COMMAND);

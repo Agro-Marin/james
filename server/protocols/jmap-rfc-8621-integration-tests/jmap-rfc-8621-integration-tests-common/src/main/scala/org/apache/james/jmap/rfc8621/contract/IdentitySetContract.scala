@@ -2076,13 +2076,10 @@ trait IdentitySetContract {
 
   @Test
   def givenServerSetAliasAndCreateACustomIdentityWithItWhenAdminRemoveThatAliasThenFetchThatIdentityShouldNoLongerReturn(server: GuiceJamesServer): Unit = {
-    // GIVEN bob-alias@domain.tld
     server.getProbe(classOf[DataProbeImpl]).addUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
 
-    // Bob create a new custom identity with bob-alias@domain.tld
     val customIdentityId = createNewIdentity(UUID.randomUUID().toString, bobAliasAddress)
 
-    // WHEN an admin delete bob-alias@domain.tld
     server.getProbe(classOf[DataProbeImpl]).removeUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
 
     val request: String =
@@ -2126,13 +2123,10 @@ trait IdentitySetContract {
 
   @Test
   def givenServerSetAliasAndCreateACustomIdentityWhenAdminRemoveThatAliasThenUpdateThatIdentityShouldFail(server: GuiceJamesServer): Unit = {
-    // GIVEN bob-alias@domain.tld
     server.getProbe(classOf[DataProbeImpl]).addUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
 
-    // Bob create a new custom identity with bob-alias@domain.tld
     val customIdentityId = createNewIdentity(UUID.randomUUID().toString, bobAliasAddress)
 
-    // WHEN an admin delete bob-alias@domain.tld
     server.getProbe(classOf[DataProbeImpl]).removeUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
 
     val request: String =
@@ -2195,11 +2189,9 @@ trait IdentitySetContract {
 
   @Test
   def givenServerSetAliasAndUserUpdateItWhenAdminRemoveThatAliasThenFetchThatIdentityShouldNoLongerReturn(server: GuiceJamesServer): Unit = {
-    // GIVEN bob-alias@domain.tld
     server.getProbe(classOf[DataProbeImpl]).addUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
     val serverIdentityId = UUID.nameUUIDFromBytes(bobAliasAddress.getBytes(StandardCharsets.UTF_8))
 
-    // Bob update the default identity of bob-alias@domain.tld
     `given`
       .body(
         s"""{
@@ -2237,7 +2229,6 @@ trait IdentitySetContract {
     .`then`
       .statusCode(SC_OK)
 
-    // WHEN an admin delete bob-alias@domain.tld
     server.getProbe(classOf[DataProbeImpl]).removeUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
 
     val request: String =
@@ -2280,11 +2271,9 @@ trait IdentitySetContract {
 
   @Test
   def givenServerSetAliasAndUserUpdateItWhenAdminRemoveThatAliasThenUpdateThatIdentityShouldFail(server: GuiceJamesServer): Unit = {
-    // GIVEN bob-alias@domain.tld
     server.getProbe(classOf[DataProbeImpl]).addUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
     val serverIdentityId = UUID.nameUUIDFromBytes(bobAliasAddress.getBytes(StandardCharsets.UTF_8))
 
-    // Bob update the default identity of bob-alias@domain.tld
     `given`
       .body(
         s"""{
@@ -2322,7 +2311,6 @@ trait IdentitySetContract {
     .`then`
       .statusCode(SC_OK)
 
-    // WHEN an admin delete bob-alias@domain.tld
     server.getProbe(classOf[DataProbeImpl]).removeUserAliasMapping(bobAliasLocalPart, DOMAIN.asString, bobUsername.asString)
 
     val request: String =

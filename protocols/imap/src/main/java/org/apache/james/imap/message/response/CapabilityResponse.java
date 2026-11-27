@@ -28,21 +28,10 @@ public class CapabilityResponse implements ImapResponseMessage {
 
     private final Set<Capability> capabilities;
 
-    /**
-     * Constructs a response based on the given capabilities.
-     * 
-     * @param capabilities
-     *            not null
-     */
     public CapabilityResponse(Set<Capability> capabilities) {
         this.capabilities = capabilities;
     }
 
-    /**
-     * Gets a {@link Set} containing the capabilities of this server.
-     * 
-     * @return not null
-     */
     public Set<Capability> getCapabilities() {
         return capabilities;
     }
@@ -62,11 +51,6 @@ public class CapabilityResponse implements ImapResponseMessage {
         return Objects.hash(capabilities);
     }
 
-    /**
-     * Renders a description suitable for debugging.
-     * 
-     * @return a description suitable for debugging
-     */
     public String toString() {
         return "CapabilityResponse ( " + "capabilities = " + this.capabilities + " )";
     }

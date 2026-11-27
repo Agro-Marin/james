@@ -52,10 +52,6 @@ public class MailboxPath {
     @VisibleForTesting
     static boolean RELAX_MAILBOX_NAME_VALIDATION = Boolean.parseBoolean(System.getProperty("james.relaxed.mailbox.name.validation", "false"));
 
-    /**
-     * Return a {@link MailboxPath} which represent the INBOX of the given
-     * session
-     */
     public static MailboxPath inbox(MailboxSession session) {
         return MailboxPath.inbox(session.getUser());
     }
@@ -64,9 +60,6 @@ public class MailboxPath {
         return MailboxPath.forUser(username, MailboxConstants.INBOX);
     }
 
-    /**
-     * Create a {@link MailboxPath} in the prive namespace of the specified user
-     */
     public static MailboxPath forUser(Username username, String mailboxName) {
         return new MailboxPath(MailboxConstants.USER_NAMESPACE, username, mailboxName);
     }
@@ -153,18 +146,6 @@ public class MailboxPath {
         return new MailboxPath(namespace, user, name + delimiter + childName);
     }
 
-    /**
-     * Return a list of MailboxPath representing the hierarchy levels of this
-     * MailboxPath. E.g. INBOX.main.sub would yield
-     * 
-     * <pre>
-     * INBOX
-     * INBOX.main
-     * INBOX.main.sub
-     * </pre>
-     *
-     * @return list of hierarchy levels
-     */
     public List<MailboxPath> getHierarchyLevels(char delimiter) {
         if (name == null) {
             return ImmutableList.of(this);
@@ -188,9 +169,6 @@ public class MailboxPath {
         return levels;
     }
 
-    /**
-     * @return the name of the mailbox, accounting for the delimiter
-     */
     public String getName(char delimiter) {
         return Iterables.getLast(Splitter.on(delimiter)
             .splitToList(name));

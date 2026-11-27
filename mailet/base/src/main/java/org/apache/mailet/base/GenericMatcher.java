@@ -32,17 +32,6 @@ import org.apache.mailet.MatcherConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * <p>GenericMatcher implements the Matcher and MatcherConfig interfaces.</p>
- * <p>GenericMatcher makes writing matchers easier. It provides simple versions of
- * the lifecycle methods init and destroy and of the methods in the MatcherConfig
- * interface. GenericMatcher also implements the log method, declared in the
- * MatcherContext interface.</p>
- * 
- * <p>To write a generic matcher, you need only override the abstract match method.</p>
- *
- * @version 1.0.0, 24/04/1999
- */
 public abstract class GenericMatcher implements Matcher, MatcherConfig {
     private static final Logger LOGGER = LoggerFactory.getLogger(GenericMatcher.class);
     private MatcherConfig config = null;
@@ -51,36 +40,16 @@ public abstract class GenericMatcher implements Matcher, MatcherConfig {
     public void destroy() {
     }
 
-    /**
-     * <p>Returns a String containing the value of the named initialization
-     * parameter, or null if the parameter does not exist.</p>
-     * 
-     * <p>This method is supplied for convenience. It gets the value of the
-     * named parameter from the matcher's MatcherConfig object.</p>
-     *
-     * @return String a String containing the value of the initialization parameter
-     */
     @Override
     public String getCondition() {
         return config.getCondition();
     }
 
-    /**
-     * Returns this matcher's MatcherConfig object.
-     *
-     * @return MatcherConfig the MatcherConfig object that initialized this matcher
-     */
     @Override
     public MatcherConfig getMatcherConfig() {
         return config;
     }
 
-    /**
-     * Returns a reference to the MailetContext in which this matcher is
-     * running.
-     *
-     * @return MailetContext the MailetContext object passed to this matcher by the init method
-     */
     @Override
     public MailetContext getMailetContext() {
         return getMatcherConfig().getMailetContext();
@@ -98,47 +67,18 @@ public abstract class GenericMatcher implements Matcher, MatcherConfig {
         return "";
     }
 
-    /**
-     * Returns the name of this matcher instance.
-     *
-     * @return the name of this matcher instance
-     */
     @Override
     public String getMatcherName() {
         return config.getMatcherName();
     }
 
 
-    /**
-     * <p>Called by the matcher container to indicate to a matcher that the
-     * matcher is being placed into service.</p>
-     *
-     * <p>This implementation stores the MatcherConfig object it receives from
-     * the matcher container for alter use. When overriding this form of the
-     * method, call super.init(config).</p>
-     *
-     * @param newConfig - the MatcherConfig object that contains
-     *          configutation information for this matcher
-     * @throws MessagingException
-     *          if an exception occurs that interrupts the matcher's normal operation
-     */
     @Override
     public void init(MatcherConfig newConfig) throws MessagingException {
         config = newConfig;
         init();
     }
 
-    /**
-     * <p>A convenience method which can be overridden so that there's no
-     * need to call super.init(config).</p>
-     *
-     * <p>Instead of overriding init(MatcherConfig), simply override this
-     * method and it will be called by GenericMatcher.init(MatcherConfig config).
-     * The MatcherConfig object can still be retrieved via getMatcherConfig().</p>
-     *
-     * @throws MessagingException
-     *          if an exception occurs that interrupts the matcher's normal operation
-     */
     public void init() throws MessagingException {
     }
 
@@ -166,19 +106,6 @@ public abstract class GenericMatcher implements Matcher, MatcherConfig {
         LOGGER.error(message, t);
     }
 
-    /**
-     * <p>Called by the matcher container to allow the matcher to process a
-     * message.</p>
-     *
-     * <p>This method is declared abstract so subclasses must override it.</p>
-     *
-     * @param mail - the Mail object that contains the MimeMessage and
-     *          routing information
-     * @return java.util.Collection - the recipients that the mailet container should have the
-     *          mailet affect.
-     * @throws MessagingException - if an exception occurs that interferes with the mailet's normal operation
-     *          occurred
-     */
     @Override
     public abstract Collection<MailAddress> match(Mail mail) throws MessagingException;
 }

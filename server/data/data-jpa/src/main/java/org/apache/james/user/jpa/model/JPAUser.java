@@ -48,13 +48,6 @@ import com.google.common.hash.Hashing;
 @NamedQuery(name = "listUserNames", query = "SELECT user.name FROM JamesUser user")
 public class JPAUser implements User {
 
-    /**
-     * Hash password.
-     * 
-     * @param password
-     *            not null
-     * @return not null
-     */
     @VisibleForTesting
     static String hashPassword(String password, String nullableSalt, String nullableAlgorithm) {
         Algorithm algorithm = buildAlgorithm(nullableAlgorithm);

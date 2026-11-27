@@ -61,10 +61,6 @@ public class JPAMailboxMapper extends JPATransactionalMapper implements MailboxM
         super(entityManagerFactory);
     }
 
-    /**
-     * Commit the transaction. If the commit fails due a conflict in a unique key constraint a {@link MailboxExistsException}
-     * will get thrown
-     */
     @Override
     protected void commit() throws MailboxException {
         try {

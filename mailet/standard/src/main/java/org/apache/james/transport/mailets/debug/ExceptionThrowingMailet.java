@@ -29,13 +29,6 @@ import org.apache.mailet.base.GenericMailet;
 
 public class ExceptionThrowingMailet extends GenericMailet {
 
-    /**
-     * Throw an exception if any mail is processed.
-     *
-     * @param mail the mail to process
-     *
-     * @throws MailetException in all cases
-     */
     @Override
     public void service(Mail mail) throws MessagingException {
         throw new MailetException("General protection fault");

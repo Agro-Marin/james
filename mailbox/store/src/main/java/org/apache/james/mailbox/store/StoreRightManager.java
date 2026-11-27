@@ -306,23 +306,12 @@ public class StoreRightManager implements RightManager {
             .flatMap(aclDiff -> dispatchACLUpdateEvent(session, mailbox, aclDiff));
     }
 
-    /**
-     * Applies the global ACL (if there are any) to the mailbox ACL.
-     *
-     * @return the ACL of the present mailbox merged with the global ACL (if
-     *         there are any).
-     */
     public MailboxACL getResolvedMailboxACL(Mailbox mailbox, MailboxSession mailboxSession) throws UnsupportedRightException {
         MailboxACL acl = aclResolver.applyGlobalACL(mailbox.getACL());
 
         return filteredForSession(mailbox, acl, mailboxSession);
     }
 
-    /**
-     * ACL is sensible information and as such we should expose as few information as possible
-     * to users. This method allows to filter a {@link MailboxACL} in order to present it to
-     * the connected user.
-     */
     @VisibleForTesting
     MailboxACL filteredForSession(Mailbox mailbox, MailboxACL acl, MailboxSession mailboxSession) throws UnsupportedRightException {
         if (mailbox.generateAssociatedPath().belongsTo(mailboxSession)) {

@@ -31,23 +31,8 @@ import org.apache.mailet.base.GenericMailet;
 
 import com.github.fge.lambdas.Throwing;
 
-/**
- * Returns the current time for the mail server.  Sample configuration:
- * <pre><code>
- * &lt;mailet match="RecipientIs=time@cadenza.lokitech.com" class="ServerTime"&gt;
- * &lt;/mailet&gt;
- * </code></pre>
- *
- */
 @Experimental
 public class ServerTime extends GenericMailet {
-    /**
-     * Sends a message back to the sender indicating what time the server thinks it is.
-     *
-     * @param mail the mail being processed
-     *
-     * @throws MessagingException if an error is encountered while formulating the reply message
-     */
     @Override
     public void service(Mail mail) throws MessagingException {
         if (!mail.hasSender()) {

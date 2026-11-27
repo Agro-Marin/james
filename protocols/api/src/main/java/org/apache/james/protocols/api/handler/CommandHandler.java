@@ -31,11 +31,6 @@ import org.apache.james.protocols.api.Response;
 public interface CommandHandler<SessionT extends ProtocolSession> extends ProtocolHandler {
     Response onCommand(SessionT session, Request request);
     
-    /**
-     * Return a Collection of implemented commands
-     * 
-     * @return Collection which contains implemented commands
-     */
     Collection<String> getImplCommands();
 
 }

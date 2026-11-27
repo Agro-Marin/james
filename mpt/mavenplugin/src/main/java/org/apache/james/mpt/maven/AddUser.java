@@ -35,11 +35,6 @@ public class AddUser {
     private String host;
     private File scriptFile;
 
-    /**
-     * Gets the host (either name or number) against which this
-     * test will run.
-     * @return host, not null
-     */
     public String getHost() {
         return host;
     }
@@ -48,61 +43,30 @@ public class AddUser {
         this.host = host;
     }
     
-    /**
-     * Gets the port against which the user addition
-     * script should be executed.
-     * @return port number
-     */
     public Optional<Port> getPort() {
         return port;
     }
 
-    /**
-     * Sets the port against which the user addition
-     * script should be executed.
-     * @param port port number
-     */
     public void setPort(Port port) {
         this.port = Optional.of(port);
     }
 
-    /**
-     * Gets the password for the user.
-     * @return password not null
-     */
     public String getPasswd() {
         return passwd;
     }
 
-    /**
-     * Sets the password for the user.
-     * This will be passed in the user creation script.
-     * @param passwd not null
-     */
     public void setPasswd(String passwd) {
         this.passwd = passwd;
     }
 
-    /**
-     * Gets the name of the user to be created.
-     * @return user name, not null
-     */
     public Username getUser() {
         return user;
     }
 
-    /**
-     * Sets the name of the user to be created.
-     * @param user not null
-     */
     public void setUser(Username user) {
         this.user = user;
     }
     
-    /**
-     * Sets user addition script.
-     * @param scriptText not null
-     */
     public void setScriptText(String scriptText) {
         this.scriptText = scriptText;
     }
