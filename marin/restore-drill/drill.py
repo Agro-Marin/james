@@ -1,9 +1,3 @@
-"""The restore drill: James on PostgreSQL backed up as production backs up (pgBackRest with its WAL archived,
-encrypted; restic for the off-site copy of the repository and James's configuration), the host lost, everything
-restored from the restic copy, and every mailbox compared with what it held before the loss.
-
-usage: drill.py <run dir> <james repo> <pgbackrest bin dir> <restic bin dir>"""
-
 import hashlib
 import imaplib
 import json

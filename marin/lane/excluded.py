@@ -1,9 +1,3 @@
-"""Holds every @Disabled and unstable-tagged test to a verdict in marin/excluded-tests.json.
-
-A test of a backend the fork does not deploy matches one of the file's "other_backends" patterns. Every other one
-needs its own entry: keep (stays excluded, for the reason given), fix (in the phase named) or delete.
-"""
-
 import json
 import re
 import subprocess

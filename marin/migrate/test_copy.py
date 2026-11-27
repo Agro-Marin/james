@@ -1,9 +1,3 @@
-"""imap_copy.py against a James holding both sides: a source mailbox laid out as WorkMail's (its folder names, a
-nested and an accented folder, flags, keywords, a message without Message-ID, a duplicate, a message marked deleted)
-copied into another user's mailbox through an administrator, then copied again, and again after new mail arrived.
-
-usage: test_copy.py <run dir> <james repo>"""
-
 import imaplib
 import json
 import os

@@ -1,9 +1,3 @@
-"""testssl.sh against the deployment configuration's TLS ports (marin/conf): SMTP 25 and submission 587 with STARTTLS,
-IMAPS 993. James runs with a self-signed certificate, so the certificate's trust findings are the deployed host's
-(Let's Encrypt) to settle; every other finding at LOW or above fails the check.
-
-usage: tls_check.py <run dir> <james repo> <testssl.sh>"""
-
 import json
 import os
 import re

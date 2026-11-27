@@ -1,8 +1,3 @@
-"""End to end against a real Odoo: mail over SMTP into the fork's James, configured from marin/conf, with Odoo's
-mail_inbox and James's mailboxes on one private PostgreSQL, James reading Odoo's addresses as a read-only role.
-
-usage: e2e.py <run dir> <james repo> <odoo checkout> <odoo python> [test ...]"""
-
 import base64
 import imaplib
 import json
@@ -61,8 +56,6 @@ def wait(predicate, seconds):
 
 
 class Gateway(socketserver.ThreadingTCPServer):
-    """The SMTP relay James hands outbound mail to, standing in for SES: it accepts everything and keeps it."""
-
     daemon_threads = True
     allow_reuse_address = True
 
@@ -107,8 +100,6 @@ class GatewaySession(socketserver.StreamRequestHandler):
 
 
 class Dns(socketserver.ThreadingUDPServer):
-    """A resolver for Rspamd that knows only the TXT records the suite gives it, and answers NXDOMAIN to the rest."""
-
     daemon_threads = True
 
     def __init__(self, records):

@@ -1,6 +1,3 @@
-"""Run by `odoo-bin shell` (which provides `env`): the Odoo side of the end-to-end suite. E2E_ACTION names the action,
-E2E_ARG its argument; the result is one JSON line after RESULT."""
-
 import json
 import os
 import time

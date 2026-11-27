@@ -1,4 +1,11 @@
-"""Copies one mailbox's history from an IMAP server (WorkMail) into James, and verifies the copy.
+import collections
+import hashlib
+import imaplib
+import json
+import re
+import sys
+
+USAGE_TEXT = """Copies one mailbox's history from an IMAP server (WorkMail) into James, and verifies the copy.
 
 Each source folder goes to its James counterpart (WorkMail's "Sent Items" to Sent, and so on), each message with its
 flags and internal date. A message the destination folder already holds is not copied again, so a rerun copies only
@@ -11,13 +18,6 @@ usage: imap_copy.py copy|verify <config.json>
            "destination": {"host", "port", "tls", "user", "admin", "password"},
            "deep": false}
 The report, one JSON object per folder, goes to stdout; the exit status is 0 when every folder matches."""
-
-import collections
-import hashlib
-import imaplib
-import json
-import re
-import sys
 
 SPECIAL_USE = {"\\Sent": "Sent", "\\Trash": "Trash", "\\Junk": "Spam", "\\Drafts": "Drafts", "\\Archive": "Archive"}
 WORKMAIL_NAMES = {"Sent Items": "Sent", "Deleted Items": "Trash", "Junk E-mail": "Spam", "Junk Email": "Spam",
@@ -189,5 +189,5 @@ def main(command, config_path):
 
 if __name__ == "__main__":
     if len(sys.argv) != 3 or sys.argv[1] not in ("copy", "verify"):
-        raise SystemExit(__doc__)
+        raise SystemExit(USAGE_TEXT)
     sys.exit(main(sys.argv[1], sys.argv[2]))

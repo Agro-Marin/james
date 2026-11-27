@@ -1,12 +1,3 @@
-"""Counts a lane run and holds it to floors.json.
-
-JUnit counts (tests run, skipped) and imaptest's scripted results are exact in both directions, failing tests included:
-a test that starts or stops failing moves a floor, in the same commit. Stress violations depend on how clients interleave,
-so each kind has a ceiling instead, set by hand; --update leaves those alone. James's own log under imaptest is held the
-same way: its errors, and the warnings that report a broken invariant, which imaptest cannot see. Every failing test needs
-a reason in floors.json.
-"""
-
 import argparse
 import json
 import re

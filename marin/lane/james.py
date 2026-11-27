@@ -1,5 +1,3 @@
-"""Starts and stops the postgres-app James that imaptest runs against, configured from the app's sample configuration."""
-
 import json
 import os
 import re
