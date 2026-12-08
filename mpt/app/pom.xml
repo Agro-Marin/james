@@ -57,9 +57,6 @@ interfaces to the MPT library.</description>
     <build>
         <plugins>
             <?SORTPOM IGNORE?>
-            <!-- We need to run a specific execution of sortpom after the shade plugin has
-            generated the dependency reduced file and execution order is defined by order of
-            declaration -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>

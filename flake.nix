@@ -30,7 +30,7 @@
             bundler
             bundix
             cacert
-            dive    # explore generated docker images
+            dive
             git
             jdk
             maven
